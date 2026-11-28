@@ -113,4 +113,34 @@ G = {
         'Everyone has spun a roll of tape around and around, scratching with a fingernail, unable to find the end. Folding the end over a little after you use it makes it easy to find next time.',
         'This game turns that search into a timing challenge.',
     ]),
+'curtain': dict(
+    play=[
+        'It is 5 a.m. Sunlight is coming through the gap in the bedroom curtains and landing right on the sleeping face.',
+        'Without getting up, drag the edge of the curtain to the right and let go (one try). The curtain keeps sliding on the speed you let go with.',
+        'Your hand only reaches the dotted line. After that, it is all momentum. Stop the curtain exactly at the right edge of the window for a perfect.',
+    ],
+    tips=[
+        'Too soft and it stops partway with a gap. Too hard and it bangs into the end and bounces back further than you would think.',
+        'The speed comes from the last little bit of movement before you let go, not just the final instant. If you stop and then let go, the curtain does not move.',
+        'The result screen shows how many times "just right" your speed was. Try to get closer to 1.000x on the next try.',
+    ],
+    about=[
+        'You yank the curtain shut, it slams into the end, bounces back, and now there is a gap again. This game is that morning. Curtain runners slide easily, so the harder you push, the further it goes.',
+        'Even a few millimeters of gap is enough for the sun to find your face. One flick to get back to sleep. Everything in this game is made up.',
+    ]),
+'vacuum': dict(
+    play=[
+        'You just finished vacuuming a wooden floor. About 3 m (10 ft) of cord is lying on the floor with the white plug at the end.',
+        'Press and hold anywhere on the screen to rewind the cord into the vacuum. It speeds up while you hold, and the reel keeps turning for a moment after you let go.',
+        'If the plug gently reaches the vacuum, you get a click and 100%. If it is still moving fast, it smacks into the vacuum and scores 0%. If it stops short, the length left decides your score.',
+    ],
+    tips=[
+        'Only the time between pressing and letting go matters. Hold for the same time and it stops in the same place every time.',
+        'The cord keeps rewinding about 40 cm after you let go. Let go when the on-screen distance to the plug is around 40 cm.',
+        'The result screen shows how many seconds early or late you were. Close the gap 0.01 s at a time. Holding the whole way always ends in a smack.',
+    ],
+    about=[
+        'You press the cord rewind button and the plug comes flying across the floor and whacks your foot. This game is that moment.',
+        'With a real vacuum, it is safer to hold the plug and guide it in by hand. The 3D look runs in your browser with three.js. Everything in this game is made up.',
+    ]),
 }
