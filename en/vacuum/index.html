@@ -91,7 +91,7 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
     <h1>Rewind<br>the vacuum cord.<br>Don’t get smacked.</h1>
     <p style="margin:0 0 14px;font-size:13px;line-height:1.6">Hold and the cord zips back in.<br>Let go and it rewinds a bit more, then stops.<br><b>Plug clicks in gently = perfect</b>.<br>Comes in too fast = SMACK (0%).</p>
     <button class="btn" id="startBtn" type="button" disabled>Start</button>
-    <p class="fine">Everything in this game is made up. This game has sound.<br><a class="me" href="https://x.com/tapitta_games" target="_blank" rel="noopener">made by @tapitta_games</a></p>
+    <p class="fine">Everything in this game is made up. This game has sound.<br><a class="me" href="https://x.com/theomakesgames" target="_blank" rel="noopener">made by @theomakesgames</a></p>
     <!--tpHint--><a class="tpHint" href="#tpGuide">▼ How to play & tips</a></div><!--/tpHero-->
     <!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="How to play and notes"><h2>How to play</h2><ol><li>You just finished vacuuming a wooden floor. About 3 m (10 ft) of cord is lying on the floor with the white plug at the end.</li><li>Press and hold anywhere on the screen to rewind the cord into the vacuum. It speeds up while you hold, and the reel keeps turning for a moment after you let go.</li><li>If the plug gently reaches the vacuum, you get a click and 100%. If it is still moving fast, it smacks into the vacuum and scores 0%. If it stops short, the length left decides your score.</li></ol><h2>Tips</h2><ul><li>Only the time between pressing and letting go matters. Hold for the same time and it stops in the same place every time.</li><li>The cord keeps rewinding about 40 cm after you let go. Let go when the on-screen distance to the plug is around 40 cm.</li><li>The result screen shows how many seconds early or late you were. Close the gap 0.01 s at a time. Holding the whole way always ends in a smack.</li></ul><h2>About this game</h2><p>You press the cord rewind button and the plug comes flying across the floor and whacks your foot. This game is that moment.</p><p>With a real vacuum, it is safer to hold the plug and guide it in by hand. The 3D look runs in your browser with three.js. Everything in this game is made up.</p><p class="tpNav"><a href="/en/">More games</a><a href="/en/about/">About tapitta</a></p></section><script>(function(){var t=document.getElementById("title");if(!t)return;new MutationObserver(function(){if(!t.hidden)t.scrollTop=0;}).observe(t,{attributes:true,attributeFilter:["hidden"]});})();</script><!--/tpGuide-->
   </div>
@@ -111,7 +111,7 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
         <button class="link" id="textOnly" type="button" hidden>Post text only</button>
       </div>
       <img id="card" alt="Your result and where the plug stopped">
-      <p class="fine">Everything in this game is made up.<a class="me" href="https://x.com/tapitta_games" target="_blank" rel="noopener">made by @tapitta_games</a></p>
+      <p class="fine">Everything in this game is made up.<a class="me" href="https://x.com/theomakesgames" target="_blank" rel="noopener">made by @theomakesgames</a></p>
     </div>
   </div>
 
@@ -265,7 +265,7 @@ return RoomEnvironment;}
 <script>
 const $=id=>document.getElementById(id);
 const GAME='Rewind the vacuum cord without the plug smacking you.';
-const CREATOR='@tapitta_games';
+const CREATOR='@theomakesgames';
 const SHARE_URL=(()=>{const h=location.href;if(/^https?:/.test(h)&&!/claude\.ai|claudeusercontent/.test(h))return h.split('#')[0].split('?')[0];return 'https://tapitta.com/en/vacuum/';})();
 const BODYF=()=>getComputedStyle(document.documentElement).getPropertyValue('--body');
 const DISP=()=>getComputedStyle(document.documentElement).getPropertyValue('--display');
