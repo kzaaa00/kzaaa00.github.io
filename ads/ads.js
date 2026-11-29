@@ -20,10 +20,14 @@
     result: IMOBILE_RESULT,
     list:   IMOBILE_LIST
   };
-  // 英語版（/en/ 以下）の枠。i-mobile は日本向けなので AdMax だけ。海外向けに別の広告（AdSense など）にするときはここだけ変える。
+  // 英語版（/en/ 以下）の枠。i-mobile は日本向けなので、AdSense の審査が通るまでは AdMax。
+  // AdSense の審査が通ったら ADSENSE_OK を true にするだけで、英語版は AdSense に切り替わる。
+  var ADSENSE_OK = false;
+  var ADSENSE_EN_RESULT = { type: 'adsense', slot: '7190462288' };  // AdSense「tapitta-en-result」
+  var ADSENSE_EN_LIST   = { type: 'adsense', slot: '3812782067' };  // AdSense「tapitta-en-list」
   var SLOTS_EN = {
-    result: ADMAX_RESULT,
-    list:   ADMAX_LIST
+    result: ADSENSE_OK ? ADSENSE_EN_RESULT : ADMAX_RESULT,
+    list:   ADSENSE_OK ? ADSENSE_EN_LIST : ADMAX_LIST
   };
   var EN = /^\/en\//.test(location.pathname);
   if (EN) SLOTS = SLOTS_EN;
