@@ -329,7 +329,8 @@ R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMappin
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const S=new THREE.Scene();S.background=new THREE.Color('#3a2a1e');
 const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.5;
-const CAM=new THREE.PerspectiveCamera(40,9/16,.5,200);
+/* straight down with no perspective (11/29: a slanted view made 'parallel' depend on the perspective) */
+const CAM=new THREE.OrthographicCamera(-1,1,1,-1,.5,200);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 function tex(c,rep){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);}t.anisotropy=8;return t;}
 function cv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c;}
@@ -375,7 +376,7 @@ const packC=cv(512,384,(x,w,h)=>{
   x.fillStyle='rgba(90,96,96,.75)';x.font='700 11px sans-serif';x.save();x.translate(X(DMAX*.55),h*.5);x.rotate(Math.PI/2);x.scale(-1,1);x.textAlign='center';x.fillText('こちら側から切れます',0,0);x.restore();
 });
 const packT=tex(packC);packT.repeat.set(1/PKW,-1/L);packT.offset.set(-XLO/PKW,0);
-const packM=new THREE.MeshPhysicalMaterial({map:packT,roughness:.32,clearcoat:.5,clearcoatRoughness:.25});
+const packM=new THREE.MeshStandardMaterial({map:packT,roughness:.5,envMapIntensity:.25});
 const edgeM=new THREE.MeshPhysicalMaterial({color:'#e6e9e6',roughness:.3,transmission:0});
 const pair=new THREE.Group();S.add(pair);
 const crackX=(d,s)=>d*Math.pow(clamp(s/L,0,1),PW);
@@ -403,9 +404,9 @@ function buildHalves(d){
   crackLine=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:'#6a7070',side:THREE.DoubleSide}));pair.add(crackLine);
   return sb;}
 /* soy sauce that spurts out when the tear goes into the pocket */
-const sauceM=new THREE.MeshPhysicalMaterial({color:'#3a1808',roughness:.05,clearcoat:1});
+const sauceM=new THREE.MeshStandardMaterial({color:'#3a1808',roughness:.3,envMapIntensity:.2});
 const drops=Array.from({length:16},()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),sauceM);m.visible=false;S.add(m);return m;});
-const puddle=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshPhysicalMaterial({color:'#2e1306',roughness:.04,clearcoat:1,polygonOffset:true,polygonOffsetFactor:-2}));puddle.rotation.x=-Math.PI/2;puddle.position.y=.01;puddle.visible=false;S.add(puddle);
+const puddle=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshStandardMaterial({color:'#160803',roughness:.35,envMapIntensity:.1,polygonOffset:true,polygonOffsetFactor:-2}));puddle.rotation.x=-Math.PI/2;puddle.position.y=.01;puddle.visible=false;S.add(puddle);
 function clearSticks(){for(const o of [whole,halfL,halfR,crackLine])if(o){pair.remove(o);o.traverse(c=>{if(c.geometry)c.geometry.dispose();});}whole=halfL=halfR=crackLine=null;drops.forEach(m=>m.visible=false);puddle.visible=false;}
 
 /* ---------- light ---------- */
@@ -415,18 +416,19 @@ S.add(new THREE.HemisphereLight('#fff4e4','#7a5a3a',.55));
 const fill=new THREE.DirectionalLight('#dce8ff',.4);fill.position.set(25,18,30);S.add(fill);
 
 /* ---------- camera: the whole pair, then down to the tips after the split ---------- */
-let W=360,H=640,SC=1,DPR=1;const TANH=.262;
+let W=360,H=640,SC=1,DPR=1,ASP=9/16,FIT=1;const TANH=.262;
 const CEN=V(0,0,-.6);let ZK=0,ZT=V(0,0,0),ZD=10;
 function placeCam(){
-  const dir=V(0,1,lerp(.34,.2,ZK)).normalize(),look=CEN.clone().lerp(ZT,ZK),dist=lerp(21,ZD,ZK*(2-ZK));
-  CAM.position.copy(look).addScaledVector(dir,dist);CAM.up.set(0,0,-1);CAM.lookAt(look);CAM.updateMatrixWorld();}
+  /* the half width of the view (cm): the whole counter first, then the far end of the tear */
+  const look=CEN.clone().lerp(ZT,ZK),hw=lerp(21*TANH*FIT,ZD*TANH,ZK*(2-ZK));
+  CAM.left=-hw;CAM.right=hw;CAM.top=hw/ASP;CAM.bottom=-hw/ASP;CAM.updateProjectionMatrix();
+  CAM.position.set(look.x,40,look.z);CAM.up.set(0,0,-1);CAM.lookAt(look.x,0,look.z);CAM.updateMatrixWorld();}
 function resize(){
   const r=$('app').getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);SC=r.width/360;W=360;H=r.height/SC;
-  R.setPixelRatio(DPR);R.setSize(r.width,r.height,false);CAM.aspect=r.width/r.height;
-  CAM.fov=2*Math.atan(TANH/CAM.aspect)*180/Math.PI;CAM.updateProjectionMatrix();placeCam();
+  R.setPixelRatio(DPR);R.setSize(r.width,r.height,false);ASP=r.width/r.height;FIT=1;placeCam();
   /* on short screens, widen until both ends of the chopsticks sit between the top label and the bottom */
   const z0=ZK;ZK=0;placeCam();
-  for(let i=0;i<40;i++){const a=V(0,0,-6).project(CAM).y,b=V(0,0,5.4).project(CAM).y;if(a<.62&&b>-.72)break;CAM.fov*=1.03;CAM.updateProjectionMatrix();}
+  for(let i=0;i<40;i++){const a=V(0,0,-6).project(CAM).y,b=V(0,0,5.4).project(CAM).y;if(a<.62&&b>-.72)break;FIT*=1.03;placeCam();}
   ZK=z0;placeCam();
   hud.width=Math.round(r.width*Math.min(3,window.devicePixelRatio||1));hud.height=Math.round(r.height*Math.min(3,window.devicePixelRatio||1));
 }
@@ -446,8 +448,9 @@ function newGame(tilt){ROUND++;
   const c=pair.localToWorld(V((XLO+XHI)/2,0,0));pair.position.set(-c.x,0,-c.z);pair.updateMatrixWorld(true);buildWhole();ZK=0;placeCam();}
 function tsOf(e){const n=performance.now();const t=e&&e.timeStamp;return (t&&Math.abs(n-t)<1000)?t:n;}
 /* the line square to the chopsticks, on the screen */
-/* the tear line on the screen: a = along the top edge (from the notch), u = square to it, towards the top edge */
-function perp(){const o=toScreen(onPair(0,0)),b=toScreen(onPair(0,L)),c=toScreen(onPair(1,0));let ax=b.x-o.x,ay=b.y-o.y;const l=Math.hypot(ax,ay);ax/=l;ay/=l;
+/* the top edge as it shows on the screen: a = along it (from the notch side), u = square to it, outwards.
+   With the straight-down camera it is exactly parallel to the tear line. */
+function perp(){const o=toScreen(onPair(XHI,0)),b=toScreen(onPair(XHI,L)),c=toScreen(onPair(XHI+1,0));let ax=b.x-o.x,ay=b.y-o.y;const l=Math.hypot(ax,ay);ax/=l;ay/=l;
   let ux=c.x-o.x,uy=c.y-o.y;const k=ux*ax+uy*ay;ux-=k*ax;uy-=k*ay;const m=Math.hypot(ux,uy);return {x:ax,y:ay,ux:ux/m,uy:uy/m};}
 function errOf(vx,vy){const n=perp();let a=Math.atan2(vx*n.ux+vy*n.uy,vx*n.x+vy*n.y)*180/Math.PI;if(a>90)a-=180;if(a<-90)a+=180;return a;}
 function grab(x,y,ts=now()){if(!G||G.phase!=='ready')return false;G.ds={x,y};G.dc={x,y};G.phase='drag';G.tg=ts;SFX.grab();return true;}
