@@ -259,10 +259,10 @@ function step(t){
     if(!G.hit&&τ>=G.t1&&G.out.kind!=='short'&&G.out.kind!=='none'){G.hit=true;if(G.out.kind==='closed')SFX.shut();else SFX.bang();}
     if(τ>=G.t2){G.phase='end';G.te=G.tr+G.t2*1000;}}
   if(G.phase==='end'){const a=(t-G.te)/1000;
-    if(!G.chirp&&a>.3&&G.res.gap>.05){G.chirp=true;SFX.bird();}
-    if(a>=1.6){G.phase='done';G.tj=t;}}
+    if(!G.chirp&&G.res.gap>.05){G.chirp=true;SFX.bird();}
+    if(a>=.02){G.phase='done';G.tj=t;}}
   if(G.phase==='done'){const a=(t-G.tj)/1000;
-    if(!G.played&&a>=.9){G.played=true;const r=G.res;if(r.perfect)SFX.happy();else if(r.pc>=95)SFX.ok();else SFX.sad();}
+    if(!G.played&&a>=.8){G.played=true;const r=G.res;if(r.perfect)SFX.happy();else if(r.pc>=95)SFX.ok();else SFX.sad();}
     if(!G.snapped&&a>=.05){G.snapped=true;takeSnap(t);}
     if(a>=1.8&&!G.shown){G.shown=true;showResult();}}
 }
@@ -402,8 +402,8 @@ function hud(t){
 }
 function render(t){cx.setTransform(DPR*SC,0,0,DPR*SC,0,0);scene(cx,t);if(!NOOV&&!window.__noHud)hud(t);}
 function overlay(a){
-  if(a<.3)return;const r=G.res,f=clamp((a-.3)/.7,0,1),n=r.pc*(1-Math.pow(1-f,3));
-  const y=Lay().WT+74;cx.save();cx.globalAlpha=clamp((a-.3)/.2,0,1);
+  if(a<.15)return;const r=G.res,f=clamp((a-.15)/.7,0,1),n=r.pc*(1-Math.pow(1-f,3));
+  const y=Lay().WT+74;cx.save();cx.globalAlpha=clamp((a-.15)/.2,0,1);
   cx.fillStyle='rgba(24,18,34,.88)';rr(cx,62,y-48,236,98,22);cx.fill();
   cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#ece6ff';cx.font='900 14px '+BODYF();cx.fillText('how closed',180,y-28);
   cx.fillStyle='#ffd9b0';cx.font='900 12px '+BODYF();cx.fillText(statusLine(),180,y+36);
