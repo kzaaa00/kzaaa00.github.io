@@ -14,10 +14,10 @@
   var ADMAX_LIST   = { type: 'admax', id: '5c6f97434182620655874aee677c16c6' };  // 忍者AdMax「tapitta一覧ページ」
   var IMOBILE_RESULT = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955100 }; // i-mobile「tapitta結果画面」
   var IMOBILE_LIST   = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955101 }; // i-mobile「tapitta一覧ページ」
-  // 日本語版は AdMax と i-mobile を半々で出して、単価を比べる（11/29〜）。
+  // 日本語版は一旦すべて i-mobile（11/29 本人の指示）。AdMax と半々に戻すなら [ADMAX_RESULT, IMOBILE_RESULT] のように配列にする。
   var SLOTS = {
-    result: [ADMAX_RESULT, IMOBILE_RESULT],
-    list:   [ADMAX_LIST, IMOBILE_LIST]
+    result: IMOBILE_RESULT,
+    list:   IMOBILE_LIST
   };
   // 英語版（/en/ 以下）の枠。i-mobile は日本向けなので AdMax だけ。海外向けに別の広告（AdSense など）にするときはここだけ変える。
   var SLOTS_EN = {
