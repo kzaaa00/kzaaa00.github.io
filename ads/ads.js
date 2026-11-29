@@ -12,9 +12,10 @@
 (function () {
   var ADMAX_RESULT = { type: 'admax', id: 'eb89faf517e68b4d7d00f6f53c60414c' };  // 忍者AdMax「tapitta結果画面」
   var ADMAX_LIST   = { type: 'admax', id: '5c6f97434182620655874aee677c16c6' };  // 忍者AdMax「tapitta一覧ページ」
-  var IMOBILE_RESULT = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955100 }; // i-mobile「tapitta結果画面」
-  var IMOBILE_LIST   = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955101 }; // i-mobile「tapitta一覧ページ」
-  // 日本語版は一旦すべて i-mobile（11/29 本人の指示）。AdMax と半々に戻すなら [ADMAX_RESULT, IMOBILE_RESULT] のように配列にする。
+  // i-mobile の枠。fallback は i-mobile に出す広告がなかったときに代わりに出す AdMax の枠ID。
+  var IMOBILE_RESULT = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955100, fallback: ADMAX_RESULT.id }; // i-mobile「tapitta結果画面」
+  var IMOBILE_LIST   = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955101, fallback: ADMAX_LIST.id };   // i-mobile「tapitta一覧ページ」
+  // 日本語版は一旦すべて i-mobile（11/29 本人の指示）。i-mobile が空のときだけ AdMax。AdMax と半々に戻すなら [ADMAX_RESULT, IMOBILE_RESULT] のように配列にする。
   var SLOTS = {
     result: IMOBILE_RESULT,
     list:   IMOBILE_LIST
@@ -61,6 +62,15 @@
     }, 0);
   });
 
+  // i-mobile が空で AdMax に切り替えた回数（小窓から知らせが来る）
+  window.addEventListener('message', function (ev) {
+    if (ev.origin !== location.origin || !ev.data || ev.data.tpAdFallback !== 'admax') return;
+    var fs = document.querySelectorAll('.tpAd iframe');
+    for (var i = 0; i < fs.length; i++) if (fs[i].contentWindow === ev.source) {
+      track('ad-fallback-' + fs[i].closest('.tpAd').getAttribute('data-slot'));
+    }
+  });
+
   if (NO_ADS.test(location.pathname)) return;
 
   function pick(v) { return Array.isArray(v) ? v[Math.floor(Math.random() * v.length)] : v; }
@@ -100,7 +110,7 @@
     if (cfg.type === 'admax' || cfg.type === 'imobile') {
       // 小窓（同じサイトのページ）の中で読み込むので、毎回まっさらな広告になる
       var f = document.createElement('iframe');
-      f.src = '/ads/frame.html?' + (cfg.type === 'admax' ? 'admax=' + cfg.id : 'imobile=' + cfg.pid + '-' + cfg.mid + '-' + cfg.asid);
+      f.src = '/ads/frame.html?' + (cfg.type === 'admax' ? 'admax=' + cfg.id : 'imobile=' + cfg.pid + '-' + cfg.mid + '-' + cfg.asid + (cfg.fallback ? '&fallback=' + cfg.fallback : ''));
       f.title = AD_LABEL; f.width = 300; f.height = 250; f.scrolling = 'no'; f.loading = 'eager';
       f.style.cssText = 'border:0;display:block;width:300px;height:250px;overflow:hidden';
       box.appendChild(f);
