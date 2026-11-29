@@ -26,13 +26,26 @@
     var t = document.createElement('script');
     t.src = 'https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20220104'; t.async = true; t.charset = 'utf-8';
     document.body.appendChild(t);
-    // i-mobile に出す広告がなく枠が空のままなら、代わりに忍者AdMaxを出す
-    if (fb) setTimeout(function () {
-      if (e.offsetHeight >= 50) return;            // i-mobile の広告が出ている
-      e.parentNode.removeChild(e);
-      admax(fb);
-      try { parent.postMessage({ tpAdFallback: 'admax' }, location.origin); } catch (_) {}
-    }, 4000);
+    // i-mobile に出す広告がなければ、代わりに忍者AdMaxを出す。
+    // i-mobile は広告がないとき log.ashx?…msg=i_mobile_err_no_ad などを送るので、それが見えたらすぐ切り替える
+    // （ふつう0.2秒ほど）。合図が来ないときの保険として、2.5秒たって枠が空なら切り替える。
+    if (fb) {
+      var done = false;
+      var swap = function () {
+        if (done || e.offsetHeight >= 50) return;   // i-mobile の広告が出ている
+        done = true;
+        if (e.parentNode) e.parentNode.removeChild(e);
+        admax(fb);
+        try { parent.postMessage({ tpAdFallback: 'admax' }, location.origin); } catch (_) {}
+      };
+      var noAd = function (u) { return /i-mobile\.co\.jp\/api\/v1\/log\.ashx\?[^#]*msg=[^&]*err/.test(u); };
+      try {
+        new PerformanceObserver(function (l) {
+          if (l.getEntries().some(function (x) { return noAd(x.name); })) swap();
+        }).observe({ type: 'resource', buffered: true });
+      } catch (_) {}
+      setTimeout(swap, 2500);
+    }
     return;
   }
   var id = (location.search.match(/[?&]admax=([0-9a-f]{32})/) || [])[1];
