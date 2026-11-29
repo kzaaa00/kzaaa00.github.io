@@ -5,9 +5,19 @@
 <title>広告</title>
 <style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center}</style>
 </head><body>
-<!-- tapitta の広告枠を1つだけ表示する小窓。ads.js が結果画面のたびに読み直す。 -->
+<!-- tapitta の広告枠を1つだけ表示する小窓（忍者AdMax か i-mobile）。ads.js が結果画面のたびに読み直す。 -->
 <script>
 (function () {
+  var im = location.search.match(/[?&]imobile=(\d+)-(\d+)-(\d+)/);
+  if (im) {
+    var e = document.createElement('div'); e.id = 'im-' + im[3];
+    document.body.appendChild(e);
+    (window.adsbyimobile = window.adsbyimobile || []).push({ pid: +im[1], mid: +im[2], asid: +im[3], type: 'banner', display: 'inline', elementid: e.id });
+    var t = document.createElement('script');
+    t.src = 'https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20220104'; t.async = true; t.charset = 'utf-8';
+    document.body.appendChild(t);
+    return;
+  }
   var id = (location.search.match(/[?&]admax=([0-9a-f]{32})/) || [])[1];
   if (!id) return;
   var d = document.createElement('div');
