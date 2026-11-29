@@ -8,16 +8,21 @@
      {type:'imobile', pid:1, mid:2, asid:3}   … i-mobile の広告スポット
      {type:'adsense', slot:'AdSenseの広告ユニットID'}
      [ {...}, {...} ]                         … 配列なら表示のたびにどれか1つ（併用・比較用）
-   遊んでいる最中は出さない。結果画面が開くたびに読み込み直す（AdMax のみ。AdSense は最初の1回だけ）。 */
+   遊んでいる最中は出さない。結果画面が開くたびに読み込み直す（AdMax・i-mobile。AdSense は最初の1回だけ）。 */
 (function () {
+  var ADMAX_RESULT = { type: 'admax', id: 'eb89faf517e68b4d7d00f6f53c60414c' };  // 忍者AdMax「tapitta結果画面」
+  var ADMAX_LIST   = { type: 'admax', id: '5c6f97434182620655874aee677c16c6' };  // 忍者AdMax「tapitta一覧ページ」
+  var IMOBILE_RESULT = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955100 }; // i-mobile「tapitta結果画面」
+  var IMOBILE_LIST   = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955101 }; // i-mobile「tapitta一覧ページ」
+  // 日本語版は一旦すべて i-mobile（11/29 本人の指示）。AdMax と半々に戻すなら [ADMAX_RESULT, IMOBILE_RESULT] のように配列にする。
   var SLOTS = {
-    result: { type: 'admax', id: 'eb89faf517e68b4d7d00f6f53c60414c' },  // 忍者AdMax「tapitta結果画面」
-    list:   { type: 'admax', id: '5c6f97434182620655874aee677c16c6' }   // 忍者AdMax「tapitta一覧ページ」
+    result: IMOBILE_RESULT,
+    list:   IMOBILE_LIST
   };
-  // 英語版（/en/ 以下）の枠。今は日本語版と同じ。海外向けに別の広告（AdSense など）にするときはここだけ変える。
+  // 英語版（/en/ 以下）の枠。i-mobile は日本向けなので AdMax だけ。海外向けに別の広告（AdSense など）にするときはここだけ変える。
   var SLOTS_EN = {
-    result: SLOTS.result,
-    list:   SLOTS.list
+    result: ADMAX_RESULT,
+    list:   ADMAX_LIST
   };
   var EN = /^\/en\//.test(location.pathname);
   if (EN) SLOTS = SLOTS_EN;
@@ -90,19 +95,15 @@
       host.appendChild(wrap);
     }
     track('ad-show-' + name);
+    track('ad-show-' + name + '-' + cfg.type);   // 広告会社ごとの表示回数（単価の比較用）
     var box = wrap.lastChild;
-    if (cfg.type === 'admax') {
+    if (cfg.type === 'admax' || cfg.type === 'imobile') {
       // 小窓（同じサイトのページ）の中で読み込むので、毎回まっさらな広告になる
       var f = document.createElement('iframe');
-      f.src = '/ads/frame.html?admax=' + cfg.id;
+      f.src = '/ads/frame.html?' + (cfg.type === 'admax' ? 'admax=' + cfg.id : 'imobile=' + cfg.pid + '-' + cfg.mid + '-' + cfg.asid);
       f.title = AD_LABEL; f.width = 300; f.height = 250; f.scrolling = 'no'; f.loading = 'eager';
       f.style.cssText = 'border:0;display:block;width:300px;height:250px;overflow:hidden';
       box.appendChild(f);
-    } else if (cfg.type === 'imobile') {
-      var id = 'im-' + cfg.asid + '-' + name;
-      var i = document.createElement('div'); i.id = id; box.appendChild(i);
-      (window.adsbyimobile = window.adsbyimobile || []).push({ pid: cfg.pid, mid: cfg.mid, asid: cfg.asid, type: 'banner', display: 'inline', elementid: id });
-      load('https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20220104');
     } else if (cfg.type === 'adsense') {
       var a = document.createElement('ins');
       a.className = 'adsbygoogle'; a.style.cssText = 'display:inline-block;width:300px;height:250px';
@@ -112,7 +113,7 @@
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     }
   }
-  function canRefresh(cfg) { return cfg.type === 'admax'; }
+  function canRefresh(cfg) { return cfg.type === 'admax' || cfg.type === 'imobile'; }
 
   function init() {
     // 一覧ページ
