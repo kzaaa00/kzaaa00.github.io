@@ -39,6 +39,7 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [curtain](https://tapitta.com/curtain/)
 - [nekoball](https://tapitta.com/nekoball/)
 - [soujiki](https://tapitta.com/soujiki/)
+- [kobukuro](https://tapitta.com/kobukuro/)
 
 ## 英語版（/en/）
 
