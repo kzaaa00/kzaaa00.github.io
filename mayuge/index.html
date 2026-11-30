@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>眉毛を、左右そろえて描け。</title>
+<meta name="description" content="朝、鏡の前。右の眉はもう描けた。左の眉を、指で1筆なぞって描く。右とそっくり左右対称なら満点。つり眉、困り眉、まろ眉になることも。登場するものはすべて架空です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="眉毛を、左右そろえて描け。">
+<meta property="og:description" content="片方だけ、うまく描けた。">
+<meta property="og:url" content="https://tapitta.com/mayuge/">
+<meta property="og:image" content="https://tapitta.com/mayuge/play.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+
+/* A morning at the mirror: one brow is done. Draw the other in one stroke so the two match. */
+:root{
+  --ink:#24262b; --muted:#6f7480; --paper:#f7f6f2; --red:#d8456b; --red-d:#9c2847; --gold:#ffd23f;
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2b2a27}
+body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-touch-callout:none}
+#app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:#f3dcd3;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#app.shake{animation:shake .45s}
+@keyframes shake{15%{transform:translate(-9px,3px)}30%{transform:translate(8px,-3px)}45%{transform:translate(-6px,2px)}60%{transform:translate(4px,-1px)}75%{transform:translate(-2px,0)}}
+
+.panel{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));text-align:center}
+.panel[hidden]{display:none}
+#title .tcard{background:rgba(255,251,248,.95);border-radius:24px;padding:26px 18px 16px;width:min(100%,340px);box-shadow:0 14px 40px rgba(90,40,50,.3),0 0 0 1px rgba(255,255,255,.7) inset}
+#title .tcard .btn{width:100%}
+#title h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,7vw,28px);line-height:1.4;margin:0 0 10px;word-break:keep-all;color:#4a1f30;text-wrap:balance}
+.btn{border:0;border-radius:14px;background:var(--red);color:#fff;font:900 18px var(--body);padding:15px 0;width:min(100%,300px);box-shadow:0 5px 0 var(--red-d);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9ccd2}
+.btn.x{background:#000;box-shadow:0 5px 0 #444}
+.btn:focus-visible,#mute:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#title .fine{margin-top:22px;font-size:11.5px;color:var(--muted)}
+
+#result{background:var(--paper);justify-content:flex-start;overflow-y:auto;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+#result .sheet{width:min(100%,420px);display:flex;flex-direction:column;gap:12px;text-align:left}
+#result h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0;border-bottom:3px solid var(--ink);padding-bottom:6px}
+#rScore{margin:0;font-size:17px;font-weight:900;line-height:1.1}
+#rScore b{display:block;font-family:var(--display);font-weight:400;font-size:56px;color:var(--red);font-variant-numeric:tabular-nums;margin-top:2px}
+#rScore b small{font-size:30px;margin-left:2px}
+#rCount{font-size:15px;font-weight:900;margin:0;line-height:1.4}
+#rTitle{font-size:16px;font-weight:900;color:var(--red-d);margin:0}
+#rSub{font-size:14px;font-weight:700;color:var(--muted);margin:0;line-height:1.7}
+#card{width:100%;border-radius:10px;border:1px solid #d6d8dc;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#result .cap{font-size:12px;color:var(--muted);font-weight:700;margin:0 0 -4px}
+#result .btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px}
+#result .btns .btn{width:100%}
+#result .btns .btn[hidden],#result .btns .link[hidden]{display:none}
+#result .link{background:none;border:0;color:var(--muted);font:700 13px var(--body);text-decoration:underline;padding:2px 8px;cursor:pointer}
+#result .fine{font-size:11px;color:var(--muted);text-align:center;margin:6px 0 10px}
+.fine .me{color:inherit;font-weight:700;text-decoration:underline;margin-left:.5em;display:inline-block;padding:4px 0}
+#title .fine .me{margin:6px 0 0}
+#mute{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:var(--ink);border-radius:999px;font:700 11px var(--body);padding:4px 10px;cursor:pointer}
+#mute[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#app.shake{animation:none}}
+
+
+#title{justify-content:flex-end;padding-bottom:10px;background:linear-gradient(rgba(90,40,50,0) 45%,rgba(90,40,50,.3))}
+#title .tcard{margin-top:auto;padding:16px 18px 10px}
+#title .tcard p.lead{margin:0 0 12px;font-size:12.5px;line-height:1.55}
+#title .fine{margin-top:10px;font-size:11px}
+#title .fine .me{margin:2px 0 0;padding:2px 0}
+@media (max-height:700px){#title h1{font-size:21px;margin-bottom:8px;white-space:nowrap}#title h1 br{display:none}#title .tcard{padding-top:12px}#title .tcard p.lead{margin-bottom:10px}#title .btn{padding:12px 0}}
+
+#result{background:linear-gradient(#fff8f4,#f7e6e0)}
+#result h2{color:#4a1f30;border-bottom-color:#d8456b}
+#rScore b{color:#d8456b;text-shadow:0 3px 0 rgba(120,30,60,.14)}
+#card{border:0;box-shadow:0 8px 24px rgba(90,40,50,.22)}
+
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
+<!--tpGuideCss:v1--><style>
+#title.tpG{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#title.tpG>.tpHero{flex:0 0 auto;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding-bottom:40px;box-sizing:border-box}
+#title .tpHint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:700 12px/1.4 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:inherit;opacity:.8;text-decoration:none;white-space:nowrap;padding:8px 12px}
+#title .tpGuide{flex:0 0 auto;width:min(100%,420px);box-sizing:border-box;margin:12px auto 28px;padding:18px 18px 14px;background:#fffdf8;color:#2a2622;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.2);text-align:left;font:500 14px/1.85 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;letter-spacing:0;-webkit-user-select:text;user-select:text;text-shadow:none}
+#title .tpGuide h2{font:900 15px/1.5 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:#2a2622;margin:18px 0 6px;padding:0 0 4px;border:0;border-bottom:2px solid #e8dfd2;text-align:left;letter-spacing:0;text-transform:none}
+#title .tpGuide h2:first-child{margin-top:0}
+#title .tpGuide p,#title .tpGuide li{font-size:14px;line-height:1.85;color:#2a2622;margin:0 0 8px;opacity:1;font-weight:500}
+#title .tpGuide ol,#title .tpGuide ul{margin:0 0 8px;padding:0 0 0 1.4em}
+#title .tpGuide .tpNav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 2px;font-size:13px}
+#title .tpGuide a{color:#b3261e;font-weight:700;text-decoration:underline}
+</style><!--/tpGuideCss-->
+</head>
+<body>
+<div id="app">
+  <canvas id="cv" aria-label="洗面所の丸い鏡にうつった顔。右の眉は描けていて、左の眉はまだない。指でなぞって左の眉を描く"></canvas>
+
+  <div id="title" class="panel tpG"><!--tpHero--><div class="tpHero"><div class="tcard">
+    <h1>眉毛を、<br>左右そろえて描け。</h1>
+    <p class="lead">朝、鏡の前。右の眉は、もう描けた。<br>左の眉を、指で<b>1筆なぞって</b>描く。<br>右と<b>そっくり左右対称</b>なら満点。</p>
+    <button class="btn" id="startBtn" type="button">はじめる</button>
+    <p class="fine">登場するものはすべて架空です。音が出ます。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
+  </div>
+    <!--tpHint--><a class="tpHint" href="#tpGuide">▼ 遊び方とコツ</a></div><!--/tpHero-->
+    <!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="遊び方と解説"><h2>遊び方</h2><ol><li>朝、洗面所の丸い鏡の前です。画面の右側の眉は、もうきれいに描けています。まだ何もない左側の眉を、指で1筆なぞって描きます。</li><li>線は、指の動いたとおりに引かれます。指を離したら、そこで完成です。描き直しはできません。眉の太さは、顔の真ん中に近いほど太く、外へ行くほど細くなるように自動でつきます。</li><li>離した瞬間に、右の眉を鏡うつしにした「正解の位置」が白い点線で出ます。描いた線の真ん中と、正解の線の真ん中が、平均でどれだけ離れているかが点数です。ずれが0.4mm未満なら100%。大きくずれると、つり眉、困り眉、まろ眉などの称号がつきます。</li></ol><h2>うまくいくコツ</h2><ul><li>描き始める前に、右の眉の「眉頭の高さ」「山のいちばん高いところ」「眉尻の高さ」の3か所を、目や鼻との位置関係で覚えておくと合わせやすくなります。</li><li>眉頭は目頭の少し上、眉尻は目尻より外まで伸びています。左側も、同じだけ目からはみ出すように引くと長さがそろいます。</li><li>速さや描く向きは点数に関係ありません。鼻側からでも、外側からでも、ゆっくりでも同じ線なら同じ結果です。指で線がかくれるので、指先より少し先を見ながら動かすのがコツです。</li><li>結果画面には「何度つり上がった」「何mm長い」など、いちばん目立つずれが数字で出ます。前の回の結果も並ぶので、次はその分だけ直してみてください。慣れた人でも満点は200回に1回ほどです。</li></ul><h2>このゲームについて</h2><p>片方の眉はうまく描けたのに、もう片方がどうしてもそろわない。メイクをする人なら一度は経験する朝のあるあるを、1筆だけのゲームにしました。</p><p>少し角度がちがうだけで、顔は怒って見えたり、困って見えたりします。失敗した顔も、結果の画像でそのまま残せます。</p><p>鏡にうつる人も、棚の化粧品も、登場するものはすべて架空です。</p><p class="tpNav"><a href="/">ほかのゲームを見る</a><a href="/about/">このサイトについて</a></p></section><script>(function(){var t=document.getElementById("title");if(!t)return;new MutationObserver(function(){if(!t.hidden)t.scrollTop=0;}).observe(t,{attributes:true,attributeFilter:["hidden"]});})();</script><!--/tpGuide-->
+  </div>
+
+  <div id="result" class="panel" hidden>
+    <div class="sheet">
+      <h2>眉毛の結果</h2>
+      <p id="rScore"></p>
+      <p id="rCount"></p>
+      <p id="rTitle"></p>
+      <p id="rSub"></p>
+      <p class="cap" id="cap">画像を長押し（PCは右クリック）で保存できます。</p>
+      <div class="btns">
+        <button class="btn" id="retry" type="button">もう一回</button>
+        <button class="btn x" id="shareX" type="button">Xで共有</button>
+        <button class="btn ghost" id="saveImg" type="button" hidden>画像を保存</button>
+        <button class="link" id="textOnly" type="button" hidden>文字だけでXに投稿</button>
+      </div>
+      <img id="card" alt="結果と、描いた眉の顔">
+      <p class="fine">登場するものはすべて架空です。<a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
+    </div>
+  </div>
+
+  <button id="mute" type="button" aria-pressed="false">音 ON</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const GAME='眉毛を、左右そろえて描け。';
+const CREATOR='@ordwxjhj';
+const SHARE_URL=(()=>{const h=location.href;if(/^https?:/.test(h)&&!/claude\.ai|claudeusercontent/.test(h))return h.split('#')[0].split('?')[0];return 'https://tapitta.com/mayuge/';})();
+const BODYF=()=>getComputedStyle(document.documentElement).getPropertyValue('--body');
+const DISP=()=>getComputedStyle(document.documentElement).getPropertyValue('--display');
+
+/* ---------- the rules (sim.js uses the same file) ----------
+   A face in a round mirror, seen straight on (no perspective). The right brow is done. Draw the left one in ONE stroke.
+   The stroke is compared, point by point along its length, with the exact mirror image of the right brow's centre line.
+   gap = the average distance (px; 2.1 px = 1 mm). gap < FREE is the perfect one; the score falls to 0 at DMAX.
+   Only the line you see counts: speed, direction and where you lift do not matter. */
+/* shared by the game and sim.js: the brow you copy, and how one stroke is judged.
+   Coordinates are relative to the middle of the face (x: + = screen right, y: + = down), in px of the 360-wide layout. PXMM px = 1 mm on the face. */
+const PXMM=2.1;
+const FREE=(typeof process!=='undefined'&&process.env.FREE)?+process.env.FREE:.84;   /* mean gap (px) that still counts as a perfect mirror */
+const DMAX=(typeof process!=='undefined'&&process.env.DMAX)?+process.env.DMAX:18;   /* mean gap (px) where the score reaches 0 */
+const EYE={x:64,y:40,rx:33,ry:14.5};
+/* the finished brow on the right: centre line from the head (near the nose) to the tail */
+function bez(t){const P=[[32,4],[58,-9],[88,-17],[128,1]],u=1-t;const a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;return {x:a*P[0][0]+b*P[1][0]+c*P[2][0]+d*P[3][0],y:a*P[0][1]+b*P[1][1]+c*P[2][1]+d*P[3][1]};}
+function resample(p,n){const cum=[0];for(let i=1;i<p.length;i++)cum.push(cum[i-1]+Math.hypot(p[i].x-p[i-1].x,p[i].y-p[i-1].y));const L=cum[cum.length-1],out=[];if(!(L>0)){for(let i=0;i<n;i++)out.push({x:p[0].x,y:p[0].y});return out;}
+  let k=0;for(let i=0;i<n;i++){const s=i/(n-1)*L;while(k<p.length-2&&cum[k+1]<s)k++;const f=(s-cum[k])/((cum[k+1]-cum[k])||1);out.push({x:p[k].x+(p[k+1].x-p[k].x)*f,y:p[k].y+(p[k+1].y-p[k].y)*f});}return out;}
+function arcLen(p){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i].x-p[i-1].x,p[i].y-p[i-1].y);return L;}
+const NS=72;
+const REF=(()=>{const raw=[];for(let i=0;i<=400;i++)raw.push(bez(i/400));return resample(raw,NS);})();      /* right brow */
+const TGT=REF.map(p=>({x:-p.x,y:p.y}));                                                                    /* its mirror: where the left brow belongs */
+const REFLEN=arcLen(REF);
+function browW(dx){dx=Math.abs(dx);if(dx<=70)return 10.5;if(dx<=128)return 10.5+(3-10.5)*((dx-70)/58);return Math.max(2.2,3-(dx-128)*.04);}
+function segDist(px,py,a,b){const dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;let u=l2?((px-a.x)*dx+(py-a.y)*dy)/l2:0;u=u<0?0:u>1?1:u;return Math.hypot(px-a.x-u*dx,py-a.y-u*dy);}
+function meanTo(A,B){let s=0;for(const q of A){let d=1e9;for(let j=1;j<B.length;j++){const v=segDist(q.x,q.y,B[j-1],B[j]);if(v<d)d=v;}s+=d;}return s/A.length;}
+function shape(p){ /* head = the end nearer the nose */
+  const a=p[0],b=p[p.length-1];const head=a.x>=b.x?a:b,tail=a.x>=b.x?b:a;
+  const L=arcLen(p),ch=Math.hypot(tail.x-head.x,tail.y-head.y)||1;
+  const ang=Math.atan2(-(tail.y-head.y),Math.abs(tail.x-head.x))*180/Math.PI;     /* + = the tail is higher */
+  let arch=0,cx=0,cy=0;const ux=(tail.x-head.x)/ch,uy=(tail.y-head.y)/ch;
+  for(const q of p){const along=(q.x-head.x)*ux+(q.y-head.y)*uy,h=(head.y+along*uy-q.y)*Math.abs(ux);cx+=q.x;cy+=q.y;if(Math.abs(h)>Math.abs(arch))arch=h;}   /* arch: + = bulges upward from the head-tail line */
+  return {head,tail,L,ch,ang,arch,cx:cx/p.length,cy:cy/p.length,rough:L/ch};
+}
+const TS=shape(TGT);
+/* one stroke (drawn in either direction) -> the score. gap = the average distance between matching points of the two centre lines */
+function judge(raw){
+  const S=resample(raw,NS);
+  /* point by point along the length (head to head, tail to tail), so sliding along the line, a short or a long brow all cost */
+  let f=0,r=0;for(let i=0;i<NS;i++){f+=Math.hypot(S[i].x-TGT[i].x,S[i].y-TGT[i].y);r+=Math.hypot(S[NS-1-i].x-TGT[i].x,S[NS-1-i].y-TGT[i].y);}
+  const gap=Math.min(f,r)/NS;
+  const perfect=gap<FREE;
+  const pc=perfect?100:Math.min(99.9,Math.max(0,Math.floor((1-(gap-FREE)/(DMAX-FREE))*1000+1e-9)/10));
+  const s=shape(S);
+  let eye=false;for(const q of S){const ex=(q.x+EYE.x)/EYE.rx,ey=(q.y-EYE.y)/(EYE.ry+1);if(ex*ex+ey*ey<1){eye=true;break;}}
+  const m={ang:s.ang-TS.ang,len:(s.L-TS.L)/PXMM,up:-(s.cy-TS.cy)/PXMM,inn:(s.cx-TS.cx)/PXMM,arch:(s.arch-TS.arch)/PXMM,rough:s.rough-TS.rough};
+  /* which difference stands out most (each divided by the size that looks clearly off) */
+  const c=[['ang',Math.abs(m.ang)/5.5],['len',Math.abs(m.len)/6],['up',Math.abs(m.up)/2.2],['inn',Math.abs(m.inn)/3.2],['arch',Math.abs(m.arch)/2.2],['rough',m.rough/.07]];
+  c.sort((a,b)=>b[1]-a[1]);
+  return {gap,mm:gap/PXMM,pc,perfect,eye,m,main:c[0][0],mainV:c[0][1],lenRatio:s.L/TS.L,pts:S};
+}
+if(typeof module!=='undefined')module.exports={PXMM,FREE,DMAX,EYE,REF,TGT,REFLEN,NS,TS,browW,resample,arcLen,judge,shape};
+
+
+/* ---------- audio ---------- */
+let AC=null,muted=false;
+try{muted=localStorage.getItem('mayuge-mute')==='1';}catch(e){}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+let NB=null;
+function nbuf(){if(!NB){const len=AC.sampleRate*1;NB=AC.createBuffer(1,len,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}return NB;}
+function noise(dur,vol,freq,delay=0,type='bandpass',q=1){
+  if(muted||!AC)return;const t=AC.currentTime+delay,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  s.buffer=nbuf();s.loop=true;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+dur+.02);
+}
+function tone(f,dur,type='sine',vol=.05,delay=0,f2){
+  if(muted||!AC)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02);
+}
+
+const SFX={
+  scratch(v){noise(.07,.012+Math.min(.03,v*.00006),1500+Math.random()*900,0,'bandpass',.7);},
+  put(){tone(520,.04,'triangle',.02,0,380);},
+  lift(){tone(700,.05,'triangle',.018,0,900);},
+  happy(){tone(880,.1,'sine',.05,0,1320);tone(1320,.12,'sine',.05,.12,1760);tone(1760,.2,'sine',.04,.26,2200);},
+  ok(){tone(660,.09,'sine',.045,0,880);tone(990,.14,'sine',.04,.1,1100);},
+  hmm(){tone(392,.16,'triangle',.045,0,370);tone(330,.22,'triangle',.04,.16,300);},
+  sad(){tone(330,.18,'triangle',.05,0,262);tone(247,.34,'triangle',.05,.18,175);}
+};
+function syncMute(){$('mute').textContent=muted?'音 OFF':'音 ON';$('mute').setAttribute('aria-pressed',String(muted));}
+syncMute();
+$('mute').addEventListener('click',e=>{e.stopPropagation();muted=!muted;try{localStorage.setItem('mayuge-mute',muted?'1':'0');}catch(err){}syncMute();});
+$('mute').addEventListener('pointerdown',e=>e.stopPropagation());
+
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function rnd(i){const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);}
+function lerp(a,b,k){return a+(b-a)*k;}
+function ease(k){k=clamp(k,0,1);return k*k*(3-2*k);}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+
+/* ---------- canvas ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');
+let W=360,H=640,SC=1,DPR=1,BG=null,BGkey='';
+function resize(){const r=$('app').getBoundingClientRect();DPR=Math.min(3,window.devicePixelRatio||1);SC=r.width/360;W=360;H=r.height/SC;cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);}
+/* CXF,KY: the middle of the face (between the brows) = the middle of the mirror. MR: the mirror's radius */
+const CXF=180,MR=166;
+function Lay(){const KY=Math.round(clamp(H*.455,236,H-250));return {KY};}
+const HAIR='#3b2a23',BROW='#4a3327';
+
+/* ---------- the scene: wall, shelf, mirror and the face without eyes and brows (drawn once per size) ---------- */
+function bgCanvas(){
+  const key=W+'x'+Math.round(H)+'@'+DPR*SC;if(BG&&BGkey===key)return BG;BGkey=key;
+  const c=document.createElement('canvas');c.width=Math.round(W*SC*DPR);c.height=Math.round(H*SC*DPR);const x=c.getContext('2d');x.scale(SC*DPR,SC*DPR);
+  const KY=Lay().KY;
+  /* the wall of the washroom: warm tiles, light from above */
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fbeee6');g.addColorStop(.6,'#f3dcd3');g.addColorStop(1,'#e6c7bd');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const TS2=72,oy=(KY%TS2);x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;for(let yy=oy-TS2;yy<H;yy+=TS2){x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke();}
+  for(let r=0,yy=oy-TS2;yy<H;yy+=TS2,r++){for(let xx=(r%2?36:0)-72;xx<W+72;xx+=144){x.beginPath();x.moveTo(xx,yy);x.lineTo(xx,yy+TS2);x.stroke();}}
+  x.strokeStyle='rgba(190,140,125,.16)';x.lineWidth=1;for(let yy=oy-TS2;yy<H;yy+=TS2){x.beginPath();x.moveTo(0,yy+1.5);x.lineTo(W,yy+1.5);x.stroke();}
+  g=x.createRadialGradient(CXF,KY-MR-60,10,CXF,KY-MR-60,H*.8);g.addColorStop(0,'rgba(255,250,235,.75)');g.addColorStop(.4,'rgba(255,240,220,.18)');g.addColorStop(1,'rgba(255,240,220,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  /* the lamp above the mirror, when there is room */
+  if(KY-MR-118>30){const ly=KY-MR-104;x.save();x.shadowColor='rgba(255,236,190,.95)';x.shadowBlur=26;x.fillStyle='#fffaf0';rr(x,CXF-70,ly-9,140,18,9);x.fill();x.restore();
+    x.fillStyle='#d8b98c';rr(x,CXF-16,ly-17,32,8,3);x.fill();}
+  /* the shelf under the mirror and the cabinet below it */
+  const SY=KY+MR+34;
+  g=x.createLinearGradient(0,SY,0,SY+22);g.addColorStop(0,'#fffdfb');g.addColorStop(1,'#efe6e1');x.fillStyle=g;x.fillRect(0,SY,W,22);
+  x.strokeStyle='rgba(170,150,150,.28)';x.lineWidth=1;for(let i=0;i<7;i++){x.beginPath();const sx=rnd(i+40)*W;x.moveTo(sx,SY+2);x.bezierCurveTo(sx+18,SY+8,sx+30,SY+6,sx+52,SY+18);x.stroke();}
+  x.fillStyle='rgba(120,80,70,.22)';x.fillRect(0,SY+22,W,5);
+  g=x.createLinearGradient(0,SY+27,0,H);g.addColorStop(0,'#f4ece8');g.addColorStop(1,'#e2d4ce');x.fillStyle=g;x.fillRect(0,SY+27,W,Math.max(0,H-SY-27));
+  if(H-SY>90){x.strokeStyle='rgba(150,120,110,.3)';x.lineWidth=1.5;rr(x,14,SY+42,W/2-21,Math.max(40,H-SY-56),8);x.stroke();rr(x,W/2+7,SY+42,W/2-21,Math.max(40,H-SY-56),8);x.stroke();
+    g=x.createLinearGradient(0,SY+60,0,SY+68);g.addColorStop(0,'#e9cfa0');g.addColorStop(1,'#b08a55');x.fillStyle=g;rr(x,W/2-40,SY+60,26,8,4);x.fill();rr(x,W/2+14,SY+60,26,8,4);x.fill();}
+  /* things on the shelf: a glass with brushes (left), a compact and a lipstick (right) */
+  (function cup(){const bx=40,by=SY+4;x.save();
+    const br=[[-10,-92,'#3a2a26','#e8b8a8',-.1],[2,-104,'#b98b5e','#f4d9c6',.04],[12,-84,'#262226','#c98f8f',.16]];
+    for(const [dx,top,col,tip,rot] of br){x.save();x.translate(bx+dx,by-6);x.rotate(rot);x.fillStyle=col;rr(x,-2.5,top+26,5,-top-26,2);x.fill();x.fillStyle='#d9c08a';x.fillRect(-3,top+20,6,8);
+      const tg=x.createLinearGradient(-7,0,7,0);tg.addColorStop(0,tip);tg.addColorStop(.5,'#fff3ea');tg.addColorStop(1,tip);x.fillStyle=tg;x.beginPath();x.moveTo(-3,top+21);x.bezierCurveTo(-10,top+10,-6,top-2,0,top-6);x.bezierCurveTo(6,top-2,10,top+10,3,top+21);x.closePath();x.fill();x.restore();}
+    g=x.createLinearGradient(bx-20,0,bx+20,0);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(.25,'rgba(230,240,245,.4)');g.addColorStop(.8,'rgba(210,225,235,.45)');g.addColorStop(1,'rgba(255,255,255,.8)');x.fillStyle=g;
+    x.beginPath();x.moveTo(bx-19,by-46);x.lineTo(bx+19,by-46);x.lineTo(bx+16,by);x.quadraticCurveTo(bx,by+4,bx-16,by);x.closePath();x.fill();x.strokeStyle='rgba(150,170,185,.6)';x.lineWidth=1;x.stroke();
+    x.fillStyle='rgba(255,255,255,.8)';rr(x,bx-14,by-40,3,30,1.5);x.fill();x.strokeStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(bx,by-46,19,3.2,0,0,7);x.stroke();
+    x.fillStyle='rgba(90,60,50,.16)';x.beginPath();x.ellipse(bx+3,by+3,22,4,0,0,7);x.fill();x.restore();})();
+  (function compact(){const bx=268,by=SY+4;x.fillStyle='rgba(90,60,50,.16)';x.beginPath();x.ellipse(bx+2,by+3,28,4.5,0,0,7);x.fill();
+    g=x.createLinearGradient(0,by-13,0,by+2);g.addColorStop(0,'#f9c6cf');g.addColorStop(1,'#d98a9b');x.fillStyle=g;rr(x,bx-25,by-12,50,13,6);x.fill();
+    x.fillStyle='rgba(255,255,255,.65)';rr(x,bx-19,by-10,30,2.5,1.2);x.fill();x.fillStyle='#e9cfa0';x.fillRect(bx-4,by-7,8,4);})();
+  (function lip(){const bx=322,by=SY+5;x.fillStyle='rgba(90,60,50,.16)';x.beginPath();x.ellipse(bx+2,by+2,12,3.5,0,0,7);x.fill();
+    g=x.createLinearGradient(bx-8,0,bx+8,0);g.addColorStop(0,'#2a2428');g.addColorStop(.35,'#6a6068');g.addColorStop(1,'#1c181c');x.fillStyle=g;rr(x,bx-8,by-34,16,34,2);x.fill();
+    g=x.createLinearGradient(bx-7,0,bx+7,0);g.addColorStop(0,'#c9a25e');g.addColorStop(.4,'#fbe6b0');g.addColorStop(1,'#a57c3a');x.fillStyle=g;x.fillRect(bx-7,by-44,14,11);
+    g=x.createLinearGradient(bx-5,0,bx+5,0);g.addColorStop(0,'#c72c4c');g.addColorStop(.4,'#f0627c');g.addColorStop(1,'#a31c3a');x.fillStyle=g;x.beginPath();x.moveTo(bx-5,by-44);x.lineTo(bx-5,by-56);x.lineTo(bx+5,by-62);x.lineTo(bx+5,by-44);x.closePath();x.fill();})();
+
+  /* the mirror: shadow on the wall, a brass rim */
+  x.save();x.shadowColor='rgba(110,60,50,.38)';x.shadowBlur=22;x.shadowOffsetY=10;x.fillStyle='#b98b5e';x.beginPath();x.arc(CXF,KY,MR+9,0,7);x.fill();x.restore();
+  g=x.createLinearGradient(CXF-MR,KY-MR,CXF+MR,KY+MR);g.addColorStop(0,'#fbe9c4');g.addColorStop(.3,'#d7ad74');g.addColorStop(.55,'#f3d9a6');g.addColorStop(1,'#9c7446');x.fillStyle=g;x.beginPath();x.arc(CXF,KY,MR+9,0,7);x.fill();
+  x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=1.2;x.beginPath();x.arc(CXF,KY,MR+7.5,Math.PI*1.05,Math.PI*1.6);x.stroke();
+  x.strokeStyle='rgba(90,55,30,.55)';x.lineWidth=1.5;x.beginPath();x.arc(CXF,KY,MR+.5,0,7);x.stroke();
+
+  /* inside the mirror */
+  x.save();x.beginPath();x.arc(CXF,KY,MR,0,7);x.clip();x.translate(CXF,KY);
+  g=x.createLinearGradient(0,-MR,0,MR);g.addColorStop(0,'#f6ece6');g.addColorStop(1,'#e3cfc8');x.fillStyle=g;x.fillRect(-MR,-MR,MR*2,MR*2);
+  /* hair behind the face */
+  g=x.createLinearGradient(-MR,0,MR,0);g.addColorStop(0,'#2c1e19');g.addColorStop(.5,'#4a362d');g.addColorStop(1,'#2c1e19');x.fillStyle=g;x.beginPath();x.ellipse(0,40,176,236,0,0,7);x.fill();
+  /* the face */
+  g=x.createRadialGradient(-26,-6,24,0,50,236);g.addColorStop(0,'#fff0e2');g.addColorStop(.45,'#fcdfcc');g.addColorStop(.8,'#f4c8b0');g.addColorStop(1,'#e2a68c');x.fillStyle=g;x.beginPath();x.ellipse(0,58,160,215,0,0,7);x.fill();
+  /* soft shade under the hair line and at the temples */
+  g=x.createLinearGradient(0,-120,0,-72);g.addColorStop(0,'rgba(170,95,70,.34)');g.addColorStop(1,'rgba(170,95,70,0)');x.fillStyle=g;x.fillRect(-MR,-125,MR*2,56);
+  for(const s of [-1,1]){g=x.createLinearGradient(s*166,0,s*128,0);g.addColorStop(0,'rgba(165,90,65,.36)');g.addColorStop(1,'rgba(165,90,65,0)');x.fillStyle=g;x.fillRect(s>0?128:-166,-110,38,280);}
+  /* cheeks */
+  for(const s of [-1,1]){g=x.createRadialGradient(s*102,112,2,s*102,112,50);g.addColorStop(0,'rgba(255,128,128,.36)');g.addColorStop(1,'rgba(255,128,128,0)');x.fillStyle=g;x.beginPath();x.arc(s*102,112,50,0,7);x.fill();}
+  /* the nose: bridge light, tip, wings, nostrils */
+  g=x.createLinearGradient(-16,0,16,0);g.addColorStop(0,'rgba(200,120,95,0)');g.addColorStop(.28,'rgba(200,120,95,.13)');g.addColorStop(.5,'rgba(255,255,255,.26)');g.addColorStop(.72,'rgba(200,120,95,.13)');g.addColorStop(1,'rgba(200,120,95,0)');
+  x.fillStyle=g;x.save();x.beginPath();x.moveTo(-8,14);x.bezierCurveTo(-9,56,-13,96,-16,122);x.lineTo(16,122);x.bezierCurveTo(13,96,9,56,8,14);x.closePath();x.clip();for(let yy=14;yy<122;yy+=3){x.globalAlpha=ease((yy-14)/64);x.fillRect(-20,yy,40,3.2);}x.restore();
+  g=x.createRadialGradient(-2,116,1,0,120,20);g.addColorStop(0,'rgba(255,255,255,.6)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(0,120,16,0,7);x.fill();
+  x.strokeStyle='rgba(190,105,85,.5)';x.lineWidth=1.5;x.lineCap='round';
+  for(const s of [-1,1]){x.beginPath();x.moveTo(s*15.5,119);x.bezierCurveTo(s*22.5,122,s*21.5,133,s*14.5,134.5);x.stroke();}
+  x.beginPath();x.moveTo(-6,139);x.quadraticCurveTo(0,142,6,139);x.stroke();
+  for(const s of [-1,1]){x.fillStyle='rgba(120,55,45,.42)';x.beginPath();x.ellipse(s*8.5,134,4.4,2.2,s*-.3,0,7);x.fill();}
+  x.strokeStyle='rgba(200,120,100,.3)';x.lineWidth=1.2;x.beginPath();x.moveTo(-4,150);x.lineTo(-5,166);x.moveTo(4,150);x.lineTo(5,166);x.stroke();
+  /* hair above the forehead: everything outside the hair line */
+  const HL=p=>{p.moveTo(-200,90);p.lineTo(-165,90);p.ellipse(0,80,165,202,0,Math.PI,Math.PI*2);p.lineTo(200,90);p.lineTo(200,-240);p.lineTo(-200,-240);p.closePath();};
+  g=x.createLinearGradient(0,-MR,0,60);g.addColorStop(0,'#5a4136');g.addColorStop(.35,'#3b2a23');g.addColorStop(1,'#2c1e19');x.fillStyle=g;x.beginPath();HL(x);x.fill();
+  x.save();x.beginPath();HL(x);x.clip();x.lineWidth=1.3;for(let i=0;i<70;i++){const a=Math.PI*(1.04+.92*rnd(i+5)),r0=1.0+rnd(i+9)*.02,r1=1.3+rnd(i+2)*.3;x.strokeStyle=rnd(i)<.5?'rgba(120,88,70,.38)':'rgba(20,12,10,.4)';
+    x.beginPath();x.moveTo(Math.cos(a)*165*r0,80+Math.sin(a)*202*r0);x.quadraticCurveTo(Math.cos(a+.05)*165*r1*.98,80+Math.sin(a+.05)*202*r1*.98,Math.cos(a+.02)*165*(r1+.3),80+Math.sin(a+.02)*202*(r1+.3));x.stroke();}x.restore();
+  /* the towel hairband that keeps the fringe off the forehead */
+  const A0=Math.PI*1.215,A1=Math.PI*1.785;
+  x.lineCap='butt';x.strokeStyle='rgba(120,60,40,.25)';x.lineWidth=40;x.beginPath();x.ellipse(0,84,163,200,0,A0,A1);x.stroke();
+  g=x.createLinearGradient(0,-146,0,-30);g.addColorStop(0,'#c8efe0');g.addColorStop(.5,'#9bdcc4');g.addColorStop(1,'#79c4aa');x.strokeStyle=g;x.lineWidth=38;x.beginPath();x.ellipse(0,80,163,200,0,A0,A1);x.stroke();
+  x.save();x.beginPath();x.lineWidth=38;const bandPts=[];for(let i=0;i<260;i++){const a=A0+(A1-A0)*rnd(i+70),rr2=.915+rnd(i+71)*.17;bandPts.push([Math.cos(a)*163*rr2,80+Math.sin(a)*200*rr2]);}
+  for(const [bx,by] of bandPts){x.fillStyle=rnd(bx)<.5?'rgba(255,255,255,.42)':'rgba(60,140,115,.2)';x.beginPath();x.arc(bx,by,1.1+rnd(by)*1.1,0,7);x.fill();}x.restore();
+  x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=2;x.beginPath();x.ellipse(0,80,163*1.085,200*1.085,0,A0+.03,A1-.03);x.stroke();
+  x.strokeStyle='rgba(50,120,98,.35)';x.lineWidth=1.5;x.beginPath();x.ellipse(0,80,163*.905,200*.905,0,A0+.02,A1-.02);x.stroke();
+  /* the knot of the band, top middle */
+  (function bow(){x.save();x.translate(0,-120);for(const s of [-1,1]){const gg=x.createLinearGradient(0,-22,0,14);gg.addColorStop(0,'#d4f4e8');gg.addColorStop(1,'#7cc7ad');x.fillStyle=gg;x.strokeStyle='rgba(50,120,98,.5)';x.lineWidth=1.2;
+      x.beginPath();x.moveTo(s*3,-3);x.bezierCurveTo(s*18,-34,s*46,-30,s*40,-6);x.bezierCurveTo(s*38,8,s*16,8,s*3,2);x.closePath();x.fill();x.stroke();
+      x.strokeStyle='rgba(50,120,98,.35)';x.beginPath();x.moveTo(s*8,-3);x.quadraticCurveTo(s*22,-14,s*33,-12);x.stroke();}
+    x.fillStyle='#8fd3ba';x.strokeStyle='rgba(50,120,98,.55)';rr(x,-8,-10,16,17,6);x.fill();x.stroke();x.restore();})();
+  /* locks of hair left out in front of the ears: they hide the ends of the band */
+  for(const s of [-1,1]){g=x.createLinearGradient(s*170,0,s*120,0);g.addColorStop(0,'#2c1e19');g.addColorStop(1,'#4a362d');x.fillStyle=g;
+    x.beginPath();x.moveTo(s*84,-132);x.bezierCurveTo(s*96,-92,s*104,-58,s*111,-36);x.bezierCurveTo(s*120,-14,s*139,-8,s*146,14);x.bezierCurveTo(s*156,58,s*153,118,s*141,176);x.lineTo(s*190,176);x.lineTo(s*190,-140);x.closePath();x.fill();
+    x.strokeStyle='rgba(125,92,74,.45)';x.lineWidth=1.2;for(let i=0;i<5;i++){x.beginPath();x.moveTo(s*(92+i*7),-120+i*5);x.bezierCurveTo(s*(104+i*7),-84,s*(118+i*6),-44,s*(150+i*3.6),10);x.bezierCurveTo(s*(160+i*3),70,s*(157+i*3),120,s*(147+i*4),176);x.stroke();}
+    /* a few loose hairs */
+    x.strokeStyle='rgba(59,42,35,.55)';x.lineWidth=.9;x.beginPath();x.moveTo(s*143,2);x.bezierCurveTo(s*139,26,s*144,48,s*150,64);x.stroke();}
+  x.restore();
+  BG=c;return c;
+}
+
+/* ---------- brows ---------- */
+/* a brow from its centre line (absolute px). The same routine draws the finished right brow and your stroke, so a true mirror looks the same.
+   Width depends only on how far a point is from the middle of the face: thick near the nose, thin at the tail. */
+function smooth(p){if(p.length<3)return p.slice();const o=[p[0]];for(let i=1;i<p.length-1;i++){o.push({x:(p[i-1].x+2*p[i].x+p[i+1].x)/4,y:(p[i-1].y+2*p[i].y+p[i+1].y)/4});}o.push(p[p.length-1]);return o;}
+function drawBrow(x,rel,ox,oy,al=1){
+  if(!rel||!rel.length)return;x.save();x.translate(ox,oy);x.globalAlpha=al;x.lineCap='round';x.lineJoin='round';
+  const p=rel.length>3?smooth(rel):rel;
+  if(p.length===1){x.fillStyle=BROW;x.beginPath();x.arc(p[0].x,p[0].y,browW(p[0].x)/2,0,7);x.fill();x.restore();return;}
+  /* soft edge first, then the body, in buckets of equal width */
+  for(const pass of [0,1]){const bk={};for(let i=1;i<p.length;i++){const w=(browW(p[i-1].x)+browW(p[i].x))/2;const k=Math.round(w*2);(bk[k]=bk[k]||[]).push(i);}
+    for(const k in bk){x.beginPath();for(const i of bk[k]){x.moveTo(p[i-1].x,p[i-1].y);x.lineTo(p[i].x,p[i].y);}x.lineWidth=k/2+(pass?0:1.6);x.strokeStyle=pass?BROW:'rgba(74,51,39,.32)';x.stroke();}}
+  /* fine hairs: they lean outward, steeper near the nose */
+  let acc=0,n=0;x.lineWidth=.8;const dark=new Path2D(),light=new Path2D();
+  for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],l=Math.hypot(b.x-a.x,b.y-a.y);if(!l)continue;acc+=l;while(acc>=2.6){acc-=2.6;n++;const f=1-acc/l,qx=a.x+(b.x-a.x)*clamp(f,0,1),qy=a.y+(b.y-a.y)*clamp(f,0,1);
+      const w=browW(qx),out=qx>=0?1:-1,d=Math.abs(qx),lean=lerp(1.15,.25,clamp((d-28)/75,0,1));
+      for(let k=0;k<2;k++){const r1=rnd(n*3.1+k*7.7+Math.round(qx)),r2=rnd(n*1.7+k*2.3+Math.round(qy)+9);const off=(r1-.5)*w*.86,len=3.2+r2*3.6,an=lean+(r2-.5)*.5;
+        const sx=qx+out*-1.5,sy=qy+off+1.2,ex=sx+out*Math.cos(an)*len,ey=sy-Math.sin(an)*len;const P=(r1<.62)?dark:light;P.moveTo(sx,sy);P.lineTo(ex,ey);}}}
+  x.strokeStyle='rgba(36,22,15,.5)';x.stroke(dark);x.strokeStyle='rgba(150,112,86,.42)';x.stroke(light);
+  x.restore();
+}
+/* the outline of where the left brow belongs (shown after you lift) */
+function idealOutline(x,ox,oy,al){
+  const L=[],R=[];for(let i=0;i<TGT.length;i++){const a=TGT[Math.max(0,i-1)],b=TGT[Math.min(TGT.length-1,i+1)],l=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/l,ny=(b.x-a.x)/l,w=browW(TGT[i].x)/2+.6;L.push([TGT[i].x+nx*w,TGT[i].y+ny*w]);R.push([TGT[i].x-nx*w,TGT[i].y-ny*w]);}
+  const path=()=>{x.beginPath();x.moveTo(L[0][0],L[0][1]);for(const q of L)x.lineTo(q[0],q[1]);const e=TGT[TGT.length-1],we=browW(e.x)/2+.6;x.arc(e.x,e.y,we,Math.atan2(L[L.length-1][1]-e.y,L[L.length-1][0]-e.x),Math.atan2(R[R.length-1][1]-e.y,R[R.length-1][0]-e.x),true);
+    for(let i=R.length-1;i>=0;i--)x.lineTo(R[i][0],R[i][1]);const h=TGT[0],wh=browW(h.x)/2+.6;x.arc(h.x,h.y,wh,Math.atan2(R[0][1]-h.y,R[0][0]-h.x),Math.atan2(L[0][1]-h.y,L[0][0]-h.x),true);x.closePath();};
+  x.save();x.translate(ox,oy);x.globalAlpha=al;x.lineJoin='round';path();x.fillStyle='rgba(255,255,255,.16)';x.fill();x.strokeStyle='rgba(70,20,40,.7)';x.lineWidth=3;x.stroke();x.setLineDash([4,3.2]);x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();x.restore();
+}
+
+/* ---------- eyes ---------- */
+/* s: +1 the eye on the right of the screen, -1 the left. open 0..1.3, look: px the iris moves, iris: its size, smile: 0..1 turns the eye into a happy arc */
+function eye(x,ox,oy,s,o){
+  x.save();x.translate(ox+s*EYE.x,oy+EYE.y);x.scale(1.1,1.1);x.lineCap='round';x.lineJoin='round';
+  const op=o.open,sm=o.smile||0;
+  const inn=[-s*30,3],out=[s*31,-3];
+  if(sm>.5||op<.14){ /* closed: a happy arc (smile) or a sleepy one (blink) */
+    const up=sm>.5?1:-1;x.strokeStyle='#2a1a14';x.lineWidth=3.6;x.beginPath();x.moveTo(inn[0],inn[1]+(up>0?3:0));x.quadraticCurveTo(s*1,up>0?-15:9,out[0],out[1]+(up>0?6:2));x.stroke();
+    x.lineWidth=1.6;for(let i=0;i<3;i++){const t=.72+i*.11,u=1-t;const px=u*u*inn[0]+2*u*t*s+t*t*out[0],py=u*u*(inn[1]+(up>0?3:0))+2*u*t*(up>0?-15:9)+t*t*(out[1]+(up>0?6:2));x.beginPath();x.moveTo(px,py);x.lineTo(px+s*(4+i),py+(up>0?-4:3.5));x.stroke();}
+    x.restore();return;}
+  const topY=-15*op-1,botY=11.5*Math.min(1.12,op);
+  const lid=p=>{p.moveTo(inn[0],inn[1]);p.bezierCurveTo(-s*15,topY-1,s*12,topY-2.5,out[0],out[1]);};
+  const shapeP=()=>{x.beginPath();lid(x);x.bezierCurveTo(s*17,botY,-s*12,botY+1,inn[0],inn[1]);x.closePath();};
+  /* shadow of the lid crease */
+  x.strokeStyle='rgba(176,104,88,.5)';x.lineWidth=1.3;x.beginPath();x.moveTo(-s*26,-4-4*op);x.bezierCurveTo(-s*12,topY-8,s*14,topY-9.5,s*31,-10*op);x.stroke();
+  x.save();shapeP();x.clip();
+  let g=x.createLinearGradient(0,topY,0,botY);g.addColorStop(0,'#cdbfc2');g.addColorStop(.32,'#fffaf7');g.addColorStop(1,'#f7ece8');x.fillStyle=g;x.fillRect(-40,-30,80,60);
+  const ix=clamp(o.lx||0,-6,6),iy=clamp(o.ly||0,-4,4),ir=12.4*(o.iris||1);
+  g=x.createRadialGradient(ix,iy+3,1,ix,iy,ir);g.addColorStop(0,'#b07a44');g.addColorStop(.55,'#7a4a26');g.addColorStop(.86,'#4a2a16');g.addColorStop(1,'#2a160c');x.fillStyle=g;x.beginPath();x.arc(ix,iy,ir,0,7);x.fill();
+  x.fillStyle='#120a08';x.beginPath();x.arc(ix,iy,ir*.43,0,7);x.fill();
+  x.fillStyle='rgba(0,0,0,.2)';x.fillRect(-40,topY-4,80,7);
+  x.fillStyle='#fff';x.beginPath();x.arc(ix-4.2,iy-4.6,3.3*(o.iris||1),0,7);x.fill();x.globalAlpha=.75;x.beginPath();x.arc(ix+4.6,iy+4.4,1.5,0,7);x.fill();x.globalAlpha=1;
+  x.restore();
+  /* lash line, the flick at the outer corner, lashes, the lower line */
+  x.strokeStyle='#2a1a14';x.lineWidth=3.4;x.beginPath();lid(x);x.stroke();
+  x.lineWidth=2.2;x.beginPath();x.moveTo(out[0]-s*2,out[1]);x.quadraticCurveTo(out[0]+s*3,out[1]-1,out[0]+s*6.5,out[1]-4.5);x.stroke();
+  x.lineWidth=1.5;for(let i=0;i<4;i++){const t=.6+i*.1,u=1-t;const px=u*u*u*inn[0]+3*u*u*t*(-s*15)+3*u*t*t*(s*12)+t*t*t*out[0],py=u*u*u*inn[1]+3*u*u*t*(topY-1)+3*u*t*t*(topY-2.5)+t*t*t*out[1];
+    x.beginPath();x.moveTo(px,py);x.lineTo(px+s*(2.2+i*.9),py-5.2+i*.5);x.stroke();}
+  x.strokeStyle='rgba(150,84,70,.55)';x.lineWidth=1.1;x.beginPath();x.moveTo(out[0],out[1]);x.bezierCurveTo(s*17,botY,-s*12,botY+1,inn[0],inn[1]);x.stroke();
+  x.restore();
+}
+
+/* ---------- the brow pencil ---------- */
+const PU=(()=>{const l=Math.hypot(-.95,.31);return {x:-.95/l,y:.31/l};})();   /* from the tip towards the hand: left and a little down */
+function pencil(x,tx,ty,lift){
+  x.save();
+  /* its shadow on the skin: further away when the pencil is lifted */
+  const sh=2.5+lift*.9;x.save();x.translate(tx+sh*.4,ty+sh);x.rotate(Math.atan2(PU.y,PU.x));x.globalAlpha=.1;x.fillStyle='#5a2a20';x.beginPath();x.moveTo(0,0);x.lineTo(15,-4);x.lineTo(240,-4);x.lineTo(240,4);x.lineTo(15,4);x.closePath();x.fill();x.restore();
+  x.translate(tx,ty-lift);x.rotate(Math.atan2(PU.y,PU.x));
+  let g=x.createLinearGradient(0,-5,0,5);g.addColorStop(0,'#f6dcb8');g.addColorStop(.5,'#e6bf90');g.addColorStop(1,'#b98b5e');x.fillStyle=g;x.beginPath();x.moveTo(4,-1.6);x.lineTo(15,-4.8);x.lineTo(15,4.8);x.lineTo(4,1.6);x.closePath();x.fill();
+  x.fillStyle='#3a271e';x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(2,-1.6,5.5,-2);x.lineTo(5.5,2);x.quadraticCurveTo(2,1.6,0,0);x.closePath();x.fill();
+  g=x.createLinearGradient(0,-5,0,5);g.addColorStop(0,'#8a5d49');g.addColorStop(.3,'#6a4334');g.addColorStop(1,'#3c241b');x.fillStyle=g;x.fillRect(15,-4.8,150,9.6);
+  x.fillStyle='rgba(255,255,255,.3)';x.fillRect(15,-3.4,150,1.4);
+  g=x.createLinearGradient(0,-5,0,5);g.addColorStop(0,'#fbe9c4');g.addColorStop(.5,'#d7ad74');g.addColorStop(1,'#9c7446');x.fillStyle=g;x.fillRect(165,-5.2,9,10.4);
+  g=x.createLinearGradient(0,-5,0,5);g.addColorStop(0,'#5a5258');g.addColorStop(.3,'#2e282c');g.addColorStop(1,'#141214');x.fillStyle=g;rr(x,174,-5,70,10,3);x.fill();
+  x.restore();
+}
+
+/* ---------- state ---------- */
+let MAN=false,MT=0;const now=()=>MAN?MT:performance.now();
+let G=null,ROUND=0,PREV=null,PID=null;
+const IDLE={x:-112,y:86};
+function newGame(){ROUND++;PID=null;G={phase:'ready',round:ROUND,t0:now(),pts:null,out:null,res:null,plan:undefined,snap:null,snapped:false,shown:false,short:0,blink:now()+1800,lastS:0,tip:{x:IDLE.x,y:IDLE.y}};}
+function tsOf(e){const n=performance.now();const t=e&&e.timeStamp;return (t&&Math.abs(n-t)<1000)?t:n;}
+function ptOf(e){const r=cv.getBoundingClientRect(),KY=Lay().KY;return {x:(e.clientX-r.left)/SC-CXF,y:(e.clientY-r.top)/SC-KY};}
+const MINLEN=16;   /* a stroke shorter than this (px) is a slip of the finger: it is wiped and you draw again */
+function down(x,y,t){if(!G||G.phase!=='ready')return false;G.phase='draw';G.pts=[{x,y}];G.len=0;G.td=t;G.tip={x,y};SFX.put();return true;}
+function move(x,y,t){if(!G||G.phase!=='draw')return;const q=G.pts[G.pts.length-1],d=Math.hypot(x-q.x,y-q.y);if(d<.6)return;G.pts.push({x,y});G.len+=d;G.tip={x,y};
+  if(t-G.lastS>42){const v=d/Math.max(1,t-(G.lastM||t-16))*1000;G.lastS=t;SFX.scratch(v);}G.lastM=t;}
+function up(t){if(!G||G.phase!=='draw')return;
+  if(G.len<MINLEN){G.pts=null;G.phase='ready';G.short++;return;}
+  G.out=judge(G.pts);G.res=G.out;G.phase='out';G.tout=t;SFX.lift();}
+cv.addEventListener('pointerdown',e=>{if(!G||PID!==null||G.phase!=='ready'||G.plan!==undefined)return;if(!$('title').hidden||!$('result').hidden)return;e.preventDefault();ac();PID=e.pointerId;try{cv.setPointerCapture(e.pointerId);}catch(err){}const p=ptOf(e);down(p.x,p.y,tsOf(e));});
+cv.addEventListener('pointermove',e=>{if(e.pointerId!==PID)return;const list=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const c of (list.length?list:[e])){const p=ptOf(c);move(p.x,p.y,tsOf(c));}});
+const upH=e=>{if(e.pointerId!==PID)return;PID=null;const p=ptOf(e);move(p.x,p.y,tsOf(e));up(tsOf(e));};
+cv.addEventListener('pointerup',upH);cv.addEventListener('pointercancel',upH);
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* plan (checks and the video): the true mirror line, turned / moved / stretched, drawn head to tail in dur seconds after wait seconds.
+   {rot: degrees (+ lifts the tail), dx, dy: px, sc: length, arch: px more arch, wob: px of wobble, dur, wait, rev: draw tail to head} */
+function planPts(P){const n=56,c={x:TS.cx,y:TS.cy},r=(P.rot||0)*Math.PI/180,co=Math.cos(r),si=Math.sin(r),sc=P.sc||1,o=[];
+  for(let i=0;i<n;i++){const s=i/(n-1),q=TGT[Math.round(s*(NS-1))];let x=(q.x-c.x)*sc,y=(q.y-c.y)*sc;y-=(P.arch||0)*Math.sin(Math.PI*s);
+    o.push({x:c.x+x*co-y*si+(P.dx||0),y:c.y+x*si+y*co+(P.dy||0)+(P.wob||0)*Math.sin(s*15),t:(P.dur||1)*1000*(s*.8+.2*ease(s))});}
+  if(P.rev){o.reverse();const T=o[0].t;o.forEach(q=>q.t=T-q.t);}return o;}
+function step(t){
+  if(G.plan!==undefined&&(G.phase==='ready'||G.phase==='draw')){const P=G.plan;if(!G.pp)G.pp=planPts(P);const a=t-(G.t0+(P.wait||0)*1000);
+    if(G.phase==='ready'&&a<0){const k=ease(1+a/350);G.tip={x:lerp(IDLE.x,G.pp[0].x,k),y:lerp(IDLE.y,G.pp[0].y,k)};}
+    if(a>=0){if(G.phase==='ready'){G.pi=0;down(G.pp[0].x,G.pp[0].y,t);G.pi=1;}
+      while(G.pi<G.pp.length&&G.pp[G.pi].t<=a){move(G.pp[G.pi].x,G.pp[G.pi].y,G.t0+(P.wait||0)*1000+G.pp[G.pi].t);G.pi++;}
+      if(G.pi>=G.pp.length)up(t);}}
+  /* no dead pause: the count-up starts within 0.3 s of lifting the pencil */
+  if(G.phase==='out'&&t>=G.tout+20){G.phase='done';G.tj=t;}
+  if(G.phase==='done'){const a=(t-G.tj)/1000;
+    if(!G.played&&a>=.95){G.played=true;const r=G.res;if(r.perfect)SFX.happy();else if(r.pc>=90)SFX.ok();else if(r.pc>=55)SFX.hmm();else SFX.sad();}
+    if(!G.snapped&&a>=.45){G.snapped=true;takeSnap(t);}
+    if(a>=2.1&&!G.shown){G.shown=true;showResult();}}
+}
+
+/* how the face feels about it: 3 delighted, 2 fine, 1 hmm, 0 oh no */
+function mood(r){return r.perfect||r.pc>=95?3:r.pc>=80?2:r.pc>=50?1:0;}
+function scene(x,t){
+  const KY=Lay().KY;x.drawImage(bgCanvas(),0,0,W,H);
+  const ph=G?G.phase:'title',after=G&&(ph==='out'||ph==='done'),ta=after?(t-G.tout)/1000:0,md=after?mood(G.out):-1;
+  x.save();x.beginPath();x.arc(CXF,KY,MR,0,7);x.clip();
+  /* the finished brow on the right */
+  drawBrow(x,REF,CXF,KY);
+  /* where the pencil is (relative to the face) */
+  let tip=null,lift=0;
+  if(G&&ph!=='title'){
+    if(ph==='ready'){if(G.plan===undefined||!G.pp){const s=t/1000;tip={x:IDLE.x+Math.sin(s*1.7)*3,y:IDLE.y+Math.cos(s*2.3)*2.5};}else tip=G.tip;lift=7+Math.sin(t/260)*1.5;}
+    else if(ph==='draw'){tip=G.tip;lift=0;}
+    else{const k=ease(ta/.4);const e=G.pts[G.pts.length-1];tip={x:lerp(e.x,e.x-70,k),y:lerp(e.y,e.y+50,k)};lift=k*26;if(ta>.55)tip=null;}
+  }
+  /* eyes: they follow the pencil; blink now and then; react when you lift */
+  let o={open:1,lx:0,ly:0,iris:1,smile:0};
+  if(tip&&!after){o.lx=clamp((tip.x+20)/26,-4.5,4.5);o.ly=clamp((tip.y-EYE.y)/22,-3.4,1.6);}
+  if(after){const k=ease(ta/.22);
+    if(md===3){o.smile=k;o.open=1;}
+    else if(md===2){o.lx=-3.2*k;o.ly=-3*k;}
+    else if(md===1){o.lx=-4.6*k;o.ly=-3.4*k;o.open=1-.2*k;}
+    else{o.open=1+.26*k;o.iris=1-.2*k;o.lx=-2.5*k;o.ly=-2.2*k;}}
+  else if(G&&ph!=='title'){if(t>G.blink+150)G.blink=t+2200+rnd(Math.floor(t))*2600;const b=t-G.blink;if(b>=0&&b<150)o.open=Math.abs(b-75)/75;}
+  else{const b=(t%4200);if(b<150)o.open=Math.abs(b-75)/75;}
+  const ol=Object.assign({},o),orr=Object.assign({},o);
+  if(ph==='draw'){ol.open=Math.min(ol.open,.86);}   /* the eye under the pencil narrows a little */
+  eye(x,CXF,KY,-1,{open:ol.open,lx:o.lx,ly:o.ly,iris:o.iris,smile:o.smile});
+  eye(x,CXF,KY,1,{open:orr.open,lx:o.lx,ly:o.ly,iris:o.iris,smile:o.smile});
+  /* your stroke */
+  if(G&&G.pts)drawBrow(x,G.pts,CXF,KY);
+  /* after lifting: where it belonged */
+  if(after&&!SNAP){idealOutline(x,CXF,KY,ease((ta-.05)/.25)*(ph==='done'?1:1));}
+  /* reactions on the face */
+  if(after&&md===0){const k=ease(ta/.3);x.save();x.globalAlpha=.55*k;x.strokeStyle='#6a78a8';x.lineWidth=1.6;x.lineCap='round';for(let i=0;i<7;i++){const lx=CXF+14+i*9,ly=KY-88+rnd(i+3)*6+Math.abs(i-3)*2.5;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx,ly+(22+rnd(i)*16)*k);x.stroke();}x.restore();}
+  if(after&&md<=1){const n=md===0?2:1;for(let i=0;i<n;i++){const k=clamp((ta-.12-i*.16)/.9,0,1);if(k<=0)continue;const sx=CXF+100-i*22,sy=KY-62+i*6+k*16;x.save();x.globalAlpha=Math.min(1,k*4)*.92;x.translate(sx,sy);
+      const g=x.createLinearGradient(-5,-8,5,8);g.addColorStop(0,'#f2fbff');g.addColorStop(1,'#8fcdf2');x.fillStyle=g;x.strokeStyle='rgba(60,130,190,.6)';x.lineWidth=1;x.beginPath();x.moveTo(0,-10);x.bezierCurveTo(7,0,7,8,0,9);x.bezierCurveTo(-7,8,-7,0,0,-10);x.closePath();x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(-2,2,1.4,2.6,.3,0,7);x.fill();x.restore();}}
+  if(after&&md===3){for(let i=0;i<9;i++){const ph2=((ta*.9+rnd(i))%1),al=Math.sin(ph2*Math.PI)*Math.min(1,ta*4),s=3+rnd(i+9)*6,px=CXF+(rnd(i+2)-.5)*290,py=KY-70+(rnd(i+4)-.5)*190-ph2*10;x.save();x.globalAlpha=al;x.fillStyle=i%3?'#fff':'#ffe27a';x.translate(px,py);x.rotate(ph2);x.beginPath();for(let k=0;k<8;k++){const r2=k%2?s*.3:s;x.lineTo(Math.cos(k*Math.PI/4)*r2,Math.sin(k*Math.PI/4)*r2);}x.closePath();x.fill();x.restore();}}
+  if(tip&&!SNAP)pencil(x,CXF+tip.x,KY+tip.y,lift);
+  /* glass: two soft streaks near the rim, a faint ring of light */
+  x.save();x.globalAlpha=.16;x.fillStyle='#fff';x.translate(CXF,KY);x.rotate(-.6);x.fillRect(-MR*1.4,-MR*.98,MR*2.8,13);x.fillRect(-MR*1.4,-MR*.86,MR*2.8,4);x.restore();
+  const g=x.createRadialGradient(CXF,KY,MR-16,CXF,KY,MR);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.3)');x.fillStyle=g;x.fillRect(CXF-MR,KY-MR,MR*2,MR*2);
+  x.restore();
+}
+function pill(label,lx,ly,col='#fff',size=14){cx.save();cx.font=`900 ${size}px `+BODYF();cx.textAlign='center';cx.textBaseline='middle';
+  const w=cx.measureText(label).width+24;cx.fillStyle='rgba(58,24,40,.84)';rr(cx,lx-w/2,ly-16,w,32,16);cx.fill();cx.fillStyle=col;cx.fillText(label,lx,ly+1);cx.restore();}
+let NOOV=false,SNAP=false;
+function hud(t){
+  if(!G||G.phase==='title')return;const KY=Lay().KY,py=Math.max(30,KY-MR-34);
+  if(G.phase==='ready'||G.phase==='draw'){pill(G.short&&G.phase==='ready'?'もっと長く。1筆で描く':'指でなぞって、左の眉を1筆で描く',180,py,'#fff',14);}
+  if(G.phase==='ready'&&G.plan===undefined&&G.round===1&&!G.short){const s=t/1000,al=.55+.3*Math.sin(s*4);cx.save();cx.globalAlpha=al;cx.setLineDash([5,5]);cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.ellipse(CXF-80,KY-6,62,24,0,0,7);cx.stroke();cx.setLineDash([]);cx.restore();
+    pill('右の眉と、左右そろえる',180,Math.min(H-28,KY+MR+24),'#ffe6ef',13);}
+  if(G.phase==='done')overlay((t-G.tj)/1000);
+}
+function render(t){cx.setTransform(DPR*SC,0,0,DPR*SC,0,0);scene(cx,t);if(!NOOV&&!window.__noHud)hud(t);}
+const OVS=.15;
+function overlay(a){
+  if(a<OVS)return;const r=G.res,f=clamp((a-OVS)/.8,0,1),n=r.pc*(1-Math.pow(1-f,3));const a1=OVS+.8;
+  const pop=f<1?1:1+.12*Math.max(0,1-(a-a1)/.25)*Math.sin(Math.min(1,(a-a1)/.25)*Math.PI);
+  const y=Math.min(H-62,Lay().KY+MR+8);cx.save();cx.globalAlpha=clamp((a-OVS)/.2,0,1);
+  cx.fillStyle='rgba(58,24,40,.92)';rr(cx,52,y-48,256,98,22);cx.fill();
+  cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#ffe6ef';cx.font='900 14px '+BODYF();cx.fillText('そろい度',180,y-28);
+  cx.fillStyle='#ffd8b8';let fs=12;cx.font=`900 ${fs}px `+BODYF();while(cx.measureText(statusLine()).width>236&&fs>9){fs-=.5;cx.font=`900 ${fs}px `+BODYF();}cx.fillText(statusLine(),180,y+36);
+  cx.translate(180,y+6);cx.scale(pop,pop);cx.font='400 40px '+DISP();cx.lineWidth=6;cx.strokeStyle='#3a1828';cx.lineJoin='round';const tx=n.toFixed(1)+'%';cx.strokeText(tx,0,0);cx.fillStyle=r.perfect&&f>=1?'#ffd23f':'#fff';cx.fillText(tx,0,0);
+  cx.restore();
+}
+function tick(t){if(G)step(t);render(t);}
+window.__frame=t=>{MT=t;tick(t);};
+window.__manual=on=>{MAN=!!on;};
+function loop(){requestAnimationFrame(loop);if(!MAN)tick(performance.now());}
+addEventListener('resize',resize);try{visualViewport.addEventListener('resize',resize);}catch(e){}
+resize();requestAnimationFrame(loop);
+
+/* ---------- result ---------- */
+function cropBox(){const KY=Lay().KY;return {y0:Math.max(0,KY-MR-12),y1:Math.min(H,KY+MR+12)};}
+function takeSnap(t){
+  NOOV=true;SNAP=true;try{render(t===undefined?now():t);}catch(e){}NOOV=false;SNAP=false;
+  try{const {y0,y1}=cropBox(),r=SC*DPR;const c=document.createElement('canvas');c.width=cv.width;c.height=Math.round((y1-y0)*r);const x=c.getContext('2d');
+    x.drawImage(cv,0,Math.round(y0*r),cv.width,c.height,0,0,c.width,c.height);G.snap=c;}catch(e){}
+  try{render(t===undefined?now():t);}catch(e){}
+}
+function failed(){return false;}
+function pct(){return G.res.pc.toFixed(1);}
+function mmS(v){return Math.abs(v).toFixed(1);}
+function statusLine(r=G.res){
+  if(r.perfect)return 'ずれ 平均'+r.mm.toFixed(2)+'mm。左右そっくり';
+  if(r.eye)return 'まぶたの上に描いた';
+  const m=r.m;
+  switch(r.main){
+    case 'ang':return '右の眉より '+Math.abs(m.ang).toFixed(1)+'度 '+(m.ang>0?'つり上がった':'下がった');
+    case 'len':return '右の眉より '+mmS(m.len)+'mm '+(m.len>0?'長い':'短い');
+    case 'up':return '右の眉より '+mmS(m.up)+'mm '+(m.up>0?'高い':'低い');
+    case 'inn':return '右の眉より '+mmS(m.inn)+'mm '+(m.inn>0?'内側':'外側');
+    case 'arch':return '右の眉より 山が'+mmS(m.arch)+'mm '+(m.arch>0?'高い':'低い');
+    default:return '線が ガタガタになった';
+  }
+}
+function titleOf(r=G.res){
+  if(r.perfect)return '眉毛の職人';
+  if(r.eye)return 'まぶたに描いた人';
+  if(r.lenRatio<.45)return 'まろ眉の人';
+  if(r.pc<15)return '左右で別人の人';
+  if(r.pc>=95)return 'ほぼ左右対称の人';
+  if(r.mainV<1&&r.pc>=88)return 'そろえ上手な人';
+  const m=r.m;
+  switch(r.main){
+    case 'ang':return m.ang>0?'つり眉の人':'困り眉の人';
+    case 'len':return m.len>0?'ロング眉の人':'短め眉の人';
+    case 'up':return m.up>0?'びっくり眉の人':'にらみ眉の人';
+    case 'inn':return m.inn>0?'つながりかけの人':'離れ眉の人';
+    case 'arch':return m.arch>0?'への字眉の人':'一文字眉の人';
+    default:return 'ガタガタ眉の人';
+  }
+}
+function sgn(v,p,n){return mmS(v)+'mm '+(v>=0?p:n);}
+function feedback(r=G.res){return '鏡うつしの線とのずれ 平均'+r.mm.toFixed(2)+'mm';}
+/* the two other differences, biggest first (the main one is already in the status line) */
+function detail(r){const m=r.m,p={ang:['傾き '+Math.abs(m.ang).toFixed(1)+'度 '+(m.ang>=0?'上がり':'下がり'),Math.abs(m.ang)/5.5],len:['長さ '+sgn(m.len,'長い','短い'),Math.abs(m.len)/6],up:['高さ '+sgn(m.up,'高い','低い'),Math.abs(m.up)/2.2],inn:['横 '+sgn(m.inn,'内側','外側'),Math.abs(m.inn)/3.2]};
+  return Object.keys(p).filter(k=>k!==r.main||r.perfect||r.eye).sort((a,b)=>p[b][1]-p[a][1]).slice(0,2).map(k=>p[k][0]).join('・');}
+function shortStatus(r){return statusLine(r).replace('右の眉より ','');}
+function shareText(){
+  return `眉毛を、左右そろえて描け　そろい度${pct()}%（${statusLine()}）【${titleOf()}】\n${SHARE_URL}`;
+}
+async function showResult(){
+  const r=G.res;
+  $('rScore').innerHTML=`そろい度<b>${pct()}<small>%</small></b>`;
+  $('rCount').textContent=statusLine();
+  $('rTitle').textContent='【'+titleOf()+'】';
+  const lines=['ずれ 平均'+r.mm.toFixed(2)+'mm（'+(FREE/PXMM).toFixed(1)+'mm未満で満点）',detail(r)];
+  if(PREV)lines.push('前の回：'+PREV.pc.toFixed(1)+'%（'+shortStatus(PREV)+'）');
+  $('rSub').innerHTML=lines.map(s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join('<br>');
+  PREV=r;
+  $('card').style.visibility='hidden';$('result').hidden=false;$('mute').hidden=true;
+  G.cardFile=null;setShareUI();
+  try{$('card').src=await drawCard();$('card').style.visibility='visible';}catch(e){}
+  try{const b=await new Promise(res=>G.cardCanvas.toBlob(res,'image/png'));if(b)G.cardFile=new File([b],'mayuge-result.png',{type:'image/png'});}catch(e){}
+  setShareUI();
+}
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+function canShareFile(){
+  try{return TOUCH&&!!G.cardFile&&!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[G.cardFile],text:'x'});}catch(e){return false;}
+}
+function canShareText(){return TOUCH&&!!navigator.share;}
+function setShareUI(){
+  const f=canShareFile(),t=canShareText();
+  $('shareX').textContent=f?'結果画像つきでXに共有':'Xで共有';
+  $('textOnly').hidden=!f;
+  $('saveImg').hidden=f||!G.cardFile;
+  $('cap').textContent=f?'共有メニューでXを選ぶと、画像つきで投稿できます。':t?'共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。':'結果画像は「画像を保存」か、下の画像の長押しで保存できます。';
+}
+function openIntent(){
+  const url='https://x.com/intent/post?text='+encodeURIComponent(shareText());
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+}
+async function shareTextOnly(){
+  if(!canShareText()){openIntent();return;}
+  try{await navigator.share({text:shareText()});}catch(e){if(e&&e.name==='AbortError')return;openIntent();}
+}
+$('shareX').addEventListener('click',async()=>{
+  if(!canShareFile()){shareTextOnly();return;}
+  try{await navigator.share({files:[G.cardFile],text:shareText()});}
+  catch(e){if(e&&e.name==='AbortError')return;shareTextOnly();}
+});
+$('textOnly').addEventListener('click',shareTextOnly);
+$('saveImg').addEventListener('click',()=>{
+  if(!G.cardFile)return;const u=URL.createObjectURL(G.cardFile);
+  const a=document.createElement('a');a.href=u;a.download='mayuge-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+});
+$('retry').addEventListener('click',()=>{$('result').hidden=true;$('mute').hidden=false;begin();});
+
+
+async function drawCard(){
+  try{await document.fonts.ready;}catch(e){}
+  if(!G.snap)takeSnap();
+  const k=3,w=360,F='"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif',Df='"Dela Gothic One",sans-serif';
+  const {y0,y1}=cropBox(),sh=y1-y0;
+  const hd=212,top0=hd,fbTop=top0+sh+3,fbH=44,band=46,bottom=fbTop+fbH;
+  const c=document.createElement('canvas');c.width=w*k;c.height=(bottom+band)*k;const x=c.getContext('2d');x.scale(k,k);
+  x.fillStyle='#fff8f4';x.fillRect(0,0,w,hd);
+  x.textBaseline='alphabetic';x.textAlign='center';
+  x.fillStyle='#6f7480';x.font=`900 16px ${F}`;x.fillText('そろい度',w/2,32);
+  const fl=failed(),n=fl?'撮れない':pct(),u=fl?'':'%';let fs=fl?64:96;x.font=`400 ${fs}px ${Df}`;let tw=x.measureText(n).width;
+  while(tw*1.3>w-30&&fs>40){fs-=4;x.font=`400 ${fs}px ${Df}`;tw=x.measureText(n).width;}
+  x.font=`400 ${Math.round(fs*.45)}px ${Df}`;const pw=u?x.measureText(u).width+4:0;
+  const sx=(w-(tw+pw))/2;x.textAlign='left';x.fillStyle='#d8456b';x.font=`400 ${fs}px ${Df}`;x.fillText(n,sx,124);
+  if(u){x.font=`400 ${Math.round(fs*.45)}px ${Df}`;x.fillText(u,sx+tw+4,124);}
+  x.textAlign='center';x.fillStyle='#24262b';let ss=17;x.font=`900 ${ss}px ${F}`;while(x.measureText(statusLine()).width>w-20&&ss>11){ss-=.5;x.font=`900 ${ss}px ${F}`;}x.fillText(statusLine(),w/2,160);
+  x.fillStyle='#9c2847';x.font=`900 19px ${F}`;x.fillText('【'+titleOf()+'】',w/2,192);
+  x.fillStyle='#24262b';x.fillRect(0,top0-3,w,3);
+  try{x.drawImage(G.snap,0,0,G.snap.width,G.snap.height,0,top0,w,sh);}catch(e){x.fillStyle='#f3dcd3';x.fillRect(0,top0,w,sh);}
+  x.fillStyle='#24262b';x.fillRect(0,fbTop-3,w,3);x.fillStyle='#fff8f4';x.fillRect(0,fbTop,w,fbH);
+  x.fillStyle='#6f7480';let ff=14;x.font=`700 ${ff}px ${F}`;while(x.measureText(feedback()).width>w-20&&ff>10){ff-=.5;x.font=`700 ${ff}px ${F}`;}
+  x.textBaseline='middle';x.fillText(feedback(),w/2,fbTop+fbH/2);
+  x.fillStyle='#24262b';x.fillRect(0,bottom,w,band);
+  x.textAlign='left';x.fillStyle='#fff';let gs=14;x.font=`400 ${gs}px ${Df}`;
+  x.save();x.font=`700 9.5px ${F}`;const cw=x.measureText('作った人 '+CREATOR).width;x.restore();
+  while(x.measureText(GAME).width>w-28-cw-10&&gs>8){gs-=.5;x.font=`400 ${gs}px ${Df}`;}
+  x.fillText(GAME,12,bottom+band/2);
+  x.textAlign='right';x.fillStyle='#ffd23f';x.font=`700 9.5px ${F}`;x.fillText('作った人 '+CREATOR,w-12,bottom+band/2);
+  G.cardCanvas=c;
+  return c.toDataURL('image/png');
+}
+
+
+/* ---------- start ---------- */
+function begin(){newGame();$('title').hidden=true;$('result').hidden=true;$('mute').hidden=false;}
+$('startBtn').addEventListener('click',()=>{ac();begin();});
+newGame();G.phase='title';ROUND=0;
+function play(plan){begin();G.plan=plan||{};}
+window.__mayuge={get G(){return G;},begin,play,down,move,up,judge,planPts,Lay,shareText,showResult,statusLine,titleOf,OVS,FREE,DMAX,PXMM,TGT,REF,CXF,MR};
+window.__ready=true;
+
+</script>
+<!--moregames:v1 タイトル画面の左上に「他のゲーム」、結果画面のボタンの下に「ほかのゲームで遊ぶ」。遊んでいる最中は出さない。-->
+<style>
+#moreGames{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:#24262b;border-radius:999px;font:700 11px "Zen Maru Gothic","Hiragino Sans",sans-serif;line-height:1.5;padding:4px 10px;text-decoration:none}
+#moreGames[hidden]{display:none}
+#moreGames:focus-visible,#moreGamesBtn:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+#result .btns a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+</style>
+<script>
+(function(){
+  var title=document.getElementById('title'),result=document.getElementById('result');
+  var mute=document.getElementById('mute'),host=(mute&&mute.parentNode)||document.getElementById('app')||document.body;
+  var a=document.createElement('a');a.id='moreGames';a.href='/';a.textContent='‹ 他のゲーム';host.appendChild(a);
+  function sync(){a.hidden=title?title.hidden:!!(result&&!result.hidden);}
+  [title,result].forEach(function(el){if(el)new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['hidden']});});
+  sync();
+  var btns=result&&result.querySelector('.btns');
+  if(btns){var b=document.createElement('a');b.id='moreGamesBtn';b.className='btn ghost';b.href='/';b.textContent='ほかのゲームで遊ぶ';btns.appendChild(b);}
+})();
+</script>
+<script src="/ads/ads.js" defer></script>
+</body>
+</html>
