@@ -143,4 +143,34 @@ G = {
         'You press the cord rewind button and the plug comes flying across the floor and whacks your foot. This game is that moment.',
         'With a real vacuum, it is safer to hold the plug and guide it in by hand. The 3D look runs in your browser with three.js. Everything in this game is made up.',
     ]),
+'pizza': dict(
+    play=[
+        'A fresh pizza sits on a wooden board. You lift one slice and the cheese starts to stretch between the slice and the pizza.',
+        'Press and drag up to lift the slice (one try). The cheese stretches as you pull, and the slice stops where you let go.',
+        'Every round the cheese snaps at a different length that you cannot see. Pull past it and it snaps for 0%. Let go just before it snaps for a perfect.',
+    ],
+    tips=[
+        'Watch the main strand. It gets thinner and thinner as you get close to the length where it snaps.',
+        'Drag slowly near the end. A fast pull can go past the limit before you have time to let go.',
+        'The result screen shows how many centimeters were left before it would have snapped. Try to make that number smaller next time.',
+    ],
+    about=[
+        'Everyone has lifted a slice of pizza and watched the cheese stretch longer and longer, waiting to see when it finally breaks. This game is that moment.',
+        'The snapping length changes every round, so you have to read the cheese instead of memorizing a spot. Everything in this game is made up.',
+    ]),
+'soy': dict(
+    play=[
+        'A small packet of soy sauce lies on a wooden counter at a slant, next to a cup of tea and a little dish.',
+        'Drag from the notch to tear the packet open (one pull). Only the direction of your pull counts, not the speed or the length.',
+        'Pull parallel to the top edge and it tears in a straight line. Too far one way and you only rip off a corner. Too far the other way and soy sauce squirts out. Both score 0%.',
+    ],
+    tips=[
+        'The packet is tilted a little differently each round. Line up your pull with the top edge, not with the screen.',
+        'A short, steady drag is easier to aim than a long fast one.',
+        'The result screen shows how far off straight the tear was in millimeters. Try to get it closer to 0.',
+    ],
+    about=[
+        'Those little soy sauce packets that come with takeout always seem to tear crooked. Either you get a tiny scrap of plastic or sauce on your fingers. This game is that fight.',
+        'The tear line drifts more the further your pull is from the edge, so a few degrees makes a big difference. The packet is made up, with no brand. The 3D look runs in your browser with three.js.',
+    ]),
 }
