@@ -406,6 +406,12 @@ const mikan=new THREE.Group();const mBody=new THREE.Mesh(mg,mikanM);mBody.scale.
 const ringC=cv(256,8,(x,w,h)=>{for(let i=0;i<w;i++){x.fillStyle=`rgba(${200+rnd(i)*40},${170+rnd(i+1)*40},${120+rnd(i+2)*40},${.3+rnd(i+3)*.6})`;x.fillRect(i,0,1,h);}});
 const ringG=new THREE.RingGeometry(R*1.35,R*2.2,96);{const p=ringG.attributes.position,uv=ringG.attributes.uv;for(let i=0;i<p.count;i++){const r=Math.hypot(p.getX(i),p.getY(i));uv.setXY(i,(r-R*1.35)/(R*.85),.5);}}
 const ring=new THREE.Mesh(ringG,new THREE.MeshStandardMaterial({map:tex(ringC),transparent:true,side:THREE.DoubleSide,roughness:.7}));ring.rotation.x=-Math.PI/2+.45;ring.rotation.y=.3;ring.visible=false;mikan.add(ring);
+/* leaves at the stem (only in the New Year look): the mikan that sits on a kagami mochi. They turn with the roll, three around the axis,
+   so some leaf always faces up; they stay inside the mikan's radius from the axis and never touch the table. */
+const leaves=new THREE.Group();leaves.visible=false;mBody.add(leaves);
+{const lm=new THREE.MeshStandardMaterial({color:'#2e7d32',roughness:.5,envMapIntensity:.3});const lg=new THREE.SphereGeometry(1,20,10);
+  for(let k=0;k<3;k++){const pv=new THREE.Group();pv.rotation.x=k*Math.PI*2/3;const l=new THREE.Mesh(lg,lm);l.scale.set(2.5,.2,1.15);l.position.set(-(R+1.7),.25,1.25);l.rotation.y=-.5;l.castShadow=true;pv.add(l);leaves.add(pv);}
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,1.1,10),new THREE.MeshStandardMaterial({color:'#5d6b2a',roughness:.6}));st.rotation.z=Math.PI/2;st.position.x=-(R+.35);leaves.add(st);}
 
 /* ---------- things on the table (out of the mikan's way): a basket of mikans, a cup of tea ---------- */
 const basket=new THREE.Group();basket.position.set(-25,0,-22);S.add(basket);
@@ -447,7 +453,25 @@ function lookTex(k){if(LOOKC[k])return LOOKC[k];let t=null;
   if(k==='saturn')t=tex(peelC('#d9b87c','#b08850','#f0dcaa',{band:['#e7cf9a','#c9a46a','#e0c08a','#b8925a','#efdcb0','#c49a62','#e3c690'],noStem:true}));
   if(k==='gold')t=tex(peelC('#e0b44a','#a87a1c','#fff0a0'));
   if(k==='rainbow')t=tex(peelC('#ff8a3a','#cc4400','#ffd080',{band:['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa']}));
-  if(k==='futonNY')t=tex(plaidC(['#c62828','#ffffff','#f6d36b','#ffffff']),[3,3]);
+  if(k==='futonNY')t=tex(cv(2048,2048,(x,w,h)=>{const C=256,CH=212,OY=-92;/* rows of pictures with a dark red band between them. OY puts a band right against the far edge of the top
+      (so the edge stands out from the futon as it does in a normal round) and one row of pictures on the strip just past it */
+    const ume=(r,pc,cc)=>{x.fillStyle=pc;for(let i=0;i<5;i++){const a=-Math.PI/2+i*Math.PI*2/5;x.beginPath();x.arc(Math.cos(a)*r*.62,Math.sin(a)*r*.62,r*.5,0,7);x.fill();}x.fillStyle=cc;x.beginPath();x.arc(0,0,r*.26,0,7);x.fill();};
+    for(let j=0;j<9;j++){const y0=j*C+OY;for(let i=0;i<8;i++){const x0=i*C,red=(i+j)%2===0;
+      x.fillStyle=red?'#c8201f':'#fffaf0';x.fillRect(x0,y0,C,CH);
+      x.save();x.translate(x0+C/2,y0+CH/2+18);x.scale(.84,.84);
+      if(red){ume(58,'#fffaf0','#f2c230');}
+      else if(((i+j+1)/2|0)%2===0){/* Mt. Fuji and the first sunrise */
+        x.fillStyle='#e02a1f';x.beginPath();x.arc(44,-34,46,0,7);x.fill();
+        x.fillStyle='#2f5fa8';x.beginPath();x.moveTo(-104,78);x.lineTo(-26,-52);x.lineTo(22,-52);x.lineTo(104,78);x.closePath();x.fill();
+        x.fillStyle='#ffffff';x.beginPath();x.moveTo(-26,-52);x.lineTo(22,-52);x.lineTo(46,-14);x.lineTo(26,-28);x.lineTo(8,-8);x.lineTo(-10,-28);x.lineTo(-30,-8);x.lineTo(-50,-12);x.closePath();x.fill();}
+      else{/* a daruma */
+        x.fillStyle='#d3231f';x.beginPath();x.ellipse(0,6,74,82,0,0,7);x.fill();
+        x.fillStyle='#fff3dc';x.beginPath();x.ellipse(0,-18,50,40,0,0,7);x.fill();
+        x.fillStyle='#1d1d1d';x.beginPath();x.arc(-20,-20,9,0,7);x.arc(20,-20,9,0,7);x.fill();
+        x.strokeStyle='#1d1d1d';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(-34,-42);x.lineTo(-8,-38);x.moveTo(34,-42);x.lineTo(8,-38);x.stroke();
+        x.strokeStyle='#f2c230';x.lineWidth=8;x.beginPath();x.arc(0,34,26,.25,Math.PI-.25);x.stroke();x.beginPath();x.arc(0,34,44,.35,Math.PI-.35);x.stroke();}
+      x.restore();x.strokeStyle='rgba(242,194,48,.9)';x.lineWidth=4;x.beginPath();x.moveTo(x0,y0);x.lineTo(x0,y0+CH);x.stroke();}
+     x.fillStyle='#8e1414';x.fillRect(0,y0+CH,w,C-CH);x.fillStyle='#f2c230';x.fillRect(0,y0+CH,w,5);x.fillRect(0,y0+C-5,w,5);}}),[3,3]);
   if(k==='futonSpace')t=tex(cv(512,512,(x,w,h)=>{x.fillStyle='#14204a';x.fillRect(0,0,w,h);for(let i=0;i<160;i++){x.fillStyle=rnd(i)<.8?'#ffffff':'#ffd23f';x.globalAlpha=.5+rnd(i+1)*.5;x.beginPath();x.arc(rnd(i+2)*w,rnd(i+3)*h,.8+rnd(i+4)*2.2,0,7);x.fill();}}),[3,3]);
   if(k==='floorSpace'){t=tex(cv(512,512,(x,w,h)=>{x.fillStyle='#05060f';x.fillRect(0,0,w,h);for(let i=0;i<420;i++){x.fillStyle='#ffffff';x.globalAlpha=.3+rnd(i+5)*.7;x.beginPath();x.arc(rnd(i+6)*w,rnd(i+7)*h,.4+rnd(i+8)*1.4,0,7);x.fill();}}),[3,3]);}
   if(k==='futonGold')t=tex(plaidC(['#7a1020','#d4a73a','#4a0812','#ffe08a']),[3,3]);
@@ -464,11 +488,11 @@ const fill=new THREE.DirectionalLight('#dfe8ff',.35);fill.position.set(40,30,60)
 function applyLook(lv,kind){
   mikanM.map=PEEL.def;mikanM.metalness=0;mikanM.roughness=.55;mikanM.color.set('#ffffff');mikanM.emissive.set('#000000');
   futonM.map=futonDef;tatamiM.map=tatamiT;tatamiM.color.set('#ffffff');boardM.color.set('#ffffff');boardM.map=woodT;boardM.metalness=0;boardM.roughness=.42;
-  S.background.copy(BG);kagami.visible=false;basket.visible=true;rainbow.visible=false;conf.visible=false;ring.visible=false;
+  S.background.copy(BG);kagami.visible=false;basket.visible=true;rainbow.visible=false;conf.visible=false;ring.visible=false;leaves.visible=false;
   hemi.intensity=.6;key.intensity=2.0;
   if(kind==='ao')mikanM.map=PEEL.ao;
   if(kind==='yuzu')mikanM.map=PEEL.yuzu;
-  if(kind==='shogatsu'){kagami.visible=true;basket.visible=false;futonM.map=lookTex('futonNY');}
+  if(kind==='shogatsu'){kagami.visible=true;basket.visible=false;futonM.map=lookTex('futonNY');leaves.visible=true;}
   if(kind==='earth'){mikanM.map=lookTex('earth');mikanM.roughness=.4;}
   if(kind==='space'){mikanM.map=lookTex('saturn');ring.visible=true;futonM.map=lookTex('futonSpace');tatamiM.map=lookTex('floorSpace');S.background.set('#05060f');}
   if(kind==='gold'){mikanM.map=lookTex('gold');mikanM.metalness=.85;mikanM.roughness=.28;boardM.color.set('#ffd77a');boardM.metalness=.55;boardM.roughness=.3;futonM.map=lookTex('futonGold');tatamiM.map=lookTex('floorGold');S.background.set('#3a2a08');}
