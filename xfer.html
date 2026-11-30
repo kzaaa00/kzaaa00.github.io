@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>xfer</title>
+<p id="s">…</p>
+<script>
+(async()=>{const s=document.getElementById('s');
+ const f=new URLSearchParams(location.search).get('f')||'';
+ if(!/^\/[a-z0-9_\-\/]+\.(mp4|png|jpg)$/.test(f)){s.textContent='bad';return}
+ try{const b=await (await fetch(f,{cache:'no-store'})).blob();
+  if(window.opener){window.opener.postMessage({sp:1,name:f.split('/').pop(),blob:b},'https://x.com');s.textContent='sent '+b.size;setTimeout(()=>window.close(),800)}
+  else s.textContent='no opener';
+ }catch(e){s.textContent='err '+e.message}})();
+</script>
