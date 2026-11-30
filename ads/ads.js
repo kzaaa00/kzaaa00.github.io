@@ -76,6 +76,36 @@
     }
   });
 
+  // ゲームの中の計測：ページを開いた人のうち、何人が始めて、結果まで行き、もう一回・共有を押したか（ゲームごと）。
+  // ボタンと結果画面の id は全ゲーム共通（#startBtn・#result・#retry・#shareX）なので、ここだけで全部に効く。
+  // 数が増えすぎないよう、1回のページ表示につき「始めた・結果が出た・もう一回」は最初の1回だけ数える（共有は押すたび）。
+  // GoatCounter では play-start-<ゲーム名>・play-result-…・play-retry-…・play-share-… の名前で出る（英語版は en-<ゲーム名>）。
+  // ここで何か起きても広告とゲームには影響しないよう、全体を try で囲む。
+  try { (function () {
+    var slug = location.pathname.replace(/index\.html$/, '').replace(/^\/|\/$/g, '').replace(/\//g, '-');
+    if (!slug) return;                                        // 一覧ページは対象外
+    var once = {};
+    function hit(kind, every) {
+      try {
+        if (!every) { if (once[kind]) return; once[kind] = true; }
+        track('play-' + kind + '-' + slug);
+      } catch (e) {}
+    }
+    var IDS = { startBtn: 'start', retry: 'retry', shareX: 'share' };
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('#startBtn,#retry,#shareX');
+      if (b) hit(IDS[b.id], b.id === 'shareX');
+    }, true);
+    function watch() {
+      var result = document.getElementById('result');
+      if (!result || !document.getElementById('startBtn')) return;   // ゲームのページだけ
+      function check() { if (!result.hidden) hit('result'); }
+      new MutationObserver(check).observe(result, { attributes: true, attributeFilter: ['hidden'] });
+      check();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  })(); } catch (e) {}
+
   if (NO_ADS.test(location.pathname)) return;
 
   function pick(v) { return Array.isArray(v) ? v[Math.floor(Math.random() * v.length)] : v; }
