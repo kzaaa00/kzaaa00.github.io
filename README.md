@@ -43,6 +43,7 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [pizza](https://tapitta.com/pizza/)
 - [kagi](https://tapitta.com/kagi/)
 - [mayuge](https://tapitta.com/mayuge/)
+- [necktie-fable](https://tapitta.com/necktie-fable/)
 
 ## 英語版（/en/）
 
