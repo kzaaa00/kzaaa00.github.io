@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>聖徳太子体験｜10人の話を、いっぺんに聞き分けろ。</title>
 <meta name="description" content="何人もが同時に話します。誰が何と言ったか聞き分けてください。2人から始まって、最後は10人。">
 <meta property="og:type" content="website">
@@ -91,6 +92,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #said .all{align-self:flex-start;margin-top:4px}
 .fine .me{color:inherit;font-weight:700;text-decoration:underline;margin-left:.5em;display:inline-block;padding:4px 0}
 #title .fine .me{margin:6px 0 0}
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>

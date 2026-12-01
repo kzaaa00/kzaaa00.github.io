@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>Peel the bottle label off in one piece.</title>
 <meta name="description" content="Pull the label down along the perforation. Veer off and part of it stays on the bottle. Peel it all and race the clock. Free, no download, plays in your phone browser.">
 <meta property="og:type" content="website">
@@ -65,6 +66,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #mute{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:var(--ink);border-radius:999px;font:700 11px var(--body);padding:4px 10px;cursor:pointer}
 #mute[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){#app.shake{animation:none}}
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>

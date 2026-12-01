@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>Scrunch the straw wrapper as short as you can without tearing it.</title>
 <meta name="description" content="Push the paper wrapper down the straw to scrunch it up. Too fast and it tears. Stop right at the 2 cm limit for a perfect score, then add a drop of water and watch it wiggle like a worm. Free, no download, plays in your phone browser.">
 <meta property="og:type" content="website">
@@ -71,6 +72,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #rScore b{color:#c8553a;text-shadow:0 3px 0 rgba(90,40,10,.15)}
 #card{border:0;box-shadow:0 8px 24px rgba(60,20,40,.22)}
 
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>

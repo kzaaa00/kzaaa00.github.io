@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>ポテチの袋を、中身を飛ばさずに開けろ。</title>
 <meta name="description" content="袋の口を下へ引いて開ける。遅いと開かない、速いとチップが飛ぶ。ちょうどの速さで開けられるか。登場するものはすべて架空です。">
 <meta property="og:type" content="website">
@@ -61,6 +62,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #mute{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:var(--ink);border-radius:999px;font:700 11px var(--body);padding:4px 10px;cursor:pointer}
 #mute[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){#app.shake{animation:none}}
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 </head>
 <body>

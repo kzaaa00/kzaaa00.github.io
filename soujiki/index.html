@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>掃除機のコードを、バチンとさせずに巻き取れ。</title>
 <meta name="description" content="長押しで掃除機のコードをシュルシュル巻き取る。離しても少しだけ巻いて止まる。プラグが本体にカチッと収まれば満点、勢いよく当たるとバチン。登場するものはすべて架空です。">
 <meta property="og:type" content="website">
@@ -67,6 +68,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #result{background:linear-gradient(#fffaf5,#f4ebe2)}
 #result h2{color:#3a1c1c;border-bottom-color:#c8323a}
 
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>Get exactly one pump of shampoo.</title>
 <meta name="description" content="Press the shampoo pump in the shower. Hold to push it down, let go to stop. Fill the dotted quarter-sized circle exactly for 100%. A little more comes out after you let go. Free, no download, plays in your phone browser.">
 <meta property="og:type" content="website">
@@ -68,6 +69,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #result h2{color:#5a2238;border-bottom-color:#d2557c}
 #rScore b{color:#d2557c}
 
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>
