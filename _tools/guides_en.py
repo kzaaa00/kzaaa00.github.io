@@ -190,4 +190,21 @@ G = {
             "Hands get less steady when you are in a hurry or carrying bags. With a real key, take your time. The pins inside the lock are drawn in the cutaway too. The door, the key and everything else are made up.",
         ],
     },
+'bangs': dict(
+    play=[
+        'You are at the bathroom mirror and your bangs hang over your eyes. Scissors wait on the left. You get one pass, left to right.',
+        'Press anywhere and the scissors start running to the right. They do not stop while you hold. Slide your finger up or down and the scissors move by the same amount.',
+        'The eyebrows show faintly through the hair. The head is tilted a little, so the eyebrows climb to the right while the scissors travel level. Keep sliding up slowly to follow their top edge. The pass ends by itself at the far side. If you let go early, the rest of the bangs stays uncut.',
+    ],
+    tips=[
+        'The scissors start a little to the left of the hair, down near the tips. You have about 0.7 seconds to bring them up to the eyebrows before the first hair is cut.',
+        'Once you are on the line, a still finger drifts away from it. Keep moving up at a slow, even pace. Every sudden correction shows up as a bump.',
+        'Too short costs 7 points per millimeter and too long costs 4.5. When in doubt, leave it a little long.',
+        'The result screen shows how far off the length, the slant and the zigzag were. Compare with your last round and adjust how far you slide.',
+    ],
+    about=[
+        'Cutting your own bangs to save a trip to the salon tends to end shorter than planned. This game is that moment, except you can try again as often as you like.',
+        'Only the shape of the cut line is scored. Where you press and the exact moment you let go do not change it. A practiced player gets a perfect score about once in 200 tries.',
+        'The person in the mirror and the bathroom are made up.',
+    ]),
 }
