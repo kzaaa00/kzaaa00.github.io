@@ -15,11 +15,12 @@
   // i-mobile の枠。fallback は i-mobile に出す広告がなかったときに代わりに出す AdMax の枠ID。
   var IMOBILE_RESULT = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955100, fallback: ADMAX_RESULT.id }; // i-mobile「tapitta結果画面」
   var IMOBILE_LIST   = { type: 'imobile', pid: 85815, mid: 598917, asid: 1955101, fallback: ADMAX_LIST.id };   // i-mobile「tapitta一覧ページ」
-  // 日本語版は AdMax 4/5・i-mobile 1/5（11/30 本人の指示。1クリック単価が AdMax 約4円、i-mobile 約1.6円だったため）。
-  // 配列のどれか1つを表示のたびに選ぶので、比率は中身の個数で決まる。i-mobile が空のときは AdMax に切り替わる。
+  // 日本語版は AdMax のみ（12/1 本人の判断）。11/30〜12/1 に AdMax 4/5・i-mobile 1/5 で併用したが、
+  // 広告を出した回あたりの収益は両社ほぼ同じで、i-mobile は支払い最低額 3,000円に届く前に AdSense へ移る見込みのため。
+  // i-mobile に戻すときは、配列に IMOBILE_RESULT / IMOBILE_LIST を足す（配列なら表示のたびにどれか1つを選ぶ。i-mobile が空なら AdMax）。
   var SLOTS = {
-    result: [ADMAX_RESULT, ADMAX_RESULT, ADMAX_RESULT, ADMAX_RESULT, IMOBILE_RESULT],
-    list:   [ADMAX_LIST, ADMAX_LIST, ADMAX_LIST, ADMAX_LIST, IMOBILE_LIST]
+    result: ADMAX_RESULT,
+    list:   ADMAX_LIST
   };
   // 英語版（/en/ 以下）の枠。i-mobile は日本向けなので、AdSense の審査が通るまでは AdMax。
   // AdSense の審査が通ったら ADSENSE_OK を true にするだけで、英語版は AdSense に切り替わる。
