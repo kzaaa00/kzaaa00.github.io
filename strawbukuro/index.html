@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
+<script>function __inxR(){var r=document.getElementById('app').getBoundingClientRect();if(!document.documentElement.classList.contains('inx'))return r;return {left:r.left,top:r.top,right:r.right,width:r.width,height:Math.max(200,r.height-76),bottom:r.bottom-76,x:r.x,y:r.y}}</script>
 <title>ストローの袋を、破らずにいちばん縮めろ。</title>
 <meta name="description" content="カフェのテーブルで、ストローの袋を下へなぞって縮める。速すぎると破れる。破らずに限界の2cmまで縮めたら満点。最後に水を一滴たらすと、いもむしみたいに動く。登場するものはすべて架空です。">
 <meta property="og:type" content="website">
@@ -73,7 +74,12 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #card{border:0;box-shadow:0 8px 24px rgba(60,20,40,.22)}
 
 /* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
-html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
+/* X app in-app browser (12/1): the page stays full height; the game canvas stops 76px above the bottom so nothing to press sits under X's floating toolbar.
+   The 76px band is filled by stretching the canvas's bottom row (#inxfill). */
+html.inx #cv,html.inx #gl,html.inx #hud{height:calc(100% - 76px)!important}
+#inxfill{display:none}
+html.inx #inxfill{display:block;position:absolute;left:0;bottom:0;width:100%;height:76px;pointer-events:none}
+html.inx #title,html.inx #result{padding-bottom:86px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>
@@ -179,7 +185,7 @@ $('mute').addEventListener('pointerdown',e=>e.stopPropagation());
 /* ---------- canvas ---------- */
 const cv=$('cv'),cx=cv.getContext('2d');
 let W=360,H=640,SC=1,DPR=1,BG=null,BGkey='';
-function resize(){const r=$('app').getBoundingClientRect();DPR=Math.min(3,window.devicePixelRatio||1);SC=r.width/360;W=360;H=r.height/SC;cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);}
+function resize(){const r=__inxR();DPR=Math.min(3,window.devicePixelRatio||1);SC=r.width/360;W=360;H=r.height/SC;cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);}
 addEventListener('resize',resize);try{visualViewport.addEventListener('resize',resize);}catch(e){}
 resize();
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
@@ -217,7 +223,7 @@ function end(kind,t){if(G.phase!=='push')return;G.phase='end';G.te=t;G.kind=kind
   const pc=kind==='tear'?0:Math.floor(G.c/CMAX*1000+1e-9)/10;
   G.res={kind,pc:Math.min(100,pc),cm:LEN*(1-G.c),c:G.c,used:(t-G.ts)/1000,peak:G.peak,tearAt:kind==='tear'?Math.floor(G.c/CMAX*1000)/10:null,ratio:kind==='tear'?G.tearV/G.tearLim:null,perfect:kind!=='tear'&&pc>=100,over:!!G.overTear};
   if(kind==='tear')SFX.tear();}
-const toLY=e=>{const r=$('app').getBoundingClientRect();return (e.clientY-r.top)/SC;};
+const toLY=e=>{const r=__inxR();return (e.clientY-r.top)/SC;};
 cv.addEventListener('pointerdown',e=>{if(!G||G.plan||G.phase!=='ready')return;e.preventDefault();ac();try{cv.setPointerCapture(e.pointerId);}catch(err){}start(tsOf(e),toLY(e));});
 cv.addEventListener('pointermove',e=>{if(!G||G.plan||G.phase!=='push')return;const L=Lay();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
   for(const ev of (evs.length?evs:[e])){const d=(toLY(ev)-G.y0)/L.pxcm;push(d,tsOf(ev));if(G.phase!=='push')break;}});
@@ -533,5 +539,6 @@ window.__ready=true;
 })();
 </script>
 <script src="/ads/ads.js" defer></script>
+<script>(function(){if(!document.documentElement.classList.contains('inx'))return;var app=document.getElementById('app'),src=[document.getElementById('gl'),document.getElementById('cv'),document.getElementById('hud')].filter(Boolean);if(!app||!src.length)return;var f=document.createElement('canvas');f.id='inxfill';var last=src[src.length-1];last.parentNode.insertBefore(f,last.nextSibling);var x=f.getContext('2d');function tick(){try{var w=Math.max(1,Math.round(f.clientWidth)),h=76;if(f.width!==w)f.width=w;if(f.height!==h)f.height=h;for(var i=0;i<src.length;i++){var c=src[i];if(c.width&&c.height)x.drawImage(c,0,c.height-2,c.width,2,0,0,w,h)}}catch(e){}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();</script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
+<script>function __inxR(){var r=document.getElementById('app').getBoundingClientRect();if(!document.documentElement.classList.contains('inx'))return r;return {left:r.left,top:r.top,right:r.right,width:r.width,height:Math.max(200,r.height-76),bottom:r.bottom-76,x:r.x,y:r.y}}</script>
 <title>コンビニおにぎりの海苔を、破らずに開けろ。</title>
 <meta name="description" content="②を左へ、③を右へ。フィルムを横に引き抜いて、海苔を破らずに開けられるか。商品はすべて架空です。">
 <meta property="og:type" content="website">
@@ -64,7 +65,12 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #mute[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){#app.shake{animation:none}}
 /* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
-html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
+/* X app in-app browser (12/1): the page stays full height; the game canvas stops 76px above the bottom so nothing to press sits under X's floating toolbar.
+   The 76px band is filled by stretching the canvas's bottom row (#inxfill). */
+html.inx #cv,html.inx #gl,html.inx #hud{height:calc(100% - 76px)!important}
+#inxfill{display:none}
+html.inx #inxfill{display:block;position:absolute;left:0;bottom:0;width:100%;height:76px;pointer-events:none}
+html.inx #title,html.inx #result{padding-bottom:86px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>
@@ -161,7 +167,7 @@ $('mute').addEventListener('pointerdown',e=>e.stopPropagation());
 const cv=$('cv'),cx=cv.getContext('2d');
 let W=360,H=640,SC=1,DPR=1;
 function resize(){
-  const r=$('app').getBoundingClientRect();DPR=Math.min(3,window.devicePixelRatio||1);
+  const r=__inxR();DPR=Math.min(3,window.devicePixelRatio||1);
   SC=r.width/360;W=360;H=r.height/SC;
   cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);
 }
@@ -479,5 +485,6 @@ window.__onigiri={get G(){return G;},begin,play,pull,shareText,showResult,score,
 })();
 </script>
 <script src="/ads/ads.js" defer></script>
+<script>(function(){if(!document.documentElement.classList.contains('inx'))return;var app=document.getElementById('app'),src=[document.getElementById('gl'),document.getElementById('cv'),document.getElementById('hud')].filter(Boolean);if(!app||!src.length)return;var f=document.createElement('canvas');f.id='inxfill';var last=src[src.length-1];last.parentNode.insertBefore(f,last.nextSibling);var x=f.getContext('2d');function tick(){try{var w=Math.max(1,Math.round(f.clientWidth)),h=76;if(f.width!==w)f.width=w;if(f.height!==h)f.height=h;for(var i=0;i<src.length;i++){var c=src[i];if(c.width&&c.height)x.drawImage(c,0,c.height-2,c.width,2,0,0,w,h)}}catch(e){}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();</script>
 </body>
 </html>
