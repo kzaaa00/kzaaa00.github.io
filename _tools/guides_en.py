@@ -173,4 +173,21 @@ G = {
         'Those little soy sauce packets that come with takeout always seem to tear crooked. Either you get a tiny scrap of plastic or sauce on your fingers. This game is that fight.',
         'The tear line drifts more the further your pull is from the edge, so a few degrees makes a big difference. The packet is made up, with no brand. The 3D look runs in your browser with three.js.',
     ]),
+    'key': {
+        'play': [
+            "It is a winter night in an apartment hallway, and you are unlocking your front door. The screen is a side cutaway of the door: the lock is on the right, and your hand holding the key is on the left.",
+            "Your hands are cold and shaking, so the key keeps bobbing up and down. Tap anywhere and the key goes straight into the door at that exact height.",
+            "If the tip of the key is inside the keyhole, it slides in and clicks. The closer to the dotted center line, the higher the score, and dead center is 100%. If the tip is outside the keyhole, it scrapes the door with sparks and scores 0%, and the door keeps a scratch.",
+        ],
+        'tips': [
+            "Watch two things only: the pointed tip of the key and the dotted line in the middle of the keyhole. Tap the moment the tip crosses the line.",
+            "The size and speed of the shaking change a little every round. Watch the first one or two swings to get the rhythm before you tap.",
+            "The result shows how many millimeters above or below center you were. If you were high, tap a little earlier next time. If you were low, a little later.",
+            "0.1 mm off is about 95%, 1 mm is about 55%. A perfect needs less than 0.0045 mm, about one try in 200 even for practiced players.",
+        ],
+        'about': [
+            "Cold night, numb fingers, and the key just will not go in. It scrapes around the keyhole instead. This game is that small winter annoyance.",
+            "Hands get less steady when you are in a hurry or carrying bags. With a real key, take your time. The pins inside the lock are drawn in the cutaway too. The door, the key and everything else are made up.",
+        ],
+    },
 }

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frozen hands. Get the key in the lock on the first try.</title>
+<meta name="description" content="A winter night at your front door. Your cold hands are shaking and the key bobs up and down. Tap to push it in at that height. Too far off and it scrapes the door. Dead center of the keyhole is a perfect. Everything in this game is made up. Free, no download, plays in your phone browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Frozen hands. Get the key in the lock on the first try.">
+<meta property="og:description" content="Miss and it scrapes the door.">
+<meta property="og:url" content="https://tapitta.com/en/key/">
+<meta property="og:image" content="https://tapitta.com/en/key/play.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+
+/* A cold winter night: the key shakes in your hand. Tap the moment it lines up with the keyhole. */
+:root{
+  --ink:#24262b; --muted:#6f7480; --paper:#f7f6f2; --red:#2f6fd6; --red-d:#1d4a9a; --gold:#ffd23f;
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2b2a27}
+body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-touch-callout:none}
+#app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:#0b1430;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#app.shake{animation:shake .45s}
+@keyframes shake{15%{transform:translate(-9px,3px)}30%{transform:translate(8px,-3px)}45%{transform:translate(-6px,2px)}60%{transform:translate(4px,-1px)}75%{transform:translate(-2px,0)}}
+
+.panel{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));text-align:center}
+.panel[hidden]{display:none}
+#title{background:linear-gradient(rgba(6,10,30,.15),rgba(6,10,30,.5))}
+#title .tcard{background:rgba(255,250,246,.95);border-radius:24px;padding:26px 18px 16px;width:min(100%,340px);box-shadow:0 14px 40px rgba(5,10,30,.4),0 0 0 1px rgba(255,255,255,.6) inset}
+#title .tcard .btn{width:100%}
+#title h1{font-family:var(--display);font-weight:400;font-size:clamp(22px,7vw,30px);line-height:1.45;margin:0 0 16px;word-break:keep-all;color:#16234a;text-wrap:balance}
+.btn{border:0;border-radius:14px;background:var(--red);color:#fff;font:900 18px var(--body);padding:15px 0;width:min(100%,300px);box-shadow:0 5px 0 var(--red-d);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9ccd2}
+.btn.x{background:#000;box-shadow:0 5px 0 #444}
+.btn:focus-visible,#mute:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#title .fine{margin-top:22px;font-size:11.5px;color:var(--muted)}
+
+#result{background:var(--paper);justify-content:flex-start;overflow-y:auto;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+#result .sheet{width:min(100%,420px);display:flex;flex-direction:column;gap:12px;text-align:left}
+#result h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0;border-bottom:3px solid var(--ink);padding-bottom:6px}
+#rScore{margin:0;font-size:17px;font-weight:900;line-height:1.1}
+#rScore b{display:block;font-family:var(--display);font-weight:400;font-size:56px;color:var(--red);font-variant-numeric:tabular-nums;margin-top:2px}
+#rScore b small{font-size:30px;margin-left:2px}
+#rCount{font-size:15px;font-weight:900;margin:0;line-height:1.4}
+#rTitle{font-size:16px;font-weight:900;color:var(--red-d);margin:0}
+#rSub{font-size:14px;font-weight:700;color:var(--muted);margin:0;line-height:1.7}
+#card{width:100%;border-radius:10px;border:1px solid #d6d8dc;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#result .cap{font-size:12px;color:var(--muted);font-weight:700;margin:0 0 -4px}
+#result .btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px}
+#result .btns .btn{width:100%}
+#result .btns .btn[hidden],#result .btns .link[hidden]{display:none}
+#result .link{background:none;border:0;color:var(--muted);font:700 13px var(--body);text-decoration:underline;padding:2px 8px;cursor:pointer}
+#result .fine{font-size:11px;color:var(--muted);text-align:center;margin:6px 0 10px}
+.fine .me{color:inherit;font-weight:700;text-decoration:underline;margin-left:.5em;display:inline-block;padding:4px 0}
+#title .fine .me{margin:6px 0 0}
+#mute{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:var(--ink);border-radius:999px;font:700 11px var(--body);padding:4px 10px;cursor:pointer}
+#mute[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#app.shake{animation:none}}
+
+
+#result{background:linear-gradient(#f6f8ff,#e4eaf6)}
+#result h2{color:#16234a;border-bottom-color:#2f6fd6}
+#rScore b{color:#2f6fd6;text-shadow:0 3px 0 rgba(10,30,90,.15)}
+#card{border:0;box-shadow:0 8px 24px rgba(10,20,60,.22)}
+
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
+<!--tpGuideCss:v1--><style>
+#title.tpG{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#title.tpG>.tpHero{flex:0 0 auto;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding-bottom:40px;box-sizing:border-box}
+#title .tpHint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:700 12px/1.4 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:inherit;opacity:.8;text-decoration:none;white-space:nowrap;padding:8px 12px}
+#title .tpGuide{flex:0 0 auto;width:min(100%,420px);box-sizing:border-box;margin:12px auto 28px;padding:18px 18px 14px;background:#fffdf8;color:#2a2622;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.2);text-align:left;font:500 14px/1.85 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;letter-spacing:0;-webkit-user-select:text;user-select:text;text-shadow:none}
+#title .tpGuide h2{font:900 15px/1.5 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:#2a2622;margin:18px 0 6px;padding:0 0 4px;border:0;border-bottom:2px solid #e8dfd2;text-align:left;letter-spacing:0;text-transform:none}
+#title .tpGuide h2:first-child{margin-top:0}
+#title .tpGuide p,#title .tpGuide li{font-size:14px;line-height:1.85;color:#2a2622;margin:0 0 8px;opacity:1;font-weight:500}
+#title .tpGuide ol,#title .tpGuide ul{margin:0 0 8px;padding:0 0 0 1.4em}
+#title .tpGuide .tpNav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 2px;font-size:13px}
+#title .tpGuide a{color:#b3261e;font-weight:700;text-decoration:underline}
+</style><!--/tpGuideCss-->
+</head>
+<body>
+<div id="app">
+  <canvas id="cv" aria-label="An apartment hallway on a winter night. A side cutaway of the door shows the keyhole and a key in a shaking hand"></canvas>
+
+  <div id="title" class="panel tpG"><!--tpHero--><div class="tpHero"><div class="tcard">
+    <h1>Frozen hands.<br>Key in the lock,<br>first try.</h1>
+    <p style="margin:0 0 16px;font-size:13px;line-height:1.6">Winter night, front door. Your hands shake,<br>so the key <b>bobs up and down</b>.<br><b>Tap</b> to push it in at that height.<br>Too far off: scrape. Dead center: perfect.</p>
+    <button class="btn" id="startBtn" type="button">Start</button>
+    <p class="fine">Everything in this game is made up. This game has sound.<br><a class="me" href="https://x.com/theomakesgames" target="_blank" rel="noopener">made by @theomakesgames</a></p>
+  </div>
+    <!--tpHint--><a class="tpHint" href="#tpGuide">▼ How to play & tips</a></div><!--/tpHero-->
+    <!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="How to play and notes"><h2>How to play</h2><ol><li>It is a winter night in an apartment hallway, and you are unlocking your front door. The screen is a side cutaway of the door: the lock is on the right, and your hand holding the key is on the left.</li><li>Your hands are cold and shaking, so the key keeps bobbing up and down. Tap anywhere and the key goes straight into the door at that exact height.</li><li>If the tip of the key is inside the keyhole, it slides in and clicks. The closer to the dotted center line, the higher the score, and dead center is 100%. If the tip is outside the keyhole, it scrapes the door with sparks and scores 0%, and the door keeps a scratch.</li></ol><h2>Tips</h2><ul><li>Watch two things only: the pointed tip of the key and the dotted line in the middle of the keyhole. Tap the moment the tip crosses the line.</li><li>The size and speed of the shaking change a little every round. Watch the first one or two swings to get the rhythm before you tap.</li><li>The result shows how many millimeters above or below center you were. If you were high, tap a little earlier next time. If you were low, a little later.</li><li>0.1 mm off is about 95%, 1 mm is about 55%. A perfect needs less than 0.0045 mm, about one try in 200 even for practiced players.</li></ul><h2>About this game</h2><p>Cold night, numb fingers, and the key just will not go in. It scrapes around the keyhole instead. This game is that small winter annoyance.</p><p>Hands get less steady when you are in a hurry or carrying bags. With a real key, take your time. The pins inside the lock are drawn in the cutaway too. The door, the key and everything else are made up.</p><p class="tpNav"><a href="/en/">More games</a><a href="/en/about/">About tapitta</a></p></section><script>(function(){var t=document.getElementById("title");if(!t)return;new MutationObserver(function(){if(!t.hidden)t.scrollTop=0;}).observe(t,{attributes:true,attributeFilter:["hidden"]});})();</script><!--/tpGuide-->
+  </div>
+
+  <div id="result" class="panel" hidden>
+    <div class="sheet">
+      <h2>Your key</h2>
+      <p id="rScore"></p>
+      <p id="rCount"></p>
+      <p id="rTitle"></p>
+      <p id="rSub"></p>
+      <p class="cap" id="cap">Press and hold the image to save it (right-click on a computer).</p>
+      <div class="btns">
+        <button class="btn" id="retry" type="button">Play again</button>
+        <button class="btn x" id="shareX" type="button">Share on X</button>
+        <button class="btn ghost" id="saveImg" type="button" hidden>Save image</button>
+        <button class="link" id="textOnly" type="button" hidden>Post text only</button>
+      </div>
+      <img id="card" alt="Your result and how far the key was from the keyhole">
+      <p class="fine">Everything in this game is made up.<a class="me" href="https://x.com/theomakesgames" target="_blank" rel="noopener">made by @theomakesgames</a></p>
+    </div>
+  </div>
+
+  <button id="mute" type="button" aria-pressed="false">Sound ON</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const GAME='Frozen hands. Get the key in the lock on the first try.';
+const CREATOR='@theomakesgames';
+const SHARE_URL=(()=>{const h=location.href;if(/^https?:/.test(h)&&!/claude\.ai|claudeusercontent/.test(h))return h.split('#')[0].split('?')[0];return 'https://tapitta.com/en/key/';})();
+const BODYF=()=>getComputedStyle(document.documentElement).getPropertyValue('--body');
+const DISP=()=>getComputedStyle(document.documentElement).getPropertyValue('--display');
+
+/* ---------- the rules (sim.js uses the same numbers) ----------
+   Seen from the side (a cut through the door, no perspective). Your cold hand shakes, so the key bobs up and down:
+   y(t) = A sin(2 pi t/P + ph) + .12 A sin(2 pi t/(.37 P) + ph2)   (mm, + = above the keyhole's centre line)
+   A 5-8 mm, P 1.1-1.6 s, new every round. Tap: the key goes straight in at the height it had at that moment (event time).
+   |d| < TOL (the key's point is inside the slot you see, 2.2 mm): it slides in. score = 1 - |d|/TOL. |d| < EPS is the perfect one.
+   |d| >= TOL: the tip hits the door: ガリッ (0 %). */
+const PX=10,KH=40,TOL=(KH/2+2)/PX,EPS=.0045;
+function outcome(d){const a=Math.abs(d);if(a>=TOL)return {kind:'hit',d,side:d>0?'up':'down',pc:0,perfect:false};const perfect=a<EPS;
+  return {kind:'in',d,side:d>0?'up':'down',perfect,pc:perfect?100:Math.min(99.9,Math.max(0,Math.floor((1-a/TOL)*1000+1e-9)/10))};}
+function yAt(par,s){return par.A*Math.sin(2*Math.PI*s/par.P+par.ph)+.12*par.A*Math.sin(2*Math.PI*s/(.37*par.P)+par.ph2);}
+function newPar(){return {A:5+Math.random()*3,P:1.1+Math.random()*.5,ph:Math.random()*Math.PI*2,ph2:Math.random()*Math.PI*2};}
+
+/* ---------- audio ---------- */
+let AC=null,muted=false;
+try{muted=localStorage.getItem('kagi-mute')==='1';}catch(e){}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+let NB=null;
+function nbuf(){if(!NB){const len=AC.sampleRate*1;NB=AC.createBuffer(1,len,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}return NB;}
+function noise(dur,vol,freq,delay=0,type='bandpass',q=1){
+  if(muted||!AC)return;const t=AC.currentTime+delay,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  s.buffer=nbuf();s.loop=true;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+dur+.02);
+}
+function tone(f,dur,type='sine',vol=.05,delay=0,f2){
+  if(muted||!AC)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02);
+}
+
+const SFX={
+  jingle(){tone(2400,.03,'triangle',.012,0,2600);tone(3100,.025,'triangle',.01,.03,2900);},
+  slide(){noise(.12,.05,2600,0,'bandpass',4);tone(1900,.05,'triangle',.02,.08,1500);},
+  click(){tone(1400,.03,'square',.03,0,900);noise(.04,.05,3000,.02,'highpass',1);},
+  scrape(){noise(.22,.09,3400,0,'bandpass',1.5);tone(2600,.12,'sawtooth',.02,0,1900);tone(150,.12,'sine',.05,.02,90);},
+  happy(){tone(880,.1,'sine',.05,0,1320);tone(1320,.12,'sine',.05,.12,1760);tone(1760,.2,'sine',.04,.26,2200);},
+  ok(){tone(660,.09,'sine',.045,0,880);tone(990,.14,'sine',.04,.1,1100);},
+  sad(){tone(330,.3,'triangle',.05,0,220);}
+};
+function syncMute(){$('mute').textContent=muted?'Sound OFF':'Sound ON';$('mute').setAttribute('aria-pressed',String(muted));}
+syncMute();
+$('mute').addEventListener('click',e=>{e.stopPropagation();muted=!muted;try{localStorage.setItem('kagi-mute',muted?'1':'0');}catch(err){}syncMute();});
+$('mute').addEventListener('pointerdown',e=>e.stopPropagation());
+
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function rnd(i){const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);}
+function lerp(a,b,k){return a+(b-a)*k;}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+
+/* ---------- canvas ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');
+let W=360,H=640,SC=1,DPR=1,BG=null,BGkey='';
+function resize(){const r=$('app').getBoundingClientRect();DPR=Math.min(3,window.devicePixelRatio||1);SC=r.width/360;W=360;H=r.height/SC;cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);}
+/* KY: keyway centre line. DX: the door's outer face. KH: key blade height. READY: tip's x before the push. INS: how deep it goes in */
+const DX=246,READY=DX-28,INS=96,BLADE=100;
+function Lay(){const KY=Math.round(clamp(H*.47,250,H-250));return {KY,DX};}
+
+/* ---------- the scene (static parts drawn once per size) ---------- */
+function bgCanvas(){
+  const key=W+'x'+Math.round(H)+'@'+DPR*SC;if(BG&&BGkey===key)return BG;BGkey=key;
+  const c=document.createElement('canvas');c.width=Math.round(W*SC*DPR);c.height=Math.round(H*SC*DPR);const x=c.getContext('2d');x.scale(SC*DPR,SC*DPR);
+  const L=Lay(),KY=L.KY;
+  /* a winter night outside the flat: deep blue sky, the town far below out of focus */
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1430');g.addColorStop(.55,'#1a2850');g.addColorStop(1,'#2a2a44');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let i=0;i<34;i++){const bx=rnd(i+3)*DX,by=H*.5+rnd(i+7)*H*.4,br=5+rnd(i+11)*14;const warm=rnd(i+13)<.6;const gg=x.createRadialGradient(bx,by,0,bx,by,br);
+    gg.addColorStop(0,warm?'rgba(255,200,120,.5)':'rgba(150,200,255,.45)');gg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gg;x.beginPath();x.arc(bx,by,br,0,7);x.fill();}
+  /* the corridor's railing (concrete), lower left */
+  const RY=H-120;g=x.createLinearGradient(0,RY,0,H);g.addColorStop(0,'#5a5e6a');g.addColorStop(1,'#33363f');x.fillStyle=g;x.fillRect(0,RY,DX,H-RY);
+  x.fillStyle='rgba(255,255,255,.12)';x.fillRect(0,RY,DX,3);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,RY+3,DX,2);
+  for(let i=0;i<60;i++){x.fillStyle=`rgba(0,0,0,${.05+rnd(i)*.08})`;x.beginPath();x.arc(rnd(i+1)*DX,RY+10+rnd(i+2)*(H-RY-10),.8+rnd(i+3)*1.4,0,7);x.fill();}
+  /* the light above the door: a cone of warm light */
+  g=x.createRadialGradient(DX-10,30,4,DX-10,30,H*.75);g.addColorStop(0,'rgba(255,236,190,.42)');g.addColorStop(.35,'rgba(255,220,160,.14)');g.addColorStop(1,'rgba(255,220,160,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#d9d4c8';rr(x,DX-34,14,30,12,4);x.fill();x.fillStyle='#fff6dc';rr(x,DX-32,24,26,5,2);x.fill();
+  /* the door, cut through: painted steel skin, foam core, the lock body */
+  const DW=W-DX;
+  g=x.createLinearGradient(DX,0,W,0);g.addColorStop(0,'#2e4a5a');g.addColorStop(.08,'#3c6072');g.addColorStop(.12,'#c9c2b0');g.addColorStop(1,'#bdb5a2');x.fillStyle=g;x.fillRect(DX,0,DW,H);
+  x.save();x.globalAlpha=.25;for(let i=0;i<120;i++){x.fillStyle=rnd(i)<.5?'#fff':'#8a8270';x.beginPath();x.arc(DX+14+rnd(i+1)*(DW-14),rnd(i+2)*H,.8+rnd(i+3)*1.8,0,7);x.fill();}x.restore();
+  x.fillStyle='#24404e';x.fillRect(DX,0,6,H);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(DX,0,1.5,H);
+  /* the lever handle, above */
+  const HY=KY-150;
+  x.fillStyle='#8c8f96';rr(x,DX-14,HY-14,16,28,4);x.fill();
+  g=x.createLinearGradient(0,HY-8,0,HY+10);g.addColorStop(0,'#e4e6ea');g.addColorStop(.5,'#a8abb2');g.addColorStop(1,'#6c6f76');x.fillStyle=g;rr(x,DX-104,HY-8,96,16,8);x.fill();
+  x.fillStyle='rgba(255,255,255,.6)';rr(x,DX-96,HY-6,80,3,2);x.fill();
+  /* the lock body inside the door */
+  x.fillStyle='rgba(0,0,0,.25)';rr(x,DX+4,KY-86,DW-4+6,172,8);x.fill();
+  g=x.createLinearGradient(0,KY-82,0,KY+82);g.addColorStop(0,'#b88a3a');g.addColorStop(.5,'#e0b860');g.addColorStop(1,'#8a6424');x.fillStyle=g;rr(x,DX+2,KY-80,DW,160,6);x.fill();
+  /* the rose (the ring round the keyhole on the outside) */
+  g=x.createLinearGradient(0,KY-46,0,KY+46);g.addColorStop(0,'#f2f2f4');g.addColorStop(.5,'#b4b6bc');g.addColorStop(1,'#70737a');x.fillStyle=g;rr(x,DX-9,KY-46,12,92,5);x.fill();
+  x.save();x.translate(DX+DW/2+4,KY-120);x.fillStyle='rgba(40,50,70,.75)';x.font='900 11px '+BODYF();x.textAlign='center';x.fillText('door, cut',0,0);x.fillText('from the side',0,14);x.restore();
+  BG=c;return c;
+}
+/* the plug: the inner cylinder (with the keyway) and the pin stacks above it. lift: how far each key pin is pushed up (px) */
+function lockParts(x,L,lift,ok){
+  const KY=L.KY,x0=DX+3,x1=W;
+  /* housing (shell) */
+  let g=x.createLinearGradient(0,KY-74,0,KY-30);g.addColorStop(0,'#c9a050');g.addColorStop(1,'#a07a30');x.fillStyle=g;x.fillRect(x0,KY-74,x1-x0,46);
+  /* the plug */
+  g=x.createLinearGradient(0,KY-30,0,KY+30);g.addColorStop(0,'#f3d080');g.addColorStop(.5,'#d9ad55');g.addColorStop(1,'#a57a2c');x.fillStyle=g;x.fillRect(x0,KY-30,x1-x0,60);
+  x.fillStyle='rgba(60,40,10,.5)';x.fillRect(x0,KY-31,x1-x0,1.5);x.fillRect(x0,KY+30,x1-x0,1.5);
+  /* the keyway: a dark slot, wider at the mouth (that chamfer is what guides a tip that is a little off) */
+  const fl=TOL*PX;x.fillStyle='#1a120a';x.beginPath();x.moveTo(x0-12,KY-KH/2-5);x.lineTo(x0-6,KY-KH/2-2);x.lineTo(x1,KY-KH/2-2);x.lineTo(x1,KY+KH/2+2);x.lineTo(x0-6,KY+KH/2+2);x.lineTo(x0-12,KY+KH/2+5);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.15)';x.fillRect(x0+10,KY-KH/2-2,x1-x0-10,1);
+  /* five pin stacks: key pin (brass), driver pin (steel), spring */
+  for(let i=0;i<5;i++){const px=DX+14+i*15;if(px>W-6)break;const up=lift[i]||0,cut=[8,14,5,11,7][i];
+    const kTop=KY-KH/2-2-18-up,shear=KY-30;
+    /* spring */
+    x.strokeStyle='#9aa0a8';x.lineWidth=1.4;x.beginPath();const sTop=KY-74,sBot=kTop-16;for(let k=0;k<=8;k++){const yy=lerp(sTop,sBot,k/8);x.lineTo(px+(k%2?4:-4),yy);}x.stroke();
+    /* driver pin */
+    g=x.createLinearGradient(px-5,0,px+5,0);g.addColorStop(0,'#7c828a');g.addColorStop(.5,'#e6e9ee');g.addColorStop(1,'#7c828a');x.fillStyle=g;rr(x,px-5,kTop-16,10,16,2);x.fill();
+    /* key pin */
+    g=x.createLinearGradient(px-5,0,px+5,0);g.addColorStop(0,'#a8741e');g.addColorStop(.5,'#ffd98a');g.addColorStop(1,'#a8741e');x.fillStyle=g;x.beginPath();x.moveTo(px-5,kTop);x.lineTo(px+5,kTop);x.lineTo(px+5,kTop+14+cut*.2);x.lineTo(px,kTop+18+cut*.2);x.lineTo(px-5,kTop+14+cut*.2);x.closePath();x.fill();
+    if(ok){x.strokeStyle='rgba(120,255,170,.8)';x.lineWidth=1;x.beginPath();x.moveTo(px-7,shear);x.lineTo(px+7,shear);x.stroke();}
+  }
+}
+/* the key, side on, tip at (tx,ty), pointing right */
+function keyShape(x,tx,ty,t){
+  const top=ty-KH/2,bot=ty+KH/2,sh=tx-BLADE;
+  x.save();
+  /* blade with the cuts (bitting) along the top */
+  let g=x.createLinearGradient(0,top,0,bot);g.addColorStop(0,'#f4f5f7');g.addColorStop(.35,'#c3c7ce');g.addColorStop(.7,'#9aa0a9');g.addColorStop(1,'#6e737c');x.fillStyle=g;
+  x.beginPath();x.moveTo(sh,top+4);const cuts=[8,14,5,11,7];for(let i=0;i<5;i++){const px=sh+18+i*15;x.lineTo(px-6,top+4);x.lineTo(px-2,top+4+cuts[i]*.6);x.lineTo(px+2,top+4+cuts[i]*.6);x.lineTo(px+6,top+4);}
+  x.lineTo(tx-20,top+4);x.lineTo(tx,ty);x.lineTo(tx-20,bot);x.lineTo(sh,bot);x.closePath();x.fill();
+  x.strokeStyle='rgba(40,44,52,.55)';x.lineWidth=1;x.stroke();
+  /* the groove along the blade */
+  x.fillStyle='rgba(60,64,72,.55)';x.fillRect(sh+4,ty+4,BLADE-26,4);x.fillStyle='rgba(255,255,255,.45)';x.fillRect(sh+4,ty+9,BLADE-28,1.2);
+  /* shoulder and bow */
+  g=x.createLinearGradient(0,ty-30,0,ty+30);g.addColorStop(0,'#f6f7f9');g.addColorStop(.5,'#b9bdc5');g.addColorStop(1,'#7a7f88');x.fillStyle=g;
+  rr(x,sh-10,ty-KH/2-6,14,KH+12,4);x.fill();
+  x.beginPath();x.ellipse(sh-42,ty,34,30,0,0,7);x.fill();x.strokeStyle='rgba(40,44,52,.5)';x.stroke();
+  x.fillStyle='#16203e';x.beginPath();x.arc(sh-58,ty,8,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.2;x.beginPath();x.arc(sh-58,ty,8,Math.PI*.9,Math.PI*1.7);x.stroke();x.strokeStyle='#c9ccd2';x.lineWidth=3;x.beginPath();x.ellipse(sh-74,ty+22,20,26,.5,-1.2,4.2);x.stroke();x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1;x.beginPath();x.ellipse(sh-74,ty+22,20,26,.5,-1.0,.6);x.stroke();
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(sh-40,ty-14,18,5,-.15,0,7);x.fill();
+  x.restore();
+}
+/* the cold hand pinching the bow from the left: a navy coat sleeve, the curled fingers under the bow, the thumb on top */
+function hand(x,bx,by){
+  x.save();x.lineJoin='round';const OUT='rgba(90,40,30,.55)';
+  /* sleeve */
+  let g=x.createLinearGradient(0,by,0,by+200);g.addColorStop(0,'#46557a');g.addColorStop(1,'#26304a');x.fillStyle=g;
+  x.beginPath();x.moveTo(bx-74,by+6);x.quadraticCurveTo(bx-150,by+40,-30,by+150);x.lineTo(-30,by+260);x.quadraticCurveTo(bx-110,by+140,bx-48,by+56);x.closePath();x.fill();
+  /* knit cuff */
+  x.save();x.translate(bx-62,by+30);x.rotate(.62);g=x.createLinearGradient(-30,0,30,0);g.addColorStop(0,'#7a2c3c');g.addColorStop(1,'#a8455a');x.fillStyle=g;rr(x,-34,-10,64,22,8);x.fill();
+  x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=1.5;for(let i=-28;i<28;i+=6){x.beginPath();x.moveTo(i,-8);x.lineTo(i,10);x.stroke();}x.restore();
+  /* palm / back of the hand */
+  g=x.createLinearGradient(0,by-24,0,by+50);g.addColorStop(0,'#f6cdb4');g.addColorStop(1,'#d9987e');x.fillStyle=g;x.strokeStyle=OUT;x.lineWidth=1.4;
+  x.beginPath();x.moveTo(bx-74,by+14);x.bezierCurveTo(bx-74,by-14,bx-48,by-22,bx-30,by-14);x.lineTo(bx-30,by+40);x.bezierCurveTo(bx-46,by+50,bx-66,by+44,bx-74,by+14);x.closePath();x.fill();x.stroke();
+  /* curled fingers below the bow (index on top), seen from the side as four rounded knuckles */
+  for(let i=3;i>=0;i--){const fy=by+16+i*9,fx=bx-30+(3-i)*-3;g=x.createLinearGradient(0,fy-7,0,fy+7);g.addColorStop(0,'#f2c0a4');g.addColorStop(1,'#d28a72');x.fillStyle=g;
+    rr(x,fx-12,fy-7,30-i*3,14,7);x.fill();x.stroke();x.fillStyle='rgba(230,110,100,.55)';x.beginPath();x.ellipse(fx+12-i*3,fy,5,5,0,0,7);x.fill();}
+  /* thumb lying along the top of the bow, its tip red with cold */
+  g=x.createLinearGradient(0,by-34,0,by-6);g.addColorStop(0,'#f8d4bd');g.addColorStop(1,'#dea084');x.fillStyle=g;
+  x.beginPath();x.moveTo(bx-52,by-10);x.bezierCurveTo(bx-44,by-30,bx-6,by-30,bx+4,by-18);x.bezierCurveTo(bx+8,by-10,bx-2,by-4,bx-14,by-6);x.bezierCurveTo(bx-30,by-6,bx-44,by-2,bx-52,by-10);x.closePath();x.fill();x.stroke();
+  x.fillStyle='rgba(235,110,100,.6)';x.beginPath();x.ellipse(bx-4,by-15,8,6,0,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.75)';rr(x,bx-10,by-23,9,4,2);x.fill();
+  x.strokeStyle='rgba(120,60,40,.35)';x.beginPath();x.moveTo(bx-24,by-24);x.quadraticCurveTo(bx-22,by-16,bx-25,by-8);x.stroke();
+  x.restore();
+}
+
+/* ---------- state ---------- */
+let MAN=false,MT=0;const now=()=>MAN?MT:performance.now();
+let G=null,ROUND=0,PREV=null,SCR=[];
+function newGame(par){ROUND++;G={phase:'ready',round:ROUND,t0:now(),par:par||newPar(),tap:null,out:null,res:null,plan:undefined,snap:null,snapped:false,shown:false,lastJ:0};}
+function tsOf(e){const n=performance.now();const t=e&&e.timeStamp;return (t&&Math.abs(n-t)<1000)?t:n;}
+function yNow(t){return yAt(G.par,(t-G.t0)/1000);}
+function tap(ts=now()){if(!G||G.phase!=='ready')return false;const d=yNow(ts);G.tap=ts;G.out=outcome(d);G.phase='push';
+  G.tout=ts+(G.out.kind==='in'?190:210);if(G.out.kind==='hit'){setTimeout(()=>{},0);}return true;}
+cv.addEventListener('pointerdown',e=>{if(!G||G.phase!=='ready'||G.plan!==undefined)return;if(!$('title').hidden||!$('result').hidden)return;e.preventDefault();ac();tap(tsOf(e));});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* plan (checks and the video): {wait: s before looking for the moment, off: tap when the key is this far from the centre (mm, signed), dir: 1 rising / -1 falling / 0 either, par: the shake} */
+function planTime(){const P=G.plan,t0=G.t0+(P.wait||0)*1000,off=P.off||0;
+  let prev=yNow(t0)-off;for(let t=t0+1;t<t0+8000;t+=1){const v=yNow(t)-off;if((prev<0&&v>=0&&(P.dir||0)>=0)||(prev>0&&v<=0&&(P.dir||0)<=0)){
+      let a=t-1,b=t;for(let k=0;k<40;k++){const m=(a+b)/2,vm=yNow(m)-off;if((vm-off*0>=0)===(v>=0))b=m;else a=m;}return b;}prev=v;}return t0;}
+function step(t){
+  if(G.plan!==undefined&&G.phase==='ready'){if(G.planT===undefined)G.planT=planTime();if(t>=G.planT)tap(G.planT);}
+  if(G.phase==='push'){const a=t-G.tap;
+    if(!G.sfx1){G.sfx1=1;if(G.out.kind==='in')SFX.slide();else SFX.scrape();}
+    if(G.out.kind==='in'&&!G.sfx2&&a>=150){G.sfx2=1;SFX.click();}
+    if(t>=G.tout){G.phase='out';G.res=Object.assign({},G.out);if(G.res.kind==='hit')SCR.push({y:G.res.d,t});}}
+  /* no dead pause (11/29 rule): the count-up starts within 0.3 s of the last motion */
+  if(G.phase==='out'&&t>=G.tout+20){G.phase='done';G.tj=t;}
+  if(G.phase==='done'){const a=(t-G.tj)/1000;
+    if(!G.played&&a>=.95){G.played=true;const r=G.res;if(r.perfect)SFX.happy();else if(r.pc>=90)SFX.ok();else if(r.kind==='hit')SFX.sad();}
+    if(!G.snapped&&a>=.05){G.snapped=true;takeSnap(t);}
+    if(a>=1.9&&!G.shown){G.shown=true;showResult();}}
+  if(G.phase==='ready'&&t-G.lastJ>900&&Math.random()<.02){G.lastJ=t;SFX.jingle();}
+}
+
+/* where the key is drawn now: tip x and its height (mm above the centre line) */
+function keyPos(t){
+  if(!G||G.phase==='title')return {tx:READY,d:yAt(G?G.par:{A:5,P:1.6,ph:0,ph2:0},t/1000),push:0};
+  if(G.phase==='ready')return {tx:READY,d:yNow(t),push:0};
+  const o=G.out,a=(t-G.tap)/1000;
+  if(o.kind==='in'){const k=clamp(a/.16,0,1),e=1-Math.pow(1-k,3);const tx=lerp(READY,DX+INS,e);
+    /* the tip rides the chamfer: once it reaches the mouth it is pushed onto the centre line */
+    const into=clamp((tx-(DX-14))/26,0,1);return {tx,d:o.d*(1-into),push:e,into};}
+  const k=clamp(a/.09,0,1);let tx=lerp(READY,DX-11,k*k);if(a>.09){const b=clamp((a-.09)/.12,0,1);tx-=Math.sin(b*Math.PI*.5)*9;}
+  return {tx,d:o.d,push:k,hit:a>=.09};
+}
+function scene(x,t){
+  const L=Lay();x.drawImage(bgCanvas(),0,0,W,H);const ss=t/1000;
+  const kp=keyPos(t);const ty=L.KY-kp.d*PX;
+  /* pins: lifted by the cuts once the key is in */
+  const lift=[0,0,0,0,0];if(kp.into){const deep=kp.tx-DX;for(let i=0;i<5;i++){const px=DX+14+i*15;if(kp.tx-6>px)lift[i]=clamp((deep-(px-DX))/14,0,1)*([8,14,5,11,7][i]*.6+6);}}
+  lockParts(x,L,lift,G&&G.out&&G.out.kind==='in'&&kp.push>=1);
+  /* old scratches from earlier rounds, on the rose */
+  for(const s of SCR){const yy=L.KY-s.y*PX;x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1;x.beginPath();x.moveTo(DX-9,yy-1);x.lineTo(DX+3,yy+1);x.stroke();}
+  /* the key and hand; inside the door the key is hidden behind the rose's edge, so clip it to the outside + the keyway */
+  x.save();x.beginPath();x.rect(0,0,DX-9,H);x.rect(DX-9,L.KY-KH/2-5,W,KH+10);x.clip();
+  keyShape(x,kp.tx,ty,t);x.restore();
+  /* the lip of the rose in front of the key's sides (keyway walls) */
+  
+  hand(x,kp.tx-BLADE-46,ty);
+  /* the centre line of the keyway, faint, so the target is the line you see */
+  x.save();x.setLineDash([5,5]);x.strokeStyle='rgba(255,240,200,.6)';x.lineWidth=1.5;x.beginPath();x.moveTo(DX-150,L.KY);x.lineTo(DX-12,L.KY);x.stroke();x.restore();
+  /* sparks when it scrapes */
+  if(G&&G.out&&G.out.kind==='hit'&&kp.hit){const a=(t-G.tap-90)/1000;if(a<.5)for(let i=0;i<14;i++){const ang=-Math.PI*.5-.9+rnd(i+G.round)*1.8+(G.out.d<0?Math.PI:0)*.0,sp=60+rnd(i+3)*140;
+      const px=DX-10-Math.cos(ang)*sp*a*.6-sp*a*.3,py=ty+(G.out.d>0?-KH/2:KH/2)+Math.sin(ang)*sp*a*.4+300*a*a;x.globalAlpha=1-a/.5;x.fillStyle=i%2?'#ffe9a0':'#fff';x.fillRect(px,py,2,2);}x.globalAlpha=1;}
+  /* breath: little white puffs drifting in from the left */
+  x.save();for(let i=0;i<3;i++){const ph=(ss*.22+i/3)%1;x.globalAlpha=.18*Math.sin(ph*Math.PI);const px=10+ph*90,py=L.KY-120-ph*40+i*8,r=12+ph*26;
+    const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();}x.restore();
+  /* snow */
+  x.save();x.fillStyle='#fff';for(let i=0;i<46;i++){const sp=18+rnd(i)*30,px=(rnd(i+1)*DX+Math.sin(ss*.7+i)*14)%DX,py=(rnd(i+2)*H+ss*sp)%H;x.globalAlpha=.35+rnd(i+3)*.5;x.beginPath();x.arc(px,py,.8+rnd(i+4)*1.8,0,7);x.fill();}x.restore();
+  /* vignette */
+  const g=x.createRadialGradient(DX-40,L.KY,H*.15,DX-40,L.KY,H*.85);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,10,.5)');x.fillStyle=g;x.fillRect(0,0,W,H);
+}
+function word(s,px,py,col,size,al=1,rot=0){cx.save();cx.globalAlpha=al;cx.translate(px,py);cx.rotate(rot);cx.font=`900 ${size}px `+BODYF();cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=5;cx.strokeStyle='rgba(10,14,30,.85)';cx.strokeText(s,0,0);cx.fillStyle=col;cx.fillText(s,0,0);cx.restore();}
+function pill(label,lx,ly,col='#fff',size=14){cx.save();cx.font=`900 ${size}px `+BODYF();cx.textAlign='center';cx.textBaseline='middle';
+  const w=cx.measureText(label).width+24;cx.fillStyle='rgba(12,16,34,.8)';rr(cx,lx-w/2,ly-16,w,32,16);cx.fill();cx.fillStyle=col;cx.fillText(label,lx,ly+1);cx.restore();}
+function mmStr(v){return Math.abs(v).toFixed(2);}
+let NOOV=false;
+function hud(t){
+  if(!G||G.phase==='title')return;const L=Lay();
+  if(G.phase==='ready')pill('tap to put the key in',180,56,'#fff',15);
+  if(G.phase==='ready'&&G.plan===undefined&&G.round===1)pill('right as the key passes the keyhole',180,96,'#ffe6a8',13);
+  if(G.phase==='push'&&G.plan!==undefined){const a=(t-G.tap)/1000;cx.save();cx.globalAlpha=Math.max(0,1-a/.4);cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.arc(120,L.KY+150,14+a*30,0,7);cx.stroke();cx.restore();}
+  const o=G.out;
+  if(o&&o.kind==='hit'){const a=(t-G.tap)/1000-.09;if(a>0&&a<1.6)word('SCRAPE',DX-70,L.KY+80,'#fff',28*(1+.3*Math.max(0,1-a/.12)),1-clamp((a-1.2)/.4,0,1),-.12);}
+  if(o&&o.kind==='in'){const a=(t-G.tap)/1000-.15;if(a>0&&a<1.6)word(o.perfect?'slide… CLICK':'CLICK',DX-90,L.KY-118,o.perfect?'#ffe066':'#fff',22,1-clamp((a-1.2)/.4,0,1),-.08);}
+  if(o&&(t-G.tap)>140)offTag(cx,1);
+  if(G.phase==='done')overlay((t-G.tj)/1000);
+}
+/* the offset, next to the keyway: two short lines (centre line and the height the key came in at) and the number */
+function offTag(x,al){const L=Lay(),o=G.out,yy=L.KY-o.d*PX;x.save();x.globalAlpha=al;
+  x.strokeStyle='rgba(255,240,200,.95)';x.lineWidth=1.5;x.beginPath();x.moveTo(DX-46,L.KY);x.lineTo(DX-18,L.KY);x.moveTo(DX-46,yy);x.lineTo(DX-18,yy);x.stroke();
+  x.beginPath();x.moveTo(DX-40,L.KY);x.lineTo(DX-40,yy);x.stroke();
+  x.font='900 13px '+BODYF();const lab='off '+mmStr(o.d)+' mm';const tw=x.measureText(lab).width+16;const my=L.KY-70;
+  x.fillStyle='rgba(12,16,34,.88)';rr(x,DX-46-tw,my-13,tw,26,13);x.fill();x.fillStyle=o.kind==='hit'?'#ffb0a0':'#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(lab,DX-46-tw/2,my+1);x.restore();}
+function render(t){cx.setTransform(DPR*SC,0,0,DPR*SC,0,0);scene(cx,t);if(!NOOV&&!window.__noHud)hud(t);}
+const OVS=.15;
+function overlay(a){
+  if(a<OVS)return;const r=G.res,f=clamp((a-OVS)/.8,0,1),n=r.pc*(1-Math.pow(1-f,3));const a1=OVS+.8;
+  const pop=f<1?1:1+.12*Math.max(0,1-(a-a1)/.25)*Math.sin(Math.min(1,(a-a1)/.25)*Math.PI);
+  const y=Math.min(H-70,Lay().KY+170);cx.save();cx.globalAlpha=clamp((a-OVS)/.2,0,1);
+  cx.fillStyle='rgba(10,14,32,.9)';rr(cx,52,y-48,256,98,22);cx.fill();
+  cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#e4ecff';cx.font='900 14px '+BODYF();cx.fillText('dead center',180,y-28);
+  cx.fillStyle='#ffd8b8';let fs=12;cx.font=`900 ${fs}px `+BODYF();while(cx.measureText(statusLine()).width>236&&fs>9){fs-=.5;cx.font=`900 ${fs}px `+BODYF();}cx.fillText(statusLine(),180,y+36);
+  cx.translate(180,y+6);cx.scale(pop,pop);cx.font='400 40px '+DISP();cx.lineWidth=6;cx.strokeStyle='#1a2448';cx.lineJoin='round';const tx=n.toFixed(1)+'%';cx.strokeText(tx,0,0);cx.fillStyle=r.perfect&&f>=1?'#ffd23f':'#fff';cx.fillText(tx,0,0);
+  cx.restore();
+  if(f>=1&&r.perfect){cx.save();for(let i=0;i<18;i++){const ph=((a-a1)*1.3+rnd(i))%1,al=Math.sin(ph*Math.PI),s=2+rnd(i+9)*5;cx.globalAlpha=al;cx.fillStyle=i%3?'#fff8d0':'#ffd23f';cx.save();cx.translate(180+(rnd(i+2)-.5)*260,y+(rnd(i+4)-.5)*120-ph*14);cx.rotate(ph*2);cx.beginPath();for(let k=0;k<8;k++){const rr2=k%2?s*.32:s;cx.lineTo(Math.cos(k*Math.PI/4)*rr2,Math.sin(k*Math.PI/4)*rr2);}cx.closePath();cx.fill();cx.restore();}cx.restore();}
+}
+function tick(t){if(G)step(t);render(t);}
+window.__frame=t=>{MT=t;tick(t);};
+window.__manual=on=>{MAN=!!on;};
+function loop(){requestAnimationFrame(loop);if(!MAN)tick(performance.now());}
+addEventListener('resize',resize);try{visualViewport.addEventListener('resize',resize);}catch(e){}
+resize();requestAnimationFrame(loop);
+
+/* ---------- result ---------- */
+function cropBox(){const L=Lay();return {y0:Math.max(0,L.KY-190),y1:Math.min(H,L.KY+130)};}
+function takeSnap(t){
+  NOOV=true;try{render(t);}catch(e){}NOOV=false;
+  try{const {y0,y1}=cropBox(),r=SC*DPR;const c=document.createElement('canvas');c.width=cv.width;c.height=Math.round((y1-y0)*r);const x=c.getContext('2d');
+    x.drawImage(cv,0,Math.round(y0*r),cv.width,c.height,0,0,c.width,c.height);
+    x.save();x.scale(r,r);x.translate(0,-y0);offTag(x,1);if(G.res.kind==='hit'){const L=Lay();const s='SCRAPE';x.font='900 18px '+BODYF();x.textAlign='center';x.textBaseline='middle';const w=x.measureText(s).width+22;x.fillStyle='rgba(12,16,34,.88)';rr(x,DX-70-w/2,L.KY+64,w,32,16);x.fill();x.fillStyle='#ff9a7a';x.fillText(s,DX-70,L.KY+81);}
+    x.restore();G.snap=c;}catch(e){}
+}
+function failed(){return false;}
+function pct(){return G.res.pc.toFixed(1);}
+function sideW(r){return r.d>0?'high':'low';}
+function statusLine(r=G.res){
+  if(r.kind==='hit')return mmStr(r.d)+' mm too '+sideW(r)+'. scrape';
+  if(r.perfect)return mmStr(r.d)+' mm off. slid right in';
+  return mmStr(r.d)+' mm off. in on the first try';
+}
+function titleOf(r=G.res){
+  if(r.perfect)return 'Keyhole Master';
+  if(r.kind==='hit')return 'Scratched the Door';
+  if(Math.abs(r.d)<.05)return 'Almost Dead Center';
+  if(r.pc>=90)return 'Smooth Hands';
+  if(r.pc>=60)return 'First-Try Opener';
+  return 'Barely Got In';
+}
+function lineOf(r){
+  if(r.kind==='hit')return mmStr(r.d)+' mm too '+sideW(r)+' (over '+TOL.toFixed(1)+' mm misses the hole)';
+  if(r.perfect)return 'less than '+EPS.toFixed(4).replace(/0+$/,'')+' mm from center';
+  return 'in, '+mmStr(r.d)+' mm '+sideW(r)+' of center';
+}
+function feedback(){return lineOf(G.res);}
+function shareText(){
+  return `key in the lock with frozen hands: ${pct()}% dead center (${statusLine()}) “${titleOf()}”\n${SHARE_URL}`;
+}
+async function showResult(){
+  const r=G.res;
+  $('rScore').innerHTML=`dead center <b>${pct()}<small>%</small></b>`;
+  $('rCount').textContent=statusLine();
+  $('rTitle').textContent='\u201c'+titleOf()+'\u201d';
+  const lines=[feedback(),'perfect = push the key in right as its tip crosses the dotted center line. tip outside the hole = scrape'];
+  if(PREV)lines.push('last try: '+PREV.pc.toFixed(1)+'% ('+statusLine(PREV)+')');
+  $('rSub').innerHTML=lines.map(s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join('<br>');
+  PREV=r;
+  $('card').style.visibility='hidden';$('result').hidden=false;$('mute').hidden=true;
+  G.cardFile=null;setShareUI();
+  try{$('card').src=await drawCard();$('card').style.visibility='visible';}catch(e){}
+  try{const b=await new Promise(res=>G.cardCanvas.toBlob(res,'image/png'));if(b)G.cardFile=new File([b],'kagi-result.png',{type:'image/png'});}catch(e){}
+  setShareUI();
+}
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+function canShareFile(){
+  try{return TOUCH&&!!G.cardFile&&!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[G.cardFile],text:'x'});}catch(e){return false;}
+}
+function canShareText(){return TOUCH&&!!navigator.share;}
+function setShareUI(){
+  const f=canShareFile(),t=canShareText();
+  $('shareX').textContent=f?'Share on X with image':'Share on X';
+  $('textOnly').hidden=!f;
+  $('saveImg').hidden=f||!G.cardFile;
+  $('cap').textContent=f?'Pick X in the share menu to post it with your result image.':t?'Pick X in the share menu. To add the result image, tap \u201cSave image\u201d or press and hold the image below.':'Save the result image with \u201cSave image\u201d (or press and hold it) and attach it to your post.';
+}
+function openIntent(){
+  const url='https://x.com/intent/post?text='+encodeURIComponent(shareText());
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+}
+async function shareTextOnly(){
+  if(!canShareText()){openIntent();return;}
+  try{await navigator.share({text:shareText()});}catch(e){if(e&&e.name==='AbortError')return;openIntent();}
+}
+$('shareX').addEventListener('click',async()=>{
+  if(!canShareFile()){shareTextOnly();return;}
+  try{await navigator.share({files:[G.cardFile],text:shareText()});}
+  catch(e){if(e&&e.name==='AbortError')return;shareTextOnly();}
+});
+$('textOnly').addEventListener('click',shareTextOnly);
+$('saveImg').addEventListener('click',()=>{
+  if(!G.cardFile)return;const u=URL.createObjectURL(G.cardFile);
+  const a=document.createElement('a');a.href=u;a.download='kagi-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+});
+$('retry').addEventListener('click',()=>{$('result').hidden=true;$('mute').hidden=false;begin();});
+
+
+async function drawCard(){
+  try{await document.fonts.ready;}catch(e){}
+  if(!G.snap)takeSnap();
+  const k=3,w=360,F='"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif',Df='"Dela Gothic One",sans-serif';
+  const {y0,y1}=cropBox(),sh=y1-y0;
+  const hd=212,top0=hd,fbTop=top0+sh+3,fbH=44,band=46,bottom=fbTop+fbH;
+  const c=document.createElement('canvas');c.width=w*k;c.height=(bottom+band)*k;const x=c.getContext('2d');x.scale(k,k);
+  x.fillStyle='#f7f6f2';x.fillRect(0,0,w,hd);
+  x.textBaseline='alphabetic';x.textAlign='center';
+  x.fillStyle='#6f7480';x.font=`900 16px ${F}`;x.fillText('dead center',w/2,32);
+  const fl=failed(),n=fl?'missed':pct(),u=fl?'':'%';let fs=fl?64:96;x.font=`400 ${fs}px ${Df}`;let tw=x.measureText(n).width;
+  while(tw*1.3>w-30&&fs>40){fs-=4;x.font=`400 ${fs}px ${Df}`;tw=x.measureText(n).width;}
+  x.font=`400 ${Math.round(fs*.45)}px ${Df}`;const pw=u?x.measureText(u).width+4:0;
+  const sx=(w-(tw+pw))/2;x.textAlign='left';x.fillStyle='#2f6fd6';x.font=`400 ${fs}px ${Df}`;x.fillText(n,sx,124);
+  if(u){x.font=`400 ${Math.round(fs*.45)}px ${Df}`;x.fillText(u,sx+tw+4,124);}
+  x.textAlign='center';x.fillStyle='#24262b';let ss=17;x.font=`900 ${ss}px ${F}`;while(x.measureText(statusLine()).width>w-20&&ss>11){ss-=.5;x.font=`900 ${ss}px ${F}`;}x.fillText(statusLine(),w/2,160);
+  x.fillStyle='#1d3f8a';x.font=`900 19px ${F}`;x.fillText('\u201c'+titleOf()+'\u201d',w/2,192);
+  x.fillStyle='#24262b';x.fillRect(0,top0-3,w,3);
+  try{x.drawImage(G.snap,0,0,G.snap.width,G.snap.height,0,top0,w,sh);}catch(e){x.fillStyle='#8a90a0';x.fillRect(0,top0,w,sh);}
+  x.fillStyle='#24262b';x.fillRect(0,fbTop-3,w,3);x.fillStyle='#f7f6f2';x.fillRect(0,fbTop,w,fbH);
+  x.fillStyle='#6f7480';let ff=14;x.font=`700 ${ff}px ${F}`;while(x.measureText(feedback()).width>w-20&&ff>10){ff-=.5;x.font=`700 ${ff}px ${F}`;}
+  x.textBaseline='middle';x.fillText(feedback(),w/2,fbTop+fbH/2);
+  x.fillStyle='#24262b';x.fillRect(0,bottom,w,band);
+  x.textAlign='left';x.fillStyle='#fff';let gs=14;x.font=`400 ${gs}px ${Df}`;
+  x.save();x.font=`700 9.5px ${F}`;const cw=x.measureText(CREATOR).width;x.restore();
+  while(x.measureText(GAME).width>w-28-cw-10&&gs>8){gs-=.5;x.font=`400 ${gs}px ${Df}`;}
+  x.fillText(GAME,12,bottom+band/2);
+  x.textAlign='right';x.fillStyle='#ffd23f';x.font=`700 9.5px ${F}`;x.fillText(CREATOR,w-12,bottom+band/2);
+  G.cardCanvas=c;
+  return c.toDataURL('image/png');
+}
+
+
+/* ---------- start ---------- */
+function begin(par){newGame(par);$('title').hidden=true;$('result').hidden=true;$('mute').hidden=false;}
+$('startBtn').addEventListener('click',()=>{ac();begin();});
+newGame({A:5,P:1.6,ph:0,ph2:1});G.phase='title';ROUND=0;
+function play(plan){plan=plan||{};begin(plan.par);G.plan=plan;}
+window.__kagi={get G(){return G;},begin,play,tap,outcome,yAt,Lay,shareText,showResult,OVS,TOL,EPS,PX,DX,READY};
+window.__ready=true;
+
+</script>
+<!--moregames:v1-en Top-left "More games" on the title screen, "Play more games" under the result buttons. Hidden while playing.-->
+<style>
+#moreGames{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:#24262b;border-radius:999px;font:700 11px "Zen Maru Gothic","Hiragino Sans",sans-serif;line-height:1.5;padding:4px 10px;text-decoration:none}
+#moreGames[hidden]{display:none}
+#moreGames:focus-visible,#moreGamesBtn:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+#result .btns a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+</style>
+<script>
+(function(){
+  var title=document.getElementById('title'),result=document.getElementById('result');
+  var mute=document.getElementById('mute'),host=(mute&&mute.parentNode)||document.getElementById('app')||document.body;
+  var a=document.createElement('a');a.id='moreGames';a.href='/en/';a.textContent='\u2039 More games';host.appendChild(a);
+  function sync(){a.hidden=title?title.hidden:!!(result&&!result.hidden);}
+  [title,result].forEach(function(el){if(el)new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['hidden']});});
+  sync();
+  var btns=result&&result.querySelector('.btns');
+  if(btns){var b=document.createElement('a');b.id='moreGamesBtn';b.className='btn ghost';b.href='/en/';b.textContent='Play more games';btns.appendChild(b);}
+})();
+</script>
+<script src="/ads/ads.js" defer></script>
+</body>
+</html>
