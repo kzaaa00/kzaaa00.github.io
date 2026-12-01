@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>シャンプーを、ワンプッシュでちょうど出せ。</title>
 <meta name="description" content="お風呂でシャンプーのポンプを押す。押している間ポンプが下がって、手のひらにシャンプーが出る。点線の円（500円玉の大きさ）にぴったりで100%。離したあとも少し出る。登場するものはすべて架空です。">
 <meta property="og:type" content="website">
@@ -68,6 +69,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #result h2{color:#5a2238;border-bottom-color:#d2557c}
 #rScore b{color:#d2557c}
 
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>

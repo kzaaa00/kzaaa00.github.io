@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>オムライスのケチャップを、はみ出さずにハートに描け。</title>
 <meta name="description" content="オムライスに、ケチャップで1筆のハートを描く。うすい帯からはみ出さずに、ハートの点線を全部ケチャップでかくせば100%。登場するものはすべて架空です。">
 <meta property="og:type" content="website">
@@ -71,6 +72,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #rScore b{color:#b8140f;text-shadow:0 3px 0 rgba(110,9,4,.18)}
 #card{border:0;box-shadow:0 8px 24px rgba(80,30,0,.22)}
 
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>

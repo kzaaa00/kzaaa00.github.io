@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>思い出だけで、年齢を当てます。</title>
 <meta name="description" content="はい・いいえで答えるだけ。子どものころに流行ったものや学校の思い出から、あなたの年齢をピタリと当てます。">
 <meta property="og:type" content="website">
@@ -88,6 +89,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #mute[hidden]{display:none}
 #tap{position:absolute;z-index:60;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;pointer-events:none;opacity:0;transition:opacity .15s}
 @media (prefers-reduced-motion:reduce){#qtext{transition:none}}
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <!--tpGuideCss:v1--><style>
 #title.tpG{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}

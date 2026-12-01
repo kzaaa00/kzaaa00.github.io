@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>転がってくるネコボールを、ほどける直前に撮れ。</title>
 <meta name="description" content="夜、坂の街の石段の下。猫が2匹、玉になって転がってくる。足もとに当たったらほどける。ほどける直前に撮ったら満点。登場するものはすべて架空です。">
 <meta property="og:type" content="website">
@@ -71,6 +72,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #rScore b{color:#d0613f;text-shadow:0 3px 0 rgba(90,40,10,.15)}
 #card{border:0;box-shadow:0 8px 24px rgba(60,20,40,.22)}
 
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>

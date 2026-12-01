@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>Take the mochi off the grill right before it bursts.</title>
 <meta name="description" content="Three rice cakes puff up on a little charcoal grill. Tap to take each one off. The closer to bursting, the higher the score. When it hisses steam, it is about to pop. Free, no download, plays in your phone browser.">
 <meta property="og:type" content="website">
@@ -67,6 +68,8 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #result{background:linear-gradient(#fffaf2,#f6eadb)}
 #result h2{color:#4a2614;border-bottom-color:#c4622a}
 
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>

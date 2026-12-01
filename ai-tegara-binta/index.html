@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <title>AIに絵を描かせておきながら、プロンプトを何時間も練ったんだから自分の作品だと言い張り、試した回数の多さは創作への関わりにならないと文化庁が言っていても聞く耳を持たず、アイデアにはそもそも著作権がないことも知らないまま「権利をよこせ」と騒ぎ、AIで作ったことはこっそり隠して、人の生成物まで勝手に持ってきて自作みたいな顔で並べ、自分の手では線を一本も引いたことがないのに手で描いている人を「時代遅れ」と見下し、AIが一瞬で出した一枚に自分の名前だけ書いて「これが私の表現です」と胸を張り、そのせいでAIを使うと正直に明かしてルールの中で売っている人まで同じ目で見られる原因を作っておいて、褒められたら自分の才能、叩かれたらAIのせいにして、苦労した時間だけはしっかり数えるくせに、その時間で自分の手を動かせばいいという話には耳をふさぎ、それでもこの界隈で一番えらいのは自分だと信じて疑わない、AIの手柄を全部自分の手柄にする人にお仕置きをするゲーム</title>
 <meta name="description" content="AIに絵を描かせておきながら、プロンプトを何時間も練ったんだから自分の作品だと言い張り、試した回数の多さは創作への関わりにならないと文化庁が言っていても聞く耳を持たず、アイデアにはそもそも著作権がないことも知らないまま「権利をよこせ」と騒ぎ、AIで作ったことはこっそり隠して、人の生成物まで勝手に持ってきて自作みたいな顔で並べ、自分の手では線を一本も引いたことがないのに手で描いている人を「時代遅れ」と見下し、AIが一瞬で出した一枚に自分の名前だけ書いて「これが私の表現です」と胸を張り、そのせいでAIを使うと正直に明かしてルールの中で売っている人まで同じ目で見られる原因を作っておいて、褒められたら自分の才能、叩かれたらAIのせいにして、苦労した時間だけはしっかり数えるくせに、その時間で自分の手を動かせばいいという話には耳をふさぎ、それでもこの界隈で一番えらいのは自分だと信じて疑わない、AIの手柄を全部自分の手柄にする人にお仕置きをするゲーム。ボタンを押すだけ。登場人物は架空です。">
 <meta property="og:type" content="website">
@@ -150,6 +151,9 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 @media (max-height:620px){
   #crime p{font-size:clamp(10.5px,3vw,13px);line-height:1.45}
 }
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
+html.inx #stage{min-height:80px}html.inx #crime p{font-size:11px;line-height:1.4}
 </style>
 </head>
 <body>
