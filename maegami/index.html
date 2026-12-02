@@ -96,10 +96,15 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 /* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
 /* X app in-app browser (12/1): the page stays full height; the game canvas stops 76px above the bottom so nothing to press sits under X's floating toolbar.
    The 76px band is filled by stretching the canvas's bottom row (#inxfill). */
-html.inx #cv,html.inx #gl,html.inx #hud{height:calc(100% - 76px)!important}
+html.inx #cv,html.inx #gl{height:calc(100% - 76px)!important}
 #inxfill{display:none}
 html.inx #inxfill{display:block;position:absolute;left:0;bottom:0;width:100%;height:76px;pointer-events:none}
 html.inx #title,html.inx #result{padding-bottom:86px}
+/* the result screen in the X app: a little tighter, so that play-again clears the bottom 84px on a 524px-high screen */
+html.inx #result{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+html.inx #result .sheet{gap:8px}
+
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpGuideCss:v1--><style>
@@ -196,7 +201,7 @@ const cv=$('cv');
 let W=360,H=640,SC=1,DPR=1;
 function resize(){const r=__inxR();DPR=Math.min(3,window.devicePixelRatio||1);SC=r.width/360;W=360;H=r.height/SC;
   if(!CFG.three){cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);}
-  {const a=$('app'),ls=(a.clientWidth||r.width)/360;$('hud').style.transform='scale('+ls+')';$('hud').style.height=((a.clientHeight||r.height)/ls)+'px';}
+  {const a=$('app'),ls=(a.clientWidth||r.width)/360;$('hud').style.transform='scale('+ls+')';$('hud').style.height=(((a.clientHeight||r.height)-(document.documentElement.classList.contains('inx')?76:0))/ls)+'px';   /* inx: the HUD ends where the canvas ends (the height is set here, not in CSS, because the HUD is scaled) */}
   if(typeof GM!=='undefined'&&GM.resize)GM.resize(r.width,r.height);}
 function tsOf(e){const n=performance.now();const t=e&&e.timeStamp;return (t&&Math.abs(n-t)<1000)?t:n;}
 function ptOf(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/SC,y:(e.clientY-r.top)/SC};}
@@ -251,7 +256,7 @@ const TAP={on:false,x:0,y:0};
 function tapMark(x,y,on){TAP.on=!!on;TAP.x=x;TAP.y=y;}
 
 function render(t){GM.render(t);}
-function tick(t){if(G)step(t);render(t);hudSync(t);}
+function tick(t){if(G)step(t);if(!window.__skipDraw)render(t);hudSync(t);}   /* __skipDraw: checks step the clock without painting (three.js is slow without a GPU) */
 window.__frame=t=>{MT=t;tick(t);};
 window.__manual=on=>{MAN=!!on;};
 function loop(){requestAnimationFrame(loop);if(!MAN)tick(performance.now());}
