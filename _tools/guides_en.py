@@ -207,4 +207,20 @@ G = {
         'Only the shape of the cut line is scored. Where you press and the exact moment you let go do not change it. A practiced player gets a perfect score about once in 200 tries.',
         'The person in the mirror and the bathroom are made up.',
     ]),
+'jumpphoto': dict(
+    play=[
+        'Three friends on a snowy mountain want a jump photo. Press Start and they begin jumping, each one at their own pace.',
+        'Tap anywhere, once, to take the photo. There is no second shot. Aim for the instant when all three are off the snow and their feet are at the same height.',
+        'The photo shows how high each pair of feet is and the gap between the highest and the lowest. A smaller gap scores higher, with 1.6 points off for every cm. If even one of them is on the ground, the score is 0.',
+    ],
+    tips=[
+        'Their jumps are spaced differently, so all three are in the air only about a fifth of the time. Lock onto the friend on the right, who jumps the slowest, and wait for the other two to line up with them.',
+        'They jump the same way every round. There are moments you can catch right at the start, but the feet are exactly level only once per round. After a few rounds you can count jumps to find it.',
+        'At that instant the left and right friends are on the way up and the middle one is on the way down. It is not the moment when everyone is at the top.',
+        'If you tap when you see it, your finger is late and someone has landed. Tap a touch early.',
+    ],
+    about=[
+        'Group jump photos almost never line up. One person has already landed, or one went early. This game puts you behind the camera, with three friends who each keep their own beat.',
+        'They jump the same way every round, so it comes down to practice, not luck. Even so, a practiced player gets a perfect score about once in 300 tries.',
+    ]),
 }
