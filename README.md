@@ -45,7 +45,6 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [mayuge](https://tapitta.com/mayuge/)
 - [mikan](https://tapitta.com/mikan/)
 - [necktie](https://tapitta.com/necktie/)
-- [maegami](https://tapitta.com/maegami/)
 - [jump](https://tapitta.com/jump/)
 
 ## 英語版（/en/）
@@ -59,5 +58,4 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [label](https://tapitta.com/en/label/)（日本語版 label）
 - [tape](https://tapitta.com/en/tape/)（日本語版 tape）
 - [egg](https://tapitta.com/en/egg/)（日本語版 tamago）
-- [bangs](https://tapitta.com/en/bangs/)（日本語版 maegami）
 - [jumpphoto](https://tapitta.com/en/jumpphoto/)（日本語版 jump）
