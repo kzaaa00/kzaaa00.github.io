@@ -256,4 +256,20 @@ G = {
         'Leaning back in class until the chair balances on two legs. Plenty of people kept doing it even after being told off. This game turns the question of how far is still fine into a single press and hold.',
         'Even a practiced player gets a perfect score about once in 200 tries, and pushing it means going over about once in 13. Please do not try this on a real chair.',
     ]),
+'dustpan': dict(
+    play=[
+        'The last step of cleaning up is sweeping the little pile of dust into the dustpan. Press Start, then swipe once, quickly, anywhere on the screen. The broom sweeps the dust in the direction of your swipe.',
+        'The dustpan sits at a slight angle. Sweep square to its edge and all the dust goes in. Sweep at a slant and a line of dust stays along the edge, longer the further off you are.',
+        'The result is your sweep score. Each degree off leaves 6 mm of line, and each mm costs 1 point. Under 0.1 mm of line is a perfect score. At 10 degrees off or more, some dust goes past the dustpan too.',
+    ],
+    tips=[
+        'Sweeping straight down the screen leaves a long line and sends some dust past the dustpan. The dustpan is a little to the right of straight down. Its handle points the way you need to sweep.',
+        'A slow swipe does not count, and you sweep again. Make one stroke within 0.4 seconds. You can start the swipe anywhere on the screen.',
+        'Only the direction of the swipe counts. Speed and length do not change the score. The dustpan sits the same way every round, so the line gets shorter as your hand learns the angle.',
+        'On the result, the dashed white line is the right direction and the dark blue arrow is your sweep. Look at the gap between them and fix the next one.',
+    ],
+    about=[
+        'You sweep the dust into the dustpan and a thin line stays at the edge. You back the dustpan up, sweep again, and there is another line. Anyone who has held a broom knows that line. This game lets you beat it with one sweep.',
+        'Even a practiced player gets a perfect score about once in 180 tries.',
+    ]),
 }
