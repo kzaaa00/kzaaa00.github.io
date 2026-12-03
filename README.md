@@ -48,6 +48,7 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [jump](https://tapitta.com/jump/)
 - [maegami](https://tapitta.com/maegami/)
 - [film](https://tapitta.com/film/)
+- [isu](https://tapitta.com/isu/)
 
 ## 英語版（/en/）
 
@@ -63,3 +64,4 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [jumpphoto](https://tapitta.com/en/jumpphoto/)（日本語版 jump）
 - [bangs](https://tapitta.com/en/bangs/)（日本語版 maegami）
 - [protector](https://tapitta.com/en/protector/)（日本語版 film）
+- [leanback](https://tapitta.com/en/leanback/)（日本語版 isu）

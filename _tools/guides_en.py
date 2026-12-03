@@ -240,4 +240,20 @@ G = {
         'The phone and the film are drawn in 3D in your browser with three.js. A practiced player gets a perfect score about once in 200 tries.',
         'All products in this game are made up.',
     ]),
+'leanback': dict(
+    play=[
+        'You are in class, leaning back on the two back legs of your chair. Press Start, then press and hold anywhere on the screen. While you hold, the chair leans back at a steady rate.',
+        'Let go and the chair stops, but not at once. It drifts 8 degrees further after you let go. The dashed red line is the limit at 30 degrees. Go past it and the chair tips over backwards for 0.',
+        'The result is your edge score. The closer the chair stops to the limit, the higher it is, with 7 points off for every degree short. Stop less than 0.02 degrees short and it is a perfect score.',
+    ],
+    tips=[
+        'If you let go when the chair reaches the red line, you always go over. Take the 8 degrees of drift off first and let go at about 22 degrees. That is exactly one second after you start holding.',
+        'The lean rate and the drift are the same every round. It comes down to how well your hand has learned the length of one second, not to luck.',
+        'Letting go early never tips you over, but the score stays low. Letting go 0.15 seconds early gives about 77%. Decide whether to push it or play it safe before you press.',
+        'The dark blue line on the result is where you stopped. The gap between it and the dashed red line tells you how much longer to hold next time.',
+    ],
+    about=[
+        'Leaning back in class until the chair balances on two legs. Plenty of people kept doing it even after being told off. This game turns the question of how far is still fine into a single press and hold.',
+        'Even a practiced player gets a perfect score about once in 200 tries, and pushing it means going over about once in 13. Please do not try this on a real chair.',
+    ]),
 }
