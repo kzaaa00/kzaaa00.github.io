@@ -223,4 +223,21 @@ G = {
         'Only the shape of the cut line is scored. Where you press and the exact moment you let go do not change it. A practiced player gets a perfect score about once in 200 tries.',
         'The person in the mirror and the bathroom are made up.',
     ]),
+'protector': dict(
+    play=[
+        'A new phone lies sideways on a desk mat. The screen protector is already lined up on top of it, with a white backing sheet still between the film and the glass.',
+        'Pinch the orange tab on the near side and pull it down the screen. The sheet slides out as far as you pull, and the film sticks to the glass behind it. The round ends when the sheet is all the way out. If you let go early, the sheet goes back and you can try again with no penalty.',
+        'Only the speed of the pull is scored. Too fast and the air cannot escape, so bubbles stay. Too slow and dust gets in through the gap. At the right speed there is neither, and that is a perfect score.',
+    ],
+    tips=[
+        'The right speed takes about 0.43 seconds from start to finish. The arrows that slide down below the tab before you pull move at exactly that speed.',
+        'The speed is measured over the middle of the stroke, from 15% to 85% of the way. The grab and the very end do not count, so keep one even pace instead of jerking it.',
+        'The result screen tells you how many percent too fast or too slow you were. Every 1% costs 2 points, so nudge your next pull toward zero.',
+        'Bubbles mean too fast. Dust means too slow. What is trapped under the film tells you which way to adjust.',
+    ],
+    about=[
+        'Putting on a screen protector is the first test that comes with every new phone. It goes on crooked, bubbles get in, and one last speck of dust always stays. This game takes just the moment of the pull and lets you retry it as often as you like.',
+        'The phone and the film are drawn in 3D in your browser with three.js. A practiced player gets a perfect score about once in 200 tries.',
+        'All products in this game are made up.',
+    ]),
 }
