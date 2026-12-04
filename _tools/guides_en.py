@@ -288,4 +288,20 @@ G = {
         'When you line up dominoes, the gap is everything. Too tight and you run out of dominoes, too wide and the chain stops halfway. This game turns finding that gap into five taps.',
         'Even a practiced player gets a perfect score about once in 280 tries.',
     ]),
+'snooze': dict(
+    play=[
+        'It is morning and the alarm clock on your nightstand is ringing. Press Start and your eyes open just a crack for about a second. Use that second to remember where the button is, in the center of the round clock.',
+        'When your eyes close and the screen goes dark, put a finger on the blanket at the bottom, slide it up, and let go where you think the button was. Your hand slaps that spot. A finger that leaves the blanket before your eyes close does not count.',
+        'Your result is an accuracy score. If you hit the clock, you lose 1.5 points for every mm you are off the center of the button, and under 1 mm is a perfect score. Miss the clock and you get 0. If your hand is still under the blanket 4 seconds after your eyes close, you fall back asleep and get 0.',
+    ],
+    tips=[
+        'You do not get long, so look only at the clock. If you remember how far it is from the edge of the nightstand or from the glass, the spot stays with you in the dark.',
+        'The clock moves to a different spot every round. A glass, a phone and a pair of glasses are on the nightstand too, and they tip over or fly off when you hit them.',
+        'You can rest a finger on the blanket while your eyes are still open. Start sliding once it goes dark. One quick, sure move while the picture is fresh works better than inching your way there.',
+        'The result screen shows how many mm you were off, left or right and short or too far. Once you know your habit, like always stopping short, make up for it next time.',
+    ],
+    about=[
+        'Some mornings you just do not want to open your eyes, so you feel around for the alarm. This game is that one move: you see a spot once, then reach for it blind.',
+        'Even a practiced player gets a perfect score about once in 300 tries.',
+    ]),
 }

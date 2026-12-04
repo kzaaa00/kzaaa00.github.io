@@ -51,6 +51,7 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [isu](https://tapitta.com/isu/)
 - [chiritori](https://tapitta.com/chiritori/)
 - [domino](https://tapitta.com/domino/)
+- [mezamashi](https://tapitta.com/mezamashi/)
 
 ## 英語版（/en/）
 
@@ -69,3 +70,4 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [leanback](https://tapitta.com/en/leanback/)（日本語版 isu）
 - [dustpan](https://tapitta.com/en/dustpan/)（日本語版 chiritori）
 - [dominoes](https://tapitta.com/en/dominoes/)（日本語版 domino）
+- [snooze](https://tapitta.com/en/snooze/)（日本語版 mezamashi）
