@@ -6,6 +6,7 @@
 文章は `_tools/guides_ja.py`（英語版は `_tools/guides_en.py`）に1本ずつ書いて、`python3 _tools/guide.py` を実行するとページに入る（何度実行しても同じ）。新しいゲームを足したら、ここにも足して実行する。英語版を build_en.py で作り直したあとも実行する。
 AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだけに入れる（omakase・ads/frame.html・広告なしのゲームには入れない）。`sitemap.xml` にもページを足す。
 ほかに `about/`（このサイトについて・お問い合わせ）と `privacy/`（プライバシーポリシー）。
+`_parts/xposts.json` は、作品ごとの X の元投稿の ID（`"slug": "投稿ID"`）。ここに ID がある作品は、結果の共有が「元投稿の引用」と「元投稿へのリプライ」になる（試し中。今は necktie だけが読む）。ID が無い作品は今までどおりの共有。
 
 - [ai-tegara-binta](https://tapitta.com/ai-tegara-binta/)
 - [kidoku](https://tapitta.com/kidoku/)
