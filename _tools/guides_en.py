@@ -304,4 +304,20 @@ G = {
         'Some mornings you just do not want to open your eyes, so you feel around for the alarm. This game is that one move: you see a spot once, then reach for it blind.',
         'Even a practiced player gets a perfect score about once in 300 tries.',
     ]),
+'socks': dict(
+    play=[
+        'It is morning, you are in your room, and you are putting a sock on while standing on one leg. Press Start, then touch anywhere on the screen. One foot comes up, and from there the sock takes 4.5 seconds to go on.',
+        'Leave your body alone and it keeps tipping the way it leans. Sliding your finger left or right pushes your body that way. Leaning right? Slide left. Leaning left? Slide right. Bring yourself back upright.',
+        'Your result is your steadiness. The smaller your average lean over the 4.5 seconds, the higher it is, with 8 points off for every degree. An average under 0.55 degrees is a perfect score. Lean past 30 degrees and you fall over and get 0.',
+    ],
+    tips=[
+        'The sock catches three times: at the toe, at the heel and on the final pull. Each time, the tug throws your body to one side. The first tug goes opposite to the way you leaned when your foot came up, the second goes the same way, and the third goes opposite again. The strength and timing are the same every round. Only left and right can swap.',
+        'Just before each catch, the hands and head shift toward that side. Watch for it, slide the other way first, and you will barely lean at all. The heel is the strongest of the three.',
+        'Slide too far and you fall the other way. Small and early is the trick. Lifting your finger takes the push away, so keep it on the screen for the whole 4.5 seconds.',
+        'The "After the tugs" line on the result screen shows which of the three got you. Next time, slide a little before that one.',
+    ],
+    about=[
+        'Sitting down would be safer, yet somehow you put your socks on standing up and end up hopping around. It happens most on the mornings you are in a hurry. This game is those few seconds.',
+        'Even a practiced player gets a perfect score only about once in 200 tries. First-timers fall over about once in 7.',
+    ]),
 }
