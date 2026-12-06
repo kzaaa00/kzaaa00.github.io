@@ -5323,9 +5323,11 @@ addEventListener('pointerup',up);addEventListener('pointercancel',up);
 
 /* ---------- render ---------- */
 let COMP=null,BLOOM=null,VW=360,VH=640,PR=1;
-function mkComposer(){if(COMP){COMP.dispose();COMP=null;}if(QL<2)return;
-  const rt=new THREE.WebGLRenderTarget(8,8,{type:THREE.HalfFloatType,samples:4});COMP=new THREE.EffectComposer(RD,rt);COMP.setPixelRatio(PR);COMP.setSize(VW,VH);
-  COMP.addPass(new THREE.RenderPass(SCN,CAM));BLOOM=new THREE.UnrealBloomPass(new THREE.Vector2(VW*PR/2,VH*PR/2),.38,.5,.92);COMP.addPass(BLOOM);COMP.addPass(new THREE.OutputPass());}
+/* every quality level draws through the same buffer (the glow is only added at 2), so the shaders made at the start serve them all:
+   dropping the quality on a slow phone never has to build them again */
+function mkComposer(){if(COMP){COMP.dispose();COMP=null;}BLOOM=null;
+  const rt=new THREE.WebGLRenderTarget(8,8,{type:THREE.HalfFloatType,samples:QL>=1?4:0});COMP=new THREE.EffectComposer(RD,rt);COMP.setPixelRatio(PR);COMP.setSize(VW,VH);
+  COMP.addPass(new THREE.RenderPass(SCN,CAM));if(QL>=2){BLOOM=new THREE.UnrealBloomPass(new THREE.Vector2(VW*PR/2,VH*PR/2),.38,.5,.92);COMP.addPass(BLOOM);}COMP.addPass(new THREE.OutputPass());}
 function sizeAll(){RD.setPixelRatio(PR);RD.setSize(VW,VH,false);if(COMP){COMP.setPixelRatio(PR);COMP.setSize(VW,VH);}}
 let QB=-1;
 function setQ(q){QL=q;PR=Math.min(q>=2?2:q>=1?1.5:1.1,window.devicePixelRatio||1);if(QB!==q){QB=q;mkComposer();}sizeAll();}
@@ -5362,7 +5364,7 @@ const GM={
     const F=J.F,step=J.fold||Math.abs(J.th)>=Math.PI-F.tq&&J.Lmax>=F.Lc-F.tol?S.hudFold:J.Lmax>=F.Lc-F.tol?S.hudTwist:S.hudPull;
     return {top:ryCount(J.n)+S.unit,bot:J.n<3&&J.st!=='broke'?step:fmt(S.hudThick,thickStr(th),cmpOf(th))};},
   render(t){camStep(t);candyStep(t);popStep(t);dialStep(t);
-    if(COMP&&!SNAP)COMP.render();else{RD.setRenderTarget(null);RD.render(SCN,CAM);}
+    if(COMP){if(BLOOM)BLOOM.enabled=!SNAP;COMP.render();}else{RD.setRenderTarget(null);RD.render(SCN,CAM);}   /* the result picture goes through the same buffer without the glow, so it needs no other shaders */
     perf();},
   resize(w,h){VW=Math.max(2,Math.round(w));VH=Math.max(2,Math.round(h));ASP=VW/VH;CAM.aspect=ASP;setQ(QL);},
   /* the result picture: from just above the top hand to just below the band */
@@ -5401,7 +5403,11 @@ try{if(!setXpost(window.__XPOST||new URLSearchParams(location.search).get('xpost
   fetch('/xposts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{setXpost((j||{})[CFG.slug]);}).catch(()=>{});}catch(e){}
 Object.assign(GM.api,{setXpost,quoteText});
 
-await idle_();try{setQ(QL);const hid=[];SCN.traverse(o=>{if(!o.visible){hid.push(o);o.visible=true;}});await RD.compileAsync(SCN,CAM);hid.forEach(o=>o.visible=false);}catch(e){}
+/* warm up every shader before the cover lifts. Compile them for the target the frames really go to (the bloom pass renders into its own buffer,
+   and a shader made for the screen is a different program there), then draw one real frame so the bloom passes are ready too */
+await idle_();try{setQ(QL);const hid=[];SCN.traverse(o=>{if(!o.visible){hid.push(o);o.visible=true;}});
+  RD.setRenderTarget(COMP?COMP.renderTarget1:null);await RD.compileAsync(SCN,CAM);RD.setRenderTarget(null);
+  if(COMP)COMP.render();else RD.render(SCN,CAM);hid.forEach(o=>o.visible=false);}catch(e){RD.setRenderTarget(null);}
 requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('rdy'))));setTimeout(()=>document.documentElement.classList.add('rdy'),4000);
 
 boot();
