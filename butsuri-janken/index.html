@@ -5121,7 +5121,10 @@ function botOf(iv,fake){if((fake||0)>=20)return true;const a=(iv||[]).slice().so
   const m=a[a.length>>1];if(m<25||m>250)return false;const tol=Math.max(4,m*.03);let k=0;for(const d of a)if(Math.abs(d-m)<=tol)k++;return k/a.length>=.95;}
 function botMark(){const c=G.snap;if(!c||c.__bot)return;c.__bot=1;const k=c.width/360,x=c.getContext('2d');
   x.save();x.scale(k,k);x.font='700 5.5px '+getComputedStyle(document.body).fontFamily;x.textAlign='right';x.textBaseline='bottom';
-  x.fillStyle='rgba(255,255,255,.3)';x.fillText(S.botLine,356,c.height/k-3);x.restore();}
+  x.fillStyle='rgba(255,255,255,.3)';x.fillText(S.botLine,356,c.height/k-3);x.restore();
+  /* the same line on the small picture of the result screen (people post screenshots of it too) */
+  const t=$('rThumbC');if(t&&t.__bot!==G.round){t.__bot=G.round;const y=t.getContext('2d'),f=Math.round(t.width/24);y.save();y.font='700 '+f+'px '+getComputedStyle(document.body).fontFamily;y.textAlign='right';y.textBaseline='bottom';
+    y.fillStyle='rgba(255,255,255,.3)';y.fillText(S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4));y.restore();}}
 function userTap(){const J=G.j;if(!J||!J.st||J.st.out)return;J.pend++;}
 
 /* ---------- sound ---------- */
