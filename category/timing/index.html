@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>タイミングのゲーム｜tapitta</title>
+<meta name="description" content="動いているものが、ちょうどの場所に来た瞬間に1回タップするゲームです。早くても遅くてもずれになり、ずれの大きさがそのまま結果に出ます。やり直しはきかないので、動きをよく見てリズムをつかむのがコツです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="タイミングのゲーム｜tapitta">
+<meta property="og:description" content="動いているものが、ちょうどの場所に来た瞬間に1回タップするゲームです。早くても遅くてもずれになり、ずれの大きさがそのまま結果に出ます。やり直しはきかないので、動きをよく見てリズムをつかむのがコツです。">
+<meta property="og:url" content="https://tapitta.com/category/timing/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://tapitta.com/category/timing/">
+<style>
+:root{--display:"Dela Gothic One","Hiragino Sans",sans-serif;--body:"Zen Maru Gothic","Hiragino Sans",sans-serif}
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tp-bg);color:var(--tp-ink);font-family:var(--body);font-weight:500;line-height:1.7}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpCrumb{margin:0 0 6px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.count{margin:14px 0 0;font-size:13px;color:var(--tp-muted);font-weight:700}
+.tpCards h2{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.cat{padding:22px 0;border-top:1px solid var(--tp-line)}
+.cat:first-of-type{margin-top:22px}
+.cat h2{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.4;margin:0 0 6px}
+.cat h2 a{color:var(--tp-ink);text-decoration:none}
+.cat h2 a:hover{color:var(--tp-accent)}
+.cat h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--tp-muted);margin-left:10px}
+.cat p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.cat .ex{margin-top:8px;font-size:13.5px;color:var(--tp-muted)}
+.cat .ex a,.others a{color:var(--tp-accent);font-weight:700}
+.others{margin:28px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted)}
+footer a{color:var(--tp-muted);margin-right:16px}
+a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ">tapitta</a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/about/">サイトについて</a></nav></div></header>
+<div class="wrap">
+<main>
+<p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/">カテゴリ</a></p>
+<h1>タイミングのゲーム</h1>
+<p class="lead">動いているものが、ちょうどの場所に来た瞬間に1回タップするゲームです。早くても遅くてもずれになり、ずれの大きさがそのまま結果に出ます。やり直しはきかないので、動きをよく見てリズムをつかむのがコツです。</p>
+<p class="count">12本（新しい順）</p>
+<ul class="tpCards">
+<li><a href="/domino/"><img src="/domino/play.png" alt="" width="1200" height="630" loading="lazy"><h2>ドミノを、等間隔に並べて最後まで倒せ。</h2><p>最初のタップで手が動きだし、タップするたびにドミノを1枚置く。あと4枚を等間隔に並べれば、旗まで倒れる。広すぎると、そこで止まって0点。</p></a></li>
+<li><a href="/jump/"><img src="/jump/play.png" alt="" width="1200" height="630" loading="lazy"><h2>ジャンプ写真を、全員がそろった瞬間に撮れ。</h2><p>跳ぶ調子がばらばらの3人。全員が浮いて、足の高さがそろった瞬間に1回だけタップ。だれかが着地していたら0点。</p></a></li>
+<li><a href="/kagi/"><img src="/kagi/play.png" alt="" width="1200" height="630" loading="lazy"><h2>かじかんだ手で、鍵を一発で鍵穴にさせ。</h2><p>冬の夜、玄関の前。手がふるえて鍵が上下にゆれる。タップした瞬間の高さで鍵をさす。鍵の先が鍵穴の外ならガリッ、ど真ん中なら満点。</p></a></li>
+<li><a href="/nekoball/"><img src="/nekoball/play.png" alt="" width="1200" height="630" loading="lazy"><h2>転がってくるネコボールを、ほどける直前に撮れ。</h2><p>夜、坂の街の石段の下。猫が2匹、玉になって転がってくる。足もとに当たったらほどけて、何事もなかったように歩いていく。その直前を1枚だけ。</p></a></li>
+<li><a href="/mochi/"><img src="/mochi/play.png" alt="" width="1200" height="630" loading="lazy"><h2>お餅を、破裂する直前で網から下ろせ。</h2><p>七輪の網で切り餅が3つ、順番にぷくーっとふくらむ。シューッと湯気が出たら破裂寸前。ぎりぎりでタップして皿に下ろすほど高得点。3つとも98%以上で満点。</p></a></li>
+<li><a href="/tissue/"><img src="/tissue/play.png" alt="" width="1200" height="630" loading="lazy"><h2>駅前のティッシュを、10人全員に受け取らせろ。</h2><p>駅前でポケットティッシュを配るバイト。歩いてくる人の体が点線に重なった瞬間にタップで差し出す。早すぎると避けられ、遅いと素通りされる。10人全員に受け取らせたら伝説。</p></a></li>
+<li><a href="/yuuhi/"><img src="/yuuhi/play.png" alt="" width="1200" height="630" loading="lazy"><h2>沈む夕日を、犬のおしりから出せ。</h2><p>夕方の海辺で、犬が夕日に向かって踏ん張りはじめた。沈んでいく夕日のてっぺんが、おしりから出きった瞬間にシャッター。すき間0が100%。</p></a></li>
+<li><a href="/penguin/"><img src="/penguin/play.png" alt="" width="1200" height="630" loading="lazy"><h2>大好きで寄ってくるペンギンを、全員1枚に収めろ。</h2><p>しゃがんでスマホを向けたら、ペンギンたちが大好きで寄ってきた。全員がカメラの枠にぴったり収まる瞬間に撮る。近すぎると撮れない。</p></a></li>
+<li><a href="/kaisatsu/"><img src="/kaisatsu/play.png" alt="" width="1200" height="630" loading="lazy"><h2>改札で、止まらずにICカードをタッチしろ。</h2><p>歩きながら、カードが読み取り部の真上に来た瞬間にタップ。</p></a></li>
+<li><a href="/tsurikawa/"><img src="/tsurikawa/play.png" alt="" width="1200" height="630" loading="lazy"><h2>満員電車で、つり革をつかめ。</h2><p>ゆれるつり革が手の上に来た瞬間にタップしてつかむだけ。つかみそこねると、となりの人にもたれます。</p></a></li>
+<li><a href="/tape/"><img src="/tape/play.png" alt="" width="1200" height="630" loading="lazy"><h2>セロハンテープの端を、一発で見つけろ。</h2><p>回るテープの端が爪の下に来た瞬間にタップ。端からのズレが結果になります。</p></a></li>
+<li><a href="/renji/"><img src="/renji/play.png" alt="" width="1200" height="630" loading="lazy"><h2>電子レンジを、チンと鳴らさずに止めろ。</h2><p>深夜の台所。家族は寝ている。ダイヤル式の電子レンジを、針が0に着く直前で止めるだけ。0からのずれが結果になります。</p></a></li>
+</ul>
+<p class="others"><a href="/category/control/">力加減のゲーム</a><a href="/category/trace/">なぞるゲーム</a><a href="/category/judge/">見きわめのゲーム</a></p>
+</main>
+<footer><a href="/">ゲーム一覧</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" lang="en">English</a><br>© 2026 kzaaa00</footer>
+</div>
+<script src="/ads/ads.js" defer></script>
+</body>
+</html>

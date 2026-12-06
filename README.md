@@ -2,8 +2,14 @@
 
 トップページ（ゲーム一覧）: `index.html`。ゲームを足したら `index.html` の一覧にも1枚足す（ai-tegara-binta・ronten-binta・potechi は一覧に出さない）。
 各ゲームには `_parts/moregames.html`（タイトル画面の左上「‹ 他のゲーム」と結果画面の「ほかのゲームで遊ぶ」）を `</body>` の直前に貼る。
-各ゲームのタイトル画面の下には「遊び方・うまくいくコツ・このゲームについて」の文章を入れる（AdSense の審査で「中身のない画面」と判断されないため）。
-文章は `_tools/guides_ja.py`（英語版は `_tools/guides_en.py`）に1本ずつ書いて、`python3 _tools/guide.py` を実行するとページに入る（何度実行しても同じ）。新しいゲームを足したら、ここにも足して実行する。英語版を build_en.py で作り直したあとも実行する。
+ゲームのページは「サイトのメニュー → ゲーム（タイトル画面）→ 遊び方・うまくいくコツ → 制作ノート（あれば）→ 同じカテゴリのゲーム → フッター」の形（AdSense の審査で「有用性の低いコンテンツ」と判断されないため。12/6〜）。「はじめる」を押すと、今までと同じ全画面のゲームになる。
+この形は `python3 _tools/guide.py` を実行すると全ページにかかる（何度実行しても同じ。中身は `_tools/pages.py`）。ゲームの中身（`#app` と script）は変えない。
+- 遊び方・コツ・このゲームについて: `_tools/guides_ja.py`・`_tools/guides_en.py`
+- カテゴリ・公開日・英語版との対応: `_tools/site.json`（カテゴリのページ `/category/` もここから作る）
+- 制作ノート: `_tools/notes_ja.json`（実際の制作記録から書く。一般的な豆知識や、どのゲームにも言える文は書かない。AI でまとめて書いた一般的な記事は審査で逆効果なので入れない）
+- 新作は公開スクリプト（x-posts/_stock/tapitta/publish.py）が、上の3つに足して `guide.py` と同じ作り直しをする。手で足したときは `python3 _tools/guide.py` を実行する。英語版を build_en.py で作り直したあとも実行する。
+- 工房のキットには、今までどおり「タイトル画面の中に遊び方が入った形」（`guide.apply()`）で入れる。
+中身のない補助ページ（omakase・potechi・ai-tegara-binta・ronten-binta）は `noindex` にして sitemap.xml に入れない。
 AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだけに入れる（omakase・ads/frame.html・広告なしのゲームには入れない）。`sitemap.xml` にもページを足す。
 ほかに `about/`（このサイトについて・お問い合わせ）と `privacy/`（プライバシーポリシー）。
 

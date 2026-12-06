@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="tpDoc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -73,31 +73,97 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
-<!--tpGuideCss:v1--><style>
-#title.tpG{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#title.tpG>.tpHero{flex:0 0 auto;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding-bottom:40px;box-sizing:border-box}
-#title .tpHint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:700 12px/1.4 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:inherit;opacity:.8;text-decoration:none;white-space:nowrap;padding:8px 12px}
-#title .tpGuide{flex:0 0 auto;width:min(100%,420px);box-sizing:border-box;margin:12px auto 28px;padding:18px 18px 14px;background:#fffdf8;color:#2a2622;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.2);text-align:left;font:500 14px/1.85 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;letter-spacing:0;-webkit-user-select:text;user-select:text;text-shadow:none}
-#title .tpGuide h2{font:900 15px/1.5 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:#2a2622;margin:18px 0 6px;padding:0 0 4px;border:0;border-bottom:2px solid #e8dfd2;text-align:left;letter-spacing:0;text-transform:none}
-#title .tpGuide h2:first-child{margin-top:0}
-#title .tpGuide p,#title .tpGuide li{font-size:14px;line-height:1.85;color:#2a2622;margin:0 0 8px;opacity:1;font-weight:500}
-#title .tpGuide ol,#title .tpGuide ul{margin:0 0 8px;padding:0 0 0 1.4em}
-#title .tpGuide .tpNav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 2px;font-size:13px}
-#title .tpGuide a{color:#b3261e;font-weight:700;text-decoration:underline}
-</style><!--/tpGuideCss-->
+<!--tpDocCss:v2--><link rel="canonical" href="https://tapitta.com/en/key/">
+<link rel="alternate" hreflang="ja" href="https://tapitta.com/kagi/">
+<link rel="alternate" hreflang="en" href="https://tapitta.com/en/key/">
+<link rel="alternate" hreflang="x-default" href="https://tapitta.com/kagi/">
+<style>
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+/* 文書のときの形: メニュー / [ゲーム 480px | 遊び方] / 制作ノート / 同じカテゴリのゲーム / フッター。900px 未満は1列。 */
+@media (prefers-color-scheme:dark){:root.tpDoc:not([data-theme="light"]){color-scheme:dark}}
+:root.tpDoc[data-theme="dark"]{color-scheme:dark}
+html:not(.tpDoc) .tpTop,html:not(.tpDoc) .tpIntro,html:not(.tpDoc) .tpBody,html:not(.tpDoc) .tpFoot{display:none}
+html:not(.tpDoc) .tpPage,html:not(.tpDoc) .tpLead,html:not(.tpDoc) #tpStage{display:contents}
+html.tpDoc,html.tpDoc body{height:auto;min-height:100%}
+html.tpDoc body{overflow:visible;background:var(--tp-bg);overscroll-behavior:auto}
+html.tpDoc #tpStage{--tp-h:400px;position:relative;width:100%;max-width:480px;margin:0 auto;height:var(--tp-h);overflow:hidden;background:var(--tp-stage)}
+@supports (height:100svh){html.tpDoc #tpStage{--tp-h:clamp(330px,calc(100svh - 200px),440px)}
+  html.tpDoc.inx #tpStage{--tp-h:clamp(330px,calc(100svh - 276px),440px)}}
+html.tpDoc #app{touch-action:auto}
+html.tpDoc #title{bottom:auto;height:var(--tp-h);touch-action:auto}
+html.tpDoc.inx #title{padding-bottom:24px}
+html.tpDoc #moreGames{display:none}
+html.tpDoc canvas#hud{visibility:hidden} /* 遊んでいる最中の案内の文字が、タイトルの字に重なるので */
+.tpIntro,.tpBody{color:var(--tp-ink);font-weight:500;line-height:1.7;-webkit-user-select:text;user-select:text;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpPage{max-width:960px;margin:0 auto}
+.tpIntro{padding-block:16px 0;min-width:0}
+.tpBody{padding-block:8px 40px}
+.tpCrumb{margin:0 0 10px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+.tpFacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px;padding:10px 0;border-block:1px solid var(--tp-line);font-size:13px}
+.tpFacts div{display:flex;gap:6px}
+.tpFacts dt{color:var(--tp-muted);font-weight:700}
+.tpFacts dd{margin:0;font-weight:700}
+.tpIntro h2,.tpBody h2{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1.4;margin:26px 0 8px;text-wrap:balance}
+.tpBody>section>h2{font-size:22px;margin-top:40px;padding-top:26px;border-top:1px solid var(--tp-line)}
+.tpNotes h3{font-size:16px;font-weight:900;line-height:1.5;margin:24px 0 4px}
+.tpIntro p,.tpIntro li,.tpBody p,.tpBody li,.tpBody td,.tpBody th{font-size:15px;line-height:1.85}
+.tpIntro ol,.tpIntro ul{margin:0;padding-left:1.4em}
+.tpIntro li{margin:0 0 6px}
+.tpIntro p,.tpBody p{margin:0 0 10px}
+.tpNotes{max-width:680px}
+.tpNotes .tpLede{color:var(--tp-muted);font-size:13.5px}
+.tpShot{margin:14px 0 4px}
+.tpShot img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--tp-line);background:var(--tp-line)}
+.tpShot figcaption{font-size:12.5px;color:var(--tp-muted);margin-top:6px}
+.tpRanks{width:100%;border-collapse:collapse;margin:6px 0 0}
+.tpRanks th,.tpRanks td{text-align:left;padding:7px 0;border-bottom:1px solid var(--tp-line);vertical-align:top}
+.tpRanks th{font-weight:900;padding-right:14px;white-space:nowrap;font-size:14px}
+.tpRanks td{color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tpMore{margin-top:16px}
+.tpMore a{color:var(--tp-accent);font-weight:700}
+.tpIntro a:focus-visible,.tpBody a:focus-visible,.tpFoot a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpFoot{border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted);font-weight:500;line-height:1.7}
+.tpFoot .tpIn{max-width:960px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpFoot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px}
+.tpFoot a{color:var(--tp-muted)}
+html.inx .tpFoot .tpIn{padding-bottom:104px}
+@media (min-width:900px){
+  html.tpDoc .tpLead{display:grid;grid-template-columns:480px minmax(0,1fr);gap:36px;align-items:start;padding:28px 16px 0}
+  html.tpDoc #tpStage{--tp-h:520px;border-radius:16px;margin:0}
+  html.tpDoc .tpIntro{padding:0}
+}
+</style><!--/tpDocCss-->
 </head>
 <body>
+<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/en/" aria-label="tapitta home">tapitta</a><nav aria-label="Site menu"><a href="/en/">Games</a><a href="/en/about/">About</a></nav></div></header>
+<main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
 <div id="app">
   <canvas id="cv" aria-label="An apartment hallway on a winter night. A side cutaway of the door shows the keyhole and a key in a shaking hand"></canvas>
 
-  <div id="title" class="panel tpG"><!--tpHero--><div class="tpHero"><div class="tcard">
+  <div id="title" class="panel"><div class="tcard">
     <h1>Frozen hands.<br>Key in the lock,<br>first try.</h1>
     <p style="margin:0 0 16px;font-size:13px;line-height:1.6">Winter night, front door. Your hands shake,<br>so the key <b>bobs up and down</b>.<br><b>Tap</b> to push it in at that height.<br>Too far off: scrape. Dead center: perfect.</p>
     <button class="btn" id="startBtn" type="button">Start</button>
     <p class="fine">Everything in this game is made up. This game has sound.<br><a class="me" href="https://x.com/theomakesgames" target="_blank" rel="noopener">made by @theomakesgames</a></p>
   </div>
-    <!--tpHint--><a class="tpHint" href="#tpGuide">▼ How to play & tips</a></div><!--/tpHero-->
-    <!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="How to play and notes"><h2>How to play</h2><ol><li>It is a winter night in an apartment hallway, and you are unlocking your front door. The screen is a side cutaway of the door: the lock is on the right, and your hand holding the key is on the left.</li><li>Your hands are cold and shaking, so the key keeps bobbing up and down. Tap anywhere and the key goes straight into the door at that exact height.</li><li>If the tip of the key is inside the keyhole, it slides in and clicks. The closer to the dotted center line, the higher the score, and dead center is 100%. If the tip is outside the keyhole, it scrapes the door with sparks and scores 0%, and the door keeps a scratch.</li></ol><h2>Tips</h2><ul><li>Watch two things only: the pointed tip of the key and the dotted line in the middle of the keyhole. Tap the moment the tip crosses the line.</li><li>The size and speed of the shaking change a little every round. Watch the first one or two swings to get the rhythm before you tap.</li><li>The result shows how many millimeters above or below center you were. If you were high, tap a little earlier next time. If you were low, a little later.</li><li>0.1 mm off is about 95%, 1 mm is about 55%. A perfect needs less than 0.0045 mm, about one try in 200 even for practiced players.</li></ul><h2>About this game</h2><p>Cold night, numb fingers, and the key just will not go in. It scrapes around the keyhole instead. This game is that small winter annoyance.</p><p>Hands get less steady when you are in a hurry or carrying bags. With a real key, take your time. The pins inside the lock are drawn in the cutaway too. The door, the key and everything else are made up.</p><p class="tpNav"><a href="/en/">More games</a><a href="/en/about/">About tapitta</a></p></section><script>(function(){var t=document.getElementById("title");if(!t)return;new MutationObserver(function(){if(!t.hidden)t.scrollTop=0;}).observe(t,{attributes:true,attributeFilter:["hidden"]});})();</script><!--/tpGuide-->
+    
+    
   </div>
 
   <div id="result" class="panel" hidden>
@@ -121,6 +187,21 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 
   <button id="mute" type="button" aria-pressed="false">Sound ON</button>
 </div>
+<!--tpDocBody--></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/en/">All games</a></p><dl class="tpFacts"><div><dt>Released</dt><dd>Dec 2, 2026</dd></div></dl><h2>How to play</h2><ol><li>It is a winter night in an apartment hallway, and you are unlocking your front door. The screen is a side cutaway of the door: the lock is on the right, and your hand holding the key is on the left.</li><li>Your hands are cold and shaking, so the key keeps bobbing up and down. Tap anywhere and the key goes straight into the door at that exact height.</li><li>If the tip of the key is inside the keyhole, it slides in and clicks. The closer to the dotted center line, the higher the score, and dead center is 100%. If the tip is outside the keyhole, it scrapes the door with sparks and scores 0%, and the door keeps a scratch.</li></ol><h2>Tips</h2><ul><li>Watch two things only: the pointed tip of the key and the dotted line in the middle of the keyhole. Tap the moment the tip crosses the line.</li><li>The size and speed of the shaking change a little every round. Watch the first one or two swings to get the rhythm before you tap.</li><li>The result shows how many millimeters above or below center you were. If you were high, tap a little earlier next time. If you were low, a little later.</li><li>0.1 mm off is about 95%, 1 mm is about 55%. A perfect needs less than 0.0045 mm, about one try in 200 even for practiced players.</li></ul><h2>About this game</h2><p>Cold night, numb fingers, and the key just will not go in. It scrapes around the keyhole instead. This game is that small winter annoyance.</p><p>Hands get less steady when you are in a hurry or carrying bags. With a real key, take your time. The pins inside the lock are drawn in the cutaway too. The door, the key and everything else are made up.</p></div></div>
+<div class="tpBody"><section class="tpRel"><h2>Timing games</h2><ul class="tpCards"><li><a href="/en/mochi/"><img src="/en/mochi/play.png" alt="" width="1200" height="630" loading="lazy"><h3>Take the mochi off right before it bursts.</h3><p>Three rice cakes puff up on a charcoal grill. Tap to pull each one off. When it hisses steam, it’s about to pop.</p></a></li><li><a href="/en/tape/"><img src="/en/tape/play.png" alt="" width="1200" height="630" loading="lazy"><h3>Find the end of the tape on the first try.</h3><p>Tap the moment the end of the spinning tape is under your fingernail. Your score is how far off you were, in mm.</p></a></li><li><a href="/en/dominoes/"><img src="/en/dominoes/play.png" alt="" width="1200" height="630" loading="lazy"><h3>Space dominoes evenly. Knock them all down.</h3><p>Your first tap starts the hand moving, and every tap after that drops a domino. Space four of them evenly and the chain falls to the flag. Too wide a gap and it stops there for 0.</p></a></li></ul><p class="tpMore"><a href="/en/">See all games</a></p></section></div></main>
+<footer class="tpFoot"><div class="tpIn"><nav aria-label="Footer"><a href="/en/">Games</a><a href="/en/about/">About &amp; contact</a><a href="/en/privacy/">Privacy</a><a href="/kagi/" lang="ja">日本語</a></nav>© 2026 kzaaa00</div></footer>
+<script>(function(){
+  var d=document.documentElement,t=document.getElementById('title'),st=document.getElementById('tpStage');
+  if(!t||!st)return;
+  function fit(){if(!d.classList.contains('tpDoc'))return;st.style.removeProperty('--tp-h');for(var i=0;i<4&&t.scrollHeight>t.clientHeight+1;i++)st.style.setProperty('--tp-h',(t.scrollHeight+2)+'px');}
+  function sync(){var doc=!t.hidden;if(doc===d.classList.contains('tpDoc')){fit();return;}
+    d.classList.toggle('tpDoc',doc);window.scrollTo(0,0);if(doc)fit();
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+  new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',fit);try{document.fonts.ready.then(fit);}catch(e){}
+  sync();
+})();</script><!--/tpDocBody-->
 
 <script>
 const $=id=>document.getElementById(id);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="tpDoc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -119,32 +119,98 @@ html.tight #rSub{line-height:1.5}
 
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
-<!--tpGuideCss:v1--><style>
-#title.tpG{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#title.tpG>.tpHero{flex:0 0 auto;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding-bottom:40px;box-sizing:border-box}
-#title .tpHint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:700 12px/1.4 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:inherit;opacity:.8;text-decoration:none;white-space:nowrap;padding:8px 12px}
-#title .tpGuide{flex:0 0 auto;width:min(100%,420px);box-sizing:border-box;margin:12px auto 28px;padding:18px 18px 14px;background:#fffdf8;color:#2a2622;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.2);text-align:left;font:500 14px/1.85 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;letter-spacing:0;-webkit-user-select:text;user-select:text;text-shadow:none}
-#title .tpGuide h2{font:900 15px/1.5 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:#2a2622;margin:18px 0 6px;padding:0 0 4px;border:0;border-bottom:2px solid #e8dfd2;text-align:left;letter-spacing:0;text-transform:none}
-#title .tpGuide h2:first-child{margin-top:0}
-#title .tpGuide p,#title .tpGuide li{font-size:14px;line-height:1.85;color:#2a2622;margin:0 0 8px;opacity:1;font-weight:500}
-#title .tpGuide ol,#title .tpGuide ul{margin:0 0 8px;padding:0 0 0 1.4em}
-#title .tpGuide .tpNav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 2px;font-size:13px}
-#title .tpGuide a{color:#b3261e;font-weight:700;text-decoration:underline}
-</style><!--/tpGuideCss-->
+<!--tpDocCss:v2--><link rel="canonical" href="https://tapitta.com/en/dustpan/">
+<link rel="alternate" hreflang="ja" href="https://tapitta.com/chiritori/">
+<link rel="alternate" hreflang="en" href="https://tapitta.com/en/dustpan/">
+<link rel="alternate" hreflang="x-default" href="https://tapitta.com/chiritori/">
+<style>
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+/* 文書のときの形: メニュー / [ゲーム 480px | 遊び方] / 制作ノート / 同じカテゴリのゲーム / フッター。900px 未満は1列。 */
+@media (prefers-color-scheme:dark){:root.tpDoc:not([data-theme="light"]){color-scheme:dark}}
+:root.tpDoc[data-theme="dark"]{color-scheme:dark}
+html:not(.tpDoc) .tpTop,html:not(.tpDoc) .tpIntro,html:not(.tpDoc) .tpBody,html:not(.tpDoc) .tpFoot{display:none}
+html:not(.tpDoc) .tpPage,html:not(.tpDoc) .tpLead,html:not(.tpDoc) #tpStage{display:contents}
+html.tpDoc,html.tpDoc body{height:auto;min-height:100%}
+html.tpDoc body{overflow:visible;background:var(--tp-bg);overscroll-behavior:auto}
+html.tpDoc #tpStage{--tp-h:400px;position:relative;width:100%;max-width:480px;margin:0 auto;height:var(--tp-h);overflow:hidden;background:var(--tp-stage)}
+@supports (height:100svh){html.tpDoc #tpStage{--tp-h:clamp(330px,calc(100svh - 200px),440px)}
+  html.tpDoc.inx #tpStage{--tp-h:clamp(330px,calc(100svh - 276px),440px)}}
+html.tpDoc #app{touch-action:auto}
+html.tpDoc #title{bottom:auto;height:var(--tp-h);touch-action:auto}
+html.tpDoc.inx #title{padding-bottom:24px}
+html.tpDoc #moreGames{display:none}
+html.tpDoc canvas#hud{visibility:hidden} /* 遊んでいる最中の案内の文字が、タイトルの字に重なるので */
+.tpIntro,.tpBody{color:var(--tp-ink);font-weight:500;line-height:1.7;-webkit-user-select:text;user-select:text;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpPage{max-width:960px;margin:0 auto}
+.tpIntro{padding-block:16px 0;min-width:0}
+.tpBody{padding-block:8px 40px}
+.tpCrumb{margin:0 0 10px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+.tpFacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px;padding:10px 0;border-block:1px solid var(--tp-line);font-size:13px}
+.tpFacts div{display:flex;gap:6px}
+.tpFacts dt{color:var(--tp-muted);font-weight:700}
+.tpFacts dd{margin:0;font-weight:700}
+.tpIntro h2,.tpBody h2{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1.4;margin:26px 0 8px;text-wrap:balance}
+.tpBody>section>h2{font-size:22px;margin-top:40px;padding-top:26px;border-top:1px solid var(--tp-line)}
+.tpNotes h3{font-size:16px;font-weight:900;line-height:1.5;margin:24px 0 4px}
+.tpIntro p,.tpIntro li,.tpBody p,.tpBody li,.tpBody td,.tpBody th{font-size:15px;line-height:1.85}
+.tpIntro ol,.tpIntro ul{margin:0;padding-left:1.4em}
+.tpIntro li{margin:0 0 6px}
+.tpIntro p,.tpBody p{margin:0 0 10px}
+.tpNotes{max-width:680px}
+.tpNotes .tpLede{color:var(--tp-muted);font-size:13.5px}
+.tpShot{margin:14px 0 4px}
+.tpShot img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--tp-line);background:var(--tp-line)}
+.tpShot figcaption{font-size:12.5px;color:var(--tp-muted);margin-top:6px}
+.tpRanks{width:100%;border-collapse:collapse;margin:6px 0 0}
+.tpRanks th,.tpRanks td{text-align:left;padding:7px 0;border-bottom:1px solid var(--tp-line);vertical-align:top}
+.tpRanks th{font-weight:900;padding-right:14px;white-space:nowrap;font-size:14px}
+.tpRanks td{color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tpMore{margin-top:16px}
+.tpMore a{color:var(--tp-accent);font-weight:700}
+.tpIntro a:focus-visible,.tpBody a:focus-visible,.tpFoot a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpFoot{border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted);font-weight:500;line-height:1.7}
+.tpFoot .tpIn{max-width:960px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpFoot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px}
+.tpFoot a{color:var(--tp-muted)}
+html.inx .tpFoot .tpIn{padding-bottom:104px}
+@media (min-width:900px){
+  html.tpDoc .tpLead{display:grid;grid-template-columns:480px minmax(0,1fr);gap:36px;align-items:start;padding:28px 16px 0}
+  html.tpDoc #tpStage{--tp-h:520px;border-radius:16px;margin:0}
+  html.tpDoc .tpIntro{padding:0}
+}
+</style><!--/tpDocCss-->
 </head>
 <body>
+<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/en/" aria-label="tapitta home">tapitta</a><nav aria-label="Site menu"><a href="/en/">Games</a><a href="/en/about/">About</a></nav></div></header>
+<main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
 <div id="app">
   <canvas id="cv" aria-label="A small pile of dust on the floor, a broom, and a dustpan set at a slight angle. Swipe once, quickly, and the broom sweeps the dust that way."></canvas>
   <div id="hud" aria-hidden="true"><p id="hudTop" hidden></p><p id="hudBot" hidden></p><div id="ov" hidden><span id="ovL">Sweep score</span><b id="ovN"></b><span id="ovS"></span></div><i id="tap" hidden></i></div>
 
-  <div id="title" class="panel tpG"><!--tpHero--><div class="tpHero"><div class="tcard">
+  <div id="title" class="panel"><div class="tcard">
     <h1>Sweep it into the dustpan.<br>Leave no line.</h1>
     <p class="lead">Swipe <b>once, quickly</b>, to sweep.<br>The dustpan sits at <b>a slight angle</b>.<br>Sweep <b>square to its edge</b> and nothing is left.<br>Sweep at a slant and a line of dust stays.</p>
     <button class="btn" id="startBtn" type="button">Start</button>
     <p class="fine">Everything in this game is made up. This game has sound.<br><a class="me" href="https://x.com/theomakesgames" target="_blank" rel="noopener">made by @theomakesgames</a></p>
   </div>
-    <!--tpHint--><a class="tpHint" href="#tpGuide">▼ How to play & tips</a></div><!--/tpHero-->
-    <!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="How to play and notes"><h2>How to play</h2><ol><li>The last step of cleaning up is sweeping the little pile of dust into the dustpan. Press Start, then swipe once, quickly, anywhere on the screen. The broom sweeps the dust in the direction of your swipe.</li><li>The dustpan sits at a slight angle. Sweep square to its edge and all the dust goes in. Sweep at a slant and a line of dust stays along the edge, longer the further off you are.</li><li>The result is your sweep score. Each degree off leaves 6 mm of line, and each mm costs 1 point. Under 0.1 mm of line is a perfect score. At 10 degrees off or more, some dust goes past the dustpan too.</li></ol><h2>Tips</h2><ul><li>Sweeping straight down the screen leaves a long line and sends some dust past the dustpan. The dustpan is a little to the right of straight down. Its handle points the way you need to sweep.</li><li>A slow swipe does not count, and you sweep again. Make one stroke within 0.4 seconds. You can start the swipe anywhere on the screen.</li><li>Only the direction of the swipe counts. Speed and length do not change the score. The dustpan sits the same way every round, so the line gets shorter as your hand learns the angle.</li><li>On the result, the dashed white line is the right direction and the dark blue arrow is your sweep. Look at the gap between them and fix the next one.</li></ul><h2>About this game</h2><p>You sweep the dust into the dustpan and a thin line stays at the edge. You back the dustpan up, sweep again, and there is another line. Anyone who has held a broom knows that line. This game lets you beat it with one sweep.</p><p>Even a practiced player gets a perfect score about once in 180 tries.</p><p class="tpNav"><a href="/en/">More games</a><a href="/en/about/">About tapitta</a></p></section><script>(function(){var t=document.getElementById("title");if(!t)return;new MutationObserver(function(){if(!t.hidden)t.scrollTop=0;}).observe(t,{attributes:true,attributeFilter:["hidden"]});})();</script><!--/tpGuide-->
+    
+    
   </div>
 
   <div id="result" class="panel" hidden>
@@ -171,6 +237,21 @@ html.tight #rSub{line-height:1.5}
 
   <button id="mute" type="button" aria-pressed="false">Sound ON</button>
 </div>
+<!--tpDocBody--></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/en/">All games</a></p><dl class="tpFacts"><div><dt>Released</dt><dd>Dec 4, 2026</dd></div></dl><h2>How to play</h2><ol><li>The last step of cleaning up is sweeping the little pile of dust into the dustpan. Press Start, then swipe once, quickly, anywhere on the screen. The broom sweeps the dust in the direction of your swipe.</li><li>The dustpan sits at a slight angle. Sweep square to its edge and all the dust goes in. Sweep at a slant and a line of dust stays along the edge, longer the further off you are.</li><li>The result is your sweep score. Each degree off leaves 6 mm of line, and each mm costs 1 point. Under 0.1 mm of line is a perfect score. At 10 degrees off or more, some dust goes past the dustpan too.</li></ol><h2>Tips</h2><ul><li>Sweeping straight down the screen leaves a long line and sends some dust past the dustpan. The dustpan is a little to the right of straight down. Its handle points the way you need to sweep.</li><li>A slow swipe does not count, and you sweep again. Make one stroke within 0.4 seconds. You can start the swipe anywhere on the screen.</li><li>Only the direction of the swipe counts. Speed and length do not change the score. The dustpan sits the same way every round, so the line gets shorter as your hand learns the angle.</li><li>On the result, the dashed white line is the right direction and the dark blue arrow is your sweep. Look at the gap between them and fix the next one.</li></ul><h2>About this game</h2><p>You sweep the dust into the dustpan and a thin line stays at the edge. You back the dustpan up, sweep again, and there is another line. Anyone who has held a broom knows that line. This game lets you beat it with one sweep.</p><p>Even a practiced player gets a perfect score about once in 180 tries.</p></div></div>
+<div class="tpBody"><section class="tpRel"><h2>Swipe and trace games</h2><ul class="tpCards"><li><a href="/en/bangs/"><img src="/en/bangs/play.png" alt="" width="1200" height="630" loading="lazy"><h3>Trim your own bangs. One straight cut.</h3><p>The scissors run to the right on their own. Slide your finger up or down and keep the cut straight, just above the eyebrows.</p></a></li><li><a href="/en/soy/"><img src="/en/soy/play.png" alt="" width="1200" height="630" loading="lazy"><h3>Tear the soy sauce packet open in a straight line.</h3><p>One pull from the notch. Pull parallel to the edge and it tears straight. Get the angle wrong and it squirts.</p></a></li><li><a href="/en/ketchup/"><img src="/en/ketchup/play.png" alt="" width="1200" height="630" loading="lazy"><h3>Draw a ketchup heart without going over the lines.</h3><p>Trace a ketchup heart on an omelette in one stroke. Slow makes it thick, fast makes it thin. Cover the dotted line without leaving the band for 100%.</p></a></li></ul><p class="tpMore"><a href="/en/">See all games</a></p></section></div></main>
+<footer class="tpFoot"><div class="tpIn"><nav aria-label="Footer"><a href="/en/">Games</a><a href="/en/about/">About &amp; contact</a><a href="/en/privacy/">Privacy</a><a href="/chiritori/" lang="ja">日本語</a></nav>© 2026 kzaaa00</div></footer>
+<script>(function(){
+  var d=document.documentElement,t=document.getElementById('title'),st=document.getElementById('tpStage');
+  if(!t||!st)return;
+  function fit(){if(!d.classList.contains('tpDoc'))return;st.style.removeProperty('--tp-h');for(var i=0;i<4&&t.scrollHeight>t.clientHeight+1;i++)st.style.setProperty('--tp-h',(t.scrollHeight+2)+'px');}
+  function sync(){var doc=!t.hidden;if(doc===d.classList.contains('tpDoc')){fit();return;}
+    d.classList.toggle('tpDoc',doc);window.scrollTo(0,0);if(doc)fit();
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+  new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',fit);try{document.fonts.ready.then(fit);}catch(e){}
+  sync();
+})();</script><!--/tpDocBody-->
 <script>
 
 const $=id=>document.getElementById(id);

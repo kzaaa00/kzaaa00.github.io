@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""各ゲームのタイトル画面の下に「遊び方・コツ・このゲームについて」の文章を入れる。
+"""ゲームのページの文章と、サイトの形を作る。
 
 usage: python3 _tools/guide.py [repo_dir]
+  サイト全体を作り直す（_tools/pages.py の site_build）: ゲームのページを「メニュー → ゲーム → 遊び方・コツ →
+  制作ノート → 同じカテゴリのゲーム → フッター」の形にし、カテゴリのページ、トップのメニュー、言語のタグを入れる。
+  何度実行しても同じ結果になる。文章のないゲームは何もしない。
   文章は _tools/guides_ja.py（日本語版 <slug>/）と _tools/guides_en.py（英語版 en/<slug>/）。
-  何度実行しても同じ結果になる（前に入れたものを外してから入れ直す）。
-  文章のないゲームは何もしない。英語版を build_en.py で作り直したあとも、これをもう一度実行する。
+  カテゴリ・公開日・英語版との対応は _tools/site.json、制作ノートは _tools/notes_ja.json。
+  英語版を build_en.py で作り直したあとも、これをもう一度実行する。
 
-AdSense の審査（「パブリッシャーのコンテンツを含まない画面」）対策。
-タイトル画面は今までどおり1画面目に出て、下へスクロールすると文章が読める。遊んでいる最中は出ない。
+この下の apply() は「キットの形」（タイトル画面の中に遊び方が入った、ゲーム1本で完結する形）を作る。
+工房のキットと公開スクリプト（x-posts/_stock/tapitta/publish.py）がこの形を使うので、変えない。
+公開されるページは、その上に pages.py が新しい形をかぶせたもの。
+
+AdSense の審査（「有用性の低いコンテンツ」「パブリッシャーのコンテンツを含まない画面」）対策。
 """
 import os, re, sys, html, importlib.util
 
@@ -41,19 +47,27 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def guide_html(lang, g):
+def guide_html(lang, g, more=None):
     L = LABEL[lang]
     out = [f'<!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="{L["aria"]}">']
     out.append(f'<h2>{L["play"]}</h2><ol>' + ''.join(f'<li>{esc(x)}</li>' for x in g['play']) + '</ol>')
     out.append(f'<h2>{L["tips"]}</h2><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in g['tips']) + '</ul>')
     out.append(f'<h2>{L["about"]}</h2>' + ''.join(f'<p>{esc(x)}</p>' for x in g['about']))
+    if more and isinstance(more, tuple):  # 読みもの（見出し, [段落]）。いくつかあるときはそのリスト
+        more = [more]
+    for head, paras in more or []:
+        out.append(f'<h2>{esc(head)}</h2>' + ''.join(f'<p>{esc(x)}</p>' for x in paras))
     out.append('<p class="tpNav">' + ''.join(f'<a href="{h}">{esc(t)}</a>' for h, t in L['nav']) + '</p>')
     out.append('</section>' + RESET + '<!--/tpGuide-->')
     return ''.join(out)
 
 
 def strip(s):
-    """前に入れたものを全部外す（元のページに戻す）。"""
+    """前に入れたものを全部外す（元のページに戻す）。pages.py がかぶせた「サイトの形」も外す。"""
+    s = re.sub(r'<!--tpDocCss:v\d+-->.*?<!--/tpDocCss-->\n?', '', s, flags=re.S)
+    s = re.sub(r'<!--tpDocTop-->.*?<!--/tpDocTop-->\n?', '', s, flags=re.S)
+    s = re.sub(r'\n?<!--tpDocBody-->.*?<!--/tpDocBody-->', '', s, flags=re.S)
+    s = re.sub(r'(<html\b[^>]*?) class="tpDoc"', r'\1', s, count=1)
     s = re.sub(r'<!--tpGuideCss:v\d+-->.*?<!--/tpGuideCss-->\n?', '', s, flags=re.S)
     s = re.sub(r'<!--tpGuide-->.*?<!--/tpGuide-->', '', s, flags=re.S)
     s = re.sub(r'<!--tpHint-->.*?<!--/tpHero-->', '', s, flags=re.S)
@@ -75,7 +89,7 @@ def title_span(s):
     raise ValueError('title panel not closed')
 
 
-def apply(s, lang, g):
+def apply(s, lang, g, more=None):
     s = strip(s)
     if not g:
         return s
@@ -86,7 +100,7 @@ def apply(s, lang, g):
     inner = s[a:b]
     hint = f'<!--tpHint--><a class="tpHint" href="#tpGuide">{LABEL[lang]["hint"]}</a></div><!--/tpHero-->'
     new = ('<div id="title" class="panel tpG"><!--tpHero--><div class="tpHero">' + inner.rstrip() + '\n    '
-           + hint + '\n    ' + guide_html(lang, g) + '\n  ')
+           + hint + '\n    ' + guide_html(lang, g, more) + '\n  ')
     s = s[:open_at] + new + s[b:]
     s = s.replace('</head>', CSS + '\n</head>', 1)
     return s
@@ -95,18 +109,35 @@ def apply(s, lang, g):
 def load(name):
     spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + '.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    return m.G
+    return m
+
+
+def load_lang(lang):
+    """(G, R)。R は以前あった「読みもの」。やめたので、いつも空（build_en.py が呼ぶので残してある）。"""
+    return load('guides_' + lang).G, {}
+
+
+def _pages():
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    return load('pages')
+
+
+def site_build(repo):
+    return _pages().site_build(repo)
+
+
+def kit_shape(s, lang, g):
+    return _pages().kit_shape(s, lang, g)
+
+
+def after_publish(repo, kit, langs, add):
+    return _pages().after_publish(repo, kit, langs, add)
 
 
 def main(repo):
-    for lang, data, base in (('ja', load('guides_ja'), ''), ('en', load('guides_en'), 'en')):
-        for slug, g in data.items():
-            p = os.path.join(repo, base, slug, 'index.html')
-            src = open(p, encoding='utf-8').read()
-            out = apply(src, lang, g)
-            if out != src:
-                open(p, 'w', encoding='utf-8').write(out)
-                print('updated', os.path.relpath(p, repo))
+    for rel in site_build(repo):
+        print('updated', rel)
 
 
 if __name__ == '__main__':

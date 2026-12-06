@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="tpDoc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -97,20 +97,83 @@ html.inx #app{height:calc(100vh - 76px);height:calc(100dvh - 76px)}
 html.inx,html.inx body{background:#f3e9d6}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
-<!--tpGuideCss:v1--><style>
-#title.tpG{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#title.tpG>.tpHero{flex:0 0 auto;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding-bottom:40px;box-sizing:border-box}
-#title .tpHint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:700 12px/1.4 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:inherit;opacity:.8;text-decoration:none;white-space:nowrap;padding:8px 12px}
-#title .tpGuide{flex:0 0 auto;width:min(100%,420px);box-sizing:border-box;margin:12px auto 28px;padding:18px 18px 14px;background:#fffdf8;color:#2a2622;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.2);text-align:left;font:500 14px/1.85 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;letter-spacing:0;-webkit-user-select:text;user-select:text;text-shadow:none}
-#title .tpGuide h2{font:900 15px/1.5 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:#2a2622;margin:18px 0 6px;padding:0 0 4px;border:0;border-bottom:2px solid #e8dfd2;text-align:left;letter-spacing:0;text-transform:none}
-#title .tpGuide h2:first-child{margin-top:0}
-#title .tpGuide p,#title .tpGuide li{font-size:14px;line-height:1.85;color:#2a2622;margin:0 0 8px;opacity:1;font-weight:500}
-#title .tpGuide ol,#title .tpGuide ul{margin:0 0 8px;padding:0 0 0 1.4em}
-#title .tpGuide .tpNav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 2px;font-size:13px}
-#title .tpGuide a{color:#b3261e;font-weight:700;text-decoration:underline}
-</style><!--/tpGuideCss-->
+<!--tpDocCss:v2--><link rel="canonical" href="https://tapitta.com/shotoku/">
+<style>
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+/* 文書のときの形: メニュー / [ゲーム 480px | 遊び方] / 制作ノート / 同じカテゴリのゲーム / フッター。900px 未満は1列。 */
+@media (prefers-color-scheme:dark){:root.tpDoc:not([data-theme="light"]){color-scheme:dark}}
+:root.tpDoc[data-theme="dark"]{color-scheme:dark}
+html:not(.tpDoc) .tpTop,html:not(.tpDoc) .tpIntro,html:not(.tpDoc) .tpBody,html:not(.tpDoc) .tpFoot{display:none}
+html:not(.tpDoc) .tpPage,html:not(.tpDoc) .tpLead,html:not(.tpDoc) #tpStage{display:contents}
+html.tpDoc,html.tpDoc body{height:auto;min-height:100%}
+html.tpDoc body{overflow:visible;background:var(--tp-bg);overscroll-behavior:auto}
+html.tpDoc #tpStage{--tp-h:400px;position:relative;width:100%;max-width:480px;margin:0 auto;height:var(--tp-h);overflow:hidden;background:var(--tp-stage)}
+@supports (height:100svh){html.tpDoc #tpStage{--tp-h:clamp(330px,calc(100svh - 200px),440px)}
+  html.tpDoc.inx #tpStage{--tp-h:clamp(330px,calc(100svh - 276px),440px)}}
+html.tpDoc #app{touch-action:auto}
+html.tpDoc #title{bottom:auto;height:var(--tp-h);touch-action:auto}
+html.tpDoc.inx #title{padding-bottom:24px}
+html.tpDoc #moreGames{display:none}
+html.tpDoc canvas#hud{visibility:hidden} /* 遊んでいる最中の案内の文字が、タイトルの字に重なるので */
+.tpIntro,.tpBody{color:var(--tp-ink);font-weight:500;line-height:1.7;-webkit-user-select:text;user-select:text;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpPage{max-width:960px;margin:0 auto}
+.tpIntro{padding-block:16px 0;min-width:0}
+.tpBody{padding-block:8px 40px}
+.tpCrumb{margin:0 0 10px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+.tpFacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px;padding:10px 0;border-block:1px solid var(--tp-line);font-size:13px}
+.tpFacts div{display:flex;gap:6px}
+.tpFacts dt{color:var(--tp-muted);font-weight:700}
+.tpFacts dd{margin:0;font-weight:700}
+.tpIntro h2,.tpBody h2{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1.4;margin:26px 0 8px;text-wrap:balance}
+.tpBody>section>h2{font-size:22px;margin-top:40px;padding-top:26px;border-top:1px solid var(--tp-line)}
+.tpNotes h3{font-size:16px;font-weight:900;line-height:1.5;margin:24px 0 4px}
+.tpIntro p,.tpIntro li,.tpBody p,.tpBody li,.tpBody td,.tpBody th{font-size:15px;line-height:1.85}
+.tpIntro ol,.tpIntro ul{margin:0;padding-left:1.4em}
+.tpIntro li{margin:0 0 6px}
+.tpIntro p,.tpBody p{margin:0 0 10px}
+.tpNotes{max-width:680px}
+.tpNotes .tpLede{color:var(--tp-muted);font-size:13.5px}
+.tpShot{margin:14px 0 4px}
+.tpShot img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--tp-line);background:var(--tp-line)}
+.tpShot figcaption{font-size:12.5px;color:var(--tp-muted);margin-top:6px}
+.tpRanks{width:100%;border-collapse:collapse;margin:6px 0 0}
+.tpRanks th,.tpRanks td{text-align:left;padding:7px 0;border-bottom:1px solid var(--tp-line);vertical-align:top}
+.tpRanks th{font-weight:900;padding-right:14px;white-space:nowrap;font-size:14px}
+.tpRanks td{color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tpMore{margin-top:16px}
+.tpMore a{color:var(--tp-accent);font-weight:700}
+.tpIntro a:focus-visible,.tpBody a:focus-visible,.tpFoot a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpFoot{border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted);font-weight:500;line-height:1.7}
+.tpFoot .tpIn{max-width:960px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpFoot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px}
+.tpFoot a{color:var(--tp-muted)}
+html.inx .tpFoot .tpIn{padding-bottom:104px}
+@media (min-width:900px){
+  html.tpDoc .tpLead{display:grid;grid-template-columns:480px minmax(0,1fr);gap:36px;align-items:start;padding:28px 16px 0}
+  html.tpDoc #tpStage{--tp-h:520px;border-radius:16px;margin:0}
+  html.tpDoc .tpIntro{padding:0}
+}
+</style><!--/tpDocCss-->
 </head>
 <body>
+<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ">tapitta</a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/about/">サイトについて</a></nav></div></header>
+<main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
 <div id="app">
   <div id="stage">
     <canvas id="cv" aria-label="同時に話す人たち"></canvas>
@@ -124,14 +187,14 @@ html.inx,html.inx body{background:#f3e9d6}
     <div id="opts"></div>
   </div>
 
-  <div id="title" class="panel tpG"><!--tpHero--><div class="tpHero">
+  <div id="title" class="panel">
     <p class="kicker">聖徳太子体験</p>
     <h1>10人の話を、<br>いっぺんに<br>聞き分けろ。</h1>
     <button class="btn" id="startBtn" type="button">聞く</button>
     <p id="loading"></p>
     <p class="fine">音が出ます。イヤホンだと聞き分けやすいです。<br>声は読み上げAIです。登場する人はすべて架空です。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
-    <!--tpHint--><a class="tpHint" href="#tpGuide">▼ 遊び方とコツ</a></div><!--/tpHero-->
-    <!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="遊び方と解説"><h2>遊び方</h2><ol><li>「聞く」を押すと、何人もの人が同時にしゃべりだします。</li><li>話が終わったら、誰が何と言ったかを選んで答えます。</li><li>最初は2人。正解すると人数が増えていき、最後は10人が同時に話します。</li></ol><h2>うまくいくコツ</h2><ul><li>イヤホンを使うと、声の左右の位置が分かるので聞き分けやすくなります。</li><li>全部を覚えようとせず、声の高さ（子ども・お年寄り・大人）で1人ずつ聞く相手を決めて追うと、正解しやすくなります。</li><li>話す内容は人物ごとに「それらしい」ものになっています。お坊さんならお寺の話、お侍さんなら刀の話、というように手がかりにできます。</li></ul><h2>このゲームについて</h2><p>聖徳太子には、10人が同時に訴えるのを一度に聞き分けたという伝説があり、「日本書紀」にもそれにあたる話が書かれています。このゲームは、その伝説を実際に体験してみようというものです。</p><p>人は、にぎやかな場所でも聞きたい声だけを拾うことができます（カクテルパーティー効果と呼ばれます）。それでも10人となると、ほとんどの人は聞き分けられません。声は読み上げAIで作っていて、登場する人はすべて架空です。</p><p class="tpNav"><a href="/">ほかのゲームを見る</a><a href="/about/">このサイトについて</a></p></section><script>(function(){var t=document.getElementById("title");if(!t)return;new MutationObserver(function(){if(!t.hidden)t.scrollTop=0;}).observe(t,{attributes:true,attributeFilter:["hidden"]});})();</script><!--/tpGuide-->
+    
+    
   </div>
 
   <div id="result" class="panel" hidden>
@@ -153,6 +216,21 @@ html.inx,html.inx body{background:#f3e9d6}
     </div>
   </div>
 </div>
+<!--tpDocBody--></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/judge/">見きわめのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年11月19日</dd></div></dl><h2>遊び方</h2><ol><li>「聞く」を押すと、何人もの人が同時にしゃべりだします。</li><li>話が終わったら、誰が何と言ったかを選んで答えます。</li><li>最初は2人。正解すると人数が増えていき、最後は10人が同時に話します。</li></ol><h2>うまくいくコツ</h2><ul><li>イヤホンを使うと、声の左右の位置が分かるので聞き分けやすくなります。</li><li>全部を覚えようとせず、声の高さ（子ども・お年寄り・大人）で1人ずつ聞く相手を決めて追うと、正解しやすくなります。</li><li>話す内容は人物ごとに「それらしい」ものになっています。お坊さんならお寺の話、お侍さんなら刀の話、というように手がかりにできます。</li></ul><h2>このゲームについて</h2><p>聖徳太子には、10人が同時に訴えるのを一度に聞き分けたという伝説があり、「日本書紀」にもそれにあたる話が書かれています。このゲームは、その伝説を実際に体験してみようというものです。</p><p>人は、にぎやかな場所でも聞きたい声だけを拾うことができます（カクテルパーティー効果と呼ばれます）。それでも10人となると、ほとんどの人は聞き分けられません。声は読み上げAIで作っていて、登場する人はすべて架空です。</p></div></div>
+<div class="tpBody"><section class="tpRel"><h2>見きわめのゲーム</h2><ul class="tpCards"><li><a href="/butsuri-janken/"><img src="/butsuri-janken/play.png" alt="" width="1200" height="630" loading="lazy"><h3>じゃんけんに負けても、物理で押し切れ。</h3><p>手をえらんで、ぶつかったら連打。じゃんけんの勝ち負けはちょっとした有利不利。勝つたびに相手が強くなる勝ち抜き戦で、何連勝できるか。</p></a></li><li><a href="/mezamashi/"><img src="/mezamashi/play.png" alt="" width="1200" height="630" loading="lazy"><h3>目覚ましを、目を開けずに止めろ。</h3><p>うす目で机が見えるのは1秒だけ。目を閉じたまま、ふとんから手をのばして、時計のボタンをたたく。コップやスマホをたたくと0点。</p></a></li><li><a href="/kakinotane/"><img src="/kakinotane/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ぶちまけた柿の種を、落ち葉とまちがえずに拾え。</h3><p>雨上がりの道に、柿の種そっくりの落ち葉がいっぱい。本物の10粒だけを10秒でタップして拾う。葉っぱをつまむと裏返って「葉っぱだった」。全部拾えたら目利き。</p></a></li></ul><p class="tpMore"><a href="/category/judge/">見きわめのゲームをすべて見る</a></p></section></div></main>
+<footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
+<script>(function(){
+  var d=document.documentElement,t=document.getElementById('title'),st=document.getElementById('tpStage');
+  if(!t||!st)return;
+  function fit(){if(!d.classList.contains('tpDoc'))return;st.style.removeProperty('--tp-h');for(var i=0;i<4&&t.scrollHeight>t.clientHeight+1;i++)st.style.setProperty('--tp-h',(t.scrollHeight+2)+'px');}
+  function sync(){var doc=!t.hidden;if(doc===d.classList.contains('tpDoc')){fit();return;}
+    d.classList.toggle('tpDoc',doc);window.scrollTo(0,0);if(doc)fit();
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+  new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',fit);try{document.fonts.ready.then(fit);}catch(e){}
+  sync();
+})();</script><!--/tpDocBody-->
 
 <script>
 const PEOPLE=[{"id": "kodomo", "name": "子ども", "lines": ["宿題が終わりません", "ゲームがしたいです", "給食のプリンがほしい", "犬を飼いたいです", "遠足が晴れますように", "お小遣いを上げてください", "虫歯が痛いです", "ピーマンが食べられません", "夏休みを増やしてください", "サンタさんに会いたいです"]}, {"id": "obaachan", "name": "おばあちゃん", "lines": ["孫が電話をくれません", "腰が痛くてかないません", "漬物がうまく漬かりません", "庭に猫が来て困ります", "老眼鏡が見つかりません", "畑をイノシシに荒らされました", "膝が痛くて歩けません", "入れ歯が合いません", "近所の噂話が止まりません", "お茶っ葉が切れました"]}, {"id": "ojiichan", "name": "おじいちゃん", "lines": ["盆栽が枯れてしまいました", "将棋で負けてばかりです", "補聴器をなくしました", "若いもんが挨拶をしません", "釣りに行っても釣れません", "テレビの音が小さいです", "自転車を盗まれました", "免許を返したくありません", "入れ歯をなくしました", "昔の写真が見つかりません"]}, {"id": "oniisan", "name": "お兄さん", "lines": ["給料を上げてください", "残業が終わりません", "彼女ができません", "家賃が高すぎます", "朝起きられません", "上司が話を聞きません", "筋トレが続きません", "推しのライブに行きたいです", "電車が毎朝満員です", "スマホの画面が割れました"]}, {"id": "oneesan", "name": "お姉さん", "lines": ["肌荒れが治りません", "婚活がうまくいきません", "ダイエットが続きません", "前髪を切りすぎました", "冷え性がつらいです", "隣の人の香水がきついです", "洗濯物が乾きません", "推しが結婚しました", "靴ずれが痛いです", "有給を使わせてください"]}, {"id": "obousan", "name": "お坊さん", "lines": ["お寺の屋根が雨漏りします", "檀家さんが減りました", "木魚をなくしました", "座禅中に眠くなります", "お経を忘れました", "鐘の音がうるさいと言われました", "精進料理に飽きました", "頭が寒いです", "修行がつらいです", "お賽銭が少ないです"]}, {"id": "gyaru", "name": "ギャル", "lines": ["まつげが取れました", "ネイルが割れちゃいました", "彼氏が既読無視します", "写真が盛れません", "充電が切れそうです", "前髪が決まりません", "タピオカが飲みたいです", "日焼けしちゃいました", "バイトのシフトが多すぎます", "カラオケに行きたいです"]}, {"id": "ojisan", "name": "おじさん", "lines": ["健康診断が怖いです", "髪が薄くなりました", "ゴルフが上達しません", "娘が口をきいてくれません", "お腹が出てきました", "終電を逃しました", "飲み会が多すぎます", "ビールがやめられません", "老眼が進みました", "部下に避けられています"]}, {"id": "okaasan", "name": "お母さん", "lines": ["子どもが野菜を食べません", "夕飯の献立が決まりません", "夫がお皿を洗いません", "洗濯物が多すぎます", "PTAの係を断りたいです", "卵が高すぎます", "朝の支度が間に合いません", "自分の時間がほしいです", "寝かしつけが終わりません", "冷蔵庫が空っぽです"]}, {"id": "samurai", "name": "お侍さん", "lines": ["刀が錆びてしまいました", "殿の命令が多すぎます", "袴の裾がほつれました", "道場の床が冷たいです", "ちょんまげが曲がりました", "馬が言うことを聞きません", "年貢が重すぎます", "決闘を申し込まれました", "草履の鼻緒が切れました", "果たし状の字が読めません"]}, {"id": "jk", "name": "女子高生", "lines": ["テスト範囲が広すぎます", "校則が厳しすぎます", "好きな人と目が合いました", "寝坊して遅刻しそうです", "体育祭で転びました", "文化祭の準備が終わりません", "スマホを没収されました", "進路が決まりません", "前の席の人で黒板が見えません", "数学がわかりません"]}, {"id": "dk", "name": "男子高校生", "lines": ["部活の練習がきついです", "購買のパンが売り切れました", "自転車がパンクしました", "告白したけど振られました", "坊主にしろと言われました", "弁当が足りません", "テストで赤点を取りました", "背が伸びません", "夏の大会で負けました", "先輩が怖いです"]}, {"id": "shacho", "name": "社長", "lines": ["今月の売上が足りません", "社員が辞めてしまいます", "ゴルフの接待が多すぎます", "会議が長すぎます", "新しい事業がうまくいきません", "株価が下がりました", "名刺を切らしてしまいました", "社長室が寒いです", "跡継ぎがいません", "銀行がお金を貸してくれません"]}, {"id": "hime", "name": "お姫様", "lines": ["着物が重すぎます", "和歌が思いつきません", "縁談を断りたいです", "お城の外に出てみたいです", "琴の稽古が退屈です", "扇子をなくしました", "髪が長くて洗えません", "お付きの者がうるさいです", "甘いものが食べたいです", "蹴鞠が上手くなりません"]}, {"id": "ninja", "name": "忍者", "lines": ["手裏剣が当たりません", "水の上を歩けません", "屋根から落ちました", "巻物をなくしました", "変装がばれました", "煙玉が湿っています", "忍び足がうるさいと言われました", "天井裏が狭いです", "分身の術が使えません", "名前を名乗ってしまいました"]}, {"id": "kansai", "name": "関西のおばちゃん", "lines": ["アメちゃんいるか？", "ヒョウ柄の服が売り切れや", "値切ったのに高かったわ", "旦那がまた寝とるねん", "野球の応援で声が枯れたわ", "たこ焼きが焦げてもうた", "自転車のカゴが壊れたで", "スーパーの特売に間に合わへん", "ご近所さんがしゃべりすぎや", "電車でうるさい言われたわ"]}, {"id": "haishin", "name": "配信者", "lines": ["再生回数が伸びません", "登録者が減りました", "炎上してしまいました", "編集が終わりません", "マイクの音が割れます", "配信中に寝てしまいました", "ネタが思いつきません", "広告がつきません", "コメントが荒れています", "顔出しするか迷っています"]}, {"id": "sensei", "name": "先生", "lines": ["生徒が話を聞きません", "テストの採点が終わりません", "黒板の字が読めないと言われました", "職員会議が長いです", "修学旅行の引率が不安です", "保護者の電話が多いです", "チョークで手が真っ白です", "部活の顧問をやめたいです", "通知表が書けません", "休み時間がありません"]}, {"id": "ryoshi", "name": "漁師", "lines": ["魚が全然獲れません", "船のエンジンが止まりました", "網が破れてしまいました", "朝が早すぎて眠いです", "波が高くて出られません", "燃料代が高すぎます", "カモメに魚を取られました", "船酔いが治りません", "大物を逃しました", "長靴に穴が開きました"]}, {"id": "omawari", "name": "お巡りさん", "lines": ["道を聞かれてばかりです", "落とし物が多すぎます", "自転車泥棒が捕まりません", "交番が寒いです", "無線の声が聞こえません", "夜勤がつらいです", "迷子の犬を預かっています", "帽子が小さいです", "酔っ払いに絡まれました", "飛び出しが多くて困ります"]}];
