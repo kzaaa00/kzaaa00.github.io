@@ -54,6 +54,7 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [mezamashi](https://tapitta.com/mezamashi/)
 - [butsuri-janken](https://tapitta.com/butsuri-janken/)
 - [kutsushita](https://tapitta.com/kutsushita/)
+- [ryu-no-hige](https://tapitta.com/ryu-no-hige/)
 
 ## 英語版（/en/）
 
