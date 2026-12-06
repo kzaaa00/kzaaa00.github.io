@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>なぞるゲーム｜tapitta</title>
+<meta name="description" content="指で線をなぞったり、決まった向きへサッと引いたりするゲームです。線の形や引く向きのずれが、破れ、はみ出し、こぼれになって結果に出ます。1筆や1回で決めるものがほとんどです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="なぞるゲーム｜tapitta">
+<meta property="og:description" content="指で線をなぞったり、決まった向きへサッと引いたりするゲームです。線の形や引く向きのずれが、破れ、はみ出し、こぼれになって結果に出ます。1筆や1回で決めるものがほとんどです。">
+<meta property="og:url" content="https://tapitta.com/category/trace/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://tapitta.com/category/trace/">
+<style>
+:root{--display:"Dela Gothic One","Hiragino Sans",sans-serif;--body:"Zen Maru Gothic","Hiragino Sans",sans-serif}
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tp-bg);color:var(--tp-ink);font-family:var(--body);font-weight:500;line-height:1.7}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpCrumb{margin:0 0 6px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.count{margin:14px 0 0;font-size:13px;color:var(--tp-muted);font-weight:700}
+.tpCards h2{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.cat{padding:22px 0;border-top:1px solid var(--tp-line)}
+.cat:first-of-type{margin-top:22px}
+.cat h2{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.4;margin:0 0 6px}
+.cat h2 a{color:var(--tp-ink);text-decoration:none}
+.cat h2 a:hover{color:var(--tp-accent)}
+.cat h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--tp-muted);margin-left:10px}
+.cat p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.cat .ex{margin-top:8px;font-size:13.5px;color:var(--tp-muted)}
+.cat .ex a,.others a{color:var(--tp-accent);font-weight:700}
+.others{margin:28px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted)}
+footer a{color:var(--tp-muted);margin-right:16px}
+a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ">tapitta</a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/about/">サイトについて</a></nav></div></header>
+<div class="wrap">
+<main>
+<p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/">カテゴリ</a></p>
+<h1>なぞるゲーム</h1>
+<p class="lead">指で線をなぞったり、決まった向きへサッと引いたりするゲームです。線の形や引く向きのずれが、破れ、はみ出し、こぼれになって結果に出ます。1筆や1回で決めるものがほとんどです。</p>
+<p class="count">13本（新しい順）</p>
+<ul class="tpCards">
+<li><a href="/ryu-no-hige/"><img src="/ryu-no-hige/play.png" alt="" width="1200" height="630" loading="lazy"><h2>龍のひげ飴を、ちぎらずに倍々にしろ。</h2><p>引いて、円をかいてねじって、上へ運んでたたむと本数が2倍。伸ばしすぎてもねじりすぎてもブチッ。1本の飴を何本まで増やせるか。</p></a></li>
+<li><a href="/kutsushita/"><img src="/kutsushita/play.png" alt="" width="1200" height="630" loading="lazy"><h2>くつ下を、立ったままはけ。</h2><p>片足立ちで傾く体を、指を左右に動かして押し戻す。はきおわるまでの4.5秒、ふらつきが小さいほど高得点。倒れたら0点。</p></a></li>
+<li><a href="/chiritori/"><img src="/chiritori/play.png" alt="" width="1200" height="630" loading="lazy"><h2>ほこりを、線を残さずにちりとりに入れろ。</h2><p>画面をサッと1回なぞって、ほうきでほこりをはく。ななめに置いたちりとりのふちに、まっすぐはき入れれば満点。向きがずれると、ふちに線が残る。</p></a></li>
+<li><a href="/maegami/"><img src="/maegami/play.png" alt="" width="1200" height="630" loading="lazy"><h2>前髪を、切りすぎずにまっすぐ切れ。</h2><p>鏡の前で、自分の前髪を切る。ハサミは右へ進むだけ。指の上下で高さを合わせて、まゆ毛のすぐ上をまっすぐ。</p></a></li>
+<li><a href="/mayuge/"><img src="/mayuge/play.png" alt="" width="1200" height="630" loading="lazy"><h2>眉毛を、左右そろえて描け。</h2><p>朝、鏡の前。右の眉はもう描けた。左の眉を、指で1筆なぞって描く。右とそっくり左右対称なら満点、ずれると、つり眉・困り眉・まろ眉に。</p></a></li>
+<li><a href="/kobukuro/"><img src="/kobukuro/play.png" alt="" width="1200" height="630" loading="lazy"><h2>しょうゆの小袋を、まっすぐ開けろ。</h2><p>「こちら側から切れます」の小袋を、指でピッと1回。ふちと平行に引けば一直線。ずれると端っこだけちぎれるか、しょうゆがピュッと飛ぶ。</p></a></li>
+<li><a href="/ketchup/"><img src="/ketchup/play.png" alt="" width="1200" height="630" loading="lazy"><h2>オムライスのケチャップを、はみ出さずにハートに描け。</h2><p>指で1筆、オムライスにケチャップでハートを描く。ゆっくりだと太く、速いと細く出る。うすい帯からはみ出さずに点線を全部かくせば100%。</p></a></li>
+<li><a href="/onigiri/"><img src="/onigiri/play.png" alt="" width="1200" height="630" loading="lazy"><h2>コンビニおにぎりの海苔を、破らずに開けろ。</h2><p>②を左へ、③を右へ。フィルムを横に引き抜いて、海苔を破らずに開けられるか。</p></a></li>
+<li><a href="/label/"><img src="/label/play.png" alt="" width="1200" height="630" loading="lazy"><h2>ペットボトルのラベルを、一回で全部はがせ。</h2><p>ミシン目にそって、ラベルを下へ引くだけ。途中でそれたら、ラベルが残ります。全部はがせたら、タイムで勝負。</p></a></li>
+<li><a href="/tamago/"><img src="/tamago/play.png" alt="" width="1200" height="630" loading="lazy"><h2>卵を片手で割って、殻を1つも入れるな。</h2><p>下にシュッとふって、卵をボウルのふちで1回で割るだけ。入った殻の数が結果になります。</p></a></li>
+<li><a href="/natto/"><img src="/natto/play.png" alt="" width="1200" height="630" loading="lazy"><h2>納豆のタレを、手につけずに開けろ。</h2><p>タレの袋をしごいて、納豆にかけるだけ。指についたタレの滴の数が結果になります。</p></a></li>
+<li><a href="/kidoku/"><img src="/kidoku/play.png" alt="" width="1200" height="630" loading="lazy"><h2>既読をつけずに、全部読め。</h2><p>通知を下に引いて、既読をつけずに全部読むゲーム。</p></a></li>
+<li><a href="/yugiri/"><img src="/yugiri/play.png" alt="" width="1200" height="630" loading="lazy"><h2>カップ焼きそばの湯切りで、麺を1本も落とすな。</h2><p>フタをはがして、傾けて、お湯を捨てるだけ。シンクに落ちた麺の本数が結果になります。</p></a></li>
+</ul>
+<p class="others"><a href="/category/timing/">タイミングのゲーム</a><a href="/category/control/">力加減のゲーム</a><a href="/category/judge/">見きわめのゲーム</a></p>
+</main>
+<footer><a href="/">ゲーム一覧</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" lang="en">English</a><br>© 2026 kzaaa00</footer>
+</div>
+<script src="/ads/ads.js" defer></script>
+</body>
+</html>

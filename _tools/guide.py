@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""各ゲームのタイトル画面の下に「遊び方・コツ・このゲームについて」の文章を入れる。
+"""ゲームのページの文章と、サイトの形を作る。
 
 usage: python3 _tools/guide.py [repo_dir]
+  サイト全体を作り直す（_tools/pages.py の site_build）: ゲームのページを「メニュー → ゲーム → 遊び方・コツ →
+  制作ノート → 同じカテゴリのゲーム → フッター」の形にし、カテゴリのページ、トップのメニュー、言語のタグを入れる。
+  何度実行しても同じ結果になる。文章のないゲームは何もしない。
   文章は _tools/guides_ja.py（日本語版 <slug>/）と _tools/guides_en.py（英語版 en/<slug>/）。
-  その下に続く読みもの（見出し, [段落]）は _tools/reads_ja.py・reads_en.py の R（無いゲームは読みもの無し）。
-  何度実行しても同じ結果になる（前に入れたものを外してから入れ直す）。
-  文章のないゲームは何もしない。英語版を build_en.py で作り直したあとも、これをもう一度実行する。
+  カテゴリ・公開日・英語版との対応は _tools/site.json、制作ノートは _tools/notes_ja.json。
+  英語版を build_en.py で作り直したあとも、これをもう一度実行する。
 
-AdSense の審査（「パブリッシャーのコンテンツを含まない画面」）対策。
-タイトル画面は今までどおり1画面目に出て、下へスクロールすると文章が読める。遊んでいる最中は出ない。
+この下の apply() は「キットの形」（タイトル画面の中に遊び方が入った、ゲーム1本で完結する形）を作る。
+工房のキットと公開スクリプト（x-posts/_stock/tapitta/publish.py）がこの形を使うので、変えない。
+公開されるページは、その上に pages.py が新しい形をかぶせたもの。
+
+AdSense の審査（「有用性の低いコンテンツ」「パブリッシャーのコンテンツを含まない画面」）対策。
 """
 import os, re, sys, html, importlib.util
 
@@ -104,22 +109,31 @@ def load(name):
 
 
 def load_lang(lang):
-    """(G, R)。R は reads_<lang>.py の読みもの（無ければ空）。"""
-    g = load('guides_' + lang).G
-    r = load('reads_' + lang).R if os.path.exists(os.path.join(HERE, 'reads_' + lang + '.py')) else {}
-    return g, r
+    """(G, R)。R は以前あった「読みもの」。やめたので、いつも空（build_en.py が呼ぶので残してある）。"""
+    return load('guides_' + lang).G, {}
+
+
+def _pages():
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    return load('pages')
+
+
+def site_build(repo):
+    return _pages().site_build(repo)
+
+
+def kit_shape(s, lang, g):
+    return _pages().kit_shape(s, lang, g)
+
+
+def after_publish(repo, kit, langs, add):
+    return _pages().after_publish(repo, kit, langs, add)
 
 
 def main(repo):
-    for lang, base in (('ja', ''), ('en', 'en')):
-        data, reads = load_lang(lang)
-        for slug, g in data.items():
-            p = os.path.join(repo, base, slug, 'index.html')
-            src = open(p, encoding='utf-8').read()
-            out = apply(src, lang, g, reads.get(slug))
-            if out != src:
-                open(p, 'w', encoding='utf-8').write(out)
-                print('updated', os.path.relpath(p, repo))
+    for rel in site_build(repo):
+        print('updated', rel)
 
 
 if __name__ == '__main__':

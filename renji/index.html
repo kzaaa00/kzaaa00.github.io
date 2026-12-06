@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="tpDoc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -74,29 +74,92 @@ html.inx #inxfill{display:block;position:absolute;left:0;bottom:0;width:100%;hei
 html.inx #title,html.inx #result{padding-bottom:86px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
-<!--tpGuideCss:v1--><style>
-#title.tpG{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#title.tpG>.tpHero{flex:0 0 auto;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding-bottom:40px;box-sizing:border-box}
-#title .tpHint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:700 12px/1.4 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:inherit;opacity:.8;text-decoration:none;white-space:nowrap;padding:8px 12px}
-#title .tpGuide{flex:0 0 auto;width:min(100%,420px);box-sizing:border-box;margin:12px auto 28px;padding:18px 18px 14px;background:#fffdf8;color:#2a2622;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.2);text-align:left;font:500 14px/1.85 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;letter-spacing:0;-webkit-user-select:text;user-select:text;text-shadow:none}
-#title .tpGuide h2{font:900 15px/1.5 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:#2a2622;margin:18px 0 6px;padding:0 0 4px;border:0;border-bottom:2px solid #e8dfd2;text-align:left;letter-spacing:0;text-transform:none}
-#title .tpGuide h2:first-child{margin-top:0}
-#title .tpGuide p,#title .tpGuide li{font-size:14px;line-height:1.85;color:#2a2622;margin:0 0 8px;opacity:1;font-weight:500}
-#title .tpGuide ol,#title .tpGuide ul{margin:0 0 8px;padding:0 0 0 1.4em}
-#title .tpGuide .tpNav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 2px;font-size:13px}
-#title .tpGuide a{color:#b3261e;font-weight:700;text-decoration:underline}
-</style><!--/tpGuideCss-->
+<!--tpDocCss:v2--><link rel="canonical" href="https://tapitta.com/renji/">
+<style>
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+/* 文書のときの形: メニュー / [ゲーム 480px | 遊び方] / 制作ノート / 同じカテゴリのゲーム / フッター。900px 未満は1列。 */
+@media (prefers-color-scheme:dark){:root.tpDoc:not([data-theme="light"]){color-scheme:dark}}
+:root.tpDoc[data-theme="dark"]{color-scheme:dark}
+html:not(.tpDoc) .tpTop,html:not(.tpDoc) .tpIntro,html:not(.tpDoc) .tpBody,html:not(.tpDoc) .tpFoot{display:none}
+html:not(.tpDoc) .tpPage,html:not(.tpDoc) .tpLead,html:not(.tpDoc) #tpStage{display:contents}
+html.tpDoc,html.tpDoc body{height:auto;min-height:100%}
+html.tpDoc body{overflow:visible;background:var(--tp-bg);overscroll-behavior:auto}
+html.tpDoc #tpStage{--tp-h:400px;position:relative;width:100%;max-width:480px;margin:0 auto;height:var(--tp-h);overflow:hidden;background:var(--tp-stage)}
+@supports (height:100svh){html.tpDoc #tpStage{--tp-h:clamp(330px,calc(100svh - 200px),440px)}
+  html.tpDoc.inx #tpStage{--tp-h:clamp(330px,calc(100svh - 276px),440px)}}
+html.tpDoc #app{touch-action:auto}
+html.tpDoc #title{bottom:auto;height:var(--tp-h);touch-action:auto}
+html.tpDoc.inx #title{padding-bottom:24px}
+html.tpDoc #moreGames{display:none}
+html.tpDoc canvas#hud{visibility:hidden} /* 遊んでいる最中の案内の文字が、タイトルの字に重なるので */
+.tpIntro,.tpBody{color:var(--tp-ink);font-weight:500;line-height:1.7;-webkit-user-select:text;user-select:text;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpPage{max-width:960px;margin:0 auto}
+.tpIntro{padding-block:16px 0;min-width:0}
+.tpBody{padding-block:8px 40px}
+.tpCrumb{margin:0 0 10px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+.tpFacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px;padding:10px 0;border-block:1px solid var(--tp-line);font-size:13px}
+.tpFacts div{display:flex;gap:6px}
+.tpFacts dt{color:var(--tp-muted);font-weight:700}
+.tpFacts dd{margin:0;font-weight:700}
+.tpIntro h2,.tpBody h2{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1.4;margin:26px 0 8px;text-wrap:balance}
+.tpBody>section>h2{font-size:22px;margin-top:40px;padding-top:26px;border-top:1px solid var(--tp-line)}
+.tpNotes h3{font-size:16px;font-weight:900;line-height:1.5;margin:24px 0 4px}
+.tpIntro p,.tpIntro li,.tpBody p,.tpBody li,.tpBody td,.tpBody th{font-size:15px;line-height:1.85}
+.tpIntro ol,.tpIntro ul{margin:0;padding-left:1.4em}
+.tpIntro li{margin:0 0 6px}
+.tpIntro p,.tpBody p{margin:0 0 10px}
+.tpNotes{max-width:680px}
+.tpNotes .tpLede{color:var(--tp-muted);font-size:13.5px}
+.tpShot{margin:14px 0 4px}
+.tpShot img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--tp-line);background:var(--tp-line)}
+.tpShot figcaption{font-size:12.5px;color:var(--tp-muted);margin-top:6px}
+.tpRanks{width:100%;border-collapse:collapse;margin:6px 0 0}
+.tpRanks th,.tpRanks td{text-align:left;padding:7px 0;border-bottom:1px solid var(--tp-line);vertical-align:top}
+.tpRanks th{font-weight:900;padding-right:14px;white-space:nowrap;font-size:14px}
+.tpRanks td{color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tpMore{margin-top:16px}
+.tpMore a{color:var(--tp-accent);font-weight:700}
+.tpIntro a:focus-visible,.tpBody a:focus-visible,.tpFoot a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpFoot{border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted);font-weight:500;line-height:1.7}
+.tpFoot .tpIn{max-width:960px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpFoot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px}
+.tpFoot a{color:var(--tp-muted)}
+html.inx .tpFoot .tpIn{padding-bottom:104px}
+@media (min-width:900px){
+  html.tpDoc .tpLead{display:grid;grid-template-columns:480px minmax(0,1fr);gap:36px;align-items:start;padding:28px 16px 0}
+  html.tpDoc #tpStage{--tp-h:520px;border-radius:16px;margin:0}
+  html.tpDoc .tpIntro{padding:0}
+}
+</style><!--/tpDocCss-->
 </head>
 <body>
+<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ">tapitta</a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/about/">サイトについて</a></nav></div></header>
+<main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
 <div id="app">
   <canvas id="cv" aria-label="深夜の台所でダイヤル式の電子レンジが動いている画面"></canvas>
 
-  <div id="title" class="panel tpG"><!--tpHero--><div class="tpHero">
+  <div id="title" class="panel">
     <h1>電子レンジを、チンと鳴らさずに止めろ。</h1>
     <button class="btn" id="startBtn" type="button">はじめる</button>
     <p class="fine">登場するものはすべて架空です。音が出ます。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
-    <!--tpHint--><a class="tpHint" href="#tpGuide">▼ 遊び方とコツ</a></div><!--/tpHero-->
-    <!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="遊び方と解説"><h2>遊び方</h2><ol><li>「はじめる」を押すと、深夜の台所でダイヤル式の電子レンジが動きだします。</li><li>針は少しずつ0に向かって戻っていきます。0に着く直前だと思ったところで、画面をタップして止めます。</li><li>0を過ぎると「チン」と鳴って、寝ている家族が起きてしまいます。止めた位置と0とのずれ（秒）が結果です。</li></ol><h2>うまくいくコツ</h2><ul><li>針の速さは一定です。目盛りを数えるより、0の少し手前の目印を決めて、そこを通った瞬間に押すほうが安定します。</li><li>ぴったり0.000秒は、針が0の目盛りに重なった瞬間。早すぎるより、ほんの少し手前を狙うほうが失敗しません。</li><li>結果画面では0のあたりを拡大して見せるので、どれくらい手前で止まったかを確かめて次に生かせます。</li></ul><h2>このゲームについて</h2><p>電子レンジの「チン」は、昔のダイヤル式のレンジがタイマーの終わりをベルで知らせていたことから来た言い方だと言われています。今の電子レンジは電子音ですが、「チンする」という言葉はそのまま残りました。</p><p>夜中にこっそり何かを温めて、鳴る前に扉を開けた経験がある人は多いはず。そのときの緊張を、0.001秒単位のタイミング勝負にしたのがこのゲームです。</p><h2>電子レンジを上手に使うには</h2><p>温めムラを減らすには、お皿を回転台の真ん中より少し外側に置き、途中で一度取り出して混ぜるのが効果的です。カレーや煮物のように量が多いものは、表面だけ熱くて中が冷たいままになりやすいので、短い時間で2回に分けて温めると失敗が減ります。</p><p>ラップはぴったり張るより、ふんわりかけたほうが、たまった湯気が逃げて破れにくくなります。殻つきの卵やゆで卵、ソーセージのように皮や膜があるものは、中の水分が急に水蒸気になって破裂することがあるので、そのまま温めないでください。アルミホイルや金の縁どりのある食器も、火花が出ることがあります。</p><p>夜中に音を出したくないときは、終わる少し前に扉を開けると、多くの機種では鳴らずに止まります。設定で終了音を消せる機種もあるので、取扱説明書を一度見ておくと便利です。</p><h2>ワット数がちがうときの温め時間</h2><p>お弁当や冷凍食品の温め時間は、「500Wで2分」「600Wで1分40秒」のように、電子レンジの強さ（ワット数）ごとに書かれています。家のレンジとワット数がちがうときは、時間をワット数に反比例させて計算すると、だいたいの目安になります。</p><p>たとえば、600Wで1分のものを500Wで温めるなら、600÷500＝1.2倍で、約1分12秒です。足りなければ10秒ずつ足していくと、温めすぎを防げます。</p><p class="tpNav"><a href="/">ほかのゲームを見る</a><a href="/about/">このサイトについて</a></p></section><script>(function(){var t=document.getElementById("title");if(!t)return;new MutationObserver(function(){if(!t.hidden)t.scrollTop=0;}).observe(t,{attributes:true,attributeFilter:["hidden"]});})();</script><!--/tpGuide-->
+    
+    
   </div>
 
   <div id="result" class="panel" hidden>
@@ -120,6 +183,21 @@ html.inx #title,html.inx #result{padding-bottom:86px}
 
   <button id="mute" type="button" aria-pressed="false">音 ON</button>
 </div>
+<!--tpDocBody--></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/timing/">タイミングのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年11月19日</dd></div></dl><h2>遊び方</h2><ol><li>「はじめる」を押すと、深夜の台所でダイヤル式の電子レンジが動きだします。</li><li>針は少しずつ0に向かって戻っていきます。0に着く直前だと思ったところで、画面をタップして止めます。</li><li>0を過ぎると「チン」と鳴って、寝ている家族が起きてしまいます。止めた位置と0とのずれ（秒）が結果です。</li></ol><h2>うまくいくコツ</h2><ul><li>針の速さは一定です。目盛りを数えるより、0の少し手前の目印を決めて、そこを通った瞬間に押すほうが安定します。</li><li>ぴったり0.000秒は、針が0の目盛りに重なった瞬間。早すぎるより、ほんの少し手前を狙うほうが失敗しません。</li><li>結果画面では0のあたりを拡大して見せるので、どれくらい手前で止まったかを確かめて次に生かせます。</li></ul><h2>このゲームについて</h2><p>電子レンジの「チン」は、昔のダイヤル式のレンジがタイマーの終わりをベルで知らせていたことから来た言い方だと言われています。今の電子レンジは電子音ですが、「チンする」という言葉はそのまま残りました。</p><p>夜中にこっそり何かを温めて、鳴る前に扉を開けた経験がある人は多いはず。そのときの緊張を、0.001秒単位のタイミング勝負にしたのがこのゲームです。</p></div></div>
+<div class="tpBody"><section class="tpRel"><h2>タイミングのゲーム</h2><ul class="tpCards"><li><a href="/domino/"><img src="/domino/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ドミノを、等間隔に並べて最後まで倒せ。</h3><p>最初のタップで手が動きだし、タップするたびにドミノを1枚置く。あと4枚を等間隔に並べれば、旗まで倒れる。広すぎると、そこで止まって0点。</p></a></li><li><a href="/jump/"><img src="/jump/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ジャンプ写真を、全員がそろった瞬間に撮れ。</h3><p>跳ぶ調子がばらばらの3人。全員が浮いて、足の高さがそろった瞬間に1回だけタップ。だれかが着地していたら0点。</p></a></li><li><a href="/kagi/"><img src="/kagi/play.png" alt="" width="1200" height="630" loading="lazy"><h3>かじかんだ手で、鍵を一発で鍵穴にさせ。</h3><p>冬の夜、玄関の前。手がふるえて鍵が上下にゆれる。タップした瞬間の高さで鍵をさす。鍵の先が鍵穴の外ならガリッ、ど真ん中なら満点。</p></a></li></ul><p class="tpMore"><a href="/category/timing/">タイミングのゲームをすべて見る</a></p></section></div></main>
+<footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
+<script>(function(){
+  var d=document.documentElement,t=document.getElementById('title'),st=document.getElementById('tpStage');
+  if(!t||!st)return;
+  function fit(){if(!d.classList.contains('tpDoc'))return;st.style.removeProperty('--tp-h');for(var i=0;i<4&&t.scrollHeight>t.clientHeight+1;i++)st.style.setProperty('--tp-h',(t.scrollHeight+2)+'px');}
+  function sync(){var doc=!t.hidden;if(doc===d.classList.contains('tpDoc')){fit();return;}
+    d.classList.toggle('tpDoc',doc);window.scrollTo(0,0);if(doc)fit();
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+  new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',fit);try{document.fonts.ready.then(fit);}catch(e){}
+  sync();
+})();</script><!--/tpDocBody-->
 
 <script>
 const $=id=>document.getElementById(id);

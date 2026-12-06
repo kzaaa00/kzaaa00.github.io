@@ -1,0 +1,264 @@
+{
+ "cats": [
+  {
+   "id": "timing",
+   "ja": "タイミング",
+   "en": "Timing",
+   "ja_lead": "動いているものが、ちょうどの場所に来た瞬間に1回タップするゲームです。早くても遅くてもずれになり、ずれの大きさがそのまま結果に出ます。やり直しはきかないので、動きをよく見てリズムをつかむのがコツです。",
+   "ja_title": "タイミングのゲーム",
+   "en_title": "Timing games"
+  },
+  {
+   "id": "control",
+   "ja": "力加減",
+   "en": "Just enough",
+   "ja_lead": "長押しの長さや、引く速さ、押し出す強さを加減するゲームです。足りないと届かず、やりすぎるとこぼれたり、ちぎれたり、ひっくり返ったりします。指をはなしたあとも少し動くものが多いので、限界の手前で止めるのがコツです。",
+   "ja_title": "力加減のゲーム",
+   "en_title": "Just-enough games"
+  },
+  {
+   "id": "trace",
+   "ja": "なぞる",
+   "en": "Swipe and trace",
+   "ja_lead": "指で線をなぞったり、決まった向きへサッと引いたりするゲームです。線の形や引く向きのずれが、破れ、はみ出し、こぼれになって結果に出ます。1筆や1回で決めるものがほとんどです。",
+   "ja_title": "なぞるゲーム",
+   "en_title": "Swipe and trace games"
+  },
+  {
+   "id": "judge",
+   "ja": "見きわめ",
+   "en": "Spot and guess",
+   "ja_lead": "見分ける、聞き分ける、覚える、答えを選ぶゲームです。指の速さや正確さより、気づく力と判断で結果が決まります。クイズもここに入れています。",
+   "ja_title": "見きわめのゲーム",
+   "en_title": "Spot and guess games"
+  }
+ ],
+ "games": {
+  "renji": {
+   "cat": "timing",
+   "date": "2026-11-19"
+  },
+  "yugiri": {
+   "cat": "trace",
+   "date": "2026-11-19"
+  },
+  "kidoku": {
+   "cat": "trace",
+   "date": "2026-11-19"
+  },
+  "shotoku": {
+   "cat": "judge",
+   "date": "2026-11-19"
+  },
+  "natto": {
+   "cat": "trace",
+   "date": "2026-11-19"
+  },
+  "jidoudoa": {
+   "cat": "control",
+   "date": "2026-11-19"
+  },
+  "tape": {
+   "cat": "timing",
+   "date": "2026-11-19",
+   "en": "tape",
+   "en_date": "2026-11-26"
+  },
+  "tamago": {
+   "cat": "trace",
+   "date": "2026-11-19",
+   "en": "egg",
+   "en_date": "2026-11-26"
+  },
+  "hanketsu": {
+   "cat": "judge",
+   "date": "2026-11-19"
+  },
+  "label": {
+   "cat": "trace",
+   "date": "2026-11-20",
+   "en": "label",
+   "en_date": "2026-11-26"
+  },
+  "tsurikawa": {
+   "cat": "timing",
+   "date": "2026-11-21"
+  },
+  "hamigaki": {
+   "cat": "control",
+   "date": "2026-11-21"
+  },
+  "onigiri": {
+   "cat": "trace",
+   "date": "2026-11-22"
+  },
+  "kaisatsu": {
+   "cat": "timing",
+   "date": "2026-11-22"
+  },
+  "koppu": {
+   "cat": "control",
+   "date": "2026-11-23"
+  },
+  "penguin": {
+   "cat": "timing",
+   "date": "2026-11-24"
+  },
+  "orca": {
+   "cat": "control",
+   "date": "2026-11-24"
+  },
+  "yuuhi": {
+   "cat": "timing",
+   "date": "2026-11-25"
+  },
+  "ketchup": {
+   "cat": "trace",
+   "date": "2026-11-25",
+   "en": "ketchup",
+   "en_date": "2026-11-26"
+  },
+  "nenrei": {
+   "cat": "judge",
+   "date": "2026-11-26"
+  },
+  "tissue": {
+   "cat": "timing",
+   "date": "2026-11-26"
+  },
+  "kakinotane": {
+   "cat": "judge",
+   "date": "2026-11-26"
+  },
+  "shampoo": {
+   "cat": "control",
+   "date": "2026-11-26",
+   "en": "shampoo",
+   "en_date": "2026-11-27"
+  },
+  "mochi": {
+   "cat": "timing",
+   "date": "2026-11-27",
+   "en": "mochi",
+   "en_date": "2026-11-28"
+  },
+  "nemurineko": {
+   "cat": "control",
+   "date": "2026-11-27"
+  },
+  "strawbukuro": {
+   "cat": "control",
+   "date": "2026-11-27",
+   "en": "straw",
+   "en_date": "2026-11-28"
+  },
+  "curtain": {
+   "cat": "control",
+   "date": "2026-11-28",
+   "en": "curtain",
+   "en_date": "2026-11-29"
+  },
+  "nekoball": {
+   "cat": "timing",
+   "date": "2026-11-28"
+  },
+  "soujiki": {
+   "cat": "control",
+   "date": "2026-11-28",
+   "en": "vacuum",
+   "en_date": "2026-11-29"
+  },
+  "kobukuro": {
+   "cat": "trace",
+   "date": "2026-11-29",
+   "en": "soy",
+   "en_date": "2026-11-30"
+  },
+  "pizza": {
+   "cat": "control",
+   "date": "2026-11-29",
+   "en": "pizza",
+   "en_date": "2026-11-30"
+  },
+  "kagi": {
+   "cat": "timing",
+   "date": "2026-11-30",
+   "en": "key",
+   "en_date": "2026-12-02"
+  },
+  "mayuge": {
+   "cat": "trace",
+   "date": "2026-11-30"
+  },
+  "mikan": {
+   "cat": "control",
+   "date": "2026-11-30"
+  },
+  "necktie": {
+   "cat": "control",
+   "date": "2026-12-01"
+  },
+  "jump": {
+   "cat": "timing",
+   "date": "2026-12-02",
+   "en": "jumpphoto",
+   "en_date": "2026-12-02"
+  },
+  "maegami": {
+   "cat": "trace",
+   "date": "2026-12-02",
+   "en": "bangs",
+   "en_date": "2026-12-02"
+  },
+  "film": {
+   "cat": "control",
+   "date": "2026-12-03",
+   "en": "protector",
+   "en_date": "2026-12-03"
+  },
+  "isu": {
+   "cat": "control",
+   "date": "2026-12-03",
+   "en": "leanback",
+   "en_date": "2026-12-03"
+  },
+  "chiritori": {
+   "cat": "trace",
+   "date": "2026-12-04",
+   "en": "dustpan",
+   "en_date": "2026-12-04"
+  },
+  "domino": {
+   "cat": "timing",
+   "date": "2026-12-04",
+   "en": "dominoes",
+   "en_date": "2026-12-04"
+  },
+  "mezamashi": {
+   "cat": "judge",
+   "date": "2026-12-05",
+   "en": "snooze",
+   "en_date": "2026-12-05"
+  },
+  "butsuri-janken": {
+   "cat": "judge",
+   "date": "2026-12-05"
+  },
+  "kutsushita": {
+   "cat": "trace",
+   "date": "2026-12-06",
+   "en": "socks",
+   "en_date": "2026-12-06"
+  },
+  "ryu-no-hige": {
+   "cat": "trace",
+   "date": "2026-12-06"
+  }
+ },
+ "en_only": {
+  "elevator": {
+   "cat": "control",
+   "date": "2026-11-27"
+  }
+ }
+}

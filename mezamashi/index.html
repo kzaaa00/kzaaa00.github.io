@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="tpDoc">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -119,32 +119,98 @@ html.tight #rSub{line-height:1.5}
 
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
-<!--tpGuideCss:v1--><style>
-#title.tpG{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#title.tpG>.tpHero{flex:0 0 auto;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding-bottom:40px;box-sizing:border-box}
-#title .tpHint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:700 12px/1.4 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:inherit;opacity:.8;text-decoration:none;white-space:nowrap;padding:8px 12px}
-#title .tpGuide{flex:0 0 auto;width:min(100%,420px);box-sizing:border-box;margin:12px auto 28px;padding:18px 18px 14px;background:#fffdf8;color:#2a2622;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.2);text-align:left;font:500 14px/1.85 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;letter-spacing:0;-webkit-user-select:text;user-select:text;text-shadow:none}
-#title .tpGuide h2{font:900 15px/1.5 "Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:#2a2622;margin:18px 0 6px;padding:0 0 4px;border:0;border-bottom:2px solid #e8dfd2;text-align:left;letter-spacing:0;text-transform:none}
-#title .tpGuide h2:first-child{margin-top:0}
-#title .tpGuide p,#title .tpGuide li{font-size:14px;line-height:1.85;color:#2a2622;margin:0 0 8px;opacity:1;font-weight:500}
-#title .tpGuide ol,#title .tpGuide ul{margin:0 0 8px;padding:0 0 0 1.4em}
-#title .tpGuide .tpNav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 2px;font-size:13px}
-#title .tpGuide a{color:#b3261e;font-weight:700;text-decoration:underline}
-</style><!--/tpGuideCss-->
+<!--tpDocCss:v2--><link rel="canonical" href="https://tapitta.com/mezamashi/">
+<link rel="alternate" hreflang="ja" href="https://tapitta.com/mezamashi/">
+<link rel="alternate" hreflang="en" href="https://tapitta.com/en/snooze/">
+<link rel="alternate" hreflang="x-default" href="https://tapitta.com/mezamashi/">
+<style>
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+/* 文書のときの形: メニュー / [ゲーム 480px | 遊び方] / 制作ノート / 同じカテゴリのゲーム / フッター。900px 未満は1列。 */
+@media (prefers-color-scheme:dark){:root.tpDoc:not([data-theme="light"]){color-scheme:dark}}
+:root.tpDoc[data-theme="dark"]{color-scheme:dark}
+html:not(.tpDoc) .tpTop,html:not(.tpDoc) .tpIntro,html:not(.tpDoc) .tpBody,html:not(.tpDoc) .tpFoot{display:none}
+html:not(.tpDoc) .tpPage,html:not(.tpDoc) .tpLead,html:not(.tpDoc) #tpStage{display:contents}
+html.tpDoc,html.tpDoc body{height:auto;min-height:100%}
+html.tpDoc body{overflow:visible;background:var(--tp-bg);overscroll-behavior:auto}
+html.tpDoc #tpStage{--tp-h:400px;position:relative;width:100%;max-width:480px;margin:0 auto;height:var(--tp-h);overflow:hidden;background:var(--tp-stage)}
+@supports (height:100svh){html.tpDoc #tpStage{--tp-h:clamp(330px,calc(100svh - 200px),440px)}
+  html.tpDoc.inx #tpStage{--tp-h:clamp(330px,calc(100svh - 276px),440px)}}
+html.tpDoc #app{touch-action:auto}
+html.tpDoc #title{bottom:auto;height:var(--tp-h);touch-action:auto}
+html.tpDoc.inx #title{padding-bottom:24px}
+html.tpDoc #moreGames{display:none}
+html.tpDoc canvas#hud{visibility:hidden} /* 遊んでいる最中の案内の文字が、タイトルの字に重なるので */
+.tpIntro,.tpBody{color:var(--tp-ink);font-weight:500;line-height:1.7;-webkit-user-select:text;user-select:text;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpPage{max-width:960px;margin:0 auto}
+.tpIntro{padding-block:16px 0;min-width:0}
+.tpBody{padding-block:8px 40px}
+.tpCrumb{margin:0 0 10px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+.tpFacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px;padding:10px 0;border-block:1px solid var(--tp-line);font-size:13px}
+.tpFacts div{display:flex;gap:6px}
+.tpFacts dt{color:var(--tp-muted);font-weight:700}
+.tpFacts dd{margin:0;font-weight:700}
+.tpIntro h2,.tpBody h2{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1.4;margin:26px 0 8px;text-wrap:balance}
+.tpBody>section>h2{font-size:22px;margin-top:40px;padding-top:26px;border-top:1px solid var(--tp-line)}
+.tpNotes h3{font-size:16px;font-weight:900;line-height:1.5;margin:24px 0 4px}
+.tpIntro p,.tpIntro li,.tpBody p,.tpBody li,.tpBody td,.tpBody th{font-size:15px;line-height:1.85}
+.tpIntro ol,.tpIntro ul{margin:0;padding-left:1.4em}
+.tpIntro li{margin:0 0 6px}
+.tpIntro p,.tpBody p{margin:0 0 10px}
+.tpNotes{max-width:680px}
+.tpNotes .tpLede{color:var(--tp-muted);font-size:13.5px}
+.tpShot{margin:14px 0 4px}
+.tpShot img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--tp-line);background:var(--tp-line)}
+.tpShot figcaption{font-size:12.5px;color:var(--tp-muted);margin-top:6px}
+.tpRanks{width:100%;border-collapse:collapse;margin:6px 0 0}
+.tpRanks th,.tpRanks td{text-align:left;padding:7px 0;border-bottom:1px solid var(--tp-line);vertical-align:top}
+.tpRanks th{font-weight:900;padding-right:14px;white-space:nowrap;font-size:14px}
+.tpRanks td{color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tpMore{margin-top:16px}
+.tpMore a{color:var(--tp-accent);font-weight:700}
+.tpIntro a:focus-visible,.tpBody a:focus-visible,.tpFoot a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpFoot{border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted);font-weight:500;line-height:1.7}
+.tpFoot .tpIn{max-width:960px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpFoot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px}
+.tpFoot a{color:var(--tp-muted)}
+html.inx .tpFoot .tpIn{padding-bottom:104px}
+@media (min-width:900px){
+  html.tpDoc .tpLead{display:grid;grid-template-columns:480px minmax(0,1fr);gap:36px;align-items:start;padding:28px 16px 0}
+  html.tpDoc #tpStage{--tp-h:520px;border-radius:16px;margin:0}
+  html.tpDoc .tpIntro{padding:0}
+}
+</style><!--/tpDocCss-->
 </head>
 <body>
+<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ">tapitta</a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/about/">サイトについて</a></nav></div></header>
+<main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
 <div id="app">
   <canvas id="cv" aria-label="ベッドの横の机を上から見た絵。鳴っている丸い目覚まし時計、水の入ったコップ、スマホ、メガネが置いてある。画面の下はふとん。"></canvas>
   <div id="hud" aria-hidden="true"><p id="hudTop" hidden></p><p id="hudBot" hidden></p><div id="ov" hidden><span id="ovL">ぴったり度</span><b id="ovN"></b><span id="ovS"></span></div><i id="tap" hidden></i></div>
 
-  <div id="title" class="panel tpG"><!--tpHero--><div class="tpHero"><div class="tcard">
+  <div id="title" class="panel"><div class="tcard">
     <h1>目覚ましを、<br>目を開けずに止めろ。</h1>
     <p class="lead"><b>うす目で1秒だけ</b>、机が見える。<br>目が閉じたら、<b>ふとんから指をすべらせて</b>、<br>時計のボタンの上で<b>指をはなす</b>。<br>コップをたたくと、水びたし。</p>
     <button class="btn" id="startBtn" type="button">はじめる</button>
     <p class="fine">登場するものはすべて架空です。音が出ます。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
   </div>
-    <!--tpHint--><a class="tpHint" href="#tpGuide">▼ 遊び方とコツ</a></div><!--/tpHero-->
-    <!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="遊び方と解説"><h2>遊び方</h2><ol><li>朝、ベッドの横の机で目覚ましが鳴っています。「はじめる」を押すと、うす目で机の上が1秒ほど見えます。その間に、丸い時計のまん中にあるボタンの場所を覚えてください。</li><li>目が閉じて画面が暗くなったら、画面の下のふとんに指を置き、そのまますべらせて、ボタンがあったと思う場所で指をはなします。はなした場所を、手がたたきます。目が閉じる前にふとんから出した指は数えません。</li><li>結果は「ぴったり度」。時計に当たれば、ボタンの真ん中から1mmずれるごとに1.5点の減点で、1mm未満なら満点です。時計を外すと0点。目が閉じてから4秒たっても手が出ないと、二度寝で0点です。</li></ol><h2>うまくいくコツ</h2><ul><li>見える時間は短いので、時計だけを見てください。机のはしやコップからどのくらい離れているかで覚えると、暗くなっても場所が残ります。</li><li>時計の場所は毎回変わります。コップ、スマホ、メガネも置いてあり、たたくと倒れたり落ちたりします。</li><li>目が開いている間に、ふとんに指を置いて待つのは大丈夫です。暗くなったのを見てから、すべらせはじめてください。指をゆっくり動かすより、覚えているうちに迷わず動かすほうが合います。</li><li>結果の画面には、右や奥へ何mmずれたかが出ます。いつも手前で止まるなど、自分のくせが分かったら、次はその分だけ足してください。</li></ul><h2>このゲームについて</h2><p>目を開けたくない朝に、手さぐりで目覚ましを止める。あの動きをそのままゲームにしました。見て覚えた場所に、見えないまま手を届かせる遊びです。</p><p>慣れた人でも、満点は300回に1回ほどです。</p><h2>すっきり起きるための目覚ましの工夫</h2><p>目覚ましを手の届く所に置いていると、半分眠ったまま止めて、二度寝してしまいがちです。ベッドから少し離れた所に置いて、起き上がらないと止められないようにすると、そのまま起きやすくなります。</p><p>起きたらすぐにカーテンを開けて、朝の光を浴びるのも効果があると言われています。光は体のリズムを整える合図になり、夜も眠くなりやすくなります。</p><p>スヌーズ機能で何度も鳴らしながら少しずつ起きるより、起きる時間に1回で起きられるように、夜ふかしをせず、寝る時間をそろえていくほうが、朝はずっと楽になります。</p><p class="tpNav"><a href="/">ほかのゲームを見る</a><a href="/about/">このサイトについて</a></p></section><script>(function(){var t=document.getElementById("title");if(!t)return;new MutationObserver(function(){if(!t.hidden)t.scrollTop=0;}).observe(t,{attributes:true,attributeFilter:["hidden"]});})();</script><!--/tpGuide-->
+    
+    
   </div>
 
   <div id="result" class="panel" hidden>
@@ -171,6 +237,21 @@ html.tight #rSub{line-height:1.5}
 
   <button id="mute" type="button" aria-pressed="false">音 ON</button>
 </div>
+<!--tpDocBody--></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/judge/">見きわめのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月5日</dd></div></dl><h2>遊び方</h2><ol><li>朝、ベッドの横の机で目覚ましが鳴っています。「はじめる」を押すと、うす目で机の上が1秒ほど見えます。その間に、丸い時計のまん中にあるボタンの場所を覚えてください。</li><li>目が閉じて画面が暗くなったら、画面の下のふとんに指を置き、そのまますべらせて、ボタンがあったと思う場所で指をはなします。はなした場所を、手がたたきます。目が閉じる前にふとんから出した指は数えません。</li><li>結果は「ぴったり度」。時計に当たれば、ボタンの真ん中から1mmずれるごとに1.5点の減点で、1mm未満なら満点です。時計を外すと0点。目が閉じてから4秒たっても手が出ないと、二度寝で0点です。</li></ol><h2>うまくいくコツ</h2><ul><li>見える時間は短いので、時計だけを見てください。机のはしやコップからどのくらい離れているかで覚えると、暗くなっても場所が残ります。</li><li>時計の場所は毎回変わります。コップ、スマホ、メガネも置いてあり、たたくと倒れたり落ちたりします。</li><li>目が開いている間に、ふとんに指を置いて待つのは大丈夫です。暗くなったのを見てから、すべらせはじめてください。指をゆっくり動かすより、覚えているうちに迷わず動かすほうが合います。</li><li>結果の画面には、右や奥へ何mmずれたかが出ます。いつも手前で止まるなど、自分のくせが分かったら、次はその分だけ足してください。</li></ul><h2>このゲームについて</h2><p>目を開けたくない朝に、手さぐりで目覚ましを止める。あの動きをそのままゲームにしました。見て覚えた場所に、見えないまま手を届かせる遊びです。</p><p>慣れた人でも、満点は300回に1回ほどです。</p></div></div>
+<div class="tpBody"><section class="tpRel"><h2>見きわめのゲーム</h2><ul class="tpCards"><li><a href="/kakinotane/"><img src="/kakinotane/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ぶちまけた柿の種を、落ち葉とまちがえずに拾え。</h3><p>雨上がりの道に、柿の種そっくりの落ち葉がいっぱい。本物の10粒だけを10秒でタップして拾う。葉っぱをつまむと裏返って「葉っぱだった」。全部拾えたら目利き。</p></a></li><li><a href="/nenrei/"><img src="/nenrei/play.png" alt="" width="1200" height="630" loading="lazy"><h3>思い出だけで、年齢を当てます。</h3><p>たまごっち、ポケベル、センター試験。子どものころの流行りや学校の思い出に、はい・いいえで答えるだけで、水晶玉があなたの年齢をピタリと当てる。</p></a></li><li><a href="/hanketsu/"><img src="/hanketsu/play.png" alt="" width="1200" height="630" loading="lazy"><h3>六法を見ずに、判決を当てろ。</h3><p>本当にあった裁判の判決を当てるクイズ。10問中、何問当てられるか。</p></a></li></ul><p class="tpMore"><a href="/category/judge/">見きわめのゲームをすべて見る</a></p></section></div></main>
+<footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/snooze/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
+<script>(function(){
+  var d=document.documentElement,t=document.getElementById('title'),st=document.getElementById('tpStage');
+  if(!t||!st)return;
+  function fit(){if(!d.classList.contains('tpDoc'))return;st.style.removeProperty('--tp-h');for(var i=0;i<4&&t.scrollHeight>t.clientHeight+1;i++)st.style.setProperty('--tp-h',(t.scrollHeight+2)+'px');}
+  function sync(){var doc=!t.hidden;if(doc===d.classList.contains('tpDoc')){fit();return;}
+    d.classList.toggle('tpDoc',doc);window.scrollTo(0,0);if(doc)fit();
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+  new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',fit);try{document.fonts.ready.then(fit);}catch(e){}
+  sync();
+})();</script><!--/tpDocBody-->
 <script>
 /* tapitta kit core: sound, clock, rounds, rare looks (looks only), HUD, result screen, result image, sharing.
    The game file defines GM (see README). Strings come from S (one language per page). */
