@@ -4,6 +4,7 @@
 各ゲームには `_parts/moregames.html`（タイトル画面の左上「‹ 他のゲーム」と結果画面の「ほかのゲームで遊ぶ」）を `</body>` の直前に貼る。
 各ゲームのタイトル画面の下には「遊び方・うまくいくコツ・このゲームについて」の文章を入れる（AdSense の審査で「中身のない画面」と判断されないため）。
 文章は `_tools/guides_ja.py`（英語版は `_tools/guides_en.py`）に1本ずつ書いて、`python3 _tools/guide.py` を実行するとページに入る（何度実行しても同じ）。新しいゲームを足したら、ここにも足して実行する。英語版を build_en.py で作り直したあとも実行する。
+その下に、ゲームの場面を実際の暮らしで上手にやるためのコツや豆知識の「読みもの」も入れる（AdSense の審査で「有用性の低いコンテンツ」と判断されないため。1ページの文章を合わせて1,000字以上にする）。読みものは `_tools/reads_ja.py`・`_tools/reads_en.py` に `slug: (見出し, [段落])` の形で書く。新しいゲームにも足す。中身のない補助ページ（omakase・potechi・ai-tegara-binta・ronten-binta）は `noindex` にして sitemap.xml に入れない。
 AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだけに入れる（omakase・ads/frame.html・広告なしのゲームには入れない）。`sitemap.xml` にもページを足す。
 ほかに `about/`（このサイトについて・お問い合わせ）と `privacy/`（プライバシーポリシー）。
 

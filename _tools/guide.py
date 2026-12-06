@@ -3,6 +3,7 @@
 
 usage: python3 _tools/guide.py [repo_dir]
   文章は _tools/guides_ja.py（日本語版 <slug>/）と _tools/guides_en.py（英語版 en/<slug>/）。
+  その下に続く読みもの（見出し, [段落]）は _tools/reads_ja.py・reads_en.py の R（無いゲームは読みもの無し）。
   何度実行しても同じ結果になる（前に入れたものを外してから入れ直す）。
   文章のないゲームは何もしない。英語版を build_en.py で作り直したあとも、これをもう一度実行する。
 
@@ -41,12 +42,16 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def guide_html(lang, g):
+def guide_html(lang, g, more=None):
     L = LABEL[lang]
     out = [f'<!--tpGuide--><section class="tpGuide" id="tpGuide" aria-label="{L["aria"]}">']
     out.append(f'<h2>{L["play"]}</h2><ol>' + ''.join(f'<li>{esc(x)}</li>' for x in g['play']) + '</ol>')
     out.append(f'<h2>{L["tips"]}</h2><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in g['tips']) + '</ul>')
     out.append(f'<h2>{L["about"]}</h2>' + ''.join(f'<p>{esc(x)}</p>' for x in g['about']))
+    if more and isinstance(more, tuple):  # 読みもの（見出し, [段落]）。いくつかあるときはそのリスト
+        more = [more]
+    for head, paras in more or []:
+        out.append(f'<h2>{esc(head)}</h2>' + ''.join(f'<p>{esc(x)}</p>' for x in paras))
     out.append('<p class="tpNav">' + ''.join(f'<a href="{h}">{esc(t)}</a>' for h, t in L['nav']) + '</p>')
     out.append('</section>' + RESET + '<!--/tpGuide-->')
     return ''.join(out)
@@ -75,7 +80,7 @@ def title_span(s):
     raise ValueError('title panel not closed')
 
 
-def apply(s, lang, g):
+def apply(s, lang, g, more=None):
     s = strip(s)
     if not g:
         return s
@@ -86,7 +91,7 @@ def apply(s, lang, g):
     inner = s[a:b]
     hint = f'<!--tpHint--><a class="tpHint" href="#tpGuide">{LABEL[lang]["hint"]}</a></div><!--/tpHero-->'
     new = ('<div id="title" class="panel tpG"><!--tpHero--><div class="tpHero">' + inner.rstrip() + '\n    '
-           + hint + '\n    ' + guide_html(lang, g) + '\n  ')
+           + hint + '\n    ' + guide_html(lang, g, more) + '\n  ')
     s = s[:open_at] + new + s[b:]
     s = s.replace('</head>', CSS + '\n</head>', 1)
     return s
@@ -95,15 +100,23 @@ def apply(s, lang, g):
 def load(name):
     spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + '.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    return m.G
+    return m
+
+
+def load_lang(lang):
+    """(G, R)。R は reads_<lang>.py の読みもの（無ければ空）。"""
+    g = load('guides_' + lang).G
+    r = load('reads_' + lang).R if os.path.exists(os.path.join(HERE, 'reads_' + lang + '.py')) else {}
+    return g, r
 
 
 def main(repo):
-    for lang, data, base in (('ja', load('guides_ja'), ''), ('en', load('guides_en'), 'en')):
+    for lang, base in (('ja', ''), ('en', 'en')):
+        data, reads = load_lang(lang)
         for slug, g in data.items():
             p = os.path.join(repo, base, slug, 'index.html')
             src = open(p, encoding='utf-8').read()
-            out = apply(src, lang, g)
+            out = apply(src, lang, g, reads.get(slug))
             if out != src:
                 open(p, 'w', encoding='utf-8').write(out)
                 print('updated', os.path.relpath(p, repo))
