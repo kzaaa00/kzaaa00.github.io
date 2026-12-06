@@ -202,11 +202,8 @@ class Ctx:
 
 
 def strip(s):
-    s = re.sub(r'<!--tpDocCss:v\d+-->.*?<!--/tpDocCss-->\n?', '', s, flags=re.S)
-    s = re.sub(r'<!--tpDocTop-->.*?<!--/tpDocTop-->\n?', '', s, flags=re.S)
-    s = re.sub(r'\n?<!--tpDocBody-->.*?<!--/tpDocBody-->', '', s, flags=re.S)
-    s = re.sub(r'(<html\b[^>]*?) class="tpDoc"', r'\1', s, count=1)
-    return s
+    import guide
+    return guide.strip(s)
 
 
 def app_span(s):
@@ -249,7 +246,7 @@ def card_li(lang, slug, card, tag='h3'):
 def build_page(s, lang, slug, g, ctx):
     """ゲームのページを新しい形にする。s はキットの形でも、もう新しい形でもよい。"""
     import guide
-    s = strip(guide.strip(s))
+    s = guide.strip(s)
     if not g:
         return s
     l = L[lang]
@@ -467,7 +464,7 @@ def site_build(repo, index=None):
 def kit_shape(s, lang, g):
     """公開してあるページを、キットに入っている形（タイトル画面の中に遊び方）に戻したもの。公開スクリプトが見くらべに使う。"""
     import guide
-    return guide.apply(strip(s), lang, g)
+    return guide.apply(s, lang, g)
 
 
 def after_publish(repo, kit, langs, add):
@@ -483,7 +480,8 @@ def after_publish(repo, kit, langs, add):
     cat = kit.get('cat') if kit.get('cat') in {c['id'] for c in site['cats']} else None
     if ja:
         if add:
-            g = site['games'].setdefault(ja, {'cat': cat, 'date': today})
+            g = site['games'].setdefault(ja, {'cat': cat})
+            g.setdefault('date', today)
             if cat:
                 g['cat'] = cat
             if en:

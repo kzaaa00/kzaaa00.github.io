@@ -63,7 +63,11 @@ def guide_html(lang, g, more=None):
 
 
 def strip(s):
-    """前に入れたものを全部外す（元のページに戻す）。"""
+    """前に入れたものを全部外す（元のページに戻す）。pages.py がかぶせた「サイトの形」も外す。"""
+    s = re.sub(r'<!--tpDocCss:v\d+-->.*?<!--/tpDocCss-->\n?', '', s, flags=re.S)
+    s = re.sub(r'<!--tpDocTop-->.*?<!--/tpDocTop-->\n?', '', s, flags=re.S)
+    s = re.sub(r'\n?<!--tpDocBody-->.*?<!--/tpDocBody-->', '', s, flags=re.S)
+    s = re.sub(r'(<html\b[^>]*?) class="tpDoc"', r'\1', s, count=1)
     s = re.sub(r'<!--tpGuideCss:v\d+-->.*?<!--/tpGuideCss-->\n?', '', s, flags=re.S)
     s = re.sub(r'<!--tpGuide-->.*?<!--/tpGuide-->', '', s, flags=re.S)
     s = re.sub(r'<!--tpHint-->.*?<!--/tpHero-->', '', s, flags=re.S)
