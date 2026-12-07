@@ -336,4 +336,20 @@ G = {
         'What matters in a domino run is the gap. Too close and a domino jams, too far and the run stops halfway, and you never know until you push the first one. This game turns that nervous wait into a rhythm of taps.',
         'There is no limit. First runs often end before 10. With practice, 50 and then 100 come within reach. Every 50 dominoes the scene moves on, from sunset and night to snow, cherry blossoms, fireworks, an aurora and space, and the dominoes change colour.',
     ]),
+'straightface': dict(
+    play=[
+        'You are at a sushi counter with one piece that has far too much wasabi in it. Press Start and it goes in, in one bite. Swallow it with a straight face so nobody notices.',
+        'In the 4 seconds before you swallow, the sting comes 9 times. Each time, one spot on your face twitches and a few short lines flick beside it: your forehead, left eye, right eye, nose or mouth. About 0.4 seconds later that spot starts to give way (sweat on the forehead, tears in the eye, a red nose, a wobbly mouth). Press the spot and it goes back to normal.',
+        'Your result is a straight-face score. The time each spot spent giving way before you pressed it is added up over the 9 waves, and you lose 3 points for every 0.1 seconds. Press all 9 before they start to give way and you get a perfect score. Touching a calm spot costs 3 points each time. Leave a spot giving way for about a second and your whole face falls apart, for a score of 0.',
+    ],
+    tips=[
+        'Where the sting goes is different every round. When it comes is always the same, and the gaps get shorter. The last three come 0.3 seconds apart.',
+        'Rest your eyes on the middle of the face and you will catch a twitch anywhere. Do not stare at one spot.',
+        'It never hits the same spot twice in a row. After you press one, the next is one of the other four.',
+        'Mashing in a panic means touching calm spots and losing points. One calm press per twitch scores better.',
+    ],
+    about=[
+        'The wasabi is hitting hard and you are pretending it is not. This game is those few seconds. Your finger stands in for willpower: you go around your own face, holding each part down before it shows.',
+        'Even a practiced player gets a perfect score about once in 200 tries.',
+    ]),
 }
