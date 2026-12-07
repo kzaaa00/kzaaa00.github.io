@@ -9,6 +9,7 @@
 - 制作ノート: `_tools/notes_ja.json`（実際の制作記録から書く。一般的な豆知識や、どのゲームにも言える文は書かない。AI でまとめて書いた一般的な記事は審査で逆効果なので入れない）
 - 新作は公開スクリプト（x-posts/_stock/tapitta/publish.py）が、上の3つに足して `guide.py` と同じ作り直しをする。手で足したときは `python3 _tools/guide.py` を実行する。英語版を build_en.py で作り直したあとも実行する。
 - 工房のキットには、今までどおり「タイトル画面の中に遊び方が入った形」（`guide.apply()`）で入れる。
+同時押しの対策（12/7）: ゲームのページの head（viewport の直後）に `onefinger` の script が入っている。指が1本触れている間はほかの指を数えない（4本同時に押しても1回）。`_tools/onefinger.py` が中身で、`guide.py`（サイトの作り直し）と公開スクリプトが無いページに入れる。手でページを足したときは `python3 -I _tools/onefinger.py .`。
 中身のない補助ページ（omakase・potechi・ai-tegara-binta・ronten-binta）は `noindex` にして sitemap.xml に入れない。
 AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだけに入れる（omakase・ads/frame.html・広告なしのゲームには入れない）。`sitemap.xml` にもページを足す。
 ほかに `about/`（このサイトについて・お問い合わせ）と `privacy/`（プライバシーポリシー）。

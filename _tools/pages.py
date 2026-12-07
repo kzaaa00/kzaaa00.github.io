@@ -245,10 +245,18 @@ def card_li(lang, slug, card, tag='h3'):
             % (pre, slug, pre, slug, tag, card[0], tag, card[1]))
 
 
+def _onefinger():
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import onefinger
+    return onefinger
+
+
 def build_page(s, lang, slug, g, ctx):
     """ゲームのページを新しい形にする。s はキットの形でも、もう新しい形でもよい。"""
     import guide
     s = guide.strip(s)
+    s = _onefinger().ensure(s)   # 同時押しの対策（12/7。_tools/onefinger.py）
     if not g:
         return s
     l = L[lang]
