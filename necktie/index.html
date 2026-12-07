@@ -199,6 +199,8 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
         <button class="btn x" id="shareX" type="button">Xで共有</button>
         <button class="btn ghost" id="saveImg" type="button" hidden>画像を保存</button>
         <button class="link" id="textOnly" type="button" hidden>文字だけでXに投稿</button>
+        <button class="link" id="replyX" type="button" hidden>リプライで共有（この作品の投稿の下に付く）</button>
+        <button class="link" id="imgX" type="button" hidden>結果画像つきで新しく投稿</button>
       </div>
       <img id="card" alt="結果と、締めたネクタイの姿">
       <p class="fine">登場するものはすべて架空です。<a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
@@ -998,8 +1000,28 @@ function canShareFile(){
   try{return TOUCH&&!!G.cardFile&&!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[G.cardFile],text:'x'});}catch(e){return false;}
 }
 function canShareText(){return TOUCH&&!!navigator.share;}
+/* 元の作品投稿（X）への引用・リプライで共有する（試し）。
+   作品ごとの投稿IDは /_parts/xposts.json に「slug: 投稿ID」で書く。無いあいだは今までどおりの共有。 */
+const XUSER='ordwxjhj';let XPOST='';
+fetch('/_parts/xposts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{const v=String((j||{}).necktie||'');if(/^\d{5,25}$/.test(v)){XPOST=v;setShareUI();}}).catch(()=>{});
+function openURL(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+function openQuote(){openURL('https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent('https://x.com/'+XUSER+'/status/'+XPOST));}
+function openReply(){openURL('https://x.com/intent/post?in_reply_to='+XPOST+'&text='+encodeURIComponent(shareText()));}
+async function shareImage(){
+  if(!canShareFile()){shareTextOnly();return;}
+  try{await navigator.share({files:[G.cardFile],text:shareText()});}
+  catch(e){if(e&&e.name==='AbortError')return;shareTextOnly();}
+}
 function setShareUI(){
   const f=canShareFile(),t=canShareText();
+  if(XPOST){
+    $('shareX').textContent='Xで引用して共有';
+    $('replyX').hidden=false;$('imgX').hidden=!f;$('textOnly').hidden=true;
+    $('saveImg').hidden=f||!G.cardFile;
+    $('cap').textContent='この作品の投稿を引用して、結果を投稿できます。'+(f?'':'結果画像は「画像を保存」か、下の画像の長押しで保存できます。');
+    return;
+  }
+  $('replyX').hidden=true;$('imgX').hidden=true;
   $('shareX').textContent=f?'結果画像つきでXに共有':'Xで共有';
   $('textOnly').hidden=!f;
   $('saveImg').hidden=f||!G.cardFile;
@@ -1013,11 +1035,9 @@ async function shareTextOnly(){
   if(!canShareText()){openIntent();return;}
   try{await navigator.share({text:shareText()});}catch(e){if(e&&e.name==='AbortError')return;openIntent();}
 }
-$('shareX').addEventListener('click',async()=>{
-  if(!canShareFile()){shareTextOnly();return;}
-  try{await navigator.share({files:[G.cardFile],text:shareText()});}
-  catch(e){if(e&&e.name==='AbortError')return;shareTextOnly();}
-});
+$('shareX').addEventListener('click',()=>{if(XPOST){openQuote();return;}shareImage();});
+$('replyX').addEventListener('click',openReply);
+$('imgX').addEventListener('click',shareImage);
 $('textOnly').addEventListener('click',shareTextOnly);
 $('saveImg').addEventListener('click',()=>{
   if(!G.cardFile)return;const u=URL.createObjectURL(G.cardFile);

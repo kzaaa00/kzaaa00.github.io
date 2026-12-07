@@ -12,6 +12,7 @@
 中身のない補助ページ（omakase・potechi・ai-tegara-binta・ronten-binta）は `noindex` にして sitemap.xml に入れない。
 AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだけに入れる（omakase・ads/frame.html・広告なしのゲームには入れない）。`sitemap.xml` にもページを足す。
 ほかに `about/`（このサイトについて・お問い合わせ）と `privacy/`（プライバシーポリシー）。
+`_parts/xposts.json` は、作品ごとの X の元投稿の ID（`"slug": "投稿ID"`）。ここに ID がある作品は、結果の共有が「元投稿の引用」と「元投稿へのリプライ」になる（試し中。今は necktie だけが読む）。ID が無い作品は今までどおりの共有。
 
 - [ai-tegara-binta](https://tapitta.com/ai-tegara-binta/)
 - [kidoku](https://tapitta.com/kidoku/)
