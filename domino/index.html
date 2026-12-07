@@ -22,10 +22,10 @@ var EC=m.EffectComposer;if(EC&&!EC.__inx){EC.__inx=1;var cs=EC.prototype.setSize
   EC.prototype.setPixelRatio=function(p){this.__inPR=1;try{return cp.call(this,p);}finally{this.__inPR=0;}};}
 return T;}catch(e){return m;}}</script>
 <title>ドミノを、何枚並べて倒せるか。</title>
-<meta name="description" content="タップで、ドミノを持った手が動きだす。タップするたびに1枚置く。近すぎると指が当たって倒れ、遠すぎると届かない。ドミノは1枚ごとに小さくなり、ちょうどいい間はせまくなっていく。最後に全部を倒して、倒れた枚数を競う。50枚で満点。">
+<meta name="description" content="タップで、ドミノを持った手が動きだす。タップするたびに1枚置く。ドミノは1枚ごとに小さくなり、ちょうどいい間がせまくなっていく。タップをやめたら、最初の1枚を押す。近すぎる所では引っかかり、遠すぎる所では届かずに止まる。うまく並んだかは、倒れるまで分からない。上限なし。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ドミノを、何枚並べて倒せるか。">
-<meta property="og:description" content="1枚ごとに小さくなるドミノを、近すぎず遠すぎず。何枚まで並べて倒せるか。">
+<meta property="og:description" content="1枚ごとに小さくなるドミノを、どこまでも。うまく並んだかは、倒れるまで分からない。">
 <meta property="og:url" content="https://tapitta.com/domino/">
 <meta property="og:image" content="https://tapitta.com/domino/play.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -223,12 +223,12 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 <!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ">tapitta</a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/about/">サイトについて</a></nav></div></header>
 <main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
 <div id="app">
-  <canvas id="cv" aria-label="テーブルの上に赤いドミノが1枚。ドミノを持った手が右へ動き、画面をタップするたびに1枚置く。最後に全部が倒れ、倒れた枚数が結果になる"></canvas>
+  <canvas id="cv" aria-label="テーブルの上に赤いドミノが1枚。ドミノを持った手が右へ動き、画面をタップするたびに1枚置く。タップをやめると最初の1枚が押され、倒れた枚数が結果になる"></canvas>
   <div id="hud" aria-hidden="true"><p id="hudTop" hidden></p><p id="hudBot" hidden></p><div id="ov" hidden><span id="ovL">倒した枚数</span><b id="ovN"></b><span id="ovS"></span></div><i id="tap" hidden></i></div>
 
   <div id="title" class="panel"><div class="tcard">
     <h1>ドミノを、何枚<br>並べて倒せるか。</h1>
-    <p class="lead">タップで手が動きだし、タップするたびに<b>1枚置く</b>。<br><b>近すぎる</b>と指が当たり、<b>遠すぎる</b>と届かない。<br>ドミノは1枚ごとに<b>小さく</b>なる。<br>何枚まで並べて、全部倒せるか。</p>
+    <p class="lead">タップで手が動きだし、タップするたびに<b>1枚置く</b>。<br>ドミノは1枚ごとに<b>小さく</b>なる。<b>上限なし</b>。<br>タップをやめたら、最初の1枚を押す。<br><b>近すぎ・遠すぎ</b>の所で、倒れるのが止まる。</p>
     <button class="btn" id="startBtn" type="button">はじめる</button>
     <p class="fine">登場するものはすべて架空です。音が出ます。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
   </div>
@@ -261,7 +261,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
   <button id="mute" type="button" aria-pressed="false">音 ON</button>
 </div>
 <!--tpDocBody--></div>
-<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/timing/">タイミングのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月4日</dd></div></dl><h2>遊び方</h2><ol><li>テーブルの上に、赤い最初のドミノが1枚立っています。「はじめる」を押してから画面をタップすると、ドミノを持った手が右へ動きだします。手の速さはずっと同じです。</li><li>そのあとは、タップするたびに手がドミノを1枚置きます。前のドミノに近すぎると、後ろ側の指が前のドミノに当たって、置いたドミノが倒れます。遠すぎると、前のドミノが倒れても届きません。どちらかが出た所で、並べるのは終わりです。タップしないでいると、手は遠すぎる所で自分で置いてしまいます。</li><li>ドミノは1枚ごとに少しずつ小さくなり、届く距離も短くなります。最後に指が最初のドミノを押して、並べたドミノが順番に倒れます。結果は倒れた枚数です。50枚並べると旗まで倒れて満点です。</li></ol><h2>うまくいくコツ</h2><ul><li>ちょうどいい間は、そのドミノの高さより少しせまいくらいです。最初は0.4秒ほどの間ですが、ドミノが小さくなるにつれて、だんだん速いリズムになります。</li><li>同じリズムのままだと、10枚目あたりで遠すぎて止まります。ドミノが小さくなるのに合わせて、少しずつ間をつめていきます。</li><li>急いで置くと、指が前のドミノに当たります。あせらず、手と前のドミノの間を見て押します。</li><li>指を何本も使っても、同時に触れている指は1本として数えます。1本の指で、1枚ずつ置きます。</li></ul><h2>このゲームについて</h2><p>ドミノ倒しで大事なのは間隔です。近すぎると並べている手が当たり、遠すぎると途中で止まる。しかも本物のドミノの列には、だんだん小さくなっていくものがあります。その「ちょうどいい間がせまくなっていく」感じを、タップのリズムだけで遊べるようにしました。</p><p>はじめての人は10枚前後、慣れた人は30枚台が多く、50枚の満点は慣れた人でも数百回に1回ほどです。</p></div></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/timing/">タイミングのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月4日</dd></div></dl><h2>遊び方</h2><ol><li>テーブルの上に、赤い最初のドミノが1枚立っています。「はじめる」を押してから画面をタップすると、ドミノを持った手が右へ動きだします。手の速さはずっと同じです。</li><li>そのあとは、タップするたびに手がドミノを1枚置きます。何枚でも置けます。ドミノは1枚ごとに少しずつ小さくなり、届く距離も短くなります。タップをやめて手が先へ進むと、並べるのはそこで終わりです。</li><li>並べ終わると、指が最初のドミノを押して、順番に倒れていきます。前のドミノに近すぎる所では、倒れたドミノが引っかかって止まります。遠すぎる所では届かずに止まります。置いている間は何も教えてくれないので、うまく並んだかは倒れるまで分かりません。結果は倒れた枚数です。</li></ol><h2>うまくいくコツ</h2><ul><li>ちょうどいい間は、そのドミノの高さより少しせまいくらいです。最初は0.4秒ほどの間ですが、ドミノが小さくなるにつれて、だんだん速いリズムになります。</li><li>同じリズムのままだと、10枚目あたりで遠すぎて止まります。ドミノが小さくなるのに合わせて、少しずつ間をつめていきます。</li><li>ぎりぎりの間隔の所では、次のドミノが一瞬ぐらついてから倒れます。止まるか進むか、最後まで見届けてください。</li><li>指を何本も使っても、同時に触れている指は1本として数えます。1本の指で、1枚ずつ置きます。</li></ul><h2>このゲームについて</h2><p>ドミノ倒しで大事なのは間隔です。近すぎると倒れきらずに引っかかり、遠すぎると途中で止まる。並べ終わって押すまで、うまくいったかは分からない。その「倒れていくのを見守るドキドキ」を、タップのリズムだけで遊べるようにしました。</p><p>上限はありません。はじめての人は10枚前後、慣れた人は30枚台が多く、50枚をこえるのは慣れた人でも百数十回に1回ほどです。</p></div></div>
 <div class="tpBody"><section class="tpRel"><h2>タイミングのゲーム</h2><ul class="tpCards"><li><a href="/jump/"><img src="/jump/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ジャンプ写真を、全員がそろった瞬間に撮れ。</h3><p>跳ぶ調子がばらばらの3人。全員が浮いて、足の高さがそろった瞬間に1回だけタップ。だれかが着地していたら0点。</p></a></li><li><a href="/kagi/"><img src="/kagi/play.png" alt="" width="1200" height="630" loading="lazy"><h3>かじかんだ手で、鍵を一発で鍵穴にさせ。</h3><p>冬の夜、玄関の前。手がふるえて鍵が上下にゆれる。タップした瞬間の高さで鍵をさす。鍵の先が鍵穴の外ならガリッ、ど真ん中なら満点。</p></a></li><li><a href="/nekoball/"><img src="/nekoball/play.png" alt="" width="1200" height="630" loading="lazy"><h3>転がってくるネコボールを、ほどける直前に撮れ。</h3><p>夜、坂の街の石段の下。猫が2匹、玉になって転がってくる。足もとに当たったらほどけて、何事もなかったように歩いていく。その直前を1枚だけ。</p></a></li></ul><p class="tpMore"><a href="/category/timing/">タイミングのゲームをすべて見る</a></p></section></div></main>
 <footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/dominoes/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
 <script>(function(){
@@ -571,7 +571,7 @@ function makeHand(THREE,b64,mat){return makeHuman(THREE,b64,{skin:mat});}
 /* tapitta kit core: sound, clock, rounds, rare looks (looks only), HUD, result screen, result image, sharing.
    The game file defines GM (see README). Strings come from S (one language per page). */
 const $=id=>document.getElementById(id);
-const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "倒した枚数", "unit": "枚", "hudReady": "タップで手が動きだす。タップで1枚置く", "hudFirst": "近すぎると指が当たる。遠すぎると届かない", "hudCount": "並べた {0}枚", "hudFall": "倒れた {0}枚", "stPerfect": "{0}枚ぜんぶ、旗まで倒れた", "stTight": "{0}枚目で、指が当たった", "stWide": "{0}枚目で、届かなかった", "tPerfect": "ドミノの神", "t45": "ドミノ職人", "t38": "ドミノの達人", "t30": "手先が器用な人", "t20": "なかなか並べた人", "t10": "ふつうに並べた人", "t1": "すぐ崩した人", "t0": "1枚も置けない人", "lPerfect": "最後のドミノは高さ {0}mm", "lTight": "間隔 {0}mm（{1}mm より近いと当たる）", "lWide": "間隔 {0}mm（届くのは {1}mm まで）", "lRule": "ドミノは1枚ずつ小さくなる。{0}枚で満点", "tagTight": "近すぎ {0}mm", "tagWide": "遠すぎ {0}mm", "rk_night": "ネオンのドミノ", "rk_candy": "お菓子のドミノ", "rk_books": "本のドミノ", "rk_ice": "氷のドミノ", "rk_space": "月面のドミノ", "rk_gold": "金の延べ棒のドミノ", "rk_rainbow": "虹色のドミノ"},CFG={"slug": "domino", "url": "https://tapitta.com/domino/", "game": "ドミノを、何枚並べて倒せるか。", "share": "ドミノを何枚並べて倒せるか", "creator": "@ordwxjhj", "hook": "__domino", "three": true, "theme": {"paper": "#fbf7f1", "accent": "#c22b38", "ink": "#24262b", "title": "#7f1520", "rule": "#1f2a4d", "sub": "#6f7480"}};
+const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "倒した枚数", "unit": "枚", "hudReady": "タップで手が動きだす。タップで1枚置く", "hudFirst": "タップをやめたら、倒しはじめる", "hudCount": "並べた {0}枚", "hudFall": "倒れた {0}枚", "stEnd": "並べた{0}枚、ぜんぶ倒れた", "stNone": "1枚も置かなかった", "stTight": "{0}枚目で、引っかかった", "stWide": "{0}枚目に、届かなかった", "tPerfect": "ドミノの神", "t70": "ドミノの化身", "t45": "ドミノ職人", "t38": "ドミノの達人", "t30": "手先が器用な人", "t20": "なかなか並べた人", "t10": "ふつうに並べた人", "t1": "すぐ止まった人", "t0": "1枚も倒れない人", "lTight": "間隔 {0}mm（{1}mm より近いと引っかかる）", "lWide": "間隔 {0}mm（届くのは {1}mm まで）", "lEnd": "最後のドミノは高さ {0}mm。まだ並べられた", "lPlaced": "並べた {0}枚のうち、倒れたのは {1}枚", "botLine": "私はツールを使ってズルしました", "tagTight": "近すぎ {0}mm", "tagWide": "遠すぎ {0}mm", "rk_night": "ネオンのドミノ", "rk_candy": "お菓子のドミノ", "rk_books": "本のドミノ", "rk_ice": "氷のドミノ", "rk_space": "月面のドミノ", "rk_gold": "金の延べ棒のドミノ", "rk_rainbow": "虹色のドミノ"},CFG={"slug": "domino", "url": "https://tapitta.com/domino/", "game": "ドミノを、何枚並べて倒せるか。", "share": "ドミノを何枚並べて倒せるか", "creator": "@ordwxjhj", "hook": "__domino", "three": true, "theme": {"paper": "#fbf7f1", "accent": "#c22b38", "ink": "#24262b", "title": "#7f1520", "rule": "#1f2a4d", "sub": "#6f7480"}};
 const fmt=(s,...a)=>String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const SHARE_URL=(()=>{const h=location.href;if(/^https?:\/\/tapitta\.com\//.test(h))return h.split('#')[0].split('?')[0];return CFG.url;})();
 const BODYF='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif',DISPF='"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
@@ -838,29 +838,32 @@ function boot(){
    The only thing measured is when each tap came after the first one (seconds). Same judge for the game and sim.js.
    Domino i (0 = the red first one, 1..NMAX = yours) is hOf(i) tall and tOf(i) thick. The gap is centre to centre.
    A gap under minGap(i): the fingers on the back of the new domino hit the one before, and the new one falls over. A gap over reach(i): the one before falls short of it.
-   Either way the row ends there, and the result is how many of yours stood in a good row (they all fall when the first one is pushed). NMAX in a good row is a perfect score. */
-const NMAX=50,V=100,H0=48,FING=16,TK=1.6,WEND=3,MINDT=.06,AUTO=.3;
-/* the good range (reach - minGap, about .86h - FING) shrinks by the same share with every domino, from the first one's to WEND mm at the last */
-const W0=.86*H0-FING,KS=Math.pow(WEND/W0,1/NMAX),HEND=(WEND+FING)/.86;
+   The result is how many fall when the first one is pushed: the chain stops at the first bad gap. There is no upper limit. */
+const MILE=50,V=100,H0=48,FING=16,TK=1.6,WEND=3,MINDT=.06,AUTO=.3;
+/* no upper limit: the row goes on as long as the player keeps tapping. MILE is only the line for the top title (and the gold number).
+   The good range (reach - minGap, about .86h - FING) shrinks by the same share with every domino: from the first one's to WEND mm at the MILE-th, and on towards 0 */
+const W0=.86*H0-FING,KS=Math.pow(WEND/W0,1/MILE),HEND=(WEND+FING)/.86;
 function hOf(i){return (W0*Math.pow(KS,i)+FING)/.86;}
 function tOf(i){return hOf(i)/6;}
 function minGap(i){return TK*(tOf(i-1)+tOf(i))/2+FING;}   /* the forefinger on the back of the new domino, measured on the hand model (humanHits) */
 function reach(i){return .96*hOf(i-1)+(tOf(i-1)+tOf(i))/2;}
 function idealGap(i){return (minGap(i)+reach(i))/2;}
+/* times: when each domino was dropped. Nothing is told while placing: the row is judged here, and the fall shows it.
+   The chain runs through the good gaps and stops at the first gap that is too tight (the falling domino jams against the next) or too wide (it falls short). */
 function judge(times){
-  const ts=(times||[]).slice(0,NMAX),xs=[],gaps=[];let prev=0,n=0,why='',fx=0,fg=0;
-  for(let k=0;k<ts.length;k++){const i=k+1,x=Math.max(0,ts[k])*V,g=x-prev;
-    if(g<minGap(i)-1e-9){why='tight';fx=x;fg=g;break;}
-    if(g>reach(i)+1e-9){why='wide';fx=x;fg=g;break;}
-    xs.push(x);gaps.push(g);prev=x;n=i;}
-  if(!why&&n<NMAX){why='wide';fx=prev+reach(n+1)+AUTO*hOf(n+1);fg=fx-prev;}   /* the hand went past without a tap: it drops it itself, too far */
-  const perfect=n>=NMAX,pc=Math.round(n/NMAX*1000)/10;
-  return {n,xs,gaps,why,fx,fg,lim:why==='tight'?minGap(n+1):why==='wide'?reach(n+1):0,perfect,full:perfect,done:perfect,pc};
+  const ts=(times||[]).slice(),xa=ts.map(t=>Math.max(0,t)*V),xs=[],gaps=[];let prev=0,n=0,why='',fx=0,fg=0;
+  for(let k=0;k<xa.length;k++){const i=k+1,g=xa[k]-prev;
+    if(g<minGap(i)-1e-9){why='tight';fx=xa[k];fg=g;break;}
+    if(g>reach(i)+1e-9){why='wide';fx=xa[k];fg=g;break;}
+    xs.push(xa[k]);gaps.push(g);prev=xa[k];n=i;}
+  if(!why)why='end';
+  const perfect=n>=MILE,pc=Math.round(Math.min(100,n/MILE*100)*10)/10;
+  return {n,xs,xa,placed:xa.length,gaps,why,fx,fg,lim:why==='tight'?minGap(n+1):why==='wide'?reach(n+1):0,perfect,full:perfect,done:why==='end',pc};
 }
-if(typeof module!=='undefined')module.exports={NMAX,V,H0,HEND,KS,FING,TK,MINDT,AUTO,hOf,tOf,minGap,reach,idealGap,judge};
+if(typeof module!=='undefined')module.exports={MILE,NMAX:MILE,V,H0,HEND,KS,FING,TK,MINDT,AUTO,hOf,tOf,minGap,reach,idealGap,judge};
 
-/* ---------- dominoes, how many: the hand glides along the table and drops a domino on every tap. Each one is a little smaller.
-   Too close and the fingers knock the new one over; too far and the one before cannot reach it. (rules in score.js) ---------- */
+/* ---------- dominoes, how many: the hand glides along the table and drops a domino on every tap. Each one is a little smaller. No upper limit.
+   Nothing is told while placing. When the player stops tapping, the first one is pushed: the chain runs until a gap that is too tight (it jams) or too wide (it falls short). (rules in score.js) ---------- */
 const THREE=await loadThree();const RoomEnvironment=makeRoomEnvironment(THREE);
 const RD=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
 RD.outputColorSpace=THREE.SRGBColorSpace;RD.toneMapping=THREE.ACESFilmicToneMapping;RD.toneMappingExposure=1.0;
@@ -894,9 +897,9 @@ function tableTex(kind){if(TABLE[kind])return TABLE[kind];
     if(kind==='space'){x.fillStyle='#8f939d';x.fillRect(0,0,w,h);for(let i=0;i<30;i++){const X=rnd(i+3)*w,Y=rnd(i+7)*h,R=10+rnd(i)*34;x.fillStyle='rgba(55,58,68,.4)';x.beginPath();x.arc(X,Y,R,0,7);x.fill();x.fillStyle='rgba(255,255,255,.16)';x.beginPath();x.arc(X+R*.12,Y+R*.14,R*.8,0,7);x.fill();}}
     if(kind==='gold'){x.fillStyle='#7a1626';x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle='rgba(255,255,255,'+(.02+rnd(i)*.05)+')';x.beginPath();x.arc(rnd(i+1)*w,rnd(i+2)*h,20+rnd(i+3)*50,0,7);x.fill();}}
     if(kind==='rainbow'){x.fillStyle='#fffdf6';x.fillRect(0,0,w,h);const cols=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#4dabf7','#9775fa'];for(let i=0;i<12;i++){x.fillStyle=cols[i%6];x.globalAlpha=.4;x.fillRect(i*w/12,0,w/12+1,h);}x.globalAlpha=1;}
-  }),[9,3]);return TABLE[kind];}
+  }),[26,3]);return TABLE[kind];}
 const tableM=new THREE.MeshStandardMaterial({map:tableTex('def'),roughness:.6});
-const table=new THREE.Mesh(new THREE.PlaneGeometry(4200,1400).rotateX(-Math.PI/2),tableM);table.position.set(1000,0,-200);table.receiveShadow=true;SCN.add(table);
+const table=new THREE.Mesh(new THREE.PlaneGeometry(12000,1400).rotateX(-Math.PI/2),tableM);table.position.set(5000,0,-200);table.receiveShadow=true;SCN.add(table);
 
 /* domino faces: ivory with pips (the plain look) */
 function pipTex(seed){return tex(cvs(96,192,(x,w,h)=>{x.fillStyle='#fbf6ea';x.fillRect(0,0,w,h);x.fillStyle='#2a2c33';x.fillRect(10,h/2-2,w-20,4);
@@ -908,12 +911,13 @@ const DOM=[],DGEO=new THREE.BoxGeometry(TD0,H0,WD0);
 function mkDom(i){const mats=[];for(let k=0;k<6;k++)mats.push(new THREE.MeshStandardMaterial({color:'#fbf6ea',roughness:.35}));
   const g=new THREE.Group(),p=new THREE.Group(),m=new THREE.Mesh(DGEO,mats);m.position.set(-TD0/2,H0/2,0);m.castShadow=true;m.receiveShadow=true;m.name='dom'+i;p.add(m);g.add(p);SCN.add(g);
   const d={g,p,m,mats,i};DOM.push(d);return d;}
-for(let i=0;i<=NMAX+1;i++)mkDom(i);          /* 0: the red first one, 1..NMAX: yours, NMAX+1: room for the one that went wrong */
-const HELD=mkDom(99);DOM.pop();
+for(let i=0;i<=60;i++)mkDom(i);              /* 0: the red first one, then yours; more are made when the row gets longer */
+function domAt(i){while(DOM.length<=i){const d=mkDom(DOM.length);lookDom(d,d.i);}return DOM[i];}
+const HELD=mkDom(99);DOM.pop();const TESTD=mkDom(98);DOM.pop();TESTD.g.visible=false;
 /* x: the centre of the domino on the table. th: how far it has tipped forward (rad). y: how high its foot is. */
 function setDom(d,i,x,th,y,z){const s=hOf(i)/H0;d.g.scale.setScalar(s);d.g.position.set(x+tOf(i)/2,y||0,z||0);d.p.rotation.z=-th;d.size=i;}
 
-/* the flag that pops up when all NMAX fall, confetti, and the marks on the table after the result */
+/* confetti when MILE or more fall (the flag is not used any more), and the marks on the table after the result */
 const FLAG=new THREE.Group();SCN.add(FLAG);FLAG.visible=false;
 {box(16,3,16,std('#8a6a45',.8),0,1.5,0,FLAG);FLAG.userData.pole=new THREE.Group();FLAG.add(FLAG.userData.pole);
   stick(V3(0,2,0),V3(0,58,0),1.3,std('#f4f4f1',.5),FLAG.userData.pole);
@@ -994,7 +998,7 @@ function applyLook(kind){LOOK=kind;
   if(kind==='gold'){tk='gold';bg='#4a0c16';sleeve='#1a1a1e';}
   if(kind==='rainbow'){tk='rainbow';bg='#fff3b0';sleeve='#ffffff';}
   tableM.map=tableTex(tk);tableM.needsUpdate=true;SCN.background.set(bg);sleeveM.color.set(sleeve);
-  DOM.forEach(d=>lookDom(d,d.i));lookDom(HELD,1);
+  DOM.forEach(d=>lookDom(d,d.i));lookDom(HELD,1);lookDom(TESTD,1);
   FLAG.userData.cloth.material.color.set(kind==='gold'?'#e7b93a':kind==='night'?'#39e6f0':'#e0262f');
 }
 
@@ -1005,7 +1009,7 @@ function placeCam(){
   CAM.left=-hw;CAM.right=hw;CAM.top=2*hh*f;CAM.bottom=-2*hh*(1-f);CAM.updateProjectionMatrix();
   CAM.position.set(cx+D*Math.sin(AZ)*Math.cos(EL),D*Math.sin(EL),cz+D*Math.cos(AZ)*Math.cos(EL));CAM.lookAt(cx,0,cz);CAM.updateMatrixWorld();
   key.position.set(cx-120,300,210);key.target.position.set(cx,0,cz);fill.position.set(cx+200,120,220);fill.target.position.set(cx,0,cz);}
-const zoomAt=i=>clamp(Math.pow(hOf(clamp(i,0,NMAX))/H0,.55),.5,1);
+const zoomAt=i=>clamp(Math.pow(hOf(clamp(i,0,90))/H0,.55),.5,1);
 
 const SFX={
   go(){tone(660,.05,'triangle',.03,0,880);},
@@ -1021,64 +1025,83 @@ const SFX={
 };
 
 /* ---------- the chain (picture only; the count is fixed by score.js when the row ends) ---------- */
-/* pieces in order: the first one and yours that stood in a good row. Each tips onto the next; the last one falls flat (or onto the one lying after it). */
+/* pieces in order: the first one and yours that stand in a good row. Each tips onto the next. A gap near either edge of the good range makes the next one teeter
+   for a moment before it goes (pre/hold). The last one falls flat, or (too tight) jams against the one after it. */
 function chain(r){
   const P=[{x:0,i:0}];r.xs.forEach((x,k)=>P.push({x,i:k+1}));let t=0;
-  P.forEach((p,k)=>{p.t0=t;const nx=P[k+1];
-    if(nx){const g=nx.x-p.x,h=hOf(p.i),tt=(tOf(p.i)+tOf(nx.i))/2;p.thC=Math.asin(clamp((g-tt)/h,0,1));p.Tc=.03+.055*p.thC;p.thR=Math.max(p.thC+.05,Math.PI/2-.6*Math.asin(clamp(tOf(nx.i)*1.6/g,0,1)));t+=p.Tc;}
-    else{p.flat=true;p.rest=r.why==='tight'?Math.PI/2-.16:Math.PI/2;}});
-  return {P,end:t+TFLAT,flag:r.perfect};
+  P.forEach((p,k)=>{p.t0=t;const nx=P[k+1],h=hOf(p.i);
+    if(nx){const g=nx.x-p.x,tt=(tOf(p.i)+tOf(nx.i))/2,lo=minGap(nx.i),hi=reach(nx.i),u=(g-lo)/(hi-lo);
+      p.thC=Math.asin(clamp((g-tt)/h,0,1));p.Tc=.03+.055*p.thC;p.thR=Math.max(p.thC+.05,Math.PI/2-.6*Math.asin(clamp(tOf(nx.i)*1.6/g,0,1)));
+      const edge=Math.max(clamp((u-.8)/.2,0,1),clamp((.16-u)/.16,0,1));p.hold=nx.pre=.34*edge*edge;t+=p.Tc+p.hold;}
+    else if(r.why==='tight'){const g=r.fg,tt=(tOf(p.i)+tOf(p.i+1))/2;p.jam=true;p.thC=Math.asin(clamp((g-tt)/h,.02,1));p.Tc=.05+.06*p.thC;p.hold=.5;}
+    else{p.flat=true;p.rest=Math.PI/2;}});
+  const L=P[P.length-1];return {P,end:t+(L.jam?L.Tc+.55:TFLAT),flag:r.perfect,jamAt:L.jam?t+L.Tc:null};
 }
-function angleOf(p,s){if(s<p.t0)return 0;const a=s-p.t0;
+function angleOf(p,s){
+  if(s<p.t0){if(p.pre&&s>p.t0-p.pre){const b=(s-(p.t0-p.pre))/p.pre;return .05*Math.abs(Math.sin(b*Math.PI*2.5))*(1-b*.5);}return 0;}
+  const a=s-p.t0;
   if(p.flat){if(a<TFLAT)return p.rest*(a/TFLAT)*(a/TFLAT);const b=a-TFLAT;return p.rest-.06*Math.abs(Math.sin(b*20))*Math.exp(-b*9);}
-  if(a<p.Tc)return p.thC*(a/p.Tc)*(a/p.Tc);const k=clamp((a-p.Tc)/.25,0,1);return p.thC+(p.thR-p.thC)*(1-(1-k)*(1-k));}
+  if(a<p.Tc)return p.thC*(a/p.Tc)*(a/p.Tc);
+  if(p.jam){const b=a-p.Tc;return p.thC-.025*Math.abs(Math.sin(b*16))*Math.exp(-b*5);}
+  const a2=a-p.Tc-(p.hold||0);if(a2<0)return p.thC;const k=clamp(a2/.25,0,1);return p.thC+(p.thR-p.thC)*(1-(1-k)*(1-k));}
 /* where the wave is at s seconds after the push: x on the table and the size there */
 function waveAt(C,s){const P=C.P;let k=0;while(k<P.length-1&&s>=P[k+1].t0)k++;const p=P[k],q=P[k+1];if(!q)return {x:p.x,i:p.i};const f=clamp((s-p.t0)/Math.max(1e-3,q.t0-p.t0),0,1);return {x:lerp(p.x,q.x,f),i:lerp(p.i,q.i,f)};}
 
 /* ---------- input: one function for a finger and for a plan ---------- */
 function hxAt(t){return G.phase==='place'?(t-G.ts)/1000*V:0;}
 function tap(t){if(!G)return false;
-  if(G.phase==='ready'){G.phase='place';G.ts=t;G.last=t;G.times=[];G.taps=[t];G.xs=[];SFX.go();return true;}
+  if(G.phase==='ready'){G.phase='place';G.ts=t;G.last=t;G.times=[];G.taps=[t];G.xa=[];SFX.go();return true;}
   if(G.phase!=='place')return false;
   if((t-G.last)/1000<MINDT)return false;
-  const s=(t-G.ts)/1000;G.last=t;G.times.push(s);G.taps.push(t);
-  const r=judge(G.times);
-  if(r.why&&r.n<G.times.length){endPlace(t,r);return true;}                    /* this one went wrong */
-  G.xs=r.xs.slice();SFX.put(r.n);
-  if(r.n>=NMAX){endPlace(t,r);return true;}
-  gripFor(r.n+1);return true;}
-function endPlace(t,r){G.r=r;G.ch=chain(r);G.te=t;G.phase='run';G.tp=t+(LIFT+PAN+PUSHD)*1000;G.ck=0;
-  if(r.why==='tight')SFX.bump();else if(!r.perfect)SFX.put(r.n+1);}
+  const s=(t-G.ts)/1000,k=G.xa.length+1,x=s*V,prev=k>1?G.xa[k-2]:0;
+  if(x-prev<(tOf(k-1)+tOf(k))/2+1.5)return false;                                /* no room to put it down */
+  G.last=t;G.times.push(s);G.taps.push(t);G.xa.push(x);domAt(k);SFX.put(k);gripFor(k+1);return true;}   /* nothing is told here: the fall shows it */
+/* a tool, plainly (the same as ryu-no-hige and butsuri-janken): taps that were not made by a person (untrusted events), or twelve or more dominoes
+   each put at the same spot of its good range to a hair (a person scatters by several ms; 1.5% of the range is a few tenths of a mm). Plans (checks, video) are not judged. */
+function botOf(){if(G.plan!==undefined)return false;if((G.fake||0)>=3)return true;const xa=G.xa;if(xa.length<12)return false;
+  const u=xa.map((x,k)=>{const i=k+1,g=x-(k?xa[k-1]:0);return (g-minGap(i))/(reach(i)-minGap(i));}),m=u.reduce((a,b)=>a+b,0)/u.length;
+  return Math.sqrt(u.reduce((a,b)=>a+(b-m)*(b-m),0)/u.length)<.015;}
+function botMark(){const c=G.snap;if(!c||c.__bot)return;c.__bot=1;const k=c.width/360,x=c.getContext('2d'),ff=getComputedStyle(document.body).fontFamily;
+  /* small, bottom-right of the picture; dark ink with a pale edge so that it reads on the light table and on the dark rare tables */
+  x.save();x.scale(k,k);x.font='700 7px '+ff;x.textAlign='right';x.textBaseline='bottom';
+  x.lineJoin='round';x.strokeStyle='rgba(255,255,255,.45)';x.lineWidth=1.6;x.strokeText(S.botLine,354,c.height/k-4);x.fillStyle='rgba(40,28,18,.6)';x.fillText(S.botLine,354,c.height/k-4);x.restore();
+  const t=$('rThumbC');if(t&&t.__bot!==G.round){t.__bot=G.round;const y=t.getContext('2d'),f=Math.round(t.width/27);y.save();y.font='700 '+f+'px '+ff;y.textAlign='right';y.textBaseline='bottom';
+    y.lineJoin='round';y.strokeStyle='rgba(255,255,255,.45)';y.lineWidth=f*.25;y.strokeText(S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4));y.fillStyle='rgba(40,28,18,.6)';y.fillText(S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4));y.restore();}}
+function endPlace(t,r){r.bot=botOf();G.r=r;G.ch=chain(r);G.te=t;G.phase='run';G.tp=t+(LIFT+PAN+PUSHD)*1000;G.ck=0;G.jamS=false;}
 /* one finger at a time: a touch that lands while another finger is still down is not a tap (several fingers at once must not count as several taps) */
 const DOWN=new Set();
-cv.addEventListener('pointerdown',e=>{const busy=DOWN.size>0;DOWN.add(e.pointerId);if(busy)return;if(!free()||(G.phase!=='ready'&&G.phase!=='place'))return;e.preventDefault();ac();tap(tsOf(e));});
+cv.addEventListener('pointerdown',e=>{const busy=DOWN.size>0;DOWN.add(e.pointerId);if(busy)return;if(!free()||(G.phase!=='ready'&&G.phase!=='place'))return;e.preventDefault();ac();if(!e.isTrusted)G.fake=(G.fake||0)+1;tap(tsOf(e));});
+cv.addEventListener('pointerup',e=>{if(!e.isTrusted)DOWN.delete(e.pointerId);});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>DOWN.delete(e.pointerId));
 addEventListener('blur',()=>DOWN.clear());
 
-/* plan (checks, pictures, the video): {wait: s before the first tap, n: how many go down in a good row, f: where in the good range (0 = closest, 1 = farthest; .5),
-   jit: [shares of the good range added in turn], fail: 'tight' | 'wide' | 'late' (no tap: the hand drops it itself) after the n} */
-function mkPlan(o){o=o||{};const n=o.n===undefined?NMAX:o.n,f=o.f===undefined?.5:o.f,jit=o.jit||[0],times=[];let x=0;
-  for(let i=1;i<=n;i++){const lo=minGap(i),hi=reach(i);x+=lo+clamp(f+jit[(i-1)%jit.length],.08,.92)*(hi-lo);times.push(x/V);}
-  if(n<NMAX){const i=n+1;if(o.fail==='tight')times.push((x+minGap(i)-Math.max(2.5,.35*(reach(i)-minGap(i))))/V);else if(o.fail!=='late')times.push((x+reach(i)+.12*hOf(i))/V);}
+/* plan (checks, pictures, the video): {wait: s before the first tap, n: how many in a good row, f: where in the good range (0 = closest, 1 = farthest; .5),
+   jit: [shares of the good range added in turn], fail: 'tight' | 'wide' (one bad gap after the n; none: the player just stops), more: how many more after the bad one} */
+function mkPlan(o){o=o||{};const n=o.n===undefined?20:o.n,f=o.f===undefined?.5:o.f,jit=o.jit||[0],times=[];let x=0,i=0;
+  const good=()=>{i++;const lo=minGap(i),hi=reach(i);x+=lo+clamp(f+jit[(i-1)%jit.length],.08,.92)*(hi-lo);times.push(x/V);};
+  for(let k=0;k<n;k++)good();
+  if(o.fail){i++;if(o.fail==='tight')x+=minGap(i)-Math.max(2.5,.35*(reach(i)-minGap(i)));else x+=reach(i)+.12*hOf(i);times.push(x/V);for(let k=0;k<(o.more||0);k++)good();}
   return {wait:o.wait===undefined?.5:o.wait,times};}
 
 const GM={
   rare:{1:['night','candy'],2:['books'],3:['ice'],4:['space'],5:['gold'],6:['rainbow']},
-  init(g){g.ts=0;g.times=[];g.taps=[];g.xs=[];g.r=null;g.ch=null;g.pi=0;applyLook(g.rareKind||'');gripFor(1);CAMS.fx=60;CAMS.zm=1;CAMS.dy=0;FLAG.visible=false;},
+  init(g){g.ts=0;g.times=[];g.taps=[];g.xa=[];g.r=null;g.ch=null;g.pi=0;applyLook(g.rareKind||'');gripFor(1);CAMS.fx=60;CAMS.zm=1;CAMS.dy=0;FLAG.visible=false;},
   resize(w,h){RD.setPixelRatio(Math.min(2,window.devicePixelRatio||1));RD.setSize(w,h,false);placeCam();},
   step(t){
     if(G.plan!==undefined){const P=G.plan,A=G.t0+P.wait*1000;
       if(G.phase==='ready'&&t>=A)tap(A);
       while(G.phase==='place'&&G.pi<P.times.length&&t>=G.ts+P.times[G.pi]*1000){const tt=G.ts+P.times[G.pi]*1000;G.pi++;tap(tt);}}
-    if(G.phase==='place'){const n=G.xs.length,last=n?G.xs[n-1]:0,lim=last+reach(n+1)+AUTO*hOf(n+1),tl=G.ts+lim/V*1000;
-      if(t>=tl){G.times.push(lim/V);G.taps.push(tl);G.last=tl;endPlace(tl,judge(G.times));}}       /* the hand went too far: it drops the domino itself */
+    if(G.phase==='place'){const n=G.xa.length,last=n?G.xa[n-1]:0,lim=last+reach(n+1)+AUTO*hOf(n+1),tl=G.ts+lim/V*1000;
+      if(t>=tl)endPlace(tl,judge(G.times));}                                              /* the player stopped tapping: the row is done */
     if(G.phase==='run'){const s=(t-G.tp)/1000,C=G.ch;
       while(G.ck<C.P.length&&s>=C.P[G.ck].t0){SFX.click(G.ck);G.ck++;}
+      if(C.jamAt!==null&&!G.jamS&&s>=C.jamAt){G.jamS=true;SFX.bump();}
       if(s>=C.end){if(C.flag)SFX.flag();else SFX.thud();finish(G.r,G.tp+C.end*1000);}}
   },
   hud(t){
-    if(G.phase==='ready')return {top:S.hudReady,bot:G.round===1&&G.plan===undefined?S.hudFirst:''};
-    if(G.phase==='place')return {top:fmt(S.hudCount,G.xs.length),bot:G.round===1&&G.plan===undefined&&G.xs.length<4?S.hudFirst:''};
+    /* the rule that is easy to miss (stop tapping = push) stays on the screen in every round */
+    if(G.phase==='ready')return {top:S.hudReady,bot:S.hudFirst};
+    if(G.phase==='place')return {top:fmt(S.hudCount,G.xa.length),bot:S.hudFirst};
     if(G.phase==='run'){const s=(t-G.tp)/1000;let k=0;if(s>=0)for(const p of G.ch.P)if(p.i>0&&s>=p.t0+.02)k++;return {top:fmt(S.hudFall,k)};}
     return {};
   },
@@ -1090,21 +1113,21 @@ const GM={
   isPerfect(r){return r.perfect;},
   status(r){return statusLine(r);},
   title(r){return titleOf(r);},
-  lines(r){return [lineWhy(r),fmt(S.lRule,NMAX)];},
-  feedback(r){return statusLine(r);},
+  lines(r){return [lineWhy(r),fmt(S.lPlaced,r.placed,r.n)];},
+  feedback(r){if(r.bot)botMark();return statusLine(r);},
   resultSfx(r){if(r.perfect)SFX.happy();else if(r.n>=30)SFX.ok();else if(r.n>=15)SFX.hmm();else SFX.sad();},
   showAt:1.7,snapAt:.5,sfxAt:.6,
-  api:{tap,mkPlan,judge,Lay,NMAX,V,H0,hOf,tOf,minGap,reach,MINDT,AUTO,humanHits}
+  api:{tap,mkPlan,judge,botOf,Lay,MILE,V,H0,hOf,tOf,minGap,reach,MINDT,AUTO,humanHits}
 };
 
 /* ---------- words ---------- */
 const d1=v=>v.toFixed(1);
-function statusLine(r){return r.perfect?fmt(S.stPerfect,NMAX):r.why==='tight'?fmt(S.stTight,r.n+1):fmt(S.stWide,r.n+1);}
+function statusLine(r){return r.why==='tight'?fmt(S.stTight,r.n+1):r.why==='wide'?fmt(S.stWide,r.n+1):r.n?fmt(S.stEnd,r.n):S.stNone;}
 function titleOf(r){const n=r.n;
   if(r.perfect)return S.tPerfect;
-  return n>=45?S.t45:n>=38?S.t38:n>=30?S.t30:n>=20?S.t20:n>=10?S.t10:n>=1?S.t1:S.t0;
+  return n>=MILE+20?S.t70:n>=45?S.t45:n>=38?S.t38:n>=30?S.t30:n>=20?S.t20:n>=10?S.t10:n>=1?S.t1:S.t0;
 }
-function lineWhy(r){return r.perfect?fmt(S.lPerfect,d1(hOf(NMAX))):r.why==='tight'?fmt(S.lTight,d1(r.fg),d1(r.lim)):fmt(S.lWide,d1(r.fg),d1(r.lim));}
+function lineWhy(r){return r.why==='tight'?fmt(S.lTight,d1(r.fg),d1(r.lim)):r.why==='wide'?fmt(S.lWide,d1(r.fg),d1(r.lim)):fmt(S.lEnd,d1(hOf(Math.max(1,r.n))));}
 
 /* ---------- the picture ---------- */
 const sm=k=>k*k*(3-2*k);
@@ -1112,18 +1135,16 @@ function draw(t){
   const ph=G.phase;{const tm=ph==='title';if(tm!==TM){TM=tm;placeCam();}}
   const r=ph==='run'?G.r:ph==='done'?G.res:null,C=r?(G.ch||(G.ch=chain(r))):null;
   let s=-1e9;if(ph==='run')s=(t-G.tp)/1000;if(ph==='done')s=SNAP?99:C.end+(t-G.tj)/1000;
-  const xs=r?r.xs:G.xs||[],n=xs.length;
-  /* the first one and yours */
+  const xa=r?r.xa:G.xa||[],xs=r?r.xs:[],n=xs.length,np=xa.length;
+  /* the first one and yours: the good row tips in turn; the ones after the stop stay standing (the one it jammed against shivers) */
   const angs=C?C.P.map(p=>s>-1e8?angleOf(p,s):0):null;
   setDom(DOM[0],0,0,angs?angs[0]:0);DOM[0].g.visible=true;
-  for(let i=1;i<=NMAX;i++){const d=DOM[i],on=i<=n&&ph!=='title'&&ph!=='ready';d.g.visible=on;if(!on)continue;
+  for(let i=1;i<DOM.length;i++){const d=DOM[i],on=i<=np&&ph!=='title'&&ph!=='ready';d.g.visible=on;if(!on)continue;
     let y=0;if(!r||ph==='run'){const tt=G.taps[i];if(tt!==undefined){const a=(t-tt)/1000/DROP;y=a<1?(hOf(i-1)+6)*(1-a*a):0;}}
-    setDom(d,i,xs[i-1],angs?angs[i]:0,y);}
-  /* the one that went wrong: too close, it bounces off the fingers and falls over; too far, it just stands there */
-  const bad=DOM[NMAX+1],bi=n+1;bad.g.visible=!!r&&!r.perfect;
-  if(bad.g.visible){const a=(t-G.te)/1000;let y=0,th=0;const k=(ph==='done'&&SNAP)?9:a/DROP;y=k<1?(hOf(bi-1)+6)*(1-k*k):0;
-    if(r.why==='tight'){const b=SNAP||ph==='done'?9:a-DROP;th=b<=0?0:b<TFLAT?Math.PI/2*(b/TFLAT)*(b/TFLAT):Math.PI/2;}
-    if(bad.look!==LOOK+'|'+bi)lookDom(bad,bi);setDom(bad,bi,r.fx,th,y);}
+    let th=angs&&i<=n?angs[i]:0;
+    if(C&&C.jamAt!==null&&i===n+1&&s>=C.jamAt){const b=s-C.jamAt;th=Math.max(0,.03*Math.sin(b*22)*Math.exp(-b*4));}
+    setDom(d,i,xa[i-1],th,y);}
+  TESTD.g.visible=false;
   /* the hand and the domino it carries */
   let hx=0,show=ph==='ready'||ph==='place'||ph==='title',lift=0;
   if(ph==='place')hx=hxAt(t);
@@ -1132,26 +1153,26 @@ function draw(t){
   CARRY.root.visible=show;const hov=hOf(hi-1)+6;CARRY.root.position.set(hx+lift*60,hov+lift*lift*260,-lift*80);
   const carry=(ph==='ready'||ph==='title'||ph==='place')&&show;HELD.g.visible=carry;
   if(carry){if(HELD.look!==LOOK+'|'+hi)lookDom(HELD,hi);setDom(HELD,hi,hx,0,hov);}
+  FLAG.visible=false;
   /* the push */
   let pk=false;if(ph==='run'){const a=(t-G.tp)/1000;if(a>-PUSHD&&a<.45){pk=true;const k=a<0?1+a/PUSHD:Math.max(0,1-a/.3);
       POKE.root.position.set(-TD0/2-POKEGAP-(1-sm(clamp(k,0,1)))*60,H0*.78,0);}}
   POKE.root.visible=pk;
-  /* the flag and confetti (all NMAX fell) */
-  FLAG.visible=!!C&&C.flag;
-  if(FLAG.visible){FLAG.position.set(r.xs[NMAX-1]+hOf(NMAX)+30,0,0);FLAG.scale.setScalar(.8);}
-  const up=C&&C.flag&&s>=C.end?(SNAP?1:clamp((s-C.end)/.22,0,1)):0;FLAG.userData.pole.rotation.z=-(1-sm(up))*1.45;
+  /* confetti (MILE or more fell) */
+  if(C&&C.flag)FLAG.position.set(xs[n-1]+20,0,0);
+  const up=C&&C.flag&&s>=C.end?(SNAP?1:clamp((s-C.end)/.22,0,1)):0;
   for(let i=0;i<CONF.length;i++){const m=CONF[i];const on=up>0;m.visible=on;if(!on)continue;const a=SNAP?.55:clamp((s-C.end)/1.6,0,1),an=rnd(i)*6.283,sp=30+rnd(i+9)*80;
     m.position.set(FLAG.position.x+Math.cos(an)*sp*a,20+rnd(i+5)*120*Math.sin(Math.min(1,a*1.6)*Math.PI*.62)+8,FLAG.position.z+Math.sin(an)*sp*a*.8+20);m.rotation.set(rnd(i+40)*6+a*5,rnd(i+50)*6+a*4,rnd(i+60)*6);}
   /* after the result: a bar over the gap that went wrong, and its mm */
-  const mk=ph==='done'&&r&&!r.perfect;BAR.visible=TAG.visible=!!mk;
-  if(mk){const x0=n?xs[n-1]:0,x1=r.fx,z=hOf(bi)/4+12;BAR.scale.x=Math.max(1,Math.abs(x1-x0));BAR.position.set((x0+x1)/2,.3,z);
+  const mk=ph==='done'&&r&&r.why!=='end';BAR.visible=TAG.visible=!!mk;
+  if(mk){const bi=n+1,x0=n?xs[n-1]:0,x1=r.fx,z=hOf(bi)/4+12;BAR.scale.x=Math.max(1,Math.abs(x1-x0));BAR.position.set((x0+x1)/2,.3,z);
     const s1=fmt(r.why==='tight'?S.tagTight:S.tagWide,d1(r.fg));if(TAGS!==s1){TAGS=s1;tagDraw(TAG.material.map,s1,'#e0262f','#ffffff');}
     const zz=CAMS.zm;TAG.position.set((x0+x1)/2,2,z+30*zz);TAG.scale.set(96*zz,22*zz,1);}
   /* the camera: follows the hand while placing; goes back to the start for the push; rides the wave; rests where the row ended */
   let fx=60,zm=1,dy=0;
   if(ph==='place'){zm=zoomAt(n+1);fx=hx-60*zm;}
-  else if(ph==='run'||ph==='done'){const a=(t-G.te)/1000,hx0=(G.te-G.ts)/1000*V,zEnd=zoomAt(n+1),endX=r.perfect?xs[n-1]+20:Math.max(r.fx-50*zEnd,60*zEnd);
-    if(ph==='done'){const k=SNAP?1:sm(clamp((t-G.tj)/1000/.35,0,1));zm=lerp(zEnd,zEnd*.72,k);fx=lerp(endX,r.perfect?xs[n-1]+5:r.fx-30*zm,k);dy=-38*k;}
+  else if(ph==='run'||ph==='done'){const a=(t-G.te)/1000,hx0=(G.te-G.ts)/1000*V,zEnd=zoomAt(n+1),stopX=r.why==='end'?(n?xs[n-1]+hOf(n)*.5:0):r.fx,endX=Math.max(stopX-50*zEnd,60*zEnd);
+    if(ph==='done'){const k=SNAP?1:sm(clamp((t-G.tj)/1000/.35,0,1));zm=lerp(zEnd,zEnd*.72,k);fx=lerp(endX,stopX-30*zm,k);dy=-38*k;}
     else if(a<LIFT){fx=hx0-60*zEnd;zm=zEnd;}
     else if(s<0){const k=sm(clamp((a-LIFT)/PAN,0,1));fx=lerp(hx0-60*zEnd,60,k);zm=lerp(zEnd,1,k);}
     else{const w=waveAt(C,s),z=zoomAt(w.i);fx=Math.max(60,Math.min(endX,w.x+40*z));zm=z;}}
@@ -1164,13 +1185,13 @@ function draw(t){
 /* ---------- the check: the hand model must not sink into the dominoes (WORKSHOP.md 0-7). {} is a pass. ---------- */
 function humanHits(){const out={},PLAIN=new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),add=o=>{for(const k in o)out[k]=(out[k]||0)+o[k];};
   /* the dominoes carry six materials (one per face); the count needs one double-sided material, or a ray that passes through counts as inside */
-  const solo=[HELD,DOM[NMAX+1],DOM[0]].map(d=>[d.m,d.m.material]);solo.forEach(([m])=>m.material=PLAIN);
-  const keep={vis:CARRY.root.visible,pos:CARRY.root.position.clone(),held:CARRY.held||1},bad=DOM[NMAX+1];
+  const solo=[HELD,TESTD,DOM[0]].map(d=>[d.m,d.m.material]);solo.forEach(([m])=>m.material=PLAIN);
+  const keep={vis:CARRY.root.visible,pos:CARRY.root.position.clone(),held:CARRY.held||1},bad=TESTD;
   /* holding domino i, over the one before it at the closest good gap (the forefinger is on that side), and the moment it lands */
   for(const i of [1,2,10,20,30,40,50]){gripFor(i);const hov=hOf(i-1)+6;CARRY.root.position.set(500,hov,0);setDom(HELD,i,500,0,hov);
     setDom(bad,i-1,500-minGap(i)-.2,0,0);bad.g.visible=true;HELD.m.name='held'+i;bad.m.name='before'+i;SCN.updateMatrixWorld(true);add(CM.overlaps([HELD.m,bad.m]));
     CARRY.root.position.set(500,0,0);setDom(HELD,i,500,0,0);HELD.m.name='landed'+i;SCN.updateMatrixWorld(true);add(CM.overlaps([HELD.m,bad.m]));}
-  HELD.m.name='dom99';bad.m.name='dom'+(NMAX+1);
+  HELD.m.name='dom99';bad.m.name='dom98';bad.g.visible=false;
   /* the push: the finger on the back of the first domino, at its deepest */
   setDom(DOM[0],0,0,0);POKE.root.position.set(-TD0/2-POKEGAP,H0*.78,0);POKE.root.visible=true;DOM[0].m.name='first';SCN.updateMatrixWorld(true);add(PM.overlaps([DOM[0].m]));DOM[0].m.name='dom0';POKE.root.visible=false;
   solo.forEach(([m,mt])=>m.material=mt);gripFor(keep.held);CARRY.root.position.copy(keep.pos);CARRY.root.visible=keep.vis;

@@ -22,10 +22,10 @@ var EC=m.EffectComposer;if(EC&&!EC.__inx){EC.__inx=1;var cs=EC.prototype.setSize
   EC.prototype.setPixelRatio=function(p){this.__inPR=1;try{return cp.call(this,p);}finally{this.__inPR=0;}};}
 return T;}catch(e){return m;}}</script>
 <title>How many dominoes can you line up?</title>
-<meta name="description" content="Tap and a hand holding dominoes starts moving. Every tap drops one. Too close and your fingers knock it over. Too far and the one before cannot reach it. Each domino is a little smaller than the last, so the right gap keeps shrinking. At the end they all fall, and you score how many went down. 50 is a perfect run.">
+<meta name="description" content="Tap and a hand holding dominoes starts moving. Every tap drops one. Each domino is a little smaller than the last, so the right gap keeps shrinking. Stop tapping and the first one is pushed. The chain stops where a gap is too close (it jams) or too far (it falls short). You only find out as they fall. No limit.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How many dominoes can you line up?">
-<meta property="og:description" content="Each domino is smaller than the last. Not too close, not too far. How many can you line up and knock down?">
+<meta property="og:description" content="Each domino is smaller than the last. Line up as many as you dare. You only find out as they fall.">
 <meta property="og:url" content="https://tapitta.com/en/dominoes/">
 <meta property="og:image" content="https://tapitta.com/en/dominoes/play.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -216,12 +216,12 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 <!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/en/" aria-label="tapitta home">tapitta</a><nav aria-label="Site menu"><a href="/en/">Games</a><a href="/en/about/">About</a></nav></div></header>
 <main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
 <div id="app">
-  <canvas id="cv" aria-label="A red domino stands on a table. A hand holding dominoes moves to the right and drops one on every tap. At the end they all fall, and the number that fell is your score."></canvas>
+  <canvas id="cv" aria-label="A red domino stands on a table. A hand holding dominoes moves to the right and drops one on every tap. Stop tapping and the first one is pushed; the number that falls is your score."></canvas>
   <div id="hud" aria-hidden="true"><p id="hudTop" hidden></p><p id="hudBot" hidden></p><div id="ov" hidden><span id="ovL">Dominoes</span><b id="ovN"></b><span id="ovS"></span></div><i id="tap" hidden></i></div>
 
   <div id="title" class="panel"><div class="tcard">
     <h1>How many dominoes<br>can you line up?</h1>
-    <p class="lead">Tap to start the hand. Every tap <b>drops one</b>.<br><b>Too close</b> and your fingers hit it. <b>Too far</b> and it will not reach.<br>Each domino is a little <b>smaller</b>.<br>How many can you line up and knock down?</p>
+    <p class="lead">Tap to start the hand. Every tap <b>drops one</b>.<br>Each domino is a little <b>smaller</b>. <b>No limit</b>.<br>Stop tapping and the first one is pushed.<br>The chain stops at any gap <b>too close or too far</b>.</p>
     <button class="btn" id="startBtn" type="button">Start</button>
     <p class="fine">Everything in this game is made up. This game has sound.<br><a class="me" href="https://x.com/theomakesgames" target="_blank" rel="noopener">made by @theomakesgames</a></p>
   </div>
@@ -254,7 +254,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
   <button id="mute" type="button" aria-pressed="false">Sound ON</button>
 </div>
 <!--tpDocBody--></div>
-<div class="tpIntro"><p class="tpCrumb"><a href="/en/">All games</a></p><dl class="tpFacts"><div><dt>Released</dt><dd>Dec 4, 2026</dd></div></dl><h2>How to play</h2><ol><li>A red first domino stands on the table. Press Start, then tap the screen, and a hand holding dominoes starts moving to the right. Its speed never changes.</li><li>After that, every tap drops one domino. If it is too close to the one before, the finger on its back hits the one before and the new domino falls over. If it is too far, the one before cannot reach it when it falls. Either one ends the row. If you do not tap, the hand drops the domino by itself, too far away.</li><li>Each domino is a little smaller than the one before, and it reaches a little less far. At the end a finger pushes the first domino and the row falls in turn. Your score is how many fell. Line up 50 and they fall all the way to the flag for a perfect run.</li></ol><h2>Tips</h2><ul><li>The right gap is a little less than the height of the domino. It starts at about 0.4 seconds between taps, and the beat gets faster as the dominoes get smaller.</li><li>Keep the same beat and the row stops around the 10th domino, too far apart. Close the gap little by little as the dominoes shrink.</li><li>Rush it and your fingers hit the domino before. Watch the space between the hand and the last domino, and tap when it looks right.</li><li>Using several fingers does not help: fingers touching the screen at the same time count as one. One finger, one domino at a time.</li></ul><h2>About this game</h2><p>What matters in a domino run is the gap. Too close and the hand that places them knocks one over, too far and the run stops halfway. Real runs often use dominoes that get smaller and smaller, too. This game turns that shrinking sweet spot into a rhythm of taps.</p><p>First runs usually end around 10, practiced players reach the 30s, and a perfect 50 comes about once in a few hundred tries even for them.</p></div></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/en/">All games</a></p><dl class="tpFacts"><div><dt>Released</dt><dd>Dec 4, 2026</dd></div></dl><h2>How to play</h2><ol><li>A red first domino stands on the table. Press Start, then tap the screen, and a hand holding dominoes starts moving to the right. Its speed never changes.</li><li>After that, every tap drops one domino. There is no limit. Each domino is a little smaller than the one before, and it reaches a little less far. Stop tapping and let the hand move on, and the row is done.</li><li>Then a finger pushes the first domino and they fall in turn. Where a gap is too close, the falling domino jams and the chain stops. Where a gap is too far, it falls short. Nothing tells you while you place them, so you only find out as they fall. Your score is how many fell.</li></ol><h2>Tips</h2><ul><li>The right gap is a little less than the height of the domino. It starts at about 0.4 seconds between taps, and the beat gets faster as the dominoes get smaller.</li><li>Keep the same beat and the row stops around the 10th domino, too far apart. Close the gap little by little as the dominoes shrink.</li><li>Where a gap is close to the limit, the next domino teeters for a moment before it falls. Watch to the end.</li><li>Using several fingers does not help: fingers touching the screen at the same time count as one. One finger, one domino at a time.</li></ul><h2>About this game</h2><p>What matters in a domino run is the gap. Too close and a domino jams, too far and the run stops halfway, and you never know until you push the first one. This game turns that nervous wait into a rhythm of taps.</p><p>There is no limit. First runs usually end around 10, practiced players reach the 30s, and going past 50 happens about once in a hundred and some tries even for them.</p></div></div>
 <div class="tpBody"><section class="tpRel"><h2>Timing games</h2><ul class="tpCards"><li><a href="/en/jumpphoto/"><img src="/en/jumpphoto/play.png" alt="" width="1200" height="630" loading="lazy"><h3>Take the jump photo. Everyone in the air at once.</h3><p>Three friends, three different rhythms. Tap once when all of them are in the air with their feet level. Anyone on the ground makes it 0.</p></a></li><li><a href="/en/key/"><img src="/en/key/play.png" alt="" width="1200" height="630" loading="lazy"><h3>Frozen hands. Get the key in the lock on the first try.</h3><p>Your cold hands shake and the key bobs up and down. Tap to push it in. Miss the keyhole and it scrapes the door.</p></a></li><li><a href="/en/mochi/"><img src="/en/mochi/play.png" alt="" width="1200" height="630" loading="lazy"><h3>Take the mochi off right before it bursts.</h3><p>Three rice cakes puff up on a charcoal grill. Tap to pull each one off. When it hisses steam, it’s about to pop.</p></a></li></ul><p class="tpMore"><a href="/en/">See all games</a></p></section></div></main>
 <footer class="tpFoot"><div class="tpIn"><nav aria-label="Footer"><a href="/en/">Games</a><a href="/en/about/">About &amp; contact</a><a href="/en/privacy/">Privacy</a><a href="/domino/" lang="ja">日本語</a></nav>© 2026 kzaaa00</div></footer>
 <script>(function(){
@@ -548,7 +548,7 @@ function makeHand(THREE,b64,mat){return makeHuman(THREE,b64,{skin:mat});}
 
 
 const $=id=>document.getElementById(id);
-const LANG="en",S={"soundOn": "Sound ON", "soundOff": "Sound OFF", "share": "Share on X", "shareImg": "Share on X with image", "capFile": "Pick X in the share menu to post it with your result image.", "capText": "Pick X in the share menu. To add the result image, tap “Save image” or press and hold the image below.", "capSave": "Save the result image with “Save image” (or press and hold it) and attach it to your post.", "prev": "Last round: {0} ({1})", "lotto": "1 in 20,000,000. About the same odds as hitting a lottery jackpot.", "r1": "Rare", "r2": "Super rare", "r3": "Ultra rare", "r4": "Mega rare", "r5": "Legendary", "r6": "Jackpot", "odds": "{0} odds: {1}", "o1": "1 in 10", "o2": "1 in 50", "o3": "1 in 300", "o4": "1 in 10,000", "o5": "1 in 1,000,000", "testTag": "test", "cardBy": "{0}", "rsep": ": ", "q0": "“", "q1": "”", "join": " / ", "shareFmt": "{0}: {2}{3} ({4}) “{5}”\n{6}", "label": "Dominoes", "unit": " fell", "hudReady": "Tap to start the hand. Tap to drop one", "hudFirst": "Too close: your fingers hit it. Too far: it will not reach", "hudCount": "{0} in the row", "hudFall": "{0} down", "stPerfect": "all {0} fell, right to the flag", "stTight": "no. {0} too close, fingers hit it", "stWide": "no. {0} too far, it did not reach", "tPerfect": "Domino legend", "t45": "Domino master", "t38": "Domino expert", "t30": "Steady hands", "t20": "Nice long row", "t10": "A decent row", "t1": "Over too soon", "t0": "Not a single one", "lPerfect": "The last one is only {0} mm tall", "lTight": "Gap {0} mm (under {1} mm, the fingers hit)", "lWide": "Gap {0} mm (it reaches {1} mm)", "lRule": "Each one is smaller. {0} is perfect", "tagTight": "Too close {0} mm", "tagWide": "Too far {0} mm", "rk_night": "neon dominoes", "rk_candy": "candy dominoes", "rk_books": "book dominoes", "rk_ice": "ice dominoes", "rk_space": "moon dominoes", "rk_gold": "gold bar dominoes", "rk_rainbow": "rainbow dominoes"},CFG={"slug": "domino", "url": "https://tapitta.com/en/dominoes/", "game": "How many dominoes can you line up?", "share": "How many dominoes", "creator": "@theomakesgames", "hook": "__domino", "three": true, "theme": {"paper": "#fbf7f1", "accent": "#c22b38", "ink": "#24262b", "title": "#7f1520", "rule": "#1f2a4d", "sub": "#6f7480"}};
+const LANG="en",S={"soundOn": "Sound ON", "soundOff": "Sound OFF", "share": "Share on X", "shareImg": "Share on X with image", "capFile": "Pick X in the share menu to post it with your result image.", "capText": "Pick X in the share menu. To add the result image, tap “Save image” or press and hold the image below.", "capSave": "Save the result image with “Save image” (or press and hold it) and attach it to your post.", "prev": "Last round: {0} ({1})", "lotto": "1 in 20,000,000. About the same odds as hitting a lottery jackpot.", "r1": "Rare", "r2": "Super rare", "r3": "Ultra rare", "r4": "Mega rare", "r5": "Legendary", "r6": "Jackpot", "odds": "{0} odds: {1}", "o1": "1 in 10", "o2": "1 in 50", "o3": "1 in 300", "o4": "1 in 10,000", "o5": "1 in 1,000,000", "testTag": "test", "cardBy": "{0}", "rsep": ": ", "q0": "“", "q1": "”", "join": " / ", "shareFmt": "{0}: {2}{3} ({4}) “{5}”\n{6}", "label": "Dominoes", "unit": " fell", "hudReady": "Tap to start the hand. Tap to drop one", "hudFirst": "Stop tapping, and they start to fall", "hudCount": "{0} in the row", "hudFall": "{0} down", "stEnd": "all {0} fell", "stNone": "not a single one placed", "stTight": "stuck at no. {0}, too close", "stWide": "no. {0} too far, it fell short", "tPerfect": "Domino legend", "t70": "Domino incarnate", "t45": "Domino master", "t38": "Domino expert", "t30": "Steady hands", "t20": "Nice long row", "t10": "A decent row", "t1": "Over too soon", "t0": "Not a single one", "lTight": "Gap {0} mm (under {1} mm, it jams)", "lWide": "Gap {0} mm (it reaches {1} mm)", "lEnd": "The last one was {0} mm tall. You could go on", "lPlaced": "{1} of the {0} you placed fell", "botLine": "I cheated with a tool.", "tagTight": "Too close {0} mm", "tagWide": "Too far {0} mm", "rk_night": "neon dominoes", "rk_candy": "candy dominoes", "rk_books": "book dominoes", "rk_ice": "ice dominoes", "rk_space": "moon dominoes", "rk_gold": "gold bar dominoes", "rk_rainbow": "rainbow dominoes"},CFG={"slug": "domino", "url": "https://tapitta.com/en/dominoes/", "game": "How many dominoes can you line up?", "share": "How many dominoes", "creator": "@theomakesgames", "hook": "__domino", "three": true, "theme": {"paper": "#fbf7f1", "accent": "#c22b38", "ink": "#24262b", "title": "#7f1520", "rule": "#1f2a4d", "sub": "#6f7480"}};
 const fmt=(s,...a)=>String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const SHARE_URL=(()=>{const h=location.href;if(/^https?:\/\/tapitta\.com\//.test(h))return h.split('#')[0].split('?')[0];return CFG.url;})();
 const BODYF='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif',DISPF='"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
@@ -793,25 +793,26 @@ function boot(){
 }
 
 
-const NMAX=50,V=100,H0=48,FING=16,TK=1.6,WEND=3,MINDT=.06,AUTO=.3;
+const MILE=50,V=100,H0=48,FING=16,TK=1.6,WEND=3,MINDT=.06,AUTO=.3;
 
-const W0=.86*H0-FING,KS=Math.pow(WEND/W0,1/NMAX),HEND=(WEND+FING)/.86;
+const W0=.86*H0-FING,KS=Math.pow(WEND/W0,1/MILE),HEND=(WEND+FING)/.86;
 function hOf(i){return (W0*Math.pow(KS,i)+FING)/.86;}
 function tOf(i){return hOf(i)/6;}
 function minGap(i){return TK*(tOf(i-1)+tOf(i))/2+FING;}   
 function reach(i){return .96*hOf(i-1)+(tOf(i-1)+tOf(i))/2;}
 function idealGap(i){return (minGap(i)+reach(i))/2;}
+
 function judge(times){
-  const ts=(times||[]).slice(0,NMAX),xs=[],gaps=[];let prev=0,n=0,why='',fx=0,fg=0;
-  for(let k=0;k<ts.length;k++){const i=k+1,x=Math.max(0,ts[k])*V,g=x-prev;
-    if(g<minGap(i)-1e-9){why='tight';fx=x;fg=g;break;}
-    if(g>reach(i)+1e-9){why='wide';fx=x;fg=g;break;}
-    xs.push(x);gaps.push(g);prev=x;n=i;}
-  if(!why&&n<NMAX){why='wide';fx=prev+reach(n+1)+AUTO*hOf(n+1);fg=fx-prev;}   
-  const perfect=n>=NMAX,pc=Math.round(n/NMAX*1000)/10;
-  return {n,xs,gaps,why,fx,fg,lim:why==='tight'?minGap(n+1):why==='wide'?reach(n+1):0,perfect,full:perfect,done:perfect,pc};
+  const ts=(times||[]).slice(),xa=ts.map(t=>Math.max(0,t)*V),xs=[],gaps=[];let prev=0,n=0,why='',fx=0,fg=0;
+  for(let k=0;k<xa.length;k++){const i=k+1,g=xa[k]-prev;
+    if(g<minGap(i)-1e-9){why='tight';fx=xa[k];fg=g;break;}
+    if(g>reach(i)+1e-9){why='wide';fx=xa[k];fg=g;break;}
+    xs.push(xa[k]);gaps.push(g);prev=xa[k];n=i;}
+  if(!why)why='end';
+  const perfect=n>=MILE,pc=Math.round(Math.min(100,n/MILE*100)*10)/10;
+  return {n,xs,xa,placed:xa.length,gaps,why,fx,fg,lim:why==='tight'?minGap(n+1):why==='wide'?reach(n+1):0,perfect,full:perfect,done:why==='end',pc};
 }
-if(typeof module!=='undefined')module.exports={NMAX,V,H0,HEND,KS,FING,TK,MINDT,AUTO,hOf,tOf,minGap,reach,idealGap,judge};
+if(typeof module!=='undefined')module.exports={MILE,NMAX:MILE,V,H0,HEND,KS,FING,TK,MINDT,AUTO,hOf,tOf,minGap,reach,idealGap,judge};
 
 
 const THREE=await loadThree();const RoomEnvironment=makeRoomEnvironment(THREE);
@@ -847,9 +848,9 @@ function tableTex(kind){if(TABLE[kind])return TABLE[kind];
     if(kind==='space'){x.fillStyle='#8f939d';x.fillRect(0,0,w,h);for(let i=0;i<30;i++){const X=rnd(i+3)*w,Y=rnd(i+7)*h,R=10+rnd(i)*34;x.fillStyle='rgba(55,58,68,.4)';x.beginPath();x.arc(X,Y,R,0,7);x.fill();x.fillStyle='rgba(255,255,255,.16)';x.beginPath();x.arc(X+R*.12,Y+R*.14,R*.8,0,7);x.fill();}}
     if(kind==='gold'){x.fillStyle='#7a1626';x.fillRect(0,0,w,h);for(let i=0;i<60;i++){x.fillStyle='rgba(255,255,255,'+(.02+rnd(i)*.05)+')';x.beginPath();x.arc(rnd(i+1)*w,rnd(i+2)*h,20+rnd(i+3)*50,0,7);x.fill();}}
     if(kind==='rainbow'){x.fillStyle='#fffdf6';x.fillRect(0,0,w,h);const cols=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#4dabf7','#9775fa'];for(let i=0;i<12;i++){x.fillStyle=cols[i%6];x.globalAlpha=.4;x.fillRect(i*w/12,0,w/12+1,h);}x.globalAlpha=1;}
-  }),[9,3]);return TABLE[kind];}
+  }),[26,3]);return TABLE[kind];}
 const tableM=new THREE.MeshStandardMaterial({map:tableTex('def'),roughness:.6});
-const table=new THREE.Mesh(new THREE.PlaneGeometry(4200,1400).rotateX(-Math.PI/2),tableM);table.position.set(1000,0,-200);table.receiveShadow=true;SCN.add(table);
+const table=new THREE.Mesh(new THREE.PlaneGeometry(12000,1400).rotateX(-Math.PI/2),tableM);table.position.set(5000,0,-200);table.receiveShadow=true;SCN.add(table);
 
 
 function pipTex(seed){return tex(cvs(96,192,(x,w,h)=>{x.fillStyle='#fbf6ea';x.fillRect(0,0,w,h);x.fillStyle='#2a2c33';x.fillRect(10,h/2-2,w-20,4);
@@ -861,8 +862,9 @@ const DOM=[],DGEO=new THREE.BoxGeometry(TD0,H0,WD0);
 function mkDom(i){const mats=[];for(let k=0;k<6;k++)mats.push(new THREE.MeshStandardMaterial({color:'#fbf6ea',roughness:.35}));
   const g=new THREE.Group(),p=new THREE.Group(),m=new THREE.Mesh(DGEO,mats);m.position.set(-TD0/2,H0/2,0);m.castShadow=true;m.receiveShadow=true;m.name='dom'+i;p.add(m);g.add(p);SCN.add(g);
   const d={g,p,m,mats,i};DOM.push(d);return d;}
-for(let i=0;i<=NMAX+1;i++)mkDom(i);          
-const HELD=mkDom(99);DOM.pop();
+for(let i=0;i<=60;i++)mkDom(i);              
+function domAt(i){while(DOM.length<=i){const d=mkDom(DOM.length);lookDom(d,d.i);}return DOM[i];}
+const HELD=mkDom(99);DOM.pop();const TESTD=mkDom(98);DOM.pop();TESTD.g.visible=false;
 
 function setDom(d,i,x,th,y,z){const s=hOf(i)/H0;d.g.scale.setScalar(s);d.g.position.set(x+tOf(i)/2,y||0,z||0);d.p.rotation.z=-th;d.size=i;}
 
@@ -947,7 +949,7 @@ function applyLook(kind){LOOK=kind;
   if(kind==='gold'){tk='gold';bg='#4a0c16';sleeve='#1a1a1e';}
   if(kind==='rainbow'){tk='rainbow';bg='#fff3b0';sleeve='#ffffff';}
   tableM.map=tableTex(tk);tableM.needsUpdate=true;SCN.background.set(bg);sleeveM.color.set(sleeve);
-  DOM.forEach(d=>lookDom(d,d.i));lookDom(HELD,1);
+  DOM.forEach(d=>lookDom(d,d.i));lookDom(HELD,1);lookDom(TESTD,1);
   FLAG.userData.cloth.material.color.set(kind==='gold'?'#e7b93a':kind==='night'?'#39e6f0':'#e0262f');
 }
 
@@ -958,7 +960,7 @@ function placeCam(){
   CAM.left=-hw;CAM.right=hw;CAM.top=2*hh*f;CAM.bottom=-2*hh*(1-f);CAM.updateProjectionMatrix();
   CAM.position.set(cx+D*Math.sin(AZ)*Math.cos(EL),D*Math.sin(EL),cz+D*Math.cos(AZ)*Math.cos(EL));CAM.lookAt(cx,0,cz);CAM.updateMatrixWorld();
   key.position.set(cx-120,300,210);key.target.position.set(cx,0,cz);fill.position.set(cx+200,120,220);fill.target.position.set(cx,0,cz);}
-const zoomAt=i=>clamp(Math.pow(hOf(clamp(i,0,NMAX))/H0,.55),.5,1);
+const zoomAt=i=>clamp(Math.pow(hOf(clamp(i,0,90))/H0,.55),.5,1);
 
 const SFX={
   go(){tone(660,.05,'triangle',.03,0,880);},
@@ -977,60 +979,77 @@ const SFX={
 
 function chain(r){
   const P=[{x:0,i:0}];r.xs.forEach((x,k)=>P.push({x,i:k+1}));let t=0;
-  P.forEach((p,k)=>{p.t0=t;const nx=P[k+1];
-    if(nx){const g=nx.x-p.x,h=hOf(p.i),tt=(tOf(p.i)+tOf(nx.i))/2;p.thC=Math.asin(clamp((g-tt)/h,0,1));p.Tc=.03+.055*p.thC;p.thR=Math.max(p.thC+.05,Math.PI/2-.6*Math.asin(clamp(tOf(nx.i)*1.6/g,0,1)));t+=p.Tc;}
-    else{p.flat=true;p.rest=r.why==='tight'?Math.PI/2-.16:Math.PI/2;}});
-  return {P,end:t+TFLAT,flag:r.perfect};
+  P.forEach((p,k)=>{p.t0=t;const nx=P[k+1],h=hOf(p.i);
+    if(nx){const g=nx.x-p.x,tt=(tOf(p.i)+tOf(nx.i))/2,lo=minGap(nx.i),hi=reach(nx.i),u=(g-lo)/(hi-lo);
+      p.thC=Math.asin(clamp((g-tt)/h,0,1));p.Tc=.03+.055*p.thC;p.thR=Math.max(p.thC+.05,Math.PI/2-.6*Math.asin(clamp(tOf(nx.i)*1.6/g,0,1)));
+      const edge=Math.max(clamp((u-.8)/.2,0,1),clamp((.16-u)/.16,0,1));p.hold=nx.pre=.34*edge*edge;t+=p.Tc+p.hold;}
+    else if(r.why==='tight'){const g=r.fg,tt=(tOf(p.i)+tOf(p.i+1))/2;p.jam=true;p.thC=Math.asin(clamp((g-tt)/h,.02,1));p.Tc=.05+.06*p.thC;p.hold=.5;}
+    else{p.flat=true;p.rest=Math.PI/2;}});
+  const L=P[P.length-1];return {P,end:t+(L.jam?L.Tc+.55:TFLAT),flag:r.perfect,jamAt:L.jam?t+L.Tc:null};
 }
-function angleOf(p,s){if(s<p.t0)return 0;const a=s-p.t0;
+function angleOf(p,s){
+  if(s<p.t0){if(p.pre&&s>p.t0-p.pre){const b=(s-(p.t0-p.pre))/p.pre;return .05*Math.abs(Math.sin(b*Math.PI*2.5))*(1-b*.5);}return 0;}
+  const a=s-p.t0;
   if(p.flat){if(a<TFLAT)return p.rest*(a/TFLAT)*(a/TFLAT);const b=a-TFLAT;return p.rest-.06*Math.abs(Math.sin(b*20))*Math.exp(-b*9);}
-  if(a<p.Tc)return p.thC*(a/p.Tc)*(a/p.Tc);const k=clamp((a-p.Tc)/.25,0,1);return p.thC+(p.thR-p.thC)*(1-(1-k)*(1-k));}
+  if(a<p.Tc)return p.thC*(a/p.Tc)*(a/p.Tc);
+  if(p.jam){const b=a-p.Tc;return p.thC-.025*Math.abs(Math.sin(b*16))*Math.exp(-b*5);}
+  const a2=a-p.Tc-(p.hold||0);if(a2<0)return p.thC;const k=clamp(a2/.25,0,1);return p.thC+(p.thR-p.thC)*(1-(1-k)*(1-k));}
 
 function waveAt(C,s){const P=C.P;let k=0;while(k<P.length-1&&s>=P[k+1].t0)k++;const p=P[k],q=P[k+1];if(!q)return {x:p.x,i:p.i};const f=clamp((s-p.t0)/Math.max(1e-3,q.t0-p.t0),0,1);return {x:lerp(p.x,q.x,f),i:lerp(p.i,q.i,f)};}
 
 
 function hxAt(t){return G.phase==='place'?(t-G.ts)/1000*V:0;}
 function tap(t){if(!G)return false;
-  if(G.phase==='ready'){G.phase='place';G.ts=t;G.last=t;G.times=[];G.taps=[t];G.xs=[];SFX.go();return true;}
+  if(G.phase==='ready'){G.phase='place';G.ts=t;G.last=t;G.times=[];G.taps=[t];G.xa=[];SFX.go();return true;}
   if(G.phase!=='place')return false;
   if((t-G.last)/1000<MINDT)return false;
-  const s=(t-G.ts)/1000;G.last=t;G.times.push(s);G.taps.push(t);
-  const r=judge(G.times);
-  if(r.why&&r.n<G.times.length){endPlace(t,r);return true;}                    
-  G.xs=r.xs.slice();SFX.put(r.n);
-  if(r.n>=NMAX){endPlace(t,r);return true;}
-  gripFor(r.n+1);return true;}
-function endPlace(t,r){G.r=r;G.ch=chain(r);G.te=t;G.phase='run';G.tp=t+(LIFT+PAN+PUSHD)*1000;G.ck=0;
-  if(r.why==='tight')SFX.bump();else if(!r.perfect)SFX.put(r.n+1);}
+  const s=(t-G.ts)/1000,k=G.xa.length+1,x=s*V,prev=k>1?G.xa[k-2]:0;
+  if(x-prev<(tOf(k-1)+tOf(k))/2+1.5)return false;                                
+  G.last=t;G.times.push(s);G.taps.push(t);G.xa.push(x);domAt(k);SFX.put(k);gripFor(k+1);return true;}   
+
+function botOf(){if(G.plan!==undefined)return false;if((G.fake||0)>=3)return true;const xa=G.xa;if(xa.length<12)return false;
+  const u=xa.map((x,k)=>{const i=k+1,g=x-(k?xa[k-1]:0);return (g-minGap(i))/(reach(i)-minGap(i));}),m=u.reduce((a,b)=>a+b,0)/u.length;
+  return Math.sqrt(u.reduce((a,b)=>a+(b-m)*(b-m),0)/u.length)<.015;}
+function botMark(){const c=G.snap;if(!c||c.__bot)return;c.__bot=1;const k=c.width/360,x=c.getContext('2d'),ff=getComputedStyle(document.body).fontFamily;
+  
+  x.save();x.scale(k,k);x.font='700 7px '+ff;x.textAlign='right';x.textBaseline='bottom';
+  x.lineJoin='round';x.strokeStyle='rgba(255,255,255,.45)';x.lineWidth=1.6;x.strokeText(S.botLine,354,c.height/k-4);x.fillStyle='rgba(40,28,18,.6)';x.fillText(S.botLine,354,c.height/k-4);x.restore();
+  const t=$('rThumbC');if(t&&t.__bot!==G.round){t.__bot=G.round;const y=t.getContext('2d'),f=Math.round(t.width/27);y.save();y.font='700 '+f+'px '+ff;y.textAlign='right';y.textBaseline='bottom';
+    y.lineJoin='round';y.strokeStyle='rgba(255,255,255,.45)';y.lineWidth=f*.25;y.strokeText(S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4));y.fillStyle='rgba(40,28,18,.6)';y.fillText(S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4));y.restore();}}
+function endPlace(t,r){r.bot=botOf();G.r=r;G.ch=chain(r);G.te=t;G.phase='run';G.tp=t+(LIFT+PAN+PUSHD)*1000;G.ck=0;G.jamS=false;}
 
 const DOWN=new Set();
-cv.addEventListener('pointerdown',e=>{const busy=DOWN.size>0;DOWN.add(e.pointerId);if(busy)return;if(!free()||(G.phase!=='ready'&&G.phase!=='place'))return;e.preventDefault();ac();tap(tsOf(e));});
+cv.addEventListener('pointerdown',e=>{const busy=DOWN.size>0;DOWN.add(e.pointerId);if(busy)return;if(!free()||(G.phase!=='ready'&&G.phase!=='place'))return;e.preventDefault();ac();if(!e.isTrusted)G.fake=(G.fake||0)+1;tap(tsOf(e));});
+cv.addEventListener('pointerup',e=>{if(!e.isTrusted)DOWN.delete(e.pointerId);});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>DOWN.delete(e.pointerId));
 addEventListener('blur',()=>DOWN.clear());
 
 
-function mkPlan(o){o=o||{};const n=o.n===undefined?NMAX:o.n,f=o.f===undefined?.5:o.f,jit=o.jit||[0],times=[];let x=0;
-  for(let i=1;i<=n;i++){const lo=minGap(i),hi=reach(i);x+=lo+clamp(f+jit[(i-1)%jit.length],.08,.92)*(hi-lo);times.push(x/V);}
-  if(n<NMAX){const i=n+1;if(o.fail==='tight')times.push((x+minGap(i)-Math.max(2.5,.35*(reach(i)-minGap(i))))/V);else if(o.fail!=='late')times.push((x+reach(i)+.12*hOf(i))/V);}
+function mkPlan(o){o=o||{};const n=o.n===undefined?20:o.n,f=o.f===undefined?.5:o.f,jit=o.jit||[0],times=[];let x=0,i=0;
+  const good=()=>{i++;const lo=minGap(i),hi=reach(i);x+=lo+clamp(f+jit[(i-1)%jit.length],.08,.92)*(hi-lo);times.push(x/V);};
+  for(let k=0;k<n;k++)good();
+  if(o.fail){i++;if(o.fail==='tight')x+=minGap(i)-Math.max(2.5,.35*(reach(i)-minGap(i)));else x+=reach(i)+.12*hOf(i);times.push(x/V);for(let k=0;k<(o.more||0);k++)good();}
   return {wait:o.wait===undefined?.5:o.wait,times};}
 
 const GM={
   rare:{1:['night','candy'],2:['books'],3:['ice'],4:['space'],5:['gold'],6:['rainbow']},
-  init(g){g.ts=0;g.times=[];g.taps=[];g.xs=[];g.r=null;g.ch=null;g.pi=0;applyLook(g.rareKind||'');gripFor(1);CAMS.fx=60;CAMS.zm=1;CAMS.dy=0;FLAG.visible=false;},
+  init(g){g.ts=0;g.times=[];g.taps=[];g.xa=[];g.r=null;g.ch=null;g.pi=0;applyLook(g.rareKind||'');gripFor(1);CAMS.fx=60;CAMS.zm=1;CAMS.dy=0;FLAG.visible=false;},
   resize(w,h){RD.setPixelRatio(Math.min(2,window.devicePixelRatio||1));RD.setSize(w,h,false);placeCam();},
   step(t){
     if(G.plan!==undefined){const P=G.plan,A=G.t0+P.wait*1000;
       if(G.phase==='ready'&&t>=A)tap(A);
       while(G.phase==='place'&&G.pi<P.times.length&&t>=G.ts+P.times[G.pi]*1000){const tt=G.ts+P.times[G.pi]*1000;G.pi++;tap(tt);}}
-    if(G.phase==='place'){const n=G.xs.length,last=n?G.xs[n-1]:0,lim=last+reach(n+1)+AUTO*hOf(n+1),tl=G.ts+lim/V*1000;
-      if(t>=tl){G.times.push(lim/V);G.taps.push(tl);G.last=tl;endPlace(tl,judge(G.times));}}       
+    if(G.phase==='place'){const n=G.xa.length,last=n?G.xa[n-1]:0,lim=last+reach(n+1)+AUTO*hOf(n+1),tl=G.ts+lim/V*1000;
+      if(t>=tl)endPlace(tl,judge(G.times));}                                              
     if(G.phase==='run'){const s=(t-G.tp)/1000,C=G.ch;
       while(G.ck<C.P.length&&s>=C.P[G.ck].t0){SFX.click(G.ck);G.ck++;}
+      if(C.jamAt!==null&&!G.jamS&&s>=C.jamAt){G.jamS=true;SFX.bump();}
       if(s>=C.end){if(C.flag)SFX.flag();else SFX.thud();finish(G.r,G.tp+C.end*1000);}}
   },
   hud(t){
-    if(G.phase==='ready')return {top:S.hudReady,bot:G.round===1&&G.plan===undefined?S.hudFirst:''};
-    if(G.phase==='place')return {top:fmt(S.hudCount,G.xs.length),bot:G.round===1&&G.plan===undefined&&G.xs.length<4?S.hudFirst:''};
+    
+    if(G.phase==='ready')return {top:S.hudReady,bot:S.hudFirst};
+    if(G.phase==='place')return {top:fmt(S.hudCount,G.xa.length),bot:S.hudFirst};
     if(G.phase==='run'){const s=(t-G.tp)/1000;let k=0;if(s>=0)for(const p of G.ch.P)if(p.i>0&&s>=p.t0+.02)k++;return {top:fmt(S.hudFall,k)};}
     return {};
   },
@@ -1042,21 +1061,21 @@ const GM={
   isPerfect(r){return r.perfect;},
   status(r){return statusLine(r);},
   title(r){return titleOf(r);},
-  lines(r){return [lineWhy(r),fmt(S.lRule,NMAX)];},
-  feedback(r){return statusLine(r);},
+  lines(r){return [lineWhy(r),fmt(S.lPlaced,r.placed,r.n)];},
+  feedback(r){if(r.bot)botMark();return statusLine(r);},
   resultSfx(r){if(r.perfect)SFX.happy();else if(r.n>=30)SFX.ok();else if(r.n>=15)SFX.hmm();else SFX.sad();},
   showAt:1.7,snapAt:.5,sfxAt:.6,
-  api:{tap,mkPlan,judge,Lay,NMAX,V,H0,hOf,tOf,minGap,reach,MINDT,AUTO,humanHits}
+  api:{tap,mkPlan,judge,botOf,Lay,MILE,V,H0,hOf,tOf,minGap,reach,MINDT,AUTO,humanHits}
 };
 
 
 const d1=v=>v.toFixed(1);
-function statusLine(r){return r.perfect?fmt(S.stPerfect,NMAX):r.why==='tight'?fmt(S.stTight,r.n+1):fmt(S.stWide,r.n+1);}
+function statusLine(r){return r.why==='tight'?fmt(S.stTight,r.n+1):r.why==='wide'?fmt(S.stWide,r.n+1):r.n?fmt(S.stEnd,r.n):S.stNone;}
 function titleOf(r){const n=r.n;
   if(r.perfect)return S.tPerfect;
-  return n>=45?S.t45:n>=38?S.t38:n>=30?S.t30:n>=20?S.t20:n>=10?S.t10:n>=1?S.t1:S.t0;
+  return n>=MILE+20?S.t70:n>=45?S.t45:n>=38?S.t38:n>=30?S.t30:n>=20?S.t20:n>=10?S.t10:n>=1?S.t1:S.t0;
 }
-function lineWhy(r){return r.perfect?fmt(S.lPerfect,d1(hOf(NMAX))):r.why==='tight'?fmt(S.lTight,d1(r.fg),d1(r.lim)):fmt(S.lWide,d1(r.fg),d1(r.lim));}
+function lineWhy(r){return r.why==='tight'?fmt(S.lTight,d1(r.fg),d1(r.lim)):r.why==='wide'?fmt(S.lWide,d1(r.fg),d1(r.lim)):fmt(S.lEnd,d1(hOf(Math.max(1,r.n))));}
 
 
 const sm=k=>k*k*(3-2*k);
@@ -1064,18 +1083,16 @@ function draw(t){
   const ph=G.phase;{const tm=ph==='title';if(tm!==TM){TM=tm;placeCam();}}
   const r=ph==='run'?G.r:ph==='done'?G.res:null,C=r?(G.ch||(G.ch=chain(r))):null;
   let s=-1e9;if(ph==='run')s=(t-G.tp)/1000;if(ph==='done')s=SNAP?99:C.end+(t-G.tj)/1000;
-  const xs=r?r.xs:G.xs||[],n=xs.length;
+  const xa=r?r.xa:G.xa||[],xs=r?r.xs:[],n=xs.length,np=xa.length;
   
   const angs=C?C.P.map(p=>s>-1e8?angleOf(p,s):0):null;
   setDom(DOM[0],0,0,angs?angs[0]:0);DOM[0].g.visible=true;
-  for(let i=1;i<=NMAX;i++){const d=DOM[i],on=i<=n&&ph!=='title'&&ph!=='ready';d.g.visible=on;if(!on)continue;
+  for(let i=1;i<DOM.length;i++){const d=DOM[i],on=i<=np&&ph!=='title'&&ph!=='ready';d.g.visible=on;if(!on)continue;
     let y=0;if(!r||ph==='run'){const tt=G.taps[i];if(tt!==undefined){const a=(t-tt)/1000/DROP;y=a<1?(hOf(i-1)+6)*(1-a*a):0;}}
-    setDom(d,i,xs[i-1],angs?angs[i]:0,y);}
-  
-  const bad=DOM[NMAX+1],bi=n+1;bad.g.visible=!!r&&!r.perfect;
-  if(bad.g.visible){const a=(t-G.te)/1000;let y=0,th=0;const k=(ph==='done'&&SNAP)?9:a/DROP;y=k<1?(hOf(bi-1)+6)*(1-k*k):0;
-    if(r.why==='tight'){const b=SNAP||ph==='done'?9:a-DROP;th=b<=0?0:b<TFLAT?Math.PI/2*(b/TFLAT)*(b/TFLAT):Math.PI/2;}
-    if(bad.look!==LOOK+'|'+bi)lookDom(bad,bi);setDom(bad,bi,r.fx,th,y);}
+    let th=angs&&i<=n?angs[i]:0;
+    if(C&&C.jamAt!==null&&i===n+1&&s>=C.jamAt){const b=s-C.jamAt;th=Math.max(0,.03*Math.sin(b*22)*Math.exp(-b*4));}
+    setDom(d,i,xa[i-1],th,y);}
+  TESTD.g.visible=false;
   
   let hx=0,show=ph==='ready'||ph==='place'||ph==='title',lift=0;
   if(ph==='place')hx=hxAt(t);
@@ -1084,26 +1101,26 @@ function draw(t){
   CARRY.root.visible=show;const hov=hOf(hi-1)+6;CARRY.root.position.set(hx+lift*60,hov+lift*lift*260,-lift*80);
   const carry=(ph==='ready'||ph==='title'||ph==='place')&&show;HELD.g.visible=carry;
   if(carry){if(HELD.look!==LOOK+'|'+hi)lookDom(HELD,hi);setDom(HELD,hi,hx,0,hov);}
+  FLAG.visible=false;
   
   let pk=false;if(ph==='run'){const a=(t-G.tp)/1000;if(a>-PUSHD&&a<.45){pk=true;const k=a<0?1+a/PUSHD:Math.max(0,1-a/.3);
       POKE.root.position.set(-TD0/2-POKEGAP-(1-sm(clamp(k,0,1)))*60,H0*.78,0);}}
   POKE.root.visible=pk;
   
-  FLAG.visible=!!C&&C.flag;
-  if(FLAG.visible){FLAG.position.set(r.xs[NMAX-1]+hOf(NMAX)+30,0,0);FLAG.scale.setScalar(.8);}
-  const up=C&&C.flag&&s>=C.end?(SNAP?1:clamp((s-C.end)/.22,0,1)):0;FLAG.userData.pole.rotation.z=-(1-sm(up))*1.45;
+  if(C&&C.flag)FLAG.position.set(xs[n-1]+20,0,0);
+  const up=C&&C.flag&&s>=C.end?(SNAP?1:clamp((s-C.end)/.22,0,1)):0;
   for(let i=0;i<CONF.length;i++){const m=CONF[i];const on=up>0;m.visible=on;if(!on)continue;const a=SNAP?.55:clamp((s-C.end)/1.6,0,1),an=rnd(i)*6.283,sp=30+rnd(i+9)*80;
     m.position.set(FLAG.position.x+Math.cos(an)*sp*a,20+rnd(i+5)*120*Math.sin(Math.min(1,a*1.6)*Math.PI*.62)+8,FLAG.position.z+Math.sin(an)*sp*a*.8+20);m.rotation.set(rnd(i+40)*6+a*5,rnd(i+50)*6+a*4,rnd(i+60)*6);}
   
-  const mk=ph==='done'&&r&&!r.perfect;BAR.visible=TAG.visible=!!mk;
-  if(mk){const x0=n?xs[n-1]:0,x1=r.fx,z=hOf(bi)/4+12;BAR.scale.x=Math.max(1,Math.abs(x1-x0));BAR.position.set((x0+x1)/2,.3,z);
+  const mk=ph==='done'&&r&&r.why!=='end';BAR.visible=TAG.visible=!!mk;
+  if(mk){const bi=n+1,x0=n?xs[n-1]:0,x1=r.fx,z=hOf(bi)/4+12;BAR.scale.x=Math.max(1,Math.abs(x1-x0));BAR.position.set((x0+x1)/2,.3,z);
     const s1=fmt(r.why==='tight'?S.tagTight:S.tagWide,d1(r.fg));if(TAGS!==s1){TAGS=s1;tagDraw(TAG.material.map,s1,'#e0262f','#ffffff');}
     const zz=CAMS.zm;TAG.position.set((x0+x1)/2,2,z+30*zz);TAG.scale.set(96*zz,22*zz,1);}
   
   let fx=60,zm=1,dy=0;
   if(ph==='place'){zm=zoomAt(n+1);fx=hx-60*zm;}
-  else if(ph==='run'||ph==='done'){const a=(t-G.te)/1000,hx0=(G.te-G.ts)/1000*V,zEnd=zoomAt(n+1),endX=r.perfect?xs[n-1]+20:Math.max(r.fx-50*zEnd,60*zEnd);
-    if(ph==='done'){const k=SNAP?1:sm(clamp((t-G.tj)/1000/.35,0,1));zm=lerp(zEnd,zEnd*.72,k);fx=lerp(endX,r.perfect?xs[n-1]+5:r.fx-30*zm,k);dy=-38*k;}
+  else if(ph==='run'||ph==='done'){const a=(t-G.te)/1000,hx0=(G.te-G.ts)/1000*V,zEnd=zoomAt(n+1),stopX=r.why==='end'?(n?xs[n-1]+hOf(n)*.5:0):r.fx,endX=Math.max(stopX-50*zEnd,60*zEnd);
+    if(ph==='done'){const k=SNAP?1:sm(clamp((t-G.tj)/1000/.35,0,1));zm=lerp(zEnd,zEnd*.72,k);fx=lerp(endX,stopX-30*zm,k);dy=-38*k;}
     else if(a<LIFT){fx=hx0-60*zEnd;zm=zEnd;}
     else if(s<0){const k=sm(clamp((a-LIFT)/PAN,0,1));fx=lerp(hx0-60*zEnd,60,k);zm=lerp(zEnd,1,k);}
     else{const w=waveAt(C,s),z=zoomAt(w.i);fx=Math.max(60,Math.min(endX,w.x+40*z));zm=z;}}
@@ -1116,13 +1133,13 @@ function draw(t){
 
 function humanHits(){const out={},PLAIN=new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),add=o=>{for(const k in o)out[k]=(out[k]||0)+o[k];};
   
-  const solo=[HELD,DOM[NMAX+1],DOM[0]].map(d=>[d.m,d.m.material]);solo.forEach(([m])=>m.material=PLAIN);
-  const keep={vis:CARRY.root.visible,pos:CARRY.root.position.clone(),held:CARRY.held||1},bad=DOM[NMAX+1];
+  const solo=[HELD,TESTD,DOM[0]].map(d=>[d.m,d.m.material]);solo.forEach(([m])=>m.material=PLAIN);
+  const keep={vis:CARRY.root.visible,pos:CARRY.root.position.clone(),held:CARRY.held||1},bad=TESTD;
   
   for(const i of [1,2,10,20,30,40,50]){gripFor(i);const hov=hOf(i-1)+6;CARRY.root.position.set(500,hov,0);setDom(HELD,i,500,0,hov);
     setDom(bad,i-1,500-minGap(i)-.2,0,0);bad.g.visible=true;HELD.m.name='held'+i;bad.m.name='before'+i;SCN.updateMatrixWorld(true);add(CM.overlaps([HELD.m,bad.m]));
     CARRY.root.position.set(500,0,0);setDom(HELD,i,500,0,0);HELD.m.name='landed'+i;SCN.updateMatrixWorld(true);add(CM.overlaps([HELD.m,bad.m]));}
-  HELD.m.name='dom99';bad.m.name='dom'+(NMAX+1);
+  HELD.m.name='dom99';bad.m.name='dom98';bad.g.visible=false;
   
   setDom(DOM[0],0,0,0);POKE.root.position.set(-TD0/2-POKEGAP,H0*.78,0);POKE.root.visible=true;DOM[0].m.name='first';SCN.updateMatrixWorld(true);add(PM.overlaps([DOM[0].m]));DOM[0].m.name='dom0';POKE.root.visible=false;
   solo.forEach(([m,mt])=>m.material=mt);gripFor(keep.held);CARRY.root.position.copy(keep.pos);CARRY.root.visible=keep.vis;
