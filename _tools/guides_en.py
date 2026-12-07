@@ -320,4 +320,20 @@ G = {
         'Sitting down would be safer, yet somehow you put your socks on standing up and end up hopping around. It happens most on the mornings you are in a hurry. This game is those few seconds.',
         'Even a practiced player gets a perfect score only about once in 200 tries. First-timers fall over about once in 7.',
     ]),
+'beeptest': dict(
+    play=[
+        'This is the beep test, in a school gym. Press Start, then tap the screen. Every tap is one step, and eight steps take you to the far line. The notes start on your first tap.',
+        'Eight notes, up or down the scale, are the time you get for one lap. Reach the line before the last note and the lap counts. Get there early and you rest on the line until the next notes start. Taps while you rest do nothing.',
+        'The level goes up every three laps, and the notes get faster. Miss the line twice in a row and you are out. Your score is the number of the last lap you made in time. All twelve levels add up to 36 laps.',
+    ],
+    tips=[
+        'Two thumbs, one after the other, are faster than one finger. You can also put the phone on a table and tap with both index fingers.',
+        'Level 1 needs 5.3 steps a second, level 6 needs 8.5, and level 12 needs 15. Do not rush the early levels. Rest your fingers while you wait on the line.',
+        'One late lap is fine if you make the next one. When you are late, turn around the moment you reach the line.',
+        'The lamps on the wall light up in time with the notes. With the sound off, you are in time if you reach the line before the last lamp comes on.',
+    ],
+    about=[
+        'In the beep test the notes keep speeding up, and the class drops out one by one. This game lets you run it with nothing but your fingers. The four classmates behind you stop after 5, 14, 23 and 32 laps.',
+        'With two thumbs, a first try gets about 16 laps and a practiced player about 22. Even very fast fingers finish all 36 only once in a few dozen tries.',
+    ]),
 }

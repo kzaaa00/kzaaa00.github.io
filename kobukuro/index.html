@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
 <script>function __inxR(){var r=document.getElementById('app').getBoundingClientRect();if(!document.documentElement.classList.contains('inx'))return r;return {left:r.left,top:r.top,right:r.right,width:r.width,height:Math.max(200,r.height-76),bottom:r.bottom-76,x:r.x,y:r.y}}</script>
+<script>/* X app (inx): the 3D canvas runs to the bottom of the screen and the camera sees 76px further down, so the band under the game shows the scene itself, not its stretched bottom row (12/6). The game's own size, camera and taps are unchanged. */
+function __inx3(m){try{if(!document.documentElement.classList.contains('inx'))return m;var B=76,T=Object.assign({},m),R0=m.WebGLRenderer;
+function asp(c){return c.isPerspectiveCamera?c.aspect:c.isOrthographicCamera?(c.right-c.left)/Math.max(1e-9,c.top-c.bottom):0;}
+function R(o){var r=new R0(o),c=r.domElement,lw=0,lh=0,inPR=0,sz=r.setSize,pr=r.setPixelRatio,rd=r.render;
+  if(!c||!c.closest||!c.closest('#app'))return r;
+  window.__inx3on=1;r.__inxB=B;c.setAttribute('data-inx3','');
+  r.setPixelRatio=function(v){inPR=1;try{return pr.call(r,v);}finally{inPR=0;}};
+  r.setSize=function(w,h,s){if(inPR)return sz.call(r,w,h,s);lw=w;lh=h;var x=sz.call(r,w,h+B,s);c.style.setProperty('height',(h+B)+'px','important');return x;};
+  r.render=function(sc,cam){var t=r.getRenderTarget(),a=lw/Math.max(1,lh),k=cam&&!cam.isArrayCamera&&(cam.isPerspectiveCamera||cam.isOrthographicCamera)&&lh>0&&!(cam.view&&cam.view.enabled)&&Math.abs(asp(cam)/a-1)<.03&&(!t||Math.abs(t.height*lw/(t.width*(lh+B))-1)<.03);
+    if(!k)return rd.call(r,sc,cam);cam.setViewOffset(lw,lh,0,0,lw,lh+B);try{return rd.call(r,sc,cam);}finally{cam.clearViewOffset();}};
+  return r;}
+R.prototype=R0.prototype;T.WebGLRenderer=R;
+var EC=m.EffectComposer;if(EC&&!EC.__inx){EC.__inx=1;var cs=EC.prototype.setSize,cp=EC.prototype.setPixelRatio;
+  EC.prototype.setSize=function(w,h){return cs.call(this,w,this.__inPR?h:h+(this.renderer&&this.renderer.__inxB||0));};
+  EC.prototype.setPixelRatio=function(p){this.__inPR=1;try{return cp.call(this,p);}finally{this.__inPR=0;}};}
+return T;}catch(e){return m;}}</script>
 <title>しょうゆの小袋を、まっすぐ開けろ。</title>
 <meta name="description" content="しょうゆの小袋を、切り口から指で1回ピッと引いて開ける。ふちと平行に引けば一直線。ずれると、ふちに抜けるか、しょうゆが飛ぶ。登場するものはすべて架空です。">
 <meta property="og:type" content="website">
@@ -216,7 +232,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
 </script>
 <script>
 /* three.js r170 (MIT License, Copyright 2010-2024 Three.js Authors) is embedded above as text and loaded as a module */
-function loadThree(){const s=document.getElementById("three-src").textContent;const u=URL.createObjectURL(new Blob([s],{type:"text/javascript"}));return import(u);}
+function loadThree(){const s=document.getElementById("three-src").textContent;const u=URL.createObjectURL(new Blob([s],{type:"text/javascript"}));return import(u).then(__inx3);}
 /* RoomEnvironment from three.js r170 examples (MIT), using the THREE namespace */
 function makeRoomEnvironment(THREE){
 const {BackSide, BoxGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial, PointLight, Scene}=THREE;
@@ -809,6 +825,6 @@ window.__ready=true;
 })();
 </script>
 <script src="/ads/ads.js" defer></script>
-<script>(function(){if(!document.documentElement.classList.contains('inx'))return;var app=document.getElementById('app'),src=[document.getElementById('gl'),document.getElementById('cv'),document.getElementById('hud')].filter(Boolean);if(!app||!src.length)return;var f=document.createElement('canvas');f.id='inxfill';var last=src[src.length-1];last.parentNode.insertBefore(f,last.nextSibling);var x=f.getContext('2d');function tick(){try{var w=Math.max(1,Math.round(f.clientWidth)),h=76;if(f.width!==w)f.width=w;if(f.height!==h)f.height=h;for(var i=0;i<src.length;i++){var c=src[i];if(c.width&&c.height)x.drawImage(c,0,c.height-2,c.width,2,0,0,w,h)}}catch(e){}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();</script>
+<script>(function(){if(!document.documentElement.classList.contains('inx'))return;var app=document.getElementById('app'),src=[document.getElementById('gl'),document.getElementById('cv'),document.getElementById('hud')].filter(Boolean);if(!app||!src.length)return;var f=document.createElement('canvas');f.id='inxfill';var last=src[src.length-1];last.parentNode.insertBefore(f,last.nextSibling);var x=f.getContext('2d');function tick(){if(window.__inx3on){f.remove();return}try{var w=Math.max(1,Math.round(f.clientWidth)),h=76;if(f.width!==w)f.width=w;if(f.height!==h)f.height=h;for(var i=0;i<src.length;i++){var c=src[i];if(c.width&&c.height)x.drawImage(c,0,c.height-2,c.width,2,0,0,w,h)}}catch(e){}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();</script>
 </body>
 </html>
