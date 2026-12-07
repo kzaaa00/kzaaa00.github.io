@@ -334,6 +334,6 @@ G = {
     ],
     about=[
         'What matters in a domino run is the gap. Too close and a domino jams, too far and the run stops halfway, and you never know until you push the first one. This game turns that nervous wait into a rhythm of taps.',
-        'There is no limit. First runs often end before 10. With practice, 50 and then 100 come within reach. Every 50 dominoes the scene moves on, from sunset to night to a starry sky, and the dominoes change colour.',
+        'There is no limit. First runs often end before 10. With practice, 50 and then 100 come within reach. Every 50 dominoes the scene moves on, from sunset and night to snow, cherry blossoms, fireworks, an aurora and space, and the dominoes change colour.',
     ]),
 }
