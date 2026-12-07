@@ -108,6 +108,13 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #result .btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px}
 #result .btns .btn{width:100%}
 #result .btns .btn[hidden],#result .btns .link[hidden]{display:none}
+/* sharing on X: "share" and "quote" side by side (the same as 物理じゃんけん・龍のひげ飴) */
+#jkShare{width:100%}
+#jkShare[hidden]{display:none}
+#jkShare>div{display:flex;gap:8px}
+#jkShare>p{margin:8px 0 0;font:500 11px/1.5 var(--body);color:var(--muted);text-align:center}
+#result .btns #jkShare .btn{flex:1 1 0;width:auto;min-width:0;padding:15px 0;font-size:16px;white-space:nowrap}
+#result.sh2 #shareX{display:none}
 #result .link{background:none;border:0;color:var(--muted);font:700 13px var(--body);text-decoration:underline;padding:2px 8px;cursor:pointer}
 #result .fine{font-size:11px;color:var(--muted);text-align:center;margin:6px 0 10px}
 .fine .me{color:inherit;font-weight:700;text-decoration:underline;margin-left:.5em;display:inline-block;padding:4px 0}
@@ -603,6 +610,24 @@ $('saveImg').addEventListener('click',()=>{
   const a=document.createElement('a');a.href=u;a.download=CFG.slug+'-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
 });
 $('retry').addEventListener('click',()=>{begin();});
+
+/* ---------- sharing on X: "share" and "quote" side by side (the same as 物理じゃんけん・龍のひげ飴) ---------- */
+const S2={"sh2Post": "Xで共有", "sh2Quote": "引用で共有", "sh2Note": "「引用で共有」は、この作品のXの投稿を引用する形で出せます。"};
+const XUSER='ordwxjhj';let XPOST='';
+const SH2=document.createElement('div');SH2.id='jkShare';SH2.hidden=true;
+SH2.innerHTML=`<div><button type="button" class="btn x" data-k="post">${escH(S2.sh2Post)}</button><button type="button" class="btn x" data-k="quote">${escH(S2.sh2Quote)}</button></div><p>${escH(S2.sh2Note)}</p>`;
+$('shareX').after(SH2);
+function xPostUrl(){return 'https://x.com/'+XUSER+'/status/'+XPOST;}
+function quoteText(){return shareText()+'\n'+xPostUrl();}
+function xOpen(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+async function shareQuote(){const text=quoteText();
+  if(canShareFile()){try{await navigator.share({files:[G.cardFile],text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  if(canShareText()){try{await navigator.share({text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  xOpen('https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(xPostUrl()));}
+SH2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G.res)return;if(b.dataset.k==='post')$('shareX').click();else shareQuote();});
+function setXpost(v){v=String(v||'');if(!/^\d{5,25}$/.test(v))return false;XPOST=v;SH2.hidden=false;$('result').classList.add('sh2');return true;}
+try{if(!setXpost(window.__XPOST||new URLSearchParams(location.search).get('xpost')))
+  fetch('/xposts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{setXpost((j||{})[CFG.slug]);}).catch(()=>{});}catch(e){}
 
 const RCOL=[0,['#2f6fd6','#2f6fd6'],['#b97a08','#e0a92a'],['#d63a6a','#8a4fd8','#2f8fd6'],['#0c9c9c','#3552d6'],['#17172a','#6a2c8c'],['#e23b3b','#ee8a1c','#d9b400','#2fa84f','#2f7fd6','#8a4fd8']];
 function fitFont(x,txt,max,size,min,mk){let s=size;x.font=mk(s);while(x.measureText(txt).width>max&&s>min){s-=.5;x.font=mk(s);}return s;}
