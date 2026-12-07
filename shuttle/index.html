@@ -140,7 +140,7 @@ html.tight #rSub{line-height:1.5}
 .tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
 .tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
 .tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
-/* 文書のときの形: メニュー / [ゲーム 480px | 遊び方] / 制作ノート / 同じカテゴリのゲーム / フッター。900px 未満は1列。 */
+/* Page layout: menu / [game 480px | how to play] / notes / related games / footer. One column under 900px. */
 @media (prefers-color-scheme:dark){:root.tpDoc:not([data-theme="light"]){color-scheme:dark}}
 :root.tpDoc[data-theme="dark"]{color-scheme:dark}
 html:not(.tpDoc) .tpTop,html:not(.tpDoc) .tpIntro,html:not(.tpDoc) .tpBody,html:not(.tpDoc) .tpFoot{display:none}
@@ -154,7 +154,7 @@ html.tpDoc #app{touch-action:auto}
 html.tpDoc #title{bottom:auto;height:var(--tp-h);touch-action:auto}
 html.tpDoc.inx #title{padding-bottom:24px}
 html.tpDoc #moreGames{display:none}
-html.tpDoc canvas#hud{visibility:hidden} /* 遊んでいる最中の案内の文字が、タイトルの字に重なるので */
+html.tpDoc canvas#hud{visibility:hidden} /* the in-play hint layer would overlap the title text */
 .tpIntro,.tpBody{color:var(--tp-ink);font-weight:500;line-height:1.7;-webkit-user-select:text;user-select:text;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .tpPage{max-width:960px;margin:0 auto}
 .tpIntro{padding-block:16px 0;min-width:0}
@@ -238,7 +238,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
   <button id="mute" type="button" aria-pressed="false">音 ON</button>
 </div>
 <!--tpDocBody--></div>
-<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/timing/">タイミングのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月7日</dd></div></dl><h2>遊び方</h2><ol><li>体育館で、あのシャトルランをします。「はじめる」を押したら、画面をたたいてください。1回たたくと1歩、8歩で向こうの線に着きます。最初にたたいた瞬間に、音が鳴りはじめます。</li><li>ドレミファソラシドの8つの音が、1回ぶんの持ち時間です。鳴りおわる前に線に着けば、その回は成功。早く着いたら、次の音が鳴るまで線の上で休めます。休んでいる間にたたいても進みません。</li><li>3回走るごとにレベルが上がり、音が速くなります。2回つづけて間に合わなかったら、そこで終わり。最後に間に合った回の数が記録です。レベル12まで全部走ると36回です。</li></ol><h2>うまくいくコツ</h2><ul><li>指1本より、両手の親指でこうごにたたくほうが速く走れます。スマホを机に置いて、両手の人さし指でたたく手もあります。</li><li>最初のレベルは毎秒5.3歩、レベル6で毎秒8.5歩、レベル12では毎秒15歩が要ります。前半は急がず、線の上でしっかり指を休めてください。</li><li>1回おくれても、次の回に間に合えば続けられます。遅れた回は、線に着いたらすぐ折り返してください。</li><li>壁のランプは、音と同じ速さでつきます。音を消していても、ランプが全部つく前に線に着けば間に合っています。</li></ul><h2>このゲームについて</h2><p>体力テストのシャトルランは、音が速くなるにつれて、1人また1人と脱落していきます。あの空気を、指だけで走れるゲームにしました。うしろを走る4人は、5回、14回、23回、32回でやめます。</p><p>両手の親指でたたいて、はじめての人は16回前後、慣れた人で22回前後。36回を走りきるのは、とても速い人でも数十回に1回です。</p></div></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/timing/">タイミングのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月7日</dd></div></dl><h2>遊び方</h2><ol><li>体育館で、あのシャトルランをします。「はじめる」を押したら、画面をたたいてください。1回たたくと1歩、8歩で向こうの線に着きます。最初にたたいた瞬間に、音が鳴りはじめます。</li><li>ドレミファソラシドの8つの音が、1回ぶんの持ち時間です。鳴りおわる前に線に着けば、その回は成功。早く着いたら、次の音が鳴るまで線の上で休めます。休んでいる間にたたいても進みません。</li><li>3回走るごとにレベルが上がり、音が速くなります。2回つづけて間に合わなかったら、そこで終わり。最後に間に合った回の数が記録です。速くなるのはレベル12（34回目）まで。そこからは同じ速さのまま、1000回まで走れば満点です。</li></ol><h2>うまくいくコツ</h2><ul><li>指1本より、両手の親指でこうごにたたくほうが速く走れます。スマホを机に置いて、両手の人さし指でたたく手もあります。</li><li>最初のレベルは毎秒5.3歩、レベル6で毎秒8.5歩、レベル12では毎秒15歩が要ります。前半は急がず、線の上でしっかり指を休めてください。</li><li>1回おくれても、次の回に間に合えば続けられます。遅れた回は、線に着いたらすぐ折り返してください。</li><li>壁のランプは、音と同じ速さでつきます。音を消していても、ランプが全部つく前に線に着けば間に合っています。</li></ul><h2>このゲームについて</h2><p>体力テストのシャトルランは、音が速くなるにつれて、1人また1人と脱落していきます。あの空気を、指だけで走れるゲームにしました。うしろを走る4人は、5回、14回、23回、32回でやめます。</p><p>両手の親指でたたいて、はじめての人は16回前後、慣れた人で22回前後。レベル12の36回を走りきるのは、とても速い人でも数十回に1回。その先は、毎秒15歩をどこまで続けられるかです。</p></div></div>
 <div class="tpBody"><section class="tpRel"><h2>タイミングのゲーム</h2><ul class="tpCards"><li><a href="/domino/"><img src="/domino/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ドミノを、何枚並べて倒せるか。</h3><p>タップするたびに、動く手がドミノを1枚置く。同じ大きさのドミノを、どこまでも。近すぎ・遠すぎの所で倒れるのが止まる。うまく並んだかは、倒れるまで分からない。</p></a></li><li><a href="/jump/"><img src="/jump/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ジャンプ写真を、全員がそろった瞬間に撮れ。</h3><p>跳ぶ調子がばらばらの3人。全員が浮いて、足の高さがそろった瞬間に1回だけタップ。だれかが着地していたら0点。</p></a></li><li><a href="/kagi/"><img src="/kagi/play.png" alt="" width="1200" height="630" loading="lazy"><h3>かじかんだ手で、鍵を一発で鍵穴にさせ。</h3><p>冬の夜、玄関の前。手がふるえて鍵が上下にゆれる。タップした瞬間の高さで鍵をさす。鍵の先が鍵穴の外ならガリッ、ど真ん中なら満点。</p></a></li></ul><p class="tpMore"><a href="/category/timing/">タイミングのゲームをすべて見る</a></p></section></div></main>
 <footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/beeptest/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
 <script>(function(){
@@ -256,7 +256,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 /* tapitta kit core: sound, clock, rounds, rare looks (looks only), HUD, result screen, result image, sharing.
    The game file defines GM (see README). Strings come from S (one language per page). */
 const $=id=>document.getElementById(id);
-const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "記録", "unit": "回", "unit1": "回", "lvl": "レベル", "hudReady": "たたくと走る。音が鳴りおわる前に線へ", "hudFirst": "両手の親指で、こうごにたたく", "stFull": "全レベルを走りきった", "stOut": "レベル{0}で力つきた", "tFull": "指がアスリートの人", "t33": "先生が止めに来た人", "t28": "陸上部", "t23": "運動部", "t18": "帰宅部のエース", "t12": "帰宅部", "t6": "保健室に直行した人", "t1": "準備運動で終わった人", "t0": "見学の人", "lBest": "最速の1回 毎秒{0}歩（レベル{2}には{1}歩いる）", "lBestFull": "最速の1回 毎秒{0}歩", "lRank": "クラス5人中 {0}位", "lRule": "{0}歩で向こうの線。レベルは3回ごとに上がる", "fb": "最高 毎秒{0}歩（次のレベルには毎秒{1}歩）", "rk_evening": "夕方の体育館", "rk_snow": "雪の校庭", "rk_beach": "砂浜", "rk_penguin": "ペンギン", "rk_moon": "月面", "rk_gold": "黄金の体育館", "rk_rainbow": "虹の体育館"},CFG={"slug": "shuttle", "url": "https://tapitta.com/shuttle/", "game": "シャトルランを、指で走れ。", "share": "シャトルランを、指で走れ", "creator": "@ordwxjhj", "hook": "__shuttle", "three": false, "theme": {"paper": "#fbf7f1", "accent": "#c22b38", "ink": "#24262b", "title": "#7f1520", "rule": "#1f2a4d", "sub": "#6f7480"}};
+const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "記録", "unit": "回", "unit1": "回", "lvl": "レベル", "hudReady": "たたくと走る。音が鳴りおわる前に線へ", "hudFirst": "両手の親指で、こうごにたたく", "stFull": "1000回を走りきった", "stOut": "レベル{0}で力つきた", "tFull": "シャトルランの神", "t300": "体育館の主", "t100": "先生が先に帰った人", "t36": "指がアスリートの人", "t33": "先生が止めに来た人", "t28": "陸上部", "t23": "運動部", "t18": "帰宅部のエース", "t12": "帰宅部", "t6": "保健室に直行した人", "t1": "準備運動で終わった人", "t0": "見学の人", "lBest": "最速の1回 毎秒{0}歩（レベル{2}には{1}歩いる）", "lBestFull": "最速の1回 毎秒{0}歩", "lRank": "クラス5人中 {0}位", "lRule": "{0}歩で向こうの線。レベルは3回ごとに上がる", "fb": "最高 毎秒{0}歩（次のレベルには毎秒{1}歩）", "rk_evening": "夕方の体育館", "rk_snow": "雪の校庭", "rk_beach": "砂浜", "rk_penguin": "ペンギン", "rk_moon": "月面", "rk_gold": "黄金の体育館", "rk_rainbow": "虹の体育館"},CFG={"slug": "shuttle", "url": "https://tapitta.com/shuttle/", "game": "シャトルランを、指で走れ。", "share": "シャトルランを、指で走れ", "creator": "@ordwxjhj", "hook": "__shuttle", "three": false, "theme": {"paper": "#fbf7f1", "accent": "#c22b38", "ink": "#24262b", "title": "#7f1520", "rule": "#1f2a4d", "sub": "#6f7480"}};
 const fmt=(s,...a)=>String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const SHARE_URL=(()=>{const h=location.href;if(/^https?:\/\/tapitta\.com\//.test(h))return h.split('#')[0].split('?')[0];return CFG.url;})();
 const BODYF='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif',DISPF='"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
@@ -505,9 +505,9 @@ function boot(){
    A shuttle run with the fingers. Every tap is one step; STEPS steps take the runner to the other line.
    Each run to the other line has a fixed time (the eight notes of the scale). Reach the line before the time is up, wait there, and start back on the next note.
    Three runs make a level; every level is faster. Late twice in a row and it is over. The record is the number of the last run that was on time. */
-const STEPS=8,T0=1.5,Q=.91,PER=3,LEVELS=12,MAXN=PER*LEVELS;
+const STEPS=8,T0=1.5,Q=.91,PER=3,LEVELS=12,MAXN=1000;   /* the notes get faster up to level 12, then stay at that speed; 1000 runs is the end (full marks) */
 const RIV=[5,14,23,32];            /* the four classmates stop after these runs (always the same) */
-const levelOf=k=>Math.floor((k-1)/PER)+1;
+const levelOf=k=>Math.min(LEVELS,Math.floor((k-1)/PER)+1);
 const lapT=k=>T0*Math.pow(Q,levelOf(k)-1);
 const ENDS=(()=>{const a=[0];for(let k=1;k<=MAXN+2;k++)a.push(a[k-1]+lapT(k));return a;})();   /* ENDS[k]: seconds from the start to the end of run k */
 function newRun(){return {legs:0,step:0,k:1,n:0,miss:0,over:false,full:false,tEnd:null,taps:[],used:0};}
@@ -608,20 +608,20 @@ const GM={
     if(G.plan!==undefined&&G.phase==='run'&&t-G.tapT<70)tapMark(G.tapN%2?118:242,Math.min(H-150,Lay().FY+190),true);else tapMark(0,0,false);},
   crop(){const {CY}=Lay();return {y0:Math.max(0,CY-122),y1:Math.min(H,CY+96)};},
   /* the small picture beside the number (COMMON.md 9-2): the runner where the run ended, with the board */
-  thumb(r){const {CY}=Lay(),p=G.endPos||{x:180};return {x:(p.x+180)/2-105,y:CY-122,s:218};},
+  thumb(r){const {CY}=Lay(),p=G.endPos||{x:180};return {x:Math.max(36,(p.x+180)/2-105),y:CY-122,s:218};},   /* x>=36: a 4-digit count on the board stays whole in the square */
   big(r){return {v:r.n,u:r.n===1?S.unit1:S.unit,dp:0};},
   isPerfect(r){return r.full;},
   status(r){return r.full?S.stFull:fmt(S.stOut,r.level);},
   title(r){return titleOf(r);},
   lines(r){return [r.full?fmt(S.lBestFull,r.best.toFixed(1)):fmt(S.lBest,r.best.toFixed(1),r.need.toFixed(1),r.level),fmt(S.lRank,r.rank),fmt(S.lRule,STEPS)];},
-  feedback(r){return r.full?fmt(S.lBestFull,r.best.toFixed(1)):fmt(S.fb,r.best.toFixed(1),r.need.toFixed(1));},
-  resultSfx(r){if(r.full)return;if(r.n>=24)SFX.ok();else if(r.n>=12)SFX.hmm();else SFX.sad();},
+  feedback(r){return r.full||r.n>=PER*LEVELS?fmt(S.lBestFull,r.best.toFixed(1)):fmt(S.fb,r.best.toFixed(1),r.need.toFixed(1));},
+  resultSfx(r){if(r.full)return;if(r.n>=PER*LEVELS)SFX.happy();else if(r.n>=24)SFX.ok();else if(r.n>=12)SFX.hmm();else SFX.sad();},
   showAt:2.2,snapAt:.5,sfxAt:1.0,
   api:{tapAt,mkPlan,run,record,newRun,Lay,STEPS,MAXN,ENDS,RIV,lapT,levelOf}
 };
 
 /* ---------- words ---------- */
-function titleOf(r){if(r.full)return S.tFull;const n=r.n;return n>=33?S.t33:n>=28?S.t28:n>=23?S.t23:n>=18?S.t18:n>=12?S.t12:n>=6?S.t6:n>=1?S.t1:S.t0;}
+function titleOf(r){if(r.full)return S.tFull;const n=r.n;return n>=300?S.t300:n>=100?S.t100:n>=PER*LEVELS?S.t36:n>=33?S.t33:n>=28?S.t28:n>=23?S.t23:n>=18?S.t18:n>=12?S.t12:n>=6?S.t6:n>=1?S.t1:S.t0;}
 
 /* ---------- where everybody is ---------- */
 /* the runner: legs done and the step inside the run that is on now */
@@ -678,7 +678,7 @@ function board(x,L,t){
   x.fillStyle='rgba(0,0,0,.2)';rr(x,bx+2,by+3,bw,bh,9);x.fill();x.fillStyle=L.board;rr(x,bx,by,bw,bh,9);x.fill();
   x.textBaseline='middle';x.textAlign='left';x.fillStyle='#ffe9b8';x.font='900 12px '+FONT;x.fillText(S.lvl,bx+12,by+15);
   x.fillStyle='#fff';x.font='400 17px '+DISP;x.fillText(String(lv),bx+12,by+31);
-  x.textAlign='right';x.font='400 30px '+DISP;x.fillStyle=G.phase==='done'&&R.full?'#ffd23f':'#fff';const us=n===1?S.unit1:S.unit,uw=us?(x.font='900 13px '+FONT,x.measureText(us).width+3):0;x.font='400 30px '+DISP;x.fillText(String(n),bx+bw-12-uw,by+24);
+  x.textAlign='right';x.font='400 30px '+DISP;x.fillStyle=G.phase==='done'&&R.full?'#ffd23f':'#fff';const us=n===1?S.unit1:S.unit,uw=us?(x.font='900 13px '+FONT,x.measureText(us).width+3):0;let nf=30;x.font='400 30px '+DISP;while(nf>18&&bx+bw-12-uw-x.measureText(String(n)).width<bx+52){nf-=2;x.font='400 '+nf+'px '+DISP;}x.fillText(String(n),bx+bw-12-uw,by+24);
   if(us){x.font='900 13px '+FONT;x.fillStyle='#ffe9b8';x.fillText(us,bx+bw-12,by+29);}
   /* lamps */
   const late=G.phase==='run'&&t-G.lateAt<420;let lit=-1,up=true;if(G.phase==='run'&&el!==null){const T=lapT(k);lit=Math.min(7,Math.floor((el-ENDS[k-1])/(T/8)));up=k%2===1;}

@@ -308,7 +308,7 @@ G = {
     play=[
         'This is the beep test, in a school gym. Press Start, then tap the screen. Every tap is one step, and eight steps take you to the far line. The notes start on your first tap.',
         'Eight notes, up or down the scale, are the time you get for one lap. Reach the line before the last note and the lap counts. Get there early and you rest on the line until the next notes start. Taps while you rest do nothing.',
-        'The level goes up every three laps, and the notes get faster. Miss the line twice in a row and you are out. Your score is the number of the last lap you made in time. All twelve levels add up to 36 laps.',
+        'The level goes up every three laps, and the notes get faster. Miss the line twice in a row and you are out. Your score is the number of the last lap you made in time. The notes stop getting faster at level 12 (lap 34). From there the speed stays the same, and 1000 laps is a perfect run.',
     ],
     tips=[
         'Two thumbs, one after the other, are faster than one finger. You can also put the phone on a table and tap with both index fingers.',
@@ -318,7 +318,7 @@ G = {
     ],
     about=[
         'In the beep test the notes keep speeding up, and the class drops out one by one. This game lets you run it with nothing but your fingers. The four classmates behind you stop after 5, 14, 23 and 32 laps.',
-        'With two thumbs, a first try gets about 16 laps and a practiced player about 22. Even very fast fingers finish all 36 only once in a few dozen tries.',
+        'With two thumbs, a first try gets about 16 laps and a practiced player about 22. Even very fast fingers get through lap 36 only once in a few dozen tries. After that, it is how long you can keep up 15 steps a second.',
     ]),
 'dominoes': dict(
     play=[

@@ -64,7 +64,9 @@ CARDS_CSS = '''.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;g
 .tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
 .tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}'''
 
-DOC_CSS = '''/* 文書のときの形: メニュー / [ゲーム 480px | 遊び方] / 制作ノート / 同じカテゴリのゲーム / フッター。900px 未満は1列。 */
+# 文書のときの形: メニュー / [ゲーム 480px | 遊び方] / 制作ノート / 同じカテゴリのゲーム / フッター。900px 未満は1列。
+# （英語版のページにも入るので、CSS の中には日本語のコメントを書かない）
+DOC_CSS = '''/* Page layout: menu / [game 480px | how to play] / notes / related games / footer. One column under 900px. */
 @media (prefers-color-scheme:dark){:root.tpDoc:not([data-theme="light"]){color-scheme:dark}}
 :root.tpDoc[data-theme="dark"]{color-scheme:dark}
 html:not(.tpDoc) .tpTop,html:not(.tpDoc) .tpIntro,html:not(.tpDoc) .tpBody,html:not(.tpDoc) .tpFoot{display:none}
@@ -78,7 +80,7 @@ html.tpDoc #app{touch-action:auto}
 html.tpDoc #title{bottom:auto;height:var(--tp-h);touch-action:auto}
 html.tpDoc.inx #title{padding-bottom:24px}
 html.tpDoc #moreGames{display:none}
-html.tpDoc canvas#hud{visibility:hidden} /* 遊んでいる最中の案内の文字が、タイトルの字に重なるので */
+html.tpDoc canvas#hud{visibility:hidden} /* the in-play hint layer would overlap the title text */
 .tpIntro,.tpBody{color:var(--tp-ink);font-weight:500;line-height:1.7;-webkit-user-select:text;user-select:text;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .tpPage{max-width:960px;margin:0 auto}
 .tpIntro{padding-block:16px 0;min-width:0}
