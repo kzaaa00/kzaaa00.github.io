@@ -17,6 +17,7 @@ usage: python3 _tools/guide.py [repo_dir]      （これが site_build を呼ぶ
   _tools/guides_ja.py・guides_en.py … 遊び方・コツ・このゲームについて（今までどおり）
   _tools/site.json                   … カテゴリ（cats）と、ゲームごとのカテゴリ・公開日・英語版（games / en_only）
   _tools/notes_ja.json               … 制作ノート（ゲームごと。無いゲームは「このゲームについて」を出す）
+  _tools/notes_en.json               … 英語版の制作ノート（英語の slug ごと。形は notes_ja.json と同じ）
   一覧のカード（題と説明）は index.html・en/index.html から読む。
 
 何度実行しても同じ結果になる（前に入れたものを外してから入れ直す）。
@@ -40,7 +41,7 @@ L = {
         home='/en/', logo_label='tapitta home', menu='Site menu',
         nav=[('/en/', 'Games'), ('/en/about/', 'About')],
         crumb='All games', play='How to play', tips='Tips', about='About this game',
-        notes='Making notes', lede='', date='Released', rel_any='More games', more_cat='', more_all='See all games',
+        notes='Making notes', lede='What was decided while making this game, and the numbers that were tested.', date='Released', rel_any='More games', more_cat='', more_all='See all games',
         foot=[('/en/', 'Games'), ('/en/about/', 'About & contact'), ('/en/privacy/', 'Privacy')],
         other=('日本語', 'ja'), foot_label='Footer', boiler=(r'made up|fictional', 70)),
 }
@@ -169,7 +170,8 @@ class Ctx:
     def __init__(self, repo, index=None):
         self.repo = repo
         self.site = load_json(os.path.join(repo, '_tools', 'site.json'), {'cats': [], 'games': {}, 'en_only': {}})
-        self.notes = {'ja': load_json(os.path.join(repo, '_tools', 'notes_ja.json'), {}), 'en': {}}
+        self.notes = {'ja': load_json(os.path.join(repo, '_tools', 'notes_ja.json'), {}),
+                      'en': load_json(os.path.join(repo, '_tools', 'notes_en.json'), {})}
         index = index or {}
         self.cards = {'ja': cards_of(index.get('ja') or read(os.path.join(repo, 'index.html')), 'ja'),
                       'en': cards_of(index.get('en') or read(os.path.join(repo, 'en', 'index.html')), 'en')}
