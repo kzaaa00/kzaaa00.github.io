@@ -930,5 +930,969 @@
     ]
    ]
   ]
+ },
+ "tape": {
+  "facts": [
+   [
+    "Controls",
+    "One tap"
+   ],
+   [
+    "Score",
+    "Distance from the end (mm)"
+   ]
+  ],
+  "shot": "A fingernail resting on a spinning roll of clear tape",
+  "shot_cap": "The game screen. The only sign of the tape's end is a tiny step on the edge.",
+  "notes": [
+   [
+    "Why tape",
+    [
+     "Scratching around a roll of clear tape with your nail because you cannot find the end: almost everyone has done it.",
+     "The top idea that day was \"crack an egg with one hand,\" but on a phone, measuring force would have meant the same move as the two games before it. So the egg waited and the tape, the second idea, came first. (The egg was made the next day.)"
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The roll spins at a steady speed on a desk, with your nail at the top. You can only spot the end by a step on the edge as thin as a hair and a faint glint.",
+     "Tap the moment the end is under your nail. Within 1.00 mm, you catch the end and the tape peels up. Too early and you just scratch the smooth surface. Too late and you pass the end and the tape tears into a thin strip. The end starts in a different place each time and comes around after 1.6 to 3.2 seconds.",
+     "The result is shown in mm to two decimal places. With only one decimal place, perfect scores came up too often."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with realistic tap timing errors. A practiced player gets 0.00 mm about once in 260 tries. A first-time player who cannot tell where the end is gets it about once in 3,000.",
+     "Waiting fails and rushing fails, so there is no safe strategy."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Got It First Try",
+     "0.00 mm"
+    ],
+    [
+     "Can Actually See Tape Edges",
+     "Under 0.10 mm"
+    ],
+    [
+     "Elite Fingernail",
+     "Under 0.50 mm"
+    ],
+    [
+     "Found the End",
+     "Within 1.00 mm"
+    ],
+    [
+     "Scratched the Smooth Part",
+     "Too early"
+    ],
+    [
+     "Scratched Nowhere Near It",
+     "5 mm or more too early"
+    ],
+    [
+     "Tape Strip Gets Thinner and Thinner",
+     "Too late"
+    ],
+    [
+     "Lost the End",
+     "Even later"
+    ],
+    [
+     "Just Watched It Spin",
+     "Did not tap"
+    ]
+   ]
+  ]
+ },
+ "egg": {
+  "facts": [
+   [
+    "Controls",
+    "Flick down"
+   ],
+   [
+    "Score",
+    "Clean crack (%) and pieces of shell"
+   ]
+  ],
+  "shot": "An egg cracked on the rim of a bowl, with bits of shell falling in",
+  "shot_cap": "The game screen. In this try, some shell got into the bowl.",
+  "notes": [
+   [
+    "Why an egg",
+    [
+     "Cracking an egg with one hand is a favorite trick of people who cook a lot. Getting shell in the bowl and fishing it out with your fingers is a common failure.",
+     "A phone cannot measure how hard you press, so force is measured by how fast you flick the screen."
+    ]
+   ],
+   [
+    "Rebuilt twice",
+    [
+     "The first version scored only the speed of the last 0.09 seconds before your finger left the screen. In play, flicks that felt the same gave very different results, and it was hard to tell how far off you were. So it was changed to the average speed of the whole flick, the range between \"no crack\" and \"crushed\" was widened, and the result started showing how many percent harder or softer than perfect you were, along with your last try.",
+     "It still did not match the feel. While you flicked, the egg barely moved with your finger, and after you let go, the same swing animation played every time. A fast flick and a slow flick looked the same.",
+     "So the game took its current form. The egg sticks to your finger and cracks the moment it reaches the rim of the bowl. The force is the egg's speed in the last 0.06 seconds before it hits the rim. The moment you see it hit is now the moment that is scored."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Within 0.06% of the right speed, no shell gets in and the score is perfect. Otherwise, the clean-crack score is 100 minus how many percent you were off. Every 3% off puts one piece of shell in the bowl (up to 15).",
+     "45% or more too soft only knocks on the egg without cracking it, and 45% or more too hard crushes it for 0%. Too hard also breaks the yolk.",
+     "In the calculation done when it was fixed on November 20, a practiced player got a perfect score about once in 220 tries."
+    ]
+   ],
+   [
+    "What went into the picture",
+    [
+     "The bowl is plain with just a blue line, with no brand name on it. Even when shell gets in, the titles keep it funny, like \"Crunchy Omelette Chef.\""
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "One-Handed Egg Pro",
+     "Perfect"
+    ],
+    [
+     "Almost a One-Handed Pro",
+     "99% or more"
+    ],
+    [
+     "Picks the Shell Out Later",
+     "90% or more"
+    ],
+    [
+     "Crunchy Omelette Chef",
+     "50% or more, too hard"
+    ],
+    [
+     "Pried It Open with Fingers",
+     "50% or more, too soft"
+    ],
+    [
+     "Shell and All",
+     "Under 50%"
+    ],
+    [
+     "Egg Crusher",
+     "45% or more too hard"
+    ],
+    [
+     "Politely Knocked on the Egg",
+     "45% or more too soft, did not crack"
+    ]
+   ]
+  ]
+ },
+ "label": {
+  "facts": [
+   [
+    "Controls",
+    "Pull down with your finger"
+   ],
+   [
+    "Score",
+    "Peeled (%), or time for a full peel"
+   ]
+  ],
+  "shot": "Pulling the label off a plastic bottle along its perforation",
+  "shot_cap": "The game screen. The bottled water brand is made up.",
+  "notes": [
+   [
+    "Why a bottle label",
+    [
+     "You pull along the perforation, the tear veers sideways, and the label is left on the bottle as a ring. Most people who sort their recycling have done it. A label left around the bottle like a belt is a failure you get at a glance.",
+     "The egg game, made the day before, was about flick speed. To avoid the same kind of game, this one started out decided only by the direction you pull, not the speed."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The tip of the tear drifts toward the direction your finger pulls. If you keep pulling off the perforation, strain builds up and the label tears sideways. The label is tighter toward the bottom, so it gets stricter about drift there.",
+     "The label is 100 mm tall, and each mm you peel is 1%. If you let go partway, that is where it ends.",
+     "On screen, the drift is drawn larger than it is, because a drift of 1 to 3 pixels would be invisible. The tear moving away from the perforation is drawn as the label reacting, not as a hint about the right answer."
+    ]
+   ],
+   [
+    "Changes after release",
+    [
+     "In the first version, speed did not matter. In play, pulling slowly let you watch the tear and correct it, so anyone could get 100%. So once you peel the whole label, the challenge becomes how long it took.",
+     "For a while, the perforation pulled the tear back toward it. But that made full peels easier than in the first version, so it was removed. Now the original rules are back, and the faster you pull, the more easily the same drift tears off. At a pace that peels the whole label in 0.5 seconds, it tears off twice as easily as a slow pull.",
+     "The result image draws the path of the tear as a red line. Sideways drift is shown 10 times larger, so you can see where it started to veer."
+    ]
+   ],
+   [
+    "How hard it is",
+    [
+     "When it was fixed after release, it was tested with realistic finger wobble. Even a practiced player pulling slowly over 8 seconds peels the whole label only about 0.4% of the time. An \"instant\" full peel in under 0.3 seconds happens about once in 1,000 tries for a practiced player.",
+     "The water in the game is a made-up product. With real bottles, take off the label and the cap before recycling."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Instant Peeler",
+     "Full peel in under 0.30 s"
+    ],
+    [
+     "Speed Peeler",
+     "Full peel in under 0.60 s"
+    ],
+    [
+     "One-Pull Pro",
+     "Full peel in under 1.00 s"
+    ],
+    [
+     "Careful Peeler",
+     "Full peel in under 2.00 s"
+    ],
+    [
+     "Patient Peeler",
+     "Full peel in under 4.00 s"
+    ],
+    [
+     "Had a Staring Contest with the Label",
+     "Full peel in 4.00 s or more"
+    ],
+    [
+     "Lost by One Millimeter",
+     "99% or more"
+    ],
+    [
+     "Left the Bottom Bit On",
+     "90% or more"
+    ],
+    [
+     "The Bottle Now Wears a Belt",
+     "50% or more"
+    ],
+    [
+     "Lost the Perforation",
+     "10% or more"
+    ],
+    [
+     "Only Ripped Off the Tab",
+     "Under 10%"
+    ],
+    [
+     "Quit at the Finish Line",
+     "Let go at 90% or more"
+    ],
+    [
+     "Let Go Halfway",
+     "Let go under 90%"
+    ]
+   ]
+  ]
+ },
+ "ketchup": {
+  "facts": [
+   [
+    "Controls",
+    "Trace in one stroke"
+   ],
+   [
+    "Score",
+    "Heart score (%)"
+   ]
+  ],
+  "shot": "A ketchup heart drawn on top of an omelet rice",
+  "shot_cap": "The game screen. The heart you draw becomes your result image.",
+  "notes": [
+   [
+    "Why ketchup",
+    [
+     "Five ideas were scored. The top one was \"pull out just one tissue,\" but it was decided by pull speed, the same shape as a game that had been dropped a little earlier.",
+     "Drawing a ketchup heart on omelet rice leaves your own heart in the result image. Whether it turns out great, patchy or blobby, it is a picture you want to show."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Trace the dotted heart with one stroke of your finger. You can start anywhere, and it ends when you let go. The ketchup line gets thinner when your finger is fast and thicker when it is slow. Too thin and it breaks up. Stop, and ketchup keeps coming out in the same spot and turns into a blob.",
+     "There is a light band on both sides of the dotted line. Cover the whole dotted line with ketchup without going outside the band, and the score is perfect. The share of dots still showing, the share outside the band and how far the line wanders are added up and taken off 100."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with realistic finger wobble and speed. A practiced player gets a perfect score about once in 130 tries, and a first-time player about once in 3,000. The safe plan, drawing slowly and thickly, goes outside the band, so it never gets a perfect score.",
+     "The size of finger wobble while tracing is an assumed number, not a measured one."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Diner Chef Heart",
+     "Perfect"
+    ],
+    [
+     "Almost Restaurant Quality",
+     "99% or more"
+    ],
+    [
+     "Slightly Patchy Heart",
+     "90% or more, mostly gaps"
+    ],
+    [
+     "Slightly Blobby Heart",
+     "90% or more, mostly outside"
+    ],
+    [
+     "Patchy Heart",
+     "60% or more, mostly gaps"
+    ],
+    [
+     "Blobby Heart",
+     "60% or more, mostly outside"
+    ],
+    [
+     "Half-Drawn Heart",
+     "Under 60%, mostly gaps"
+    ],
+    [
+     "Ketchup Crime Scene",
+     "Under 60%, mostly outside"
+    ]
+   ]
+  ]
+ },
+ "shampoo": {
+  "facts": [
+   [
+    "Controls",
+    "Hold, then let go"
+   ],
+   [
+    "Score",
+    "Pump score (%)"
+   ]
+  ],
+  "shot": "Pumping shampoo into an open palm from a bottle on a shower shelf",
+  "shot_cap": "The game screen. The dotted circle on the palm is the target amount.",
+  "notes": [
+   [
+    "Why shampoo",
+    [
+     "Most people have heard a rule of thumb for how much shampoo to use, like a coin-sized blob. Too much overflowing your hand, or too little so you pump again, are both easy to see.",
+     "The two games just before were tap games, so this one is \"hold to push down, let go to stop.\""
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "While you hold, the pump head goes down at a steady speed, and shampoo comes out in proportion to how far it goes down. The first 8% is slack and nothing comes out. The speed changes a little each time (0.8 to 1.25 times).",
+     "Letting go stops it, but a little more (6%) still comes out after you let go. On the palm is a dotted circle 26.5 mm across, about the size of a quarter. If the pool of shampoo matches that circle within 0.03%, the score is 100%.",
+     "The result screen shows how many milliseconds too early or too late you let go."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with realistic release-timing errors. A practiced player gets a perfect score about once in 160 tries. A first-time player who does not know about the extra that comes out gets one about once in 470."
+    ]
+   ],
+   [
+    "What went into the picture",
+    [
+     "It is 3D, with white tiles covered in water drops and drifting steam. The bottle is a made-up brand, colored white and pink so it does not look like a real one.",
+     "Real shampoo is often white, but that would be hard to see on white tiles and a hand, so it is a glossy amber."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "One Pump Master",
+     "Perfect"
+    ],
+    [
+     "Almost a One Pump Master",
+     "Under 1% off"
+    ],
+    [
+     "Little Extra, Just in Case",
+     "Under 5% too much"
+    ],
+    [
+     "Foam Everywhere",
+     "Under 25% too much"
+    ],
+    [
+     "Overflowing Hands",
+     "25% or more too much"
+    ],
+    [
+     "A Bit Stingy",
+     "Under 5% too little"
+    ],
+    [
+     "Two Pump Person",
+     "Under 25% too little"
+    ],
+    [
+     "Three Pump Person",
+     "25% or more too little"
+    ],
+    [
+     "Gently Patted the Pump",
+     "Almost nothing came out"
+    ]
+   ]
+  ]
+ },
+ "mochi": {
+  "facts": [
+   [
+    "Controls",
+    "Tap (three mochi)"
+   ],
+   [
+    "Score",
+    "Puff (average of three, %)"
+   ]
+  ],
+  "shot": "Rice cakes puffing up and steaming on the grate of a small charcoal grill",
+  "shot_cap": "The game screen. A hiss of steam means it is about to burst.",
+  "notes": [
+   [
+    "Why mochi",
+    [
+     "The first idea was \"tear toilet paper along the perforation,\" but a similar game already existed, so it was dropped. An instant noodle idea was dropped for the same reason.",
+     "You watch a rice cake puff up on the grill, and then it bursts. In Japan, that is a familiar scene at the start of winter. The more you wait, the higher the score, and waiting too long fails. The game explains itself at a glance."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Three square rice cakes sit on the grate of a small charcoal grill, and they puff up in a different order each time. Each one takes somewhere between 2.1 and 2.8 seconds to puff up fully.",
+     "0.36 seconds before it bursts, a thin hiss of steam comes out, along with a sound and text. That is the fair warning for everyone.",
+     "Tap a rice cake to move it to the plate. How puffed it is at that moment is its score, and a burst one is 0%. The result is the average of the three, and 98% or more on all three is a perfect score."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "The calculation is based on the time from seeing the steam to tapping. A practiced player gets a perfect score about once in 700 tries. A player who pushes to the edge gets up to once in 37, but bursts at least one about once in 3 tries.",
+     "The safe plan, taking each one off as soon as you see steam, never gets a perfect score, but never bursts one either. It averages about 89%, close to the risky players. Both ways of playing are meant to be fun."
+    ]
+   ],
+   [
+    "What went into the picture",
+    [
+     "It is 3D, with the red glow of the charcoal and the grate. The rice cakes are a generic shape with no product name, and the plate and grill are plain."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Mochi Master",
+     "98% or more on all three"
+    ],
+    [
+     "Nerves of Steel",
+     "Average 95% or more"
+    ],
+    [
+     "Nice and Puffy",
+     "Average 85% or more"
+    ],
+    [
+     "Played It Safe",
+     "Average 65% or more"
+    ],
+    [
+     "Eats It Half-Cooked",
+     "Average under 65%"
+    ],
+    [
+     "Got Greedy Once",
+     "One burst"
+    ],
+    [
+     "Mochi All Over the Grill",
+     "Two burst"
+    ],
+    [
+     "Popped Them All",
+     "All three burst"
+    ]
+   ]
+  ]
+ },
+ "straw": {
+  "facts": [
+   [
+    "Controls",
+    "Trace downward"
+   ],
+   [
+    "Score",
+    "Scrunch (%)"
+   ]
+  ],
+  "shot": "Scrunching a straw wrapper down with a finger on a table",
+  "shot_cap": "The game screen. The scale on the side shows the wrapper's length.",
+  "notes": [
+   [
+    "Why a straw wrapper",
+    [
+     "Five ideas were scored this time too. The top one was \"peel a mandarin in one piece,\" but an app with the same idea already existed, so it was dropped.",
+     "Scrunch a straw wrapper tight, drip one drop of water on it, and it stretches out like a caterpillar. Lots of people have done it at a cafe. When it tears, the joke is obvious."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Trace down the 20 cm wrapper with your finger to scrunch it. You have 1.8 seconds. The more it is scrunched, the stiffer it gets, and the slower you have to push to keep it from tearing. If you stay over the tearing speed for 0.06 seconds, it rips with a crunch.",
+     "The limit is 2 cm (90% of 20 cm). If your finger goes more than 0.8 mm past the limit line, it also tears. Stopping right at the 2 cm limit within 1.8 seconds is a perfect score."
+    ]
+   ],
+   [
+    "Re-tuning the difficulty",
+    [
+     "The first draft gave 2.4 seconds and counted 99% or more as perfect. The calculation showed a practiced player would get a perfect score about every other try, which was far too easy.",
+     "So the time was cut to 1.8 seconds, only 100.0% counts as perfect, and pushing past the limit line also tears it."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "After the change, a practiced player gets a perfect score about once in 230 tries and tears it about once in 8. First-time players tear it 9 times out of 10.",
+     "Safe plans, like pushing slowly or stopping short, never get a perfect score."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Straw Wrapper Master",
+     "Perfect"
+    ],
+    [
+     "Worm Whisperer",
+     "90% or more"
+    ],
+    [
+     "Solid Scruncher",
+     "70% or more"
+    ],
+    [
+     "Barely Scrunched It",
+     "Under 70%"
+    ],
+    [
+     "Way Too Slow",
+     "Ran out of time, under 70%"
+    ],
+    [
+     "So Close, Then Rip",
+     "Tore after 80% or more"
+    ],
+    [
+     "Full-Force Ripper",
+     "Tore before 80%"
+    ]
+   ]
+  ]
+ },
+ "curtain": {
+  "facts": [
+   [
+    "Controls",
+    "Flick and let go"
+   ],
+   [
+    "Score",
+    "Closed (%)"
+   ]
+  ],
+  "shot": "A blue curtain half closed over a window at sunrise",
+  "shot_cap": "The game screen. Morning sun is coming through the gap.",
+  "notes": [
+   [
+    "Why a curtain",
+    [
+     "Five ideas were scored this time. The others were putting coins in a vending machine, lifting oden with chopsticks, opening a plastic shopping bag and addressing New Year's cards.",
+     "Early in the morning, sunlight through a gap in the curtains wakes you up. You reach out from bed and swish them shut, but you pull too hard, they bounce back and open again. Too soft leaves a gap, too hard bounces back. Both failures make a picture, so this one won."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The edge of the curtain sticks to your finger. When you let go, its speed comes from your movement in the last 0.08 seconds. If you stop before letting go, it does not move.",
+     "After you let go, it slides and slows down at a steady rate. If it is slow enough when it reaches the right edge, it stops there with no gap for a perfect score. Any faster and it bounces back open.",
+     "The score is how much of the window's width is closed. 100% only happens between 1.000 and about 1.001 times the right speed."
+    ]
+   ],
+   [
+    "The bedroom",
+    [
+     "It is a bedroom a little after 5 a.m., with the sunrise outside. Close it perfectly and the room goes dark so you can sleep. Leave a gap and a strip of light falls on the sleeping face.",
+     "You are reaching out from bed, so your hand can only go as far as the dotted line. Pull past it and you let go right there."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with realistic errors in flick speed. A practiced player gets a perfect score about once in 250 tries, and a first-time player about once in 490.",
+     "Aiming a bit soft or a bit hard only reaches 95% or more about 30% of the time. The bounce is big on purpose, so there is no safe way to a high score."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Back to Sleep Champion",
+     "Perfect"
+    ],
+    [
+     "Millimeters Away",
+     "99% or more"
+    ],
+    [
+     "A Bit Too Gentle",
+     "Fell short, 90% or more"
+    ],
+    [
+     "Sunlight in the Face",
+     "Fell short, under 90%"
+    ],
+    [
+     "A Bit Too Hard",
+     "Bounced back, 70% or more"
+    ],
+    [
+     "Opened It Back Up",
+     "Bounced back, under 70%"
+    ],
+    [
+     "Didn't Even Try",
+     "Did not move"
+    ]
+   ]
+  ]
+ },
+ "vacuum": {
+  "facts": [
+   [
+    "Controls",
+    "Hold, then let go"
+   ],
+   [
+    "Score",
+    "Accuracy (%)"
+   ]
+  ],
+  "shot": "A red vacuum cleaner rewinding its cord on a wooden floor",
+  "shot_cap": "The game screen. The reel keeps turning for a moment after you let go.",
+  "notes": [
+   [
+    "Why a vacuum cord",
+    [
+     "Five ideas were scored. Opening a shaken soda, stacking soft serve high and blowing a big soap bubble were dropped because games with the same idea already existed.",
+     "Press the cord rewind button on a vacuum, and at the end the plug smacks into the body and jumps. This game is about getting it to click in gently instead."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Hold anywhere on the screen and the cord winds in. It reaches top speed (2.2 m per second) in about 0.25 seconds.",
+     "When you let go, the reel keeps turning for a moment before it stops. From top speed, it goes about 40 cm in about 0.37 seconds. Reading that extra and letting go early is the heart of the game.",
+     "If the plug reaches the socket on the body at 7.5 cm per second or slower, it clicks in for a perfect score. Faster and it smacks in for 0%. If it stops short, points come off for the length left, down to 0% at 150 cm short."
+    ]
+   ],
+   [
+    "Re-tuning the scoring",
+    [
+     "At first, the score was based on how much cord was wound in. But that gave over 90% even when you stopped well short, so stopping safely was too strong. So the score was changed to the distance left between where it stopped and the plug, with 0% at 150 cm short."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with realistic release-timing errors. A practiced player gets a perfect score about once in 280 tries and gets smacked about once in 3.",
+     "A first-time player who does not know the reel keeps turning gets one about once in 2,000. The safe plan of letting go early averages about 82% and rarely reaches 95%."
+    ]
+   ],
+   [
+    "What went into the picture",
+    [
+     "It is 3D, with a patch of window light on a wooden floor and dust floating in it. The cord follows a fixed path across the floor and gets shorter as it winds in. When the plug smacks in, the body shakes and the plug jumps up."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Cord Rewind Master",
+     "Perfect"
+    ],
+    [
+     "Almost Had It",
+     "Under 3 cm left"
+    ],
+    [
+     "Gentle Rewinder",
+     "90% or more"
+    ],
+    [
+     "Stopped Short",
+     "60% or more"
+    ],
+    [
+     "Left the Cord Out",
+     "Under 60%"
+    ],
+    [
+     "Got Smacked",
+     "Too fast, hit the body"
+    ],
+    [
+     "Attacked by the Plug",
+     "1 m per second or faster, or held the whole way"
+    ]
+   ]
+  ]
+ },
+ "soy": {
+  "facts": [
+   [
+    "Controls",
+    "Pull sideways once"
+   ],
+   [
+    "Score",
+    "Straightness (%)"
+   ]
+  ],
+  "shot": "A small soy sauce packet on a wooden counter",
+  "shot_cap": "The game screen. The packet sits at a slight angle each time.",
+  "notes": [
+   [
+    "Why a packet",
+    [
+     "The first game started here was \"snap disposable chopsticks exactly in half.\" But a game with the same idea already existed, so the work in progress was thrown away. With the same one-pull move, it became a soy sauce packet.",
+     "The little packets that come with bento or sushi tear at a slant so only the corner comes off, or squirt soy sauce. Both failures make a picture."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The packet is set down tilted 5° to 15° each time. Press near the notch and pull your finger sideways. Only the direction at the moment your finger is 70 pixels from where you pressed counts. Speed and force do not matter.",
+     "If your pull is off from the edge of the packet, the tear drifts on the far side. 8° off is 6 mm, and at that point it fails. Too far up, the tear runs out the edge and the packet does not open. Too far down, it runs into the packet and soy sauce squirts out. Both are 0%. Less than 0.013° off is dead straight and a perfect score."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with realistic direction errors. A practiced player whose direction varies by about 2.5° gets a perfect score about once in 240 tries, and a first-time player about once in 400."
+    ]
+   ],
+   [
+    "What went into the picture",
+    [
+     "It is 3D, with the packet on a light wooden counter. After the tear, the camera moves in on the cut on the far side and shows a dotted \"straight\" line over the real one, so you can see the gap.",
+     "When soy sauce squirts, drops land on the counter and a puddle spreads. The packet's label is made up."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Packet Master",
+     "Perfect"
+    ],
+    [
+     "Almost Dead Straight",
+     "Under 0.1 mm off"
+    ],
+    [
+     "Clean Opener",
+     "90% or more"
+    ],
+    [
+     "A Little Crooked",
+     "60% or more"
+    ],
+    [
+     "Very Crooked",
+     "Under 60%"
+    ],
+    [
+     "Just Ripped the Corner",
+     "Too far up, did not open"
+    ],
+    [
+     "Soy Sauce on the Shirt",
+     "Too far down, soy sauce squirted"
+    ]
+   ]
+  ]
+ },
+ "pizza": {
+  "facts": [
+   [
+    "Controls",
+    "Stretch up, then let go"
+   ],
+   [
+    "Score",
+    "Edge of snapping (%)"
+   ]
+  ],
+  "shot": "Cheese stretching from a lifted slice of pizza",
+  "shot_cap": "The game screen. The thinner the cheese gets, the closer it is to snapping.",
+  "notes": [
+   [
+    "Why pizza",
+    [
+     "Five ideas were scored. Carrying miso soup without spilling, an eraser idea and a faucet idea were dropped because similar games already existed.",
+     "Lift a slice of pizza and the cheese stretches and stretches, then snaps somewhere. This is a game of chicken about how far you can stretch it."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Hold and move up to stretch the cheese, and move back down to shrink it. Where you let go sets the length.",
+     "The snapping length changes every time, somewhere between 22 and 30 cm. Stretch that far and it snaps on the spot for 0%. Let go before that and the score depends on the length left. Under 0.15 mm left is a perfect score, and 8 cm or more left is 0%."
+    ]
+   ],
+   [
+    "Signs you can see",
+    [
+     "Because the snapping length changes every time, you judge by how the cheese looks. As it stretches, the middle gets thinner, and the fine strands around it break one by one.",
+     "But in the very last bit, the thickness stops changing. That way, creeping up while watching it does not guarantee a perfect score."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with realistic aim and wobble. A practiced player gets a perfect score about once in 210 tries and snaps it about once in 9. A first-time player gets one about once in 2,000.",
+     "The safe plan, always letting go once the cheese reaches a certain thickness, never reaches 95%."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Cheese Pull Master",
+     "Perfect"
+    ],
+    [
+     "Millimeters Away",
+     "Under 3 mm left"
+    ],
+    [
+     "Big Stretcher",
+     "90% or more"
+    ],
+    [
+     "Played It Safe",
+     "60% or more"
+    ],
+    [
+     "Let Go Way Too Early",
+     "Under 60%"
+    ],
+    [
+     "Snapped It",
+     "Snapped"
+    ]
+   ]
+  ]
+ },
+ "key": {
+  "facts": [
+   [
+    "Controls",
+    "One tap"
+   ],
+   [
+    "Score",
+    "Dead center (%)"
+   ]
+  ],
+  "shot": "A cold hand holding a key toward the keyhole of a lock on the right",
+  "shot_cap": "The game screen. The dotted line is the height of the center of the keyhole.",
+  "notes": [
+   [
+    "Why a key",
+    [
+     "Five ideas were scored this time. Kicking a shoe off a swing was dropped because several apps with the same idea already existed. For a key in a keyhole, no game that has you put the key in by timing turned up, so this one won.",
+     "It was made at the end of November, and fumbling a key with cold hands on a winter night fit the season. The failure, scraping the door with a spark, is clear at a glance."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Your shivering hand makes the key bob up and down, 5 to 8 mm above and below the center, with one full swing taking 1.1 to 1.6 seconds. Both change a little each time. When you tap, the key moves straight ahead at the height it was at.",
+     "If the tip of the key is inside the visible slot of the keyhole (2.2 mm above or below the center), it goes in. The closer to the center, the higher the score, and under 0.0045 mm off is a perfect score. Outside the slot, it hits the door with a scrape for 0%, and each miss leaves a scratch on the door frame.",
+     "The height to aim for is drawn on the screen as a dotted line, so the line you see is the line that is scored."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with realistic tap timing errors. A practiced player whose timing varies by about 0.025 seconds gets a perfect score about once in 210 tries and scrapes the door 1.4% of the time. A first-time player gets a perfect score about once in 530 tries and scrapes the door about once in 4."
+    ]
+   ],
+   [
+    "What went into the picture",
+    [
+     "It is an apartment hallway on a winter night, with blurry city lights in the back, snow and white breath. The lock is shown as a cross-section, with five pins inside a brass cylinder. When the key goes in, the pins lift and the lined-up edge glows green.",
+     "The door, the key and everything else in the game are made up."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Keyhole Master",
+     "Perfect"
+    ],
+    [
+     "Almost Dead Center",
+     "Under 0.05 mm off"
+    ],
+    [
+     "Smooth Hands",
+     "90% or more"
+    ],
+    [
+     "First-Try Opener",
+     "60% or more"
+    ],
+    [
+     "Barely Got In",
+     "Under 60%"
+    ],
+    [
+     "Scratched the Door",
+     "Hit outside the keyhole"
+    ]
+   ]
+  ]
  }
 }
