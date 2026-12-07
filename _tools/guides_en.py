@@ -272,22 +272,6 @@ G = {
         'You sweep the dust into the dustpan and a thin line stays at the edge. You back the dustpan up, sweep again, and there is another line. Anyone who has held a broom knows that line. This game lets you beat it with one sweep.',
         'Even a practiced player gets a perfect score about once in 180 tries.',
     ]),
-'dominoes': dict(
-    play=[
-        'A red first domino and a yellow goal domino stand on the table. Press Start, then tap the screen, and a hand holding dominoes starts moving to the right. Its speed never changes.',
-        'After that, every tap drops one domino under the hand. You get four. When the fourth is down, a finger pushes the first domino and they fall in turn. If a gap is wider than 52 mm, the falling domino does not reach the next one and the chain stops there.',
-        'Your result is the spacing score. If the chain falls all the way to the flag past the goal, you lose 6 points for every mm your worst gap is off from 40 mm. Under 0.5 mm off on every gap is a perfect score. A chain that stops is 0.',
-    ],
-    tips=[
-        'A tap every 0.4 seconds gives even gaps. Count the first tap too, and tap five times on one steady beat.',
-        'Rush the four dominoes and a big gap is left before the goal, so the chain stops one short. Keep the same beat to the end.',
-        'On the result screen, the white marks on the strip show the even spots and the yellow marks show where yours landed. Compare them to see which domino came early or late.',
-        'The hand speed and the number of dominoes are the same every round. It comes down to how well you have learned the 0.4 second beat, not to luck.',
-    ],
-    about=[
-        'When you line up dominoes, the gap is everything. Too tight and you run out of dominoes, too wide and the chain stops halfway. This game turns finding that gap into five taps.',
-        'Even a practiced player gets a perfect score about once in 280 tries.',
-    ]),
 'snooze': dict(
     play=[
         'It is morning and the alarm clock on your nightstand is ringing. Press Start and your eyes open just a crack for about a second. Use that second to remember where the button is, in the center of the round clock.',
@@ -324,7 +308,7 @@ G = {
     play=[
         'This is the beep test, in a school gym. Press Start, then tap the screen. Every tap is one step, and eight steps take you to the far line. The notes start on your first tap.',
         'Eight notes, up or down the scale, are the time you get for one lap. Reach the line before the last note and the lap counts. Get there early and you rest on the line until the next notes start. Taps while you rest do nothing.',
-        'The level goes up every three laps, and the notes get faster. Miss the line twice in a row and you are out. Your score is the number of the last lap you made in time. The notes stop getting faster at level 12 (lap 34). From there the speed stays the same, and 1000 laps is a perfect run.',
+        'The level goes up every three laps, and the notes get faster. Miss the line twice in a row and you are out. Your score is the number of the last lap you made in time. Up to level 12 (lap 34) each level is much faster. After that every level is a little faster, and 1000 laps (level 334) is a perfect run.',
     ],
     tips=[
         'Two thumbs, one after the other, are faster than one finger. You can also put the phone on a table and tap with both index fingers.',
@@ -334,6 +318,38 @@ G = {
     ],
     about=[
         'In the beep test the notes keep speeding up, and the class drops out one by one. This game lets you run it with nothing but your fingers. The four classmates behind you stop after 5, 14, 23 and 32 laps.',
-        'With two thumbs, a first try gets about 16 laps and a practiced player about 22. Even very fast fingers get through lap 36 only once in a few dozen tries. After that, it is how long you can keep up 15 steps a second.',
+        'With two thumbs, a first try gets about 16 laps and a practiced player about 22. Even very fast fingers get through lap 36 only once in a few dozen tries. After that the pace creeps up: 16.4 steps a second at level 100 and 20 at level 334.',
+    ]),
+'dominoes': dict(
+    play=[
+        'A red first domino stands on the table. Press Start, then tap the screen, and a hand holding dominoes starts moving to the right. Its speed never changes.',
+        'After that, every tap drops one domino. There is no limit. Every domino is the same size, and it never gets harder. Stop tapping and let the hand move on, and the row is done.',
+        'Then a finger pushes the first domino and they fall in turn. Where a gap is too close, the falling domino jams and the chain stops. Where a gap is too far, it falls short. Nothing tells you while you place them, so you only find out as they fall. Your score is how many fell.',
+    ],
+    tips=[
+        'The right gap is a little less than the height of a domino, about 0.25 seconds between taps. Drift 0.07 seconds either way and the chain stops there.',
+        'The beat never changes, so a long row is a fight against speeding up or slowing down without noticing.',
+        'Where a gap is close to the limit, the next domino teeters for a moment before it falls. Watch to the end.',
+        'Using several fingers does not help: fingers touching the screen at the same time count as one. One finger, one domino at a time.',
+    ],
+    about=[
+        'What matters in a domino run is the gap. Too close and a domino jams, too far and the run stops halfway, and you never know until you push the first one. This game turns that nervous wait into a rhythm of taps.',
+        'There is no limit. First runs often end before 10. With practice, 50 and then 100 come within reach. Every 50 dominoes the scene moves on, from sunset and night to snow, cherry blossoms, fireworks, an aurora and space, and the dominoes change colour.',
+    ]),
+'straightface': dict(
+    play=[
+        'You are at a sushi counter with one piece that has far too much wasabi in it. Press Start and it goes in, in one bite. Swallow it with a straight face so nobody notices.',
+        'In the 4 seconds before you swallow, the sting comes 9 times. Each time, one spot on your face twitches and a few short lines flick beside it: your forehead, left eye, right eye, nose or mouth. About 0.4 seconds later that spot starts to give way (sweat on the forehead, tears in the eye, a red nose, a wobbly mouth). Press the spot and it goes back to normal.',
+        'Your result is a straight-face score. The time each spot spent giving way before you pressed it is added up over the 9 waves, and you lose 3 points for every 0.1 seconds. Press all 9 before they start to give way and you get a perfect score. Touching a calm spot costs 3 points each time. Leave a spot giving way for about a second and your whole face falls apart, for a score of 0.',
+    ],
+    tips=[
+        'Where the sting goes is different every round. When it comes is always the same, and the gaps get shorter. The last three come 0.3 seconds apart.',
+        'Rest your eyes on the middle of the face and you will catch a twitch anywhere. Do not stare at one spot.',
+        'It never hits the same spot twice in a row. After you press one, the next is one of the other four.',
+        'Mashing in a panic means touching calm spots and losing points. One calm press per twitch scores better.',
+    ],
+    about=[
+        'The wasabi is hitting hard and you are pretending it is not. This game is those few seconds. Your finger stands in for willpower: you go around your own face, holding each part down before it shows.',
+        'Even a practiced player gets a perfect score about once in 200 tries.',
     ]),
 }

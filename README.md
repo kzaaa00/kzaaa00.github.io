@@ -62,6 +62,7 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [kutsushita](https://tapitta.com/kutsushita/)
 - [ryu-no-hige](https://tapitta.com/ryu-no-hige/)
 - [shuttle](https://tapitta.com/shuttle/)
+- [wasabi](https://tapitta.com/wasabi/)
 
 ## 英語版（/en/）
 
@@ -83,3 +84,4 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [snooze](https://tapitta.com/en/snooze/)（日本語版 mezamashi）
 - [socks](https://tapitta.com/en/socks/)（日本語版 kutsushita）
 - [beeptest](https://tapitta.com/en/beeptest/)（日本語版 shuttle）
+- [straightface](https://tapitta.com/en/straightface/)（日本語版 wasabi）
