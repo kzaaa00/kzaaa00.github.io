@@ -1894,5 +1894,84 @@
     ]
    ]
   ]
+ },
+ "elevator": {
+  "facts": [
+   [
+    "Controls",
+    "One tap"
+   ],
+   [
+    "Score",
+    "Seconds between them stepping in and the doors shutting"
+   ]
+  ],
+  "shot": "Elevator doors closing on a man in a suit, with a finger next to the door open button",
+  "shot_cap": "The game screen. Let go too early and the doors close on them.",
+  "notes": [
+   [
+    "Why an elevator",
+    [
+     "This game only exists on the English site. The Japanese site has a game about handing out free tissue packs in front of a train station, a habit that is mostly found in Japan. Instead of translating it, a new game was made for English: holding the elevator door for a stranger.",
+     "Holding the door is polite, but timing it so the doors close the moment they step in feels like a small win. Letting go too early and having the doors shut in their face is a failure everyone can picture."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "You are holding the door open button while one of four people walks toward the elevator. They walk at different speeds, from 0.95 to 2.4 m per second, and reach the doors somewhere between 2.6 and 4.4 seconds after the start.",
+     "Tap to let go of the button. The doors always take 1.0 second to close. A person counts as inside once they are 0.3 m past the door line.",
+     "If they are inside when the doors meet, your score is how many seconds after they stepped in the doors shut. Within 0.02 seconds is a perfect score. If they are still outside but within 0.45 m, the doors bump into them. Any further out, the doors shut in their face. If you never let go, they walk in and you are still holding the button."
+    ]
+   ],
+   [
+    "The hard part",
+    [
+     "Because the doors need a full second, you have to let go before the person is inside, not after. Waiting until they are in always leaves everyone standing there for at least a second.",
+     "The person and their walking speed change every time, so you cannot memorize one moment. You have to read how fast this one is walking."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Elevator Whisperer",
+     "Within 0.02 s"
+    ],
+    [
+     "Smooth Operator",
+     "Under 0.12 s"
+    ],
+    [
+     "Kind Stranger",
+     "Under 0.35 s"
+    ],
+    [
+     "Held It a Bit Long",
+     "Under 0.8 s"
+    ],
+    [
+     "Everyone Waited",
+     "0.8 s or more"
+    ],
+    [
+     "Door Bonked a Stranger",
+     "The doors bumped into them"
+    ],
+    [
+     "Sorry, Catch the Next One",
+     "Shut in their face, up to 1.2 s early"
+    ],
+    [
+     "Didn’t Even Try",
+     "Shut in their face, more than 1.2 s early"
+    ],
+    [
+     "Elevator Operator Now",
+     "Never let go"
+    ]
+   ]
+  ]
  }
 }
