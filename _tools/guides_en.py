@@ -272,22 +272,6 @@ G = {
         'You sweep the dust into the dustpan and a thin line stays at the edge. You back the dustpan up, sweep again, and there is another line. Anyone who has held a broom knows that line. This game lets you beat it with one sweep.',
         'Even a practiced player gets a perfect score about once in 180 tries.',
     ]),
-'dominoes': dict(
-    play=[
-        'A red first domino and a yellow goal domino stand on the table. Press Start, then tap the screen, and a hand holding dominoes starts moving to the right. Its speed never changes.',
-        'After that, every tap drops one domino under the hand. You get four. When the fourth is down, a finger pushes the first domino and they fall in turn. If a gap is wider than 52 mm, the falling domino does not reach the next one and the chain stops there.',
-        'Your result is the spacing score. If the chain falls all the way to the flag past the goal, you lose 6 points for every mm your worst gap is off from 40 mm. Under 0.5 mm off on every gap is a perfect score. A chain that stops is 0.',
-    ],
-    tips=[
-        'A tap every 0.4 seconds gives even gaps. Count the first tap too, and tap five times on one steady beat.',
-        'Rush the four dominoes and a big gap is left before the goal, so the chain stops one short. Keep the same beat to the end.',
-        'On the result screen, the white marks on the strip show the even spots and the yellow marks show where yours landed. Compare them to see which domino came early or late.',
-        'The hand speed and the number of dominoes are the same every round. It comes down to how well you have learned the 0.4 second beat, not to luck.',
-    ],
-    about=[
-        'When you line up dominoes, the gap is everything. Too tight and you run out of dominoes, too wide and the chain stops halfway. This game turns finding that gap into five taps.',
-        'Even a practiced player gets a perfect score about once in 280 tries.',
-    ]),
 'snooze': dict(
     play=[
         'It is morning and the alarm clock on your nightstand is ringing. Press Start and your eyes open just a crack for about a second. Use that second to remember where the button is, in the center of the round clock.',
@@ -335,5 +319,21 @@ G = {
     about=[
         'In the beep test the notes keep speeding up, and the class drops out one by one. This game lets you run it with nothing but your fingers. The four classmates behind you stop after 5, 14, 23 and 32 laps.',
         'With two thumbs, a first try gets about 16 laps and a practiced player about 22. Even very fast fingers get through lap 36 only once in a few dozen tries. After that, it is how long you can keep up 15 steps a second.',
+    ]),
+'dominoes': dict(
+    play=[
+        'A red first domino stands on the table. Press Start, then tap the screen, and a hand holding dominoes starts moving to the right. Its speed never changes.',
+        'After that, every tap drops one domino. There is no limit. Every domino is the same size, and it never gets harder. Stop tapping and let the hand move on, and the row is done.',
+        'Then a finger pushes the first domino and they fall in turn. Where a gap is too close, the falling domino jams and the chain stops. Where a gap is too far, it falls short. Nothing tells you while you place them, so you only find out as they fall. Your score is how many fell.',
+    ],
+    tips=[
+        'The right gap is a little less than the height of a domino, about 0.25 seconds between taps. Drift 0.07 seconds either way and the chain stops there.',
+        'The beat never changes, so a long row is a fight against speeding up or slowing down without noticing.',
+        'Where a gap is close to the limit, the next domino teeters for a moment before it falls. Watch to the end.',
+        'Using several fingers does not help: fingers touching the screen at the same time count as one. One finger, one domino at a time.',
+    ],
+    about=[
+        'What matters in a domino run is the gap. Too close and a domino jams, too far and the run stops halfway, and you never know until you push the first one. This game turns that nervous wait into a rhythm of taps.',
+        'There is no limit. First runs often end before 10. With practice, 50 and then 100 come within reach. Every 50 dominoes the scene moves on, from sunset and night to snow, cherry blossoms, fireworks, an aurora and space, and the dominoes change colour.',
     ]),
 }
