@@ -272,22 +272,6 @@ G = {
         'You sweep the dust into the dustpan and a thin line stays at the edge. You back the dustpan up, sweep again, and there is another line. Anyone who has held a broom knows that line. This game lets you beat it with one sweep.',
         'Even a practiced player gets a perfect score about once in 180 tries.',
     ]),
-'dominoes': dict(
-    play=[
-        'A red first domino and a yellow goal domino stand on the table. Press Start, then tap the screen, and a hand holding dominoes starts moving to the right. Its speed never changes.',
-        'After that, every tap drops one domino under the hand. You get four. When the fourth is down, a finger pushes the first domino and they fall in turn. If a gap is wider than 52 mm, the falling domino does not reach the next one and the chain stops there.',
-        'Your result is the spacing score. If the chain falls all the way to the flag past the goal, you lose 6 points for every mm your worst gap is off from 40 mm. Under 0.5 mm off on every gap is a perfect score. A chain that stops is 0.',
-    ],
-    tips=[
-        'A tap every 0.4 seconds gives even gaps. Count the first tap too, and tap five times on one steady beat.',
-        'Rush the four dominoes and a big gap is left before the goal, so the chain stops one short. Keep the same beat to the end.',
-        'On the result screen, the white marks on the strip show the even spots and the yellow marks show where yours landed. Compare them to see which domino came early or late.',
-        'The hand speed and the number of dominoes are the same every round. It comes down to how well you have learned the 0.4 second beat, not to luck.',
-    ],
-    about=[
-        'When you line up dominoes, the gap is everything. Too tight and you run out of dominoes, too wide and the chain stops halfway. This game turns finding that gap into five taps.',
-        'Even a practiced player gets a perfect score about once in 280 tries.',
-    ]),
 'snooze': dict(
     play=[
         'It is morning and the alarm clock on your nightstand is ringing. Press Start and your eyes open just a crack for about a second. Use that second to remember where the button is, in the center of the round clock.',
@@ -335,5 +319,21 @@ G = {
     about=[
         'In the beep test the notes keep speeding up, and the class drops out one by one. This game lets you run it with nothing but your fingers. The four classmates behind you stop after 5, 14, 23 and 32 laps.',
         'With two thumbs, a first try gets about 16 laps and a practiced player about 22. Even very fast fingers finish all 36 only once in a few dozen tries.',
+    ]),
+'dominoes': dict(
+    play=[
+        'A red first domino stands on the table. Press Start, then tap the screen, and a hand holding dominoes starts moving to the right. Its speed never changes.',
+        'After that, every tap drops one domino. If it is too close to the one before, the finger on its back hits the one before and the new domino falls over. If it is too far, the one before cannot reach it when it falls. Either one ends the row. If you do not tap, the hand drops the domino by itself, too far away.',
+        'Each domino is a little smaller than the one before, and it reaches a little less far. At the end a finger pushes the first domino and the row falls in turn. Your score is how many fell. Line up 50 and they fall all the way to the flag for a perfect run.',
+    ],
+    tips=[
+        'The right gap is a little less than the height of the domino. It starts at about 0.4 seconds between taps, and the beat gets faster as the dominoes get smaller.',
+        'Keep the same beat and the row stops around the 10th domino, too far apart. Close the gap little by little as the dominoes shrink.',
+        'Rush it and your fingers hit the domino before. Watch the space between the hand and the last domino, and tap when it looks right.',
+        'Using several fingers does not help: fingers touching the screen at the same time count as one. One finger, one domino at a time.',
+    ],
+    about=[
+        'What matters in a domino run is the gap. Too close and the hand that places them knocks one over, too far and the run stops halfway. Real runs often use dominoes that get smaller and smaller, too. This game turns that shrinking sweet spot into a rhythm of taps.',
+        'First runs usually end around 10, practiced players reach the 30s, and a perfect 50 comes about once in a few hundred tries even for them.',
     ]),
 }
