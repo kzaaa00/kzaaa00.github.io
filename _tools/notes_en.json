@@ -1,0 +1,934 @@
+{
+ "jumpphoto": {
+  "facts": [
+   [
+    "Controls",
+    "One tap"
+   ],
+   [
+    "Score",
+    "In sync (%)"
+   ]
+  ],
+  "shot": "Three friends in ski wear jumping in front of a snowy mountain",
+  "shot_cap": "The game screen. Each of the three jumps to a different rhythm.",
+  "notes": [
+   [
+    "Why a jump photo",
+    [
+     "Take a jump photo on a trip and someone has always landed already, or jumped too early. This game is about the photographer's \"now!\" moment. A photo with one friend still on the ground, or three friends lined up like a staircase, is funny at a glance.",
+     "The photo you take becomes your result image."
+    ]
+   ],
+   [
+    "Why perfect means matching feet",
+    [
+     "The first idea was \"all three at the top of their jump.\" But near the top, height barely changes, so tapping a little early or late made almost no difference to the score.",
+     "So a perfect score is the moment the three pairs of feet are at the same height. That moment happens when one friend is going up and another is coming down, so being 0.01 seconds off already puts about 2.6 cm between their feet.",
+     "If anyone is on the ground, the score is 0%. Scoring on height alone would make the moment everyone is standing still a perfect shot."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The three jump over and over, every 0.98 s (left), 1.13 s (middle) and 1.31 s (right). The jumps are the same every time. All three are in the air only about a fifth of the time, and there is exactly one moment when their feet line up perfectly (3.9 s in, all three at 40 cm).",
+     "When you tap, the game compares the three foot heights. If the highest and lowest are less than 0.03 cm apart, it is a perfect score. Otherwise you lose 1.6 points per cm."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was run 300,000 times per player type with realistic timing errors. A practiced player who has learned the moment gets a perfect score about once in 300 tries.",
+     "Someone tapping after seeing it for the first time is usually late, and over 40% of those shots have someone on the ground. Aiming for the \"good enough\" moment right at the start averages about 74% and never reaches 95%."
+    ]
+   ],
+   [
+    "The rare snowy mountains",
+    [
+     "About once in 10 tries, there are northern lights in the sky or the middle friend is a snowman. Once in 50, all three are penguins, and once in 300, a yeti jumps along in the back. Rarer ones exist too.",
+     "Only the look changes. The jump heights and timing stay the same."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Shot of a lifetime",
+     "Perfect"
+    ],
+    [
+     "Nearly the perfect shot",
+     "95% or more"
+    ],
+    [
+     "Good enough for the album cover",
+     "85% or more"
+    ],
+    [
+     "One friend a bit low",
+     "70% or more"
+    ],
+    [
+     "Everyone doing their own thing",
+     "50% or more"
+    ],
+    [
+     "A staircase of friends",
+     "Under 50%"
+    ],
+    [
+     "One friend left on the ground",
+     "One friend had landed"
+    ],
+    [
+     "Only one made it up",
+     "Two friends had landed"
+    ],
+    [
+     "Just a group photo",
+     "All three had landed"
+    ]
+   ]
+  ]
+ },
+ "bangs": {
+  "facts": [
+   [
+    "Controls",
+    "Hold and trace up and down"
+   ],
+   [
+    "Score",
+    "Straightness (%)"
+   ]
+  ],
+  "shot": "Cutting the bangs of the person in the mirror with scissors",
+  "shot_cap": "The game screen. The eyebrows show faintly under the bangs.",
+  "notes": [
+   [
+    "Why bangs",
+    [
+     "Cutting your own bangs and taking off too much is a story people of any age know. Too short, slanted, jagged, or a bit left uncut: there are four ways to fail, and each one is obvious at a glance.",
+     "The controls are \"follow the moving scissors with your finger.\" The games made just before this one were pull-and-stop, push speed and tap timing, so this one uses a different kind of move."
+    ]
+   ],
+   [
+    "How it plays",
+    [
+     "While you hold, the scissors move from left to right. Moving your finger up or down moves the scissors by the same amount. The line to aim for is the top edge of the eyebrows you can faintly see under the bangs.",
+     "The person in the mirror tilts their head 8°. The eyebrows slope up to the right while the scissors move straight across, so if you keep your finger still, the cut drifts away from the brows. You have to keep moving up a little at a time. The angle is always 8°. Changing it every time would make the game about luck."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The bangs are split into 40 strands, and each strand is cut at the height of the scissors when they pass it. Only the shape of the cut line is scored.",
+     "Points come off for length, tilt, zigzag and uncut hair. Too short costs 7 points per mm, too long 4.5 points per mm, tilt 9 points per degree and zigzag 22 points per mm. Tiny errors cost nothing. The result screen shows how many points each one took."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was run 300,000 times per player type with realistic finger wobble. A practiced player gets a perfect score about once in 210 tries. First-time players did not get one in 300,000 tries.",
+     "Leaving it long on purpose averages about 68% and never reaches 95%. Matching the line once and then holding still loses a lot to tilt and averages about 58%."
+    ]
+   ],
+   [
+    "The rare customers",
+    [
+     "About once in 10 tries, the hair is pink or there is a big ribbon on the head. Once in 50, it is a cat, and once in 300, a rabbit. Rarer ones exist too.",
+     "Only the look changes. The eyebrows and strands are in the same place."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Who needs a salon",
+     "Perfect"
+    ],
+    [
+     "Almost a pro",
+     "95% or more"
+    ],
+    [
+     "A hair too short",
+     "Biggest loss is too short, under 5 mm"
+    ],
+    [
+     "Micro bangs",
+     "5 mm or more too short"
+    ],
+    [
+     "Hat season",
+     "12 mm or more too short"
+    ],
+    [
+     "All forehead",
+     "25 mm or more too short"
+    ],
+    [
+     "Could go shorter",
+     "Biggest loss is too long, under 6 mm"
+    ],
+    [
+     "Hair in your eyes",
+     "6 mm or more too long"
+    ],
+    [
+     "Can’t see a thing",
+     "20 mm or more too long"
+    ],
+    [
+     "Slightly slanted",
+     "Biggest loss is tilt, under 3°"
+    ],
+    [
+     "Calling it asymmetric",
+     "3° or more of tilt"
+    ],
+    [
+     "A playground slide",
+     "8° or more of tilt"
+    ],
+    [
+     "A little bumpy",
+     "Biggest loss is zigzag, under 1.2 mm"
+    ],
+    [
+     "Obviously cut at home",
+     "1.2 mm or more of zigzag"
+    ],
+    [
+     "Saw blade",
+     "3 mm or more of zigzag"
+    ],
+    [
+     "Missed a spot",
+     "Biggest loss is uncut hair, under half"
+    ],
+    [
+     "Lost your nerve halfway",
+     "Half or more left uncut"
+    ]
+   ]
+  ]
+ },
+ "protector": {
+  "facts": [
+   [
+    "Controls",
+    "Pull a tab down"
+   ],
+   [
+    "Score",
+    "Clean finish (%)"
+   ]
+  ],
+  "shot": "A sideways phone with a screen protector and a white backing sheet on it",
+  "shot_cap": "The game screen. Pull out the white backing sheet and the protector goes on.",
+  "notes": [
+   [
+    "Why a screen protector",
+    [
+     "Put a screen protector on a new phone and you get a bubble, or one speck of dust that will not go away. It is a small failure almost everyone has had.",
+     "The other reason was that it fails two ways. Too fast and you get bubbles. Too slow and you get dust. Both are easy to see in the picture."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The protector is already lined up, with a white backing sheet underneath. Grab the tab at the bottom and pull down, and the sheet comes out as far as you pull.",
+     "Only the average speed through the middle of the pull (from 15% to 85% of the way) is measured. How you grab it and how it ends do not count. Within 0.04% of the right speed is a perfect score, and every 1% off costs 2 points.",
+     "Too fast adds about 0.6 bubbles per 1% off, and 50% or more too fast wrinkles the film. Too slow adds about 0.4 specks of dust per 1% off, and 30% or more too slow traps a hair. The count on the screen matches what you see in the picture."
+    ]
+   ],
+   [
+    "An arrow for first-timers",
+    [
+     "Before you pull, arrows run down under the tab at exactly the right speed, so even a first-time player gets a sense of it. The arrows move at the same speed every time.",
+     "The phone lies sideways to keep the pull short, so one thumb can do it in a single pull. If you let go halfway, the sheet slides back and you can try again with no penalty."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was run a million times per player type with realistic speed errors. A practiced player whose speed varies by about 6% gets a perfect score about once in 190 tries.",
+     "There is no safe side. Always pulling 20% slower averages 60% and never reaches 95%. Too fast and too slow lose points at the same rate."
+    ]
+   ],
+   [
+    "The rare phones",
+    [
+     "About once in 10 tries, the phone is pink or has a cat wallpaper. Once in 50, the phone is a chocolate bar, and once in 300, a block of tofu. Rarer ones exist too.",
+     "Only the look changes. The speed scoring is the same. The phone and the protector are made up."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "One-take pro",
+     "Perfect"
+    ],
+    [
+     "Almost a pro",
+     "95% or more"
+    ],
+    [
+     "Thumbing out the bubbles",
+     "Too fast, a few bubbles"
+    ],
+    [
+     "Pretending not to see them",
+     "6 or more bubbles"
+    ],
+    [
+     "Living with the bubbles",
+     "16 or more bubbles"
+    ],
+    [
+     "Wrinkled and proud",
+     "50% or more too fast, wrinkled"
+    ],
+    [
+     "Kept awake by a speck of dust",
+     "Too slow, a little dust"
+    ],
+    [
+     "Roommates with dust",
+     "4 or more specks of dust"
+    ],
+    [
+     "Dirtier than before",
+     "11 or more specks of dust"
+    ],
+    [
+     "Sealed a hair in there",
+     "30% or more too slow, a hair"
+    ]
+   ]
+  ]
+ },
+ "leanback": {
+  "facts": [
+   [
+    "Controls",
+    "One long press"
+   ],
+   [
+    "Score",
+    "Edge of tipping (%)"
+   ]
+  ],
+  "shot": "A student leaning back in a chair in a classroom",
+  "shot_cap": "The game screen. The red dotted line is the 30° limit.",
+  "notes": [
+   [
+    "Why a chair",
+    [
+     "Leaning back in class and balancing on the two back legs: anyone who went to school either did it or watched someone do it. The failure, tipping over with your feet pointing at the ceiling, is clear at a glance.",
+     "The two games before this one were about pull speed (the screen protector) and tap timing (the jump photo). So this one uses a long press that you release to stop."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "While you hold, the chair tips back at a steady 22° per second. When you let go, it leans exactly 8° further and stops. Those 8° are the same every time. The limit is 30°, so holding for exactly 1.000 second stops right on the limit.",
+     "Every 1° short of the limit costs 7 points. Less than 0.02° short is a perfect score, which is a window of only 0.9 milliseconds of press time. Going past 30° tips you over for 0%.",
+     "No angle is shown while you hold, so the game is not about stopping on a number."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was run a million times per player type with realistic timing errors. A practiced player who has a feel for one second gets a perfect score about once in 210 tries. A player who pushes close to the limit gets up to once in 110, but tips over about once in every 5 or 6 tries.",
+     "First-time players let go at the red line and almost always tip over. The game starts once you know the chair keeps leaning 8° after you let go. Letting go early keeps you safe, but 0.15 seconds early averages about 77% and rarely reaches 95%."
+    ]
+   ],
+   [
+    "What went into the picture",
+    [
+     "It is a 3D classroom seen from the side. The student is a simple doll-like figure in blue, not a uniform from any real school. When the chair tips over, stars just spin above the head. Nothing suggests an injury.",
+     "Please do not try this on a real chair."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Friends with gravity",
+     "Perfect"
+    ],
+    [
+     "Could live on two legs",
+     "95% or more"
+    ],
+    [
+     "Star of the classroom",
+     "85% or more"
+    ],
+    [
+     "Pushing it a bit",
+     "70% or more"
+    ],
+    [
+     "Playing it safe",
+     "50% or more"
+    ],
+    [
+     "Basically just sitting",
+     "Under 50%"
+    ],
+    [
+     "So close, now staring at the ceiling",
+     "Past the limit by under 4°"
+    ],
+    [
+     "Staring at the ceiling, at speed",
+     "Past the limit by 4° or more"
+    ]
+   ]
+  ]
+ },
+ "dustpan": {
+  "facts": [
+   [
+    "Controls",
+    "One quick swipe"
+   ],
+   [
+    "Score",
+    "Clean sweep (%)"
+   ]
+  ],
+  "shot": "Sweeping dust into a dustpan with a broom on a wooden floor",
+  "shot_cap": "The game screen. The dustpan sits at the same angle every time.",
+  "notes": [
+   [
+    "Why a dustpan",
+    [
+     "When you sweep into a dustpan, a thin line of dust stays at the edge. Back the dustpan up and sweep again, and the line is still there. Anyone who has cleaned a floor knows it.",
+     "With a real dustpan, the line stays even if you sweep straight. In this game, the rule is that a straight sweep leaves no line, so you can clear it in one go."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The floor is seen from above, and the dustpan is turned 16° toward the lower right. Swipe once, anywhere on the screen. The direction of the first 110 pixels of your swipe is the direction you swept.",
+     "Sweep square to the edge of the dustpan and everything goes in. Every 1° off leaves a 6 mm line at the edge. Each mm of line costs 1 point, and a line under 0.1 mm is a perfect score. At 10° or more off, dust also spills outside the dustpan."
+    ]
+   ],
+   [
+    "No slow and careful swipes",
+    [
+     "If the swipe does not cover 110 pixels within 0.4 seconds, you sweep again with no penalty. You cannot line it up with a slow swipe. Speed and length do not affect the score. Only the direction counts."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was run a million times per player type with realistic direction errors. A practiced player whose direction varies by about 2.4° gets a perfect score about once in 180 tries.",
+     "The move a first-time player is most likely to try, sweeping straight down the screen, spills dust 9 times out of 10. If you look at the dustpan and aim, a perfect score is possible even on the first try."
+    ]
+   ],
+   [
+    "The rare floors",
+    [
+     "About once in 10 tries, it is a garden of fallen leaves or a path of petals. Once in 50, it is confetti after a party, and once in 300, you sweep stardust in the night sky. Rarer ones exist too.",
+     "Only the floor and what you sweep change. The dustpan angle and the scoring stay the same."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "At one with the dustpan",
+     "Perfect"
+    ],
+    [
+     "Ace of the cleanup crew",
+     "95% or more"
+    ],
+    [
+     "Nearly all of it",
+     "85% or more"
+    ],
+    [
+     "Pretends the line is not there",
+     "70% or more"
+    ],
+    [
+     "Keeps backing the dustpan up",
+     "50% or more"
+    ],
+    [
+     "Scuffs the rest away",
+     "Under 50%"
+    ],
+    [
+     "Makes more mess with the broom",
+     "Spilled outside, under 40%"
+    ]
+   ]
+  ]
+ },
+ "dominoes": {
+  "facts": [
+   [
+    "Controls",
+    "Tap to place, then stop"
+   ],
+   [
+    "Score",
+    "Dominoes knocked down"
+   ]
+  ],
+  "shot": "White dominoes standing in a row on a wooden table, with a hand placing the next one",
+  "shot_cap": "The game screen. The hand keeps moving at the same speed and places a domino where you tap.",
+  "notes": [
+   [
+    "Why dominoes",
+    [
+     "Domino toppling works in any country and at any age. When you set them up, the gap is what you worry about, and \"too far apart, so the chain stops\" is a failure everyone has seen.",
+     "Watching them fall in 3D feels good, and the spot where the chain stops is easy to see."
+    ]
+   ],
+   [
+    "Why the game was rebuilt",
+    [
+     "The first version had you place four dominoes evenly in fixed spots and scored how even the gaps were, as a percentage.",
+     "On December 7, the idea changed to \"how many can you line up and knock down cleanly,\" which seemed more fun, and the game was rebuilt. If a bad placement failed you on the spot, there would be no suspense while they fall. So nothing happens while you place them, even if a gap is too close or too far, and you only find out how you did when they fall. There is no limit on how many you can place."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Your first tap starts the hand moving at 160 mm per second, and each tap places a domino right under it. When you stop tapping, a finger pushes the first domino and the chain starts to fall.",
+     "Where two are too close, the falling domino gets caught on the next one and the chain stops. Where they are too far apart, it cannot reach the next one. Whether a finger fits was decided by measuring finger thickness on a 3D model of a human hand.",
+     "The dominoes stay the same size the whole way, and the right gap is always 23.4 mm wide. In tap timing, that is about 0.25 seconds between taps, give or take about 0.07 seconds. The window started at 25.3 mm, but that was a little too easy, so it was narrowed without changing the hand speed.",
+     "A touch that lands while another finger is on the screen does not count, and neither does a tap within 0.06 seconds of the last one. You cannot place a bunch at once by tapping with two fingers."
+    ]
+   ],
+   [
+    "When to stop",
+    [
+     "The more you place, the higher the count can go, but the more chances there are for the chain to stop somewhere. Choosing when to stop tapping is the game.",
+     "Before release, the game was tested with a model of a player whose tap rhythm slowly drifts. First-time players knock down a median of 5, average players a median of 42, and practiced players hundreds. Mashing the screen stops at the first domino."
+    ]
+   ],
+   [
+    "What happens on long runs",
+    [
+     "From the 26th domino on, the dominoes fall a little faster each time, up to 8 times faster. When 30 or more fall, the camera pulls back from where the chain stopped to show the whole row and its total length.",
+     "The controls never change, so the scenery does instead. Every 50 dominoes it moves on: sunset, night, starry sky, dawn, golden hour, snow, cherry blossoms, fireworks, aurora, space and party, each with a big sign and a sound. After 600, the last six, from snow to party, repeat.",
+     "Once in a while you get neon, candy, book, ice, moon, gold bar or rainbow dominoes. Only the look changes."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Domino incarnate",
+     "200 or more"
+    ],
+    [
+     "Domino legend",
+     "100 or more"
+    ],
+    [
+     "Domino master",
+     "70 or more"
+    ],
+    [
+     "Domino expert",
+     "50 or more"
+    ],
+    [
+     "Steady hands",
+     "30 or more"
+    ],
+    [
+     "Nice long row",
+     "20 or more"
+    ],
+    [
+     "A decent row",
+     "10 or more"
+    ],
+    [
+     "Over too soon",
+     "1 or more"
+    ],
+    [
+     "Not a single one",
+     "0"
+    ]
+   ]
+  ]
+ },
+ "snooze": {
+  "facts": [
+   [
+    "Controls",
+    "Slide your finger and let go"
+   ],
+   [
+    "Score",
+    "Accuracy (%)"
+   ]
+  ],
+  "shot": "An alarm clock, a glass and a phone on a nightstand next to a bed",
+  "shot_cap": "The game screen. You only get to see it for the first second.",
+  "notes": [
+   [
+    "Why an alarm clock",
+    [
+     "Groping for the alarm clock in the morning without opening your eyes is something everyone has done. The failures are easy to picture: knocking over a glass of water, slapping your phone or your glasses.",
+     "To pick the theme, five ideas were scored on things like \"is it funny in one line,\" \"has almost everyone done it\" and \"does the failure make a picture.\" The alarm clock scored highest. Second place was \"put a sleeping baby down without waking it.\""
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Press start and you see the nightstand through half-open eyes. Your eyelids start closing at 1.0 seconds and it is completely dark at 1.2 seconds. Once it is dark, slide your finger out from the blanket at the bottom of the screen and let go where you think the button was.",
+     "Only the distance from where you let go to the center of the button counts. If you hit the clock, every 1 mm off costs 1.5 points, and under 1 mm is a perfect score. Missing the clock is 0%, and the result text and picture depend on what you hit.",
+     "Only a finger that leaves the blanket after it goes dark counts. That blocks the shortcut of parking your finger over the button while your eyes are still open. The clock is in one of six spots each time, so a memorized move will not work."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was run a million times per player type with realistic hand errors. A practiced player who remembers the spot correctly gets a perfect score about once in 310 tries. First-time players get one about once in 1,500 to 2,500 tries and miss the clock about once in 6.",
+     "Not looking and always letting go in the middle of the nightstand missed the clock more than 80% of the time and averaged about 13 points."
+    ]
+   ],
+   [
+    "Details",
+    [
+     "If no hand comes out within 4 seconds of going dark, you fall back asleep, and when you open your eyes, the clock says 8:47.",
+     "The result screen shows which way you were off (so many mm to the right, so many mm back), so you know which way to adjust next time."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "One with the alarm clock",
+     "Perfect"
+    ],
+    [
+     "Professional snoozer",
+     "95% or more"
+    ],
+    [
+     "Does this every morning",
+     "85% or more"
+    ],
+    [
+     "Got it, barely",
+     "On the button"
+    ],
+    [
+     "Slapped the whole clock",
+     "Hit the rim of the clock"
+    ],
+    [
+     "Woke up soaking wet",
+     "Hit the glass"
+    ],
+    [
+     "Checking the phone for cracks",
+     "Hit the phone"
+    ],
+    [
+     "Now hunting for the glasses",
+     "Hit the glasses"
+    ],
+    [
+     "Woke up the nightstand instead",
+     "Hit the nightstand"
+    ],
+    [
+     "Officially late",
+     "Fell back asleep"
+    ]
+   ]
+  ]
+ },
+ "socks": {
+  "facts": [
+   [
+    "Controls",
+    "Move your finger left and right"
+   ],
+   [
+    "Score",
+    "Balance (%)"
+   ]
+  ],
+  "shot": "A person standing on one leg in a room, putting on a sock",
+  "shot_cap": "The game screen. The sock is on after 4.5 seconds.",
+  "notes": [
+   [
+    "Why socks",
+    [
+     "You could sit down, but you put your sock on standing on one leg and wobble. Everyone has done it, and the failure, toppling over sideways, is clear at a glance.",
+     "To pick the theme, five ideas were scored. \"Touch the doorknob without a static shock\" tied, but it would have been a single-timing game like several others on the site, so the sock, where you keep your balance the whole time, won."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Touch the screen and one foot comes up. The sock is on after 4.5 seconds. Left alone, the body keeps falling further toward whichever side it leans. Moving your finger left or right pushes the body that way.",
+     "The sock catches three times: at the toes (0.9 s), the heel (2.2 s) and the final pull (3.5 s), and each time it pulls the body sideways. 0.4 seconds before each catch, the hands and head shift a little toward that side. That is the warning sign.",
+     "The score is the average lean over the 4.5 seconds. Each 1° of average lean costs 8 points, and under 0.55° is a perfect score. Lean past 30° and you fall over for 0%. The strength and timing of the catches are the same every time. Only the side can switch from one try to the next. The game is about skill, not luck."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with a model that includes the delay and error of a person reacting to the lean. A practiced player gets a perfect score about once in 220 tries. Someone who reads the warning signs almost right every time gets up to once in 15. Better players get much closer to perfect, so skill shows clearly.",
+     "First-time players fall about once in 7 tries. Doing nothing always falls at 3.9 seconds, and holding to one side falls in about 2 seconds, so there is no easy way out."
+    ]
+   ],
+   [
+    "Details",
+    [
+     "The first version took 7 seconds, but that made the promo video too long, so it was cut to 4.5 seconds.",
+     "The result image shows the moment you leaned the most. A dotted upright line and a red lean line show how far you wobbled."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Core like an oak tree",
+     "Perfect"
+    ],
+    [
+     "Could live on one leg",
+     "93% or more"
+    ],
+    [
+     "Out the door on time",
+     "85% or more"
+    ],
+    [
+     "A little wobbly",
+     "72% or more"
+    ],
+    [
+     "Needs a wall",
+     "55% or more"
+    ],
+    [
+     "Should really sit down",
+     "Under 55%"
+    ],
+    [
+     "Fell just lifting a foot",
+     "Fell before the toes"
+    ],
+    [
+     "Beaten by the toe",
+     "Fell before the heel"
+    ],
+    [
+     "Beaten by the heel",
+     "Fell before the final pull"
+    ],
+    [
+     "So close, then the floor",
+     "Fell after the final pull"
+    ]
+   ]
+  ]
+ },
+ "beeptest": {
+  "facts": [
+   [
+    "Controls",
+    "Keep tapping"
+   ],
+   [
+    "Score",
+    "Laps completed"
+   ]
+  ],
+  "shot": "Students running between white lines in a school gym",
+  "shot_cap": "The game screen. Eight steps take you to the line on the other side.",
+  "notes": [
+   [
+    "Why the beep test",
+    [
+     "Many people can still hear the beeps of the school fitness test and smell the gym. The beep test is part of school PE in many countries.",
+     "Most games on this site score one move as a percentage. This one is about how far you can get as it keeps getting harder. Your fingers get tired, a bit like your legs in the real test.",
+     "The other idea that week was \"agree to the terms of service as fast as possible without reading,\" but a game like that already existed, so it was dropped."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Each tap is one step, and eight steps reach the line on the other side. One lap lasts as long as eight notes, do-re-mi up to the high do, and you pass if you reach the line before they finish. If you arrive early, you rest on the line until the next notes start. Taps while you rest do not count, so you cannot save them up.",
+     "The level goes up every three laps and the notes get faster. A lap takes 1.50 seconds at level 1, 0.94 seconds at level 6 and 0.53 seconds at level 12. Miss the line twice in a row and you are out.",
+     "At first, the cap was 36 laps, the end of level 12. On December 7, the game was changed so you can keep going at the same speed after level 12, up to 1,000 laps."
+    ]
+   ],
+   [
+    "How far you can get",
+    [
+     "Before release, the game was tested with a model of tap speed and fatigue. With one finger you get about 7 laps. Alternating both thumbs, first-time players get about 16 and practiced players about 22.",
+     "Even near the fastest a person can tap (15 taps a second), finishing all 36 laps happens about once in 50 tries. There is no luck involved. The speed and the number of steps are the same every time."
+    ]
+   ],
+   [
+    "Picture and sound",
+    [
+     "Four classmates run in the lanes behind you and drop out at 5, 14, 23 and 32 laps to sit by the wall. The real test uses electronic beeps, but this game uses no real recording, just eight notes that sound like a xylophone.",
+     "Once in a while you get a rare look, like the gym at sunset, a snowy schoolyard, a beach, penguins or the moon. Only the look changes."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Beep test legend",
+     "1,000 laps"
+    ],
+    [
+     "You live in the gym now",
+     "300 or more"
+    ],
+    [
+     "The teacher went home first",
+     "100 or more"
+    ],
+    [
+     "Pro athlete thumbs",
+     "36 or more"
+    ],
+    [
+     "The teacher had to stop you",
+     "33 or more"
+    ],
+    [
+     "Track team",
+     "28 or more"
+    ],
+    [
+     "Made the team",
+     "23 or more"
+    ],
+    [
+     "Chess club captain",
+     "18 or more"
+    ],
+    [
+     "Chess club",
+     "12 or more"
+    ],
+    [
+     "Straight to the nurse",
+     "6 or more"
+    ],
+    [
+     "Done after the warm-up",
+     "1 or more"
+    ],
+    [
+     "Forgot your gym clothes",
+     "0"
+    ]
+   ]
+  ]
+ },
+ "straightface": {
+  "facts": [
+   [
+    "Controls",
+    "Tap the spot that twitches"
+   ],
+   [
+    "Score",
+    "Straight face (%)"
+   ]
+  ],
+  "shot": "A close-up of a face eating sushi, with the forehead and eyes twitching",
+  "shot_cap": "The game screen. Press on the spot that twitches, right away.",
+  "notes": [
+   [
+    "Why wasabi",
+    [
+     "The wasabi hits, and you pretend it did not. Everyone can picture that face. Sushi and wasabi need no explanation in English either.",
+     "Around this time, the plan was to make games where a person's body reacts when you fail, not an object. This game is almost all face, and when you fail, tears burst out, your nose runs and your mouth falls open.",
+     "The other ideas were \"walk without stubbing your little toe on the dresser\" and \"roll a hot takoyaki around in your mouth.\" Dodging games are common, and the takoyaki would just be moving left and right over and over, so wasabi won."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "In the 4 seconds from putting the sushi in your mouth to swallowing, the wasabi hits 9 times. Each time, one spot (forehead, left eye, right eye, nose or mouth) twitches. Then that spot starts to scrunch up.",
+     "Press the spot that twitched and it relaxes. If you press within 0.405 seconds of the twitch, nothing shows on the face. If you leave it scrunched, your face gives way and you get 0%.",
+     "The hits come at the same times every game, closer together toward the end. Only where they land changes. The score depends on the total time your face showed it: every 0.1 seconds costs 3 points. Touching a calm spot also costs 3 points."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was run 400,000 times per player type with realistic reaction speed and variation. A practiced player who presses an average of 0.40 seconds after the twitch gets a perfect score about once in 180 tries. A player with very fast reactions gets up to about once in 19. Your reaction speed shows directly.",
+     "Tapping the five spots in order without looking only scores 5% to 25%, because of the penalty for touching calm spots."
+    ]
+   ],
+   [
+    "The rare customers",
+    [
+     "About once in 10 tries, the customer wears a red hat or has pink hair. Once in 50, it is a panda, and once in 300, a snowman. Rarer ones exist too.",
+     "Only the look changes. Even with a rare customer, the face scrunches and gives way the same way."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Face of stone",
+     "Perfect"
+    ],
+    [
+     "Poker face pro",
+     "95% or more"
+    ],
+    [
+     "Kept it together",
+     "85% or more"
+    ],
+    [
+     "A little teary-eyed",
+     "70% or more"
+    ],
+    [
+     "Fooling almost no one",
+     "45% or more"
+    ],
+    [
+     "Written all over your face",
+     "Under 45%"
+    ],
+    [
+     "Beaten by the wasabi",
+     "Your face gave way"
+    ]
+   ]
+  ]
+ }
+}
