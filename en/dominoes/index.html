@@ -1084,12 +1084,16 @@ function tap(t){if(!G)return false;
 function botOf(){if(G.plan!==undefined)return false;if((G.fake||0)>=3)return true;const xa=G.xa;if(xa.length<12)return false;
   const u=xa.map((x,k)=>{const i=k+1,g=x-(k?xa[k-1]:0);return (g-minGap(i))/(reach(i)-minGap(i));}),m=u.reduce((a,b)=>a+b,0)/u.length;
   return Math.sqrt(u.reduce((a,b)=>a+(b-m)*(b-m),0)/u.length)<.015;}
-function botMark(){const c=G.snap;if(!c||c.__bot)return;c.__bot=1;const k=c.width/360,x=c.getContext('2d'),ff=getComputedStyle(document.body).fontFamily;
-  
-  x.save();x.scale(k,k);x.font='500 6.5px '+ff;x.textAlign='right';x.textBaseline='bottom';
-  x.fillStyle='rgba(60,45,30,.2)';x.fillText(S.botLine,354,c.height/k-4);x.restore();
-  const t=$('rThumbC');if(t&&t.__bot!==G.round){t.__bot=G.round;const y=t.getContext('2d'),f=Math.round(t.width/27);y.save();y.font='500 '+f+'px '+ff;y.textAlign='right';y.textBaseline='bottom';
-    y.fillStyle='rgba(60,45,30,.2)';y.fillText(S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4));y.restore();}}
+
+function camo(x,txt,R,B,px,ff){x.save();x.font='500 '+px+'px '+ff;x.textBaseline='bottom';x.textAlign='left';
+  const ws=[...txt].map(ch=>x.measureText(ch).width);let X=R-ws.reduce((a,b)=>a+b,0);
+  [...txt].forEach((ch,k)=>{const w=Math.max(1,Math.round(ws[k])),h=Math.max(1,Math.round(px));let r=200,g=170,b=120;
+    try{const d=x.getImageData(Math.round(X),Math.round(B-h),w,h).data;let n=0;r=g=b=0;for(let q=0;q<d.length;q+=4){r+=d[q];g+=d[q+1];b+=d[q+2];n++;}r/=n;g/=n;b/=n;}catch(e){}
+    x.fillStyle='rgb('+Math.round(r*.925)+','+Math.round(g*.915)+','+Math.round(b*.9)+')';x.fillText(ch,X,B);X+=ws[k];});
+  x.restore();}
+function botMark(){const c=G.snap;if(!c||c.__bot)return;c.__bot=1;const k=c.width/360,ff=getComputedStyle(document.body).fontFamily;
+  camo(c.getContext('2d',{willReadFrequently:true}),S.botLine,354*k,c.height-4*k,6.5*k,ff);
+  const t=$('rThumbC');if(t&&t.__bot!==G.round){t.__bot=G.round;const f=Math.round(t.width/27);camo(t.getContext('2d'),S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4),f,ff);}}
 function endPlace(t,r){r.bot=botOf();G.r=r;G.ch=chain(r);G.te=t;G.phase='run';G.tp=t+(LIFT+PAN+PUSHD)*1000;G.ck=0;G.jamS=false;G.endS=false;G.ovS=false;}
 
 const DOWN=new Set();
