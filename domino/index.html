@@ -1138,11 +1138,11 @@ function botOf(){if(G.plan!==undefined)return false;if((G.fake||0)>=3)return tru
   const u=xa.map((x,k)=>{const i=k+1,g=x-(k?xa[k-1]:0);return (g-minGap(i))/(reach(i)-minGap(i));}),m=u.reduce((a,b)=>a+b,0)/u.length;
   return Math.sqrt(u.reduce((a,b)=>a+(b-m)*(b-m),0)/u.length)<.015;}
 function botMark(){const c=G.snap;if(!c||c.__bot)return;c.__bot=1;const k=c.width/360,x=c.getContext('2d'),ff=getComputedStyle(document.body).fontFamily;
-  /* small, bottom-right of the picture; dark ink with a pale edge so that it reads on the light table and on the dark rare tables */
-  x.save();x.scale(k,k);x.font='700 7px '+ff;x.textAlign='right';x.textBaseline='bottom';
-  x.lineJoin='round';x.strokeStyle='rgba(255,255,255,.45)';x.lineWidth=1.6;x.strokeText(S.botLine,354,c.height/k-4);x.fillStyle='rgba(40,28,18,.6)';x.fillText(S.botLine,354,c.height/k-4);x.restore();
-  const t=$('rThumbC');if(t&&t.__bot!==G.round){t.__bot=G.round;const y=t.getContext('2d'),f=Math.round(t.width/27);y.save();y.font='700 '+f+'px '+ff;y.textAlign='right';y.textBaseline='bottom';
-    y.lineJoin='round';y.strokeStyle='rgba(255,255,255,.45)';y.lineWidth=f*.25;y.strokeText(S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4));y.fillStyle='rgba(40,28,18,.6)';y.fillText(S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4));y.restore();}}
+  /* small and faint, bottom-right of the picture: not to be seen at a glance (12/7 kouhei "ぱっと見全然わからないように") */
+  x.save();x.scale(k,k);x.font='500 6.5px '+ff;x.textAlign='right';x.textBaseline='bottom';
+  x.fillStyle='rgba(60,45,30,.2)';x.fillText(S.botLine,354,c.height/k-4);x.restore();
+  const t=$('rThumbC');if(t&&t.__bot!==G.round){t.__bot=G.round;const y=t.getContext('2d'),f=Math.round(t.width/27);y.save();y.font='500 '+f+'px '+ff;y.textAlign='right';y.textBaseline='bottom';
+    y.fillStyle='rgba(60,45,30,.2)';y.fillText(S.botLine,t.width-Math.round(f*.5),t.height-Math.round(f*.4));y.restore();}}
 function endPlace(t,r){r.bot=botOf();G.r=r;G.ch=chain(r);G.te=t;G.phase='run';G.tp=t+(LIFT+PAN+PUSHD)*1000;G.ck=0;G.jamS=false;G.endS=false;G.ovS=false;}
 /* one finger at a time: a touch that lands while another finger is still down is not a tap (several fingers at once must not count as several taps) */
 const DOWN=new Set();
