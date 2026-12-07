@@ -327,7 +327,7 @@ G = {
         'Then a finger pushes the first domino and they fall in turn. Where a gap is too close, the falling domino jams and the chain stops. Where a gap is too far, it falls short. Nothing tells you while you place them, so you only find out as they fall. Your score is how many fell.',
     ],
     tips=[
-        'The right gap is a little less than the height of a domino, about 0.26 seconds between taps. Drift 0.08 seconds either way and the chain stops there.',
+        'The right gap is a little less than the height of a domino, about 0.25 seconds between taps. Drift 0.07 seconds either way and the chain stops there.',
         'The beat never changes, so a long row is a fight against speeding up or slowing down without noticing.',
         'Where a gap is close to the limit, the next domino teeters for a moment before it falls. Watch to the end.',
         'Using several fingers does not help: fingers touching the screen at the same time count as one. One finger, one domino at a time.',
