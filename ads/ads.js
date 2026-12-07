@@ -1,6 +1,6 @@
 /* tapitta の広告枠（全ページ共通）。
    広告会社を変えるときは、下の SLOTS だけ直せばよい（ゲームの HTML は触らない）。
-   - result: ゲームの結果画面、「ほかのゲームで遊ぶ」の下
+   - result: ゲームの結果画面、「もう一回」「Xで共有」の下（「画像を保存」「ほかのゲームで遊ぶ」より上）
    - list:   一覧ページ、6本目のあと
    各枠の値:
      null                                    … 広告なし
@@ -116,7 +116,9 @@
     var s = document.createElement('style'); s.id = 'tpAdStyle';
     s.textContent = '.tpAd{margin:28px auto 8px;text-align:center;width:100%;max-width:336px}' +
       '.tpAd small{display:block;font-size:10px;letter-spacing:.1em;color:#8a8f99;margin-bottom:4px}' +
-      '.tpAd .tpAdBox{min-height:250px;display:flex;align-items:center;justify-content:center}';
+      '.tpAd .tpAdBox{min-height:250px;display:flex;align-items:center;justify-content:center}' +
+      // 結果画面のボタンの列の中に置くとき。上のボタンとは 12+16=28px、下のボタンとは 20+12=32px あける（誤タップ防止）
+      '.btns .tpAdHost{width:100%}.btns .tpAdHost .tpAd{margin:16px auto 20px}';
     document.head.appendChild(s);
   }
 
@@ -175,8 +177,13 @@
       if (shown) return;
       shown = true;
       if (!host) {
-        host = document.createElement('div');
-        btns.parentNode.insertBefore(host, btns.nextSibling);
+        host = document.createElement('div'); host.className = 'tpAdHost';
+        // 12/7 本人の判断で少し上に寄せた：前はボタンの列の一番下で、スマホでは広告がスクロールしないと見えなかった。
+        // 今は主なボタン（もう一回・Xで共有のうち後ろの方）のすぐ下。ボタンとの間は上の style() であける。
+        var main = btns.querySelectorAll('#retry,#shareX,#jkShare');   // jkShare: ドミノなどの「Xで共有／引用で共有」の横並び
+        var anchor = main.length ? main[main.length - 1] : null;
+        if (anchor) anchor.parentNode.insertBefore(host, anchor.nextSibling);
+        else btns.parentNode.insertBefore(host, btns.nextSibling);
       }
       render(host, SLOTS.result, 'result');
     }
