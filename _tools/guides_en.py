@@ -323,17 +323,17 @@ G = {
 'dominoes': dict(
     play=[
         'A red first domino stands on the table. Press Start, then tap the screen, and a hand holding dominoes starts moving to the right. Its speed never changes.',
-        'After that, every tap drops one domino. There is no limit. Each domino is a little smaller than the one before, and it reaches a little less far. Stop tapping and let the hand move on, and the row is done.',
+        'After that, every tap drops one domino. There is no limit. Every domino is the same size, and it never gets harder. Stop tapping and let the hand move on, and the row is done.',
         'Then a finger pushes the first domino and they fall in turn. Where a gap is too close, the falling domino jams and the chain stops. Where a gap is too far, it falls short. Nothing tells you while you place them, so you only find out as they fall. Your score is how many fell.',
     ],
     tips=[
-        'The right gap is a little less than the height of the domino. It starts at about 0.4 seconds between taps, and the beat gets faster as the dominoes get smaller.',
-        'Keep the same beat and the row stops around the 10th domino, too far apart. Close the gap little by little as the dominoes shrink.',
+        'The right gap is a little less than the height of a domino, about 0.26 seconds between taps. Drift 0.08 seconds either way and the chain stops there.',
+        'The beat never changes, so a long row is a fight against speeding up or slowing down without noticing.',
         'Where a gap is close to the limit, the next domino teeters for a moment before it falls. Watch to the end.',
         'Using several fingers does not help: fingers touching the screen at the same time count as one. One finger, one domino at a time.',
     ],
     about=[
         'What matters in a domino run is the gap. Too close and a domino jams, too far and the run stops halfway, and you never know until you push the first one. This game turns that nervous wait into a rhythm of taps.',
-        'There is no limit. First runs usually end around 10, practiced players reach the 30s, and going past 50 happens about once in a hundred and some tries even for them.',
+        'There is no limit. First runs often end before 10. With practice, 50 and then 100 come within reach.',
     ]),
 }

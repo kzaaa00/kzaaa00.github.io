@@ -22,10 +22,10 @@ var EC=m.EffectComposer;if(EC&&!EC.__inx){EC.__inx=1;var cs=EC.prototype.setSize
   EC.prototype.setPixelRatio=function(p){this.__inPR=1;try{return cp.call(this,p);}finally{this.__inPR=0;}};}
 return T;}catch(e){return m;}}</script>
 <title>ドミノを、何枚並べて倒せるか。</title>
-<meta name="description" content="タップで、ドミノを持った手が動きだす。タップするたびに1枚置く。ドミノは1枚ごとに小さくなり、ちょうどいい間がせまくなっていく。タップをやめたら、最初の1枚を押す。近すぎる所では引っかかり、遠すぎる所では届かずに止まる。うまく並んだかは、倒れるまで分からない。上限なし。">
+<meta name="description" content="タップで、ドミノを持った手が動きだす。タップするたびに1枚置く。ドミノはずっと同じ大きさで、ちょうどいい間も変わらない。タップをやめたら、最初の1枚を押す。近すぎる所では引っかかり、遠すぎる所では届かずに止まる。うまく並んだかは、倒れるまで分からない。上限なし。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ドミノを、何枚並べて倒せるか。">
-<meta property="og:description" content="1枚ごとに小さくなるドミノを、どこまでも。うまく並んだかは、倒れるまで分からない。">
+<meta property="og:description" content="ドミノを、どこまでも並べる。うまく並んだかは、倒れるまで分からない。">
 <meta property="og:url" content="https://tapitta.com/domino/">
 <meta property="og:image" content="https://tapitta.com/domino/play.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -228,7 +228,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 
   <div id="title" class="panel"><div class="tcard">
     <h1>ドミノを、何枚<br>並べて倒せるか。</h1>
-    <p class="lead">タップで手が動きだし、タップするたびに<b>1枚置く</b>。<br>ドミノは1枚ごとに<b>小さく</b>なる。<b>上限なし</b>。<br>タップをやめたら、最初の1枚を押す。<br><b>近すぎ・遠すぎ</b>の所で、倒れるのが止まる。</p>
+    <p class="lead">タップで手が動きだし、タップするたびに<b>1枚置く</b>。<br>ちょうどいい間は、ずっと同じ。<b>上限なし</b>。<br>タップをやめたら、最初の1枚を押す。<br><b>近すぎ・遠すぎ</b>の所で、倒れるのが止まる。</p>
     <button class="btn" id="startBtn" type="button">はじめる</button>
     <p class="fine">登場するものはすべて架空です。音が出ます。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
   </div>
@@ -261,7 +261,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
   <button id="mute" type="button" aria-pressed="false">音 ON</button>
 </div>
 <!--tpDocBody--></div>
-<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/timing/">タイミングのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月4日</dd></div></dl><h2>遊び方</h2><ol><li>テーブルの上に、赤い最初のドミノが1枚立っています。「はじめる」を押してから画面をタップすると、ドミノを持った手が右へ動きだします。手の速さはずっと同じです。</li><li>そのあとは、タップするたびに手がドミノを1枚置きます。何枚でも置けます。ドミノは1枚ごとに少しずつ小さくなり、届く距離も短くなります。タップをやめて手が先へ進むと、並べるのはそこで終わりです。</li><li>並べ終わると、指が最初のドミノを押して、順番に倒れていきます。前のドミノに近すぎる所では、倒れたドミノが引っかかって止まります。遠すぎる所では届かずに止まります。置いている間は何も教えてくれないので、うまく並んだかは倒れるまで分かりません。結果は倒れた枚数です。</li></ol><h2>うまくいくコツ</h2><ul><li>ちょうどいい間は、そのドミノの高さより少しせまいくらいです。最初は0.4秒ほどの間ですが、ドミノが小さくなるにつれて、だんだん速いリズムになります。</li><li>同じリズムのままだと、10枚目あたりで遠すぎて止まります。ドミノが小さくなるのに合わせて、少しずつ間をつめていきます。</li><li>ぎりぎりの間隔の所では、次のドミノが一瞬ぐらついてから倒れます。止まるか進むか、最後まで見届けてください。</li><li>指を何本も使っても、同時に触れている指は1本として数えます。1本の指で、1枚ずつ置きます。</li></ul><h2>このゲームについて</h2><p>ドミノ倒しで大事なのは間隔です。近すぎると倒れきらずに引っかかり、遠すぎると途中で止まる。並べ終わって押すまで、うまくいったかは分からない。その「倒れていくのを見守るドキドキ」を、タップのリズムだけで遊べるようにしました。</p><p>上限はありません。はじめての人は10枚前後、慣れた人は30枚台が多く、50枚をこえるのは慣れた人でも百数十回に1回ほどです。</p></div></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/timing/">タイミングのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月4日</dd></div></dl><h2>遊び方</h2><ol><li>テーブルの上に、赤い最初のドミノが1枚立っています。「はじめる」を押してから画面をタップすると、ドミノを持った手が右へ動きだします。手の速さはずっと同じです。</li><li>そのあとは、タップするたびに手がドミノを1枚置きます。何枚でも置けます。ドミノはずっと同じ大きさで、難しさも変わりません。タップをやめて手が先へ進むと、並べるのはそこで終わりです。</li><li>並べ終わると、指が最初のドミノを押して、順番に倒れていきます。前のドミノに近すぎる所では、倒れたドミノが引っかかって止まります。遠すぎる所では届かずに止まります。置いている間は何も教えてくれないので、うまく並んだかは倒れるまで分かりません。結果は倒れた枚数です。</li></ol><h2>うまくいくコツ</h2><ul><li>ちょうどいい間は、ドミノの高さより少しせまいくらい、タップで0.26秒ほどです。そこから0.08秒ずれると止まります。</li><li>ずっと同じリズムでいいので、長く並べるほど、だんだん速くなったり遅くなったりしてしまうのとの勝負です。</li><li>ぎりぎりの間隔の所では、次のドミノが一瞬ぐらついてから倒れます。止まるか進むか、最後まで見届けてください。</li><li>指を何本も使っても、同時に触れている指は1本として数えます。1本の指で、1枚ずつ置きます。</li></ul><h2>このゲームについて</h2><p>ドミノ倒しで大事なのは間隔です。近すぎると倒れきらずに引っかかり、遠すぎると途中で止まる。並べ終わって押すまで、うまくいったかは分からない。その「倒れていくのを見守るドキドキ」を、タップのリズムだけで遊べるようにしました。</p><p>上限はありません。はじめての人は10枚に届かないことが多く、慣れると50枚、100枚と伸びていきます。</p></div></div>
 <div class="tpBody"><section class="tpRel"><h2>タイミングのゲーム</h2><ul class="tpCards"><li><a href="/jump/"><img src="/jump/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ジャンプ写真を、全員がそろった瞬間に撮れ。</h3><p>跳ぶ調子がばらばらの3人。全員が浮いて、足の高さがそろった瞬間に1回だけタップ。だれかが着地していたら0点。</p></a></li><li><a href="/kagi/"><img src="/kagi/play.png" alt="" width="1200" height="630" loading="lazy"><h3>かじかんだ手で、鍵を一発で鍵穴にさせ。</h3><p>冬の夜、玄関の前。手がふるえて鍵が上下にゆれる。タップした瞬間の高さで鍵をさす。鍵の先が鍵穴の外ならガリッ、ど真ん中なら満点。</p></a></li><li><a href="/nekoball/"><img src="/nekoball/play.png" alt="" width="1200" height="630" loading="lazy"><h3>転がってくるネコボールを、ほどける直前に撮れ。</h3><p>夜、坂の街の石段の下。猫が2匹、玉になって転がってくる。足もとに当たったらほどけて、何事もなかったように歩いていく。その直前を1枚だけ。</p></a></li></ul><p class="tpMore"><a href="/category/timing/">タイミングのゲームをすべて見る</a></p></section></div></main>
 <footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/dominoes/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
 <script>(function(){
@@ -571,7 +571,7 @@ function makeHand(THREE,b64,mat){return makeHuman(THREE,b64,{skin:mat});}
 /* tapitta kit core: sound, clock, rounds, rare looks (looks only), HUD, result screen, result image, sharing.
    The game file defines GM (see README). Strings come from S (one language per page). */
 const $=id=>document.getElementById(id);
-const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "倒した枚数", "unit": "枚", "hudReady": "タップで手が動きだす。タップで1枚置く", "hudFirst": "タップをやめたら、倒しはじめる", "hudCount": "並べた {0}枚", "hudFall": "倒れた {0}枚", "stEnd": "並べた{0}枚、ぜんぶ倒れた", "stNone": "1枚も置かなかった", "stTight": "{0}枚目で、引っかかった", "stWide": "{0}枚目に、届かなかった", "tPerfect": "ドミノの神", "t70": "ドミノの化身", "t45": "ドミノ職人", "t38": "ドミノの達人", "t30": "手先が器用な人", "t20": "なかなか並べた人", "t10": "ふつうに並べた人", "t1": "すぐ止まった人", "t0": "1枚も倒れない人", "lTight": "間隔 {0}mm（{1}mm より近いと引っかかる）", "lWide": "間隔 {0}mm（届くのは {1}mm まで）", "lEnd": "最後のドミノは高さ {0}mm。まだ並べられた", "lPlaced": "並べた {0}枚のうち、倒れたのは {1}枚", "botLine": "私はツールを使ってズルしました", "tagTight": "近すぎ {0}mm", "tagWide": "遠すぎ {0}mm", "rk_night": "ネオンのドミノ", "rk_candy": "お菓子のドミノ", "rk_books": "本のドミノ", "rk_ice": "氷のドミノ", "rk_space": "月面のドミノ", "rk_gold": "金の延べ棒のドミノ", "rk_rainbow": "虹色のドミノ"},CFG={"slug": "domino", "url": "https://tapitta.com/domino/", "game": "ドミノを、何枚並べて倒せるか。", "share": "ドミノを何枚並べて倒せるか", "creator": "@ordwxjhj", "hook": "__domino", "three": true, "theme": {"paper": "#fbf7f1", "accent": "#c22b38", "ink": "#24262b", "title": "#7f1520", "rule": "#1f2a4d", "sub": "#6f7480"}};
+const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "倒した枚数", "unit": "枚", "hudReady": "タップで手が動きだす。タップで1枚置く", "hudFirst": "タップをやめたら、倒しはじめる", "hudCount": "並べた {0}枚", "hudFall": "倒れた {0}枚", "stEnd": "並べた{0}枚、ぜんぶ倒れた", "stNone": "1枚も置かなかった", "stTight": "{0}枚目で、引っかかった", "stWide": "{0}枚目に、届かなかった", "tPerfect": "ドミノの神", "t70": "ドミノの化身", "t45": "ドミノ職人", "t38": "ドミノの達人", "t30": "手先が器用な人", "t20": "なかなか並べた人", "t10": "ふつうに並べた人", "t1": "すぐ止まった人", "t0": "1枚も倒れない人", "lTight": "間隔 {0}mm（{1}mm より近いと引っかかる）", "lWide": "間隔 {0}mm（届くのは {1}mm まで）", "lEnd": "ぜんぶ倒れた。まだ並べられた", "lPlaced": "並べた {0}枚のうち、倒れたのは {1}枚", "botLine": "私はツールを使ってズルしました", "tagTight": "近すぎ {0}mm", "tagWide": "遠すぎ {0}mm", "rk_night": "ネオンのドミノ", "rk_candy": "お菓子のドミノ", "rk_books": "本のドミノ", "rk_ice": "氷のドミノ", "rk_space": "月面のドミノ", "rk_gold": "金の延べ棒のドミノ", "rk_rainbow": "虹色のドミノ"},CFG={"slug": "domino", "url": "https://tapitta.com/domino/", "game": "ドミノを、何枚並べて倒せるか。", "share": "ドミノを何枚並べて倒せるか", "creator": "@ordwxjhj", "hook": "__domino", "three": true, "theme": {"paper": "#fbf7f1", "accent": "#c22b38", "ink": "#24262b", "title": "#7f1520", "rule": "#1f2a4d", "sub": "#6f7480"}};
 const fmt=(s,...a)=>String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const SHARE_URL=(()=>{const h=location.href;if(/^https?:\/\/tapitta\.com\//.test(h))return h.split('#')[0].split('?')[0];return CFG.url;})();
 const BODYF='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif',DISPF='"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
@@ -834,16 +834,16 @@ function boot(){
   window.__ready=true;
 }
 
-/* dominoes, how many: the hand glides along the table at one speed and drops a domino on every tap. Each domino is a little smaller than the one before.
+/* dominoes, how many: the hand glides along the table at one speed and drops a domino on every tap. Every domino is the same size, so the game never gets harder (12/7 kouhei).
    The only thing measured is when each tap came after the first one (seconds). Same judge for the game and sim.js.
    Domino i (0 = the red first one, 1..NMAX = yours) is hOf(i) tall and tOf(i) thick. The gap is centre to centre.
    A gap under minGap(i): the fingers on the back of the new domino hit the one before, and the new one falls over. A gap over reach(i): the one before falls short of it.
    The result is how many fall when the first one is pushed: the chain stops at the first bad gap. There is no upper limit. */
-const MILE=50,V=100,H0=48,FING=16,TK=1.6,WEND=3,MINDT=.06,AUTO=.3;
-/* no upper limit: the row goes on as long as the player keeps tapping. MILE is only the line for the top title (and the gold number).
-   The good range (reach - minGap, about .86h - FING) shrinks by the same share with every domino: from the first one's to WEND mm at the MILE-th, and on towards 0 */
-const W0=.86*H0-FING,KS=Math.pow(WEND/W0,1/MILE),HEND=(WEND+FING)/.86;
-function hOf(i){return (W0*Math.pow(KS,i)+FING)/.86;}
+const MILE=100,V=160,H0=48,FING=16,TK=1.6,WEND=3,MINDT=.06,AUTO=.3;
+/* no upper limit: the row goes on as long as the player keeps tapping. MILE is only the line for the "legend" title (and the confetti).
+   The good range (reach - minGap, about .86h - FING = 25.3 mm, 0.16 s at V) is the same for every domino. */
+const KS=1,HEND=H0;
+function hOf(i){return H0;}
 function tOf(i){return hOf(i)/6;}
 function minGap(i){return TK*(tOf(i-1)+tOf(i))/2+FING;}   /* the forefinger on the back of the new domino, measured on the hand model (humanHits) */
 function reach(i){return .96*hOf(i-1)+(tOf(i-1)+tOf(i))/2;}
@@ -1008,7 +1008,8 @@ function placeCam(){
   const r=__inxR(),asp=r.width/r.height,hw=180/PX*CAMS.zm,hh=hw/asp,f=(TM?Math.min(Lay().FY,Math.round(clamp(H*.36,190,250))):Lay().FY+CAMS.dy)/H,D=1500,cx=CAMS.fx,cz=-10;
   CAM.left=-hw;CAM.right=hw;CAM.top=2*hh*f;CAM.bottom=-2*hh*(1-f);CAM.updateProjectionMatrix();
   CAM.position.set(cx+D*Math.sin(AZ)*Math.cos(EL),D*Math.sin(EL),cz+D*Math.cos(AZ)*Math.cos(EL));CAM.lookAt(cx,0,cz);CAM.updateMatrixWorld();
-  key.position.set(cx-120,300,210);key.target.position.set(cx,0,cz);fill.position.set(cx+200,120,220);fill.target.position.set(cx,0,cz);}
+  key.position.set(cx-120,300,210);key.target.position.set(cx,0,cz);fill.position.set(cx+200,120,220);fill.target.position.set(cx,0,cz);
+  {const P=12000/26;table.position.x=5000+Math.round((cx-5000)/P)*P;}}   /* the table moves with the camera by whole wood tiles: no end to it */
 const zoomAt=i=>clamp(Math.pow(hOf(clamp(i,0,90))/H0,.55),.5,1);
 
 const SFX={
@@ -1125,7 +1126,7 @@ const d1=v=>v.toFixed(1);
 function statusLine(r){return r.why==='tight'?fmt(S.stTight,r.n+1):r.why==='wide'?fmt(S.stWide,r.n+1):r.n?fmt(S.stEnd,r.n):S.stNone;}
 function titleOf(r){const n=r.n;
   if(r.perfect)return S.tPerfect;
-  return n>=MILE+20?S.t70:n>=45?S.t45:n>=38?S.t38:n>=30?S.t30:n>=20?S.t20:n>=10?S.t10:n>=1?S.t1:S.t0;
+  return n>=200?S.t70:n>=MILE?S.tPerfect:n>=70?S.t45:n>=50?S.t38:n>=30?S.t30:n>=20?S.t20:n>=10?S.t10:n>=1?S.t1:S.t0;
 }
 function lineWhy(r){return r.why==='tight'?fmt(S.lTight,d1(r.fg),d1(r.lim)):r.why==='wide'?fmt(S.lWide,d1(r.fg),d1(r.lim)):fmt(S.lEnd,d1(hOf(Math.max(1,r.n))));}
 
