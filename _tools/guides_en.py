@@ -352,4 +352,21 @@ G = {
         'The wasabi is hitting hard and you are pretending it is not. This game is those few seconds. Your finger stands in for willpower: you go around your own face, holding each part down before it shows.',
         'Even a practiced player gets a perfect score about once in 200 tries.',
     ]),
+'heavybox': dict(
+    play=[
+        'It is moving day and there is one very heavy cardboard box in the room. A person is crouched with both hands on it. After you press Start, put a finger on the box and drag upward to lift it. Get it 70 cm up, from the floor to your waist, and the lift is done.',
+        'Your back does not like sudden moves. The moment the lift goes faster than 60 cm a second, your back goes and you score 0. Red lines flick by your lower back when you are getting too fast.',
+        'Your arms only last 2.8 seconds from the moment you grab the box. They shake more as time passes, and after 2.8 seconds the box lands on your foot for a score of 0. Lift your finger partway and the box lands on your foot too.',
+        'Your result is a back-safety score. It comes from the fastest moment of the lift. At 26 cm a second or less you get a perfect score, and you lose 3 points for every cm a second over that.',
+    ],
+    tips=[
+        'The best score comes from using almost all of the 2.8 seconds at one even speed from start to finish. If you speed up anywhere, that one spot sets your score.',
+        'Most people yank at the start. The moment the box leaves the floor is exactly when to move slowly.',
+        'The result image shows a line of dots for how fast you were at each height (green is slow, red is fast). Slow down next time where the dots are red.',
+        'When your arms shake hard, you are almost out of time. Rushing from there is how backs go.',
+    ],
+    about=[
+        'When you lift something heavy, it is the sudden pull that gets your back. But if you take it too gently, your arms run out. This game is that trade-off, played with one finger.',
+        'Even a practiced player gets a perfect score about once in 150 tries.',
+    ]),
 }
