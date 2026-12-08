@@ -369,4 +369,21 @@ G = {
         'When you lift something heavy, it is the sudden pull that gets your back. But if you take it too gently, your arms run out. This game is that trade-off, played with one finger.',
         'Even a practiced player gets a perfect score about once in 150 tries.',
     ]),
+'pinkytoe': dict(
+    play=[
+        'A person in pajamas walks barefoot across the bedroom, half asleep. After you press Start, touch the screen and the walk begins. The pace is fixed and there is no stopping. Slide your finger left or right and the body moves the same distance.',
+        'Three corners jut into the way, one after another: a dresser on the left, a TV stand on the right, then a heater on the left. If you do nothing, the left pinky toe hits the dresser. A hit ends the walk on the spot, with a score of 0.',
+        'Your result is the close shave score. The gaps between your pinky toe and each of the three corners are added up. 1 cm or less in total is a perfect score, and every cm over that costs 3 points. Going wide is safe, but it does not score.',
+    ],
+    tips=[
+        'Watch the inner face of each corner and the pinky toe on that side. The room is seen from above, so the gap you see on screen is the gap that gets measured.',
+        'Moving right in front of a corner tends to overshoot. Get into position early and hold your finger still until you are past.',
+        'The room and the walk are the same every time. Left after the dresser, right after the TV stand: once your hand learns it, you can tighten the gaps.',
+        'The result shows the gap at each of the three corners. Next time, tighten the widest one.',
+        'A hit is decided in the moment your pinky toe passes the corner: about 1.1 seconds into the walk for the dresser, 2.3 for the TV stand and 3.4 for the heater.',
+    ],
+    about=[
+        'Everyone knows the pain of a pinky toe meeting a furniture corner. This is not a game about staying away from the corner. It is about how close you dare to go.',
+        'Even a practiced player gets a perfect score about once in 200 tries.',
+    ]),
 }
