@@ -31,11 +31,11 @@ SKIP = {'omakase'}  # ゲームではない補助ページ（noindex）
 L = {
     'ja': dict(
         home='/', logo_label='tapitta トップ', menu='サイトメニュー',
-        nav=[('/', 'ゲーム一覧'), ('/category/', 'カテゴリ'), ('/notes/', '制作ノート'), ('/about/', 'サイトについて')],
+        nav=[('/', 'ゲーム'), ('/category/', 'カテゴリ'), ('/yomimono/', '読みもの'), ('/notes/', '制作ノート'), ('/about/', '運営者情報')],
         crumb='ゲーム一覧', play='遊び方', tips='うまくいくコツ', about='このゲームについて',
         notes='制作ノート', lede='このゲームを作ったときに決めたことと、試した数字の記録です。',
         date='公開', rel_any='ほかのゲーム', more_cat='{t}をすべて見る', more_all='ゲーム一覧を見る',
-        foot=[('/', 'ゲーム一覧'), ('/notes/', '制作ノート'), ('/about/', 'このサイトについて・お問い合わせ'), ('/privacy/', 'プライバシーポリシー')],
+        foot=[('/', 'ゲーム一覧'), ('/yomimono/', '読みもの'), ('/notes/', '制作ノート'), ('/about/', 'このサイトについて・お問い合わせ'), ('/privacy/', 'プライバシーポリシー')],
         other=('English', 'en'), foot_label='フッター', boiler=(r'架空', 45)),
     'en': dict(
         home='/en/', logo_label='tapitta home', menu='Site menu',
@@ -57,7 +57,7 @@ TOP_CSS = '''.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-l
 .tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
 .tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
 .tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
-@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 12px}}
 /* Small touches: the logo letters hop, and game cards lift and press like buttons. */
 .tpLogo span{display:inline-block}
 .tpLogo:hover span,.tpLogo:active span{animation:tpHop .45s ease calc(var(--i)*45ms) both}
@@ -415,6 +415,7 @@ body{{margin:0;background:var(--tp-bg);color:var(--tp-ink);font-family:var(--bod
 .tpCrumb a{{color:var(--tp-muted)}}
 h1{{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:balance}}
 .lead{{margin:0;max-width:680px;font-size:15px;line-height:1.85}}
+.lead a{{color:var(--tp-accent);font-weight:700}}
 .count{{margin:14px 0 0;font-size:13px;color:var(--tp-muted);font-weight:700}}
 .tpCards h2{{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}}
 .cat{{padding:22px 0;border-top:1px solid var(--tp-line)}}
@@ -427,6 +428,22 @@ h1{{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,32px);li
 .cat .ex{{margin-top:8px;font-size:13.5px;color:var(--tp-muted)}}
 .cat .ex a,.others a{{color:var(--tp-accent);font-weight:700}}
 .others{{margin:28px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}}
+.art{{max-width:720px}}
+.art .meta{{margin:0 0 14px;font-size:12.5px;color:var(--tp-muted)}}
+.art h2{{font-size:19px;font-weight:900;line-height:1.5;margin:34px 0 8px;padding-top:18px;border-top:1px solid var(--tp-line)}}
+.art p{{margin:0 0 12px;font-size:15.5px;line-height:1.95}}
+.art figure{{margin:14px 0 16px}}
+.art figure img{{display:block;width:100%;height:auto;border:1px solid var(--tp-line);border-radius:10px;background:#fff}}
+.art figcaption{{margin-top:6px;font-size:12.5px;color:var(--tp-muted)}}
+.art .ex{{margin-top:26px;padding:14px 16px;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 18px}}
+.art .ex a,.yl a.more{{color:var(--tp-accent);font-weight:700}}
+.yl{{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+.yl a.card{{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}}
+.yl a.card:hover{{border-color:var(--tp-accent)}}
+.yl img{{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff}}
+.yl h2{{font-size:16px;font-weight:900;line-height:1.5;margin:10px 14px 4px}}
+.yl .meta{{margin:0 14px 4px;font-size:12px;color:var(--tp-muted)}}
+.yl p{{margin:0 14px 14px;font-size:13.5px;line-height:1.7;color:var(--tp-muted)}}
 .nt{{padding:22px 0;border-top:1px solid var(--tp-line)}}
 .nt:first-of-type{{margin-top:22px}}
 .nt h2{{font-size:18px;font-weight:900;line-height:1.45;margin:0 0 2px}}
@@ -523,10 +540,55 @@ def category_pages(ctx):
     return out
 
 
+# ---- 読みもの（記事）。_tools/yomimono_ja.json から /yomimono/ と /yomimono/<slug>/ を作る ----
+
+def jdate(d):
+    y, m, dd = d.split('-')
+    return '%d年%d月%d日' % (int(y), int(m), int(dd))
+
+
+def yomimono_pages(ctx):
+    path = os.path.join(HERE, 'yomimono_ja.json')
+    if not os.path.isfile(path):
+        return {}
+    arts = sorted(json.load(open(path, encoding='utf-8')), key=lambda a: a['date'], reverse=True)
+    out = {}
+    items = []
+    for a in arts:
+        base = '/yomimono/%s/' % a['slug']
+        b = ['<article class="art"><p class="tpCrumb"><a href="/yomimono/">読みもの</a></p>',
+             '<h1>%s</h1>' % esc(a['title']),
+             '<p class="meta">%s · kzaaa00</p>' % jdate(a['date']),
+             '<p>%s</p>' % esc(a['lead'])]
+        for head, fig, paras in a['sections']:
+            b.append('<h2>%s</h2>' % esc(head))
+            if fig:
+                b.append('<figure><img src="%s%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>'
+                         % (base, fig['img'], esc(fig['alt']), fig['w'], fig['h'], esc(fig['cap'])))
+            b.extend('<p>%s</p>' % esc(x) for x in paras)
+        g = a.get('game')
+        if g and g in ctx.cards['ja']:
+            t = ctx.cards['ja'][g][0]
+            b.append('<p class="ex"><a href="/%s/">「%s」を遊ぶ</a><a href="/%s/#notes">このゲームの制作ノート</a><a href="/yomimono/">読みものの一覧</a></p>'
+                     % (g, esc(t), g))
+        b.append('</article>')
+        out['yomimono/%s/index.html' % a['slug']] = page_html(a['title'], a['desc'], SITE + base, '\n'.join(b), 'ja')
+        items.append('<li><a class="card" href="%s"><img src="%s%s" alt="" width="1200" height="675" loading="lazy"><h2>%s</h2><p class="meta">%s</p><p>%s</p></a></li>'
+                     % (base, base, a['thumb'], esc(a['title']), jdate(a['date']), esc(a['lead'])))
+    body = ('<p class="tpCrumb"><a href="/">ゲーム一覧</a></p>\n<h1>読みもの</h1>\n'
+            '<p class="lead">ゲームを作る中で試したこと、比べたことを、記事としてまとめています。各ゲームのページにある<a href="/notes/">制作ノート</a>より、一歩ふみこんだ話です。</p>\n'
+            '<ul class="yl">\n%s\n</ul>' % '\n'.join(items))
+    out['yomimono/index.html'] = page_html('読みもの', 'tapitta のゲームを作る中で試したこと、比べたことをまとめた記事の一覧です。', SITE + '/yomimono/', body, 'ja')
+    return out
+
+
 def edit_sitemap(text, ctx):
     want = ['  <url><loc>%s/category/</loc></url>' % SITE] + ['  <url><loc>%s/category/%s/</loc></url>' % (SITE, c['id']) for c in ctx.site['cats']]
     want += ['  <url><loc>%s/notes/</loc></url>' % SITE, '  <url><loc>%s/en/notes/</loc></url>' % SITE]
-    lines = [l for l in text.split('\n') if not re.match(r'\s*<url><loc>' + re.escape(SITE) + r'(/category/|/notes/|/en/notes/)', l)]
+    yp = os.path.join(HERE, 'yomimono_ja.json')
+    if os.path.isfile(yp):
+        want += ['  <url><loc>%s/yomimono/</loc></url>' % SITE] + ['  <url><loc>%s/yomimono/%s/</loc></url>' % (SITE, a['slug']) for a in json.load(open(yp, encoding='utf-8'))]
+    lines = [l for l in text.split('\n') if not re.match(r'\s*<url><loc>' + re.escape(SITE) + r'(/category/|/notes/|/en/notes/|/yomimono/)', l)]
     i = lines.index('</urlset>')
     lines[i:i] = want
     return '\n'.join(lines)
@@ -552,6 +614,7 @@ def site_build(repo, index=None):
             plan[rel] = shell(cur, lang, both(path), cats_nav(ctx) if (path == '' and lang == 'ja') else '', top=(path == ''))
     plan.update(category_pages(ctx))
     plan.update(notes_pages(ctx))
+    plan.update(yomimono_pages(ctx))
     plan['sitemap.xml'] = edit_sitemap(read(os.path.join(repo, 'sitemap.xml')), ctx)
     changed = []
     for rel, new in sorted(plan.items()):
