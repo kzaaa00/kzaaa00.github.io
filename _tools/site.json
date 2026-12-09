@@ -287,6 +287,12 @@
   "meiro": {
    "cat": "judge",
    "date": "2026-12-09"
+  },
+  "baketsu": {
+   "cat": "trace",
+   "date": "2026-12-10",
+   "en": "bucketswing",
+   "en_date": "2026-12-10"
   }
  },
  "en_only": {

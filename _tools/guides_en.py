@@ -403,4 +403,21 @@ G = {
         'If you have ever ridden a bike, you probably know the pain of a pedal to the shin. This game cuts out just the first three stomps of setting off and asks how cleanly you can hit them.',
         'Even a practiced player gets a perfect score only about once in 200 tries.',
     ]),
+'bucketswing': dict(
+    play=[
+        'Out in the yard, you swing a full bucket of water in a big circle with one hand. Press Start, put a finger on the screen and draw circles: the bucket turns by the same angle as your finger. Either direction is fine. Take it over your head three times and you are done.',
+        'Even upside down at the top, the water stays in as long as the bucket moves fast enough. Get through the 60 degrees around the top, marked in yellow, in 0.27 seconds or less and you stay dry. Take longer, or stop the bucket up there, and the water comes down on your head for a score of 0.',
+        'Your result is the slowness score. On each loop, the game measures your margin: how many % faster than the limit the bucket went over the top. The three margins are added up. 5% or less in total is a perfect score, and each 1% above that costs 0.3 points. Spinning fast is safe, but it does not score.',
+    ],
+    tips=[
+        'Only the yellow part is scored. Speed at the bottom does not count, so you can build speed down low and ease off up high.',
+        'Big circles around the shoulder make an even speed easier. Close to the shoulder, a tiny move turns the bucket a long way.',
+        'The limit is a pace of one full turn every 1.6 seconds. Start a bit fast, read the numbers on the result, and slow down little by little.',
+        'The result shows the margin for each of the three loops. Next time, work on the biggest one.',
+        'You can rock the bucket back and forth down low before you start. Once it goes higher than your shoulder, take it all the way around without stopping.',
+    ],
+    about=[
+        'Water stays in a swinging bucket because it gets pressed against the bottom. This game is about finding the slowest swing that still keeps it there.',
+        'Even a practiced player gets a perfect score only about once in 200 tries.',
+    ]),
 }
