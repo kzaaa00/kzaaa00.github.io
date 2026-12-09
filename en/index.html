@@ -53,6 +53,14 @@ footer a{color:var(--muted);margin-right:16px}
 .tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
 .tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
 @media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}
+/* Small touches: the logo letters hop, and game cards lift and press like buttons. */
+.tpLogo span{display:inline-block}
+.tpLogo:hover span,.tpLogo:active span{animation:tpHop .45s ease calc(var(--i)*45ms) both}
+@keyframes tpHop{35%{transform:translateY(-6px) rotate(-8deg)}70%{transform:translateY(1px)}}
+ul.games>li>a,.tpCards a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+@media (hover:hover){ul.games>li>a:hover,.tpCards a:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--tp-line)}}
+ul.games>li>a:active,.tpCards a:active{transform:translateY(1px) scale(.98);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.tpLogo span{animation:none!important}ul.games>li>a,.tpCards a{transition:none;transform:none!important}}
 .tpCats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .tpCats a{display:block;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--tp-ink);text-decoration:none}
 .tpCats a:hover{border-color:var(--tp-accent)}
@@ -60,12 +68,31 @@ footer a{color:var(--muted);margin-right:16px}
 </style><!--/tpHead-->
 </head>
 <body>
-<!--tpTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/en/" aria-label="tapitta home">tapitta</a><nav aria-label="Site menu"><a href="/en/">Games</a><a href="/en/notes/">Making notes</a><a href="/en/about/">About</a></nav></div></header><!--/tpTop-->
+<!--tpTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/en/" aria-label="tapitta home"><span style="--i:0">t</span><span style="--i:1">a</span><span style="--i:2">p</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">t</span><span style="--i:6">a</span></a><nav aria-label="Site menu"><a href="/en/">Games</a><a href="/en/notes/">Making notes</a><a href="/en/about/">About</a></nav></div></header><!--/tpTop-->
 <div class="wrap">
 <header>
   <h1>tapitta</h1>
   <p>Tiny games for your phone, a few seconds each. Squeezing ketchup, peeling labels, finding the end of the tape: the small everyday moments that are harder than they look. No sign-up, no download. Share your score on X with a result image.</p>
 </header>
+<!--tpPick--><style>.tpPick{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.tpPickBtn{font:inherit;font-weight:900;font-size:15px;border:0;border-radius:999px;background:var(--tp-accent);color:#fff;padding:10px 18px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.tpPickBtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.tpPickBtn:focus-visible{outline:3px solid var(--tp-ink);outline-offset:3px}
+.tpPickOut{flex:1 1 260px;min-height:52px;display:flex;align-items:center;font-weight:900;font-size:14px;line-height:1.4;color:var(--tp-ink)}
+.tpPickOut[hidden]{display:none}
+.tpPickOut.spin{color:var(--tp-muted)}
+.tpPickOut a{display:flex;align-items:center;gap:10px;width:100%;background:var(--tp-card);border:2px solid var(--tp-accent);border-radius:12px;padding:6px 12px 6px 6px;color:var(--tp-ink);text-decoration:none;animation:tpPop .35s ease}
+.tpPickOut img{width:76px;height:40px;object-fit:cover;border-radius:6px;flex:none;background:var(--tp-line)}
+.tpPickOut .t{flex:1}
+.tpPickOut .go{color:var(--tp-accent);white-space:nowrap}
+@keyframes tpPop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.tpPickOut a{animation:none}}</style><section class="tpPick" aria-label="Random pick"><button type="button" class="tpPickBtn" data-again="Spin again" data-go="Play →">Can't choose? Spin for a game</button><div class="tpPickOut" aria-live="polite" hidden></div></section><script>(function(){var b=document.querySelector('.tpPickBtn'),o=document.querySelector('.tpPickOut');if(!b||!o)return;
+var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,busy=0;
+b.addEventListener('click',function(){var g=[].slice.call(document.querySelectorAll('ul.games>li>a[href]')).map(function(a){var h=a.querySelector('h2'),i=a.querySelector('img');return{u:a.getAttribute('href'),t:h?h.textContent.trim():'',i:i?i.getAttribute('src'):''}}).filter(function(x){return x.t});
+if(busy||!g.length)return;busy=1;var n=red?1:16,k=0,last=-1,pick;o.hidden=false;o.className='tpPickOut spin';o.setAttribute('aria-busy','true');
+(function step(){var j;do{j=Math.floor(Math.random()*g.length)}while(g.length>1&&j===last);last=j;pick=g[j];o.textContent=pick.t;k++;if(k<n)setTimeout(step,45+k*k*1.4);else done()})();
+function done(){o.className='tpPickOut';o.textContent='';var a=document.createElement('a'),im=document.createElement('img'),t=document.createElement('span'),go=document.createElement('span');
+a.href=pick.u;im.src=pick.i;im.alt='';t.className='t';t.textContent=pick.t;go.className='go';go.textContent=b.getAttribute('data-go');a.appendChild(im);a.appendChild(t);a.appendChild(go);o.appendChild(a);o.removeAttribute('aria-busy');b.textContent=b.getAttribute('data-again');busy=0}});})();</script><!--/tpPick-->
 <ul class="games">
     <li><a href="/en/pinkytoe/">
       <img src="/en/pinkytoe/play.png" alt="" width="1200" height="630" loading="lazy">

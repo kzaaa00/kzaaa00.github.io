@@ -57,7 +57,15 @@ TOP_CSS = '''.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-l
 .tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
 .tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
 .tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
-@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}'''
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}
+/* Small touches: the logo letters hop, and game cards lift and press like buttons. */
+.tpLogo span{display:inline-block}
+.tpLogo:hover span,.tpLogo:active span{animation:tpHop .45s ease calc(var(--i)*45ms) both}
+@keyframes tpHop{35%{transform:translateY(-6px) rotate(-8deg)}70%{transform:translateY(1px)}}
+ul.games>li>a,.tpCards a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+@media (hover:hover){ul.games>li>a:hover,.tpCards a:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--tp-line)}}
+ul.games>li>a:active,.tpCards a:active{transform:translateY(1px) scale(.98);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.tpLogo span{animation:none!important}ul.games>li>a,.tpCards a{transition:none;transform:none!important}}'''
 
 CARDS_CSS = '''.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
@@ -238,8 +246,8 @@ def head_links(pairs, self_lang):
 
 def top_bar(lang):
     l = L[lang]
-    return ('<header class="tpTop"><div class="tpIn"><a class="tpLogo" href="%s" aria-label="%s">tapitta</a><nav aria-label="%s">%s</nav></div></header>'
-            % (l['home'], l['logo_label'], l['menu'], ''.join('<a href="%s">%s</a>' % (h, esc(t)) for h, t in l['nav'])))
+    return ('<header class="tpTop"><div class="tpIn"><a class="tpLogo" href="%s" aria-label="%s">%s</a><nav aria-label="%s">%s</nav></div></header>'
+            % (l['home'], l['logo_label'], ''.join('<span style="--i:%d">%s</span>' % (i, c) for i, c in enumerate('tapitta')), l['menu'], ''.join('<a href="%s">%s</a>' % (h, esc(t)) for h, t in l['nav'])))
 
 
 def card_li(lang, slug, card, tag='h3'):
@@ -317,7 +325,7 @@ def build_page(s, lang, slug, g, ctx):
 
 # ---- ゲーム以外のページ（トップ、このサイトについて、プライバシー）にメニューと言語のタグを入れる ----
 
-def shell(s, lang, pairs, cats_html=''):
+def shell(s, lang, pairs, cats_html='', top=False):
     s = re.sub(r'<!--tpHead-->.*?<!--/tpHead-->\n?', '', s, flags=re.S)
     s = re.sub(r'<!--tpTop-->.*?<!--/tpTop-->\n?', '', s, flags=re.S)
     s = re.sub(r'<!--tpCats-->.*?<!--/tpCats-->\n?', '', s, flags=re.S)
@@ -328,11 +336,49 @@ def shell(s, lang, pairs, cats_html=''):
             '</style><!--/tpHead-->')
     s = s.replace('</head>', head + '\n</head>', 1)
     s = s.replace('<body>\n', '<body>\n<!--tpTop-->' + top_bar(lang) + '<!--/tpTop-->\n', 1)
-    if cats_html:
+    s = re.sub(r'<!--tpPick-->.*?<!--/tpPick-->\n?', '', s, flags=re.S)
+    if cats_html or top:
         if s.count('<ul class="games">\n') != 1:
             raise ValueError('一覧に <ul class="games"> の行が1つだけある形でない')
-        s = s.replace('<ul class="games">\n', '<!--tpCats-->' + cats_html + '<!--/tpCats-->\n<ul class="games">\n', 1)
+        ins = ('<!--tpCats-->' + cats_html + '<!--/tpCats-->\n') if cats_html else ''
+        if top:
+            ins += '<!--tpPick-->' + picker(lang) + '<!--/tpPick-->\n'
+        s = s.replace('<ul class="games">\n', ins + '<ul class="games">\n', 1)
     return s
+
+
+# トップの「おまかせ」ボタン。一覧のカードからランダムに1本選んで、スロットのように題名を回してから止める。
+PICK_TXT = {
+    'ja': ('おまかせ', 'どれで遊ぶか、おまかせで決める', 'もう一回まわす', '遊ぶ →'),
+    'en': ('Random pick', "Can't choose? Spin for a game", 'Spin again', 'Play →'),
+}
+PICK_CSS = '''.tpPick{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.tpPickBtn{font:inherit;font-weight:900;font-size:15px;border:0;border-radius:999px;background:var(--tp-accent);color:#fff;padding:10px 18px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.tpPickBtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.tpPickBtn:focus-visible{outline:3px solid var(--tp-ink);outline-offset:3px}
+.tpPickOut{flex:1 1 260px;min-height:52px;display:flex;align-items:center;font-weight:900;font-size:14px;line-height:1.4;color:var(--tp-ink)}
+.tpPickOut[hidden]{display:none}
+.tpPickOut.spin{color:var(--tp-muted)}
+.tpPickOut a{display:flex;align-items:center;gap:10px;width:100%;background:var(--tp-card);border:2px solid var(--tp-accent);border-radius:12px;padding:6px 12px 6px 6px;color:var(--tp-ink);text-decoration:none;animation:tpPop .35s ease}
+.tpPickOut img{width:76px;height:40px;object-fit:cover;border-radius:6px;flex:none;background:var(--tp-line)}
+.tpPickOut .t{flex:1}
+.tpPickOut .go{color:var(--tp-accent);white-space:nowrap}
+@keyframes tpPop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.tpPickOut a{animation:none}}'''
+PICK_JS = '''(function(){var b=document.querySelector('.tpPickBtn'),o=document.querySelector('.tpPickOut');if(!b||!o)return;
+var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,busy=0;
+b.addEventListener('click',function(){var g=[].slice.call(document.querySelectorAll('ul.games>li>a[href]')).map(function(a){var h=a.querySelector('h2'),i=a.querySelector('img');return{u:a.getAttribute('href'),t:h?h.textContent.trim():'',i:i?i.getAttribute('src'):''}}).filter(function(x){return x.t});
+if(busy||!g.length)return;busy=1;var n=red?1:16,k=0,last=-1,pick;o.hidden=false;o.className='tpPickOut spin';o.setAttribute('aria-busy','true');
+(function step(){var j;do{j=Math.floor(Math.random()*g.length)}while(g.length>1&&j===last);last=j;pick=g[j];o.textContent=pick.t;k++;if(k<n)setTimeout(step,45+k*k*1.4);else done()})();
+function done(){o.className='tpPickOut';o.textContent='';var a=document.createElement('a'),im=document.createElement('img'),t=document.createElement('span'),go=document.createElement('span');
+a.href=pick.u;im.src=pick.i;im.alt='';t.className='t';t.textContent=pick.t;go.className='go';go.textContent=b.getAttribute('data-go');a.appendChild(im);a.appendChild(t);a.appendChild(go);o.appendChild(a);o.removeAttribute('aria-busy');b.textContent=b.getAttribute('data-again');busy=0}});})();'''
+
+
+def picker(lang):
+    label, btn, again, go = PICK_TXT[lang]
+    return ('<style>%s</style><section class="tpPick" aria-label="%s"><button type="button" class="tpPickBtn" data-again="%s" data-go="%s">%s</button>'
+            '<div class="tpPickOut" aria-live="polite" hidden></div></section><script>%s</script>'
+            % (PICK_CSS, esc(label), esc(again), esc(go), esc(btn), PICK_JS))
 
 
 def cats_nav(ctx):
@@ -503,7 +549,7 @@ def site_build(repo, index=None):
             rel = base + path + 'index.html'
             cur = (index or {}).get(lang) if path == '' and index else None
             cur = cur or read(os.path.join(repo, rel))
-            plan[rel] = shell(cur, lang, both(path), cats_nav(ctx) if (path == '' and lang == 'ja') else '')
+            plan[rel] = shell(cur, lang, both(path), cats_nav(ctx) if (path == '' and lang == 'ja') else '', top=(path == ''))
     plan.update(category_pages(ctx))
     plan.update(notes_pages(ctx))
     plan['sitemap.xml'] = edit_sitemap(read(os.path.join(repo, 'sitemap.xml')), ctx)

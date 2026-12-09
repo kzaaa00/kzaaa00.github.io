@@ -89,6 +89,14 @@ html.inx #title,html.inx #result{padding-bottom:86px}
 .tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
 .tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
 @media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}
+/* Small touches: the logo letters hop, and game cards lift and press like buttons. */
+.tpLogo span{display:inline-block}
+.tpLogo:hover span,.tpLogo:active span{animation:tpHop .45s ease calc(var(--i)*45ms) both}
+@keyframes tpHop{35%{transform:translateY(-6px) rotate(-8deg)}70%{transform:translateY(1px)}}
+ul.games>li>a,.tpCards a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+@media (hover:hover){ul.games>li>a:hover,.tpCards a:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--tp-line)}}
+ul.games>li>a:active,.tpCards a:active{transform:translateY(1px) scale(.98);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.tpLogo span{animation:none!important}ul.games>li>a,.tpCards a{transition:none;transform:none!important}}
 .tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
 .tpCards a:hover{border-color:var(--tp-accent)}
@@ -152,7 +160,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 </style><!--/tpDocCss-->
 </head>
 <body>
-<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/en/" aria-label="tapitta home">tapitta</a><nav aria-label="Site menu"><a href="/en/">Games</a><a href="/en/notes/">Making notes</a><a href="/en/about/">About</a></nav></div></header>
+<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/en/" aria-label="tapitta home"><span style="--i:0">t</span><span style="--i:1">a</span><span style="--i:2">p</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">t</span><span style="--i:6">a</span></a><nav aria-label="Site menu"><a href="/en/">Games</a><a href="/en/notes/">Making notes</a><a href="/en/about/">About</a></nav></div></header>
 <main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
 <div id="app">
   <canvas id="cv" aria-label="Holding an egg in one hand above a bowl in a kitchen"></canvas>
