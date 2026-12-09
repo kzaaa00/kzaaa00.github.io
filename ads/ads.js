@@ -175,7 +175,7 @@
     if (cfg.type === 'admax' || cfg.type === 'imobile') {
       // 小窓（同じサイトのページ）の中で読み込むので、毎回まっさらな広告になる
       var f = document.createElement('iframe');
-      f.src = '/ads/frame.html?' + (cfg.type === 'admax' ? 'admax=' + cfg.id : 'imobile=' + cfg.pid + '-' + cfg.mid + '-' + cfg.asid + (cfg.fallback ? '&fallback=' + cfg.fallback : ''));
+      f.src = frameSrc(cfg);
       f.title = AD_LABEL; f.width = 300; f.height = 250; f.scrolling = 'no'; f.loading = 'eager';
       f.style.cssText = 'border:0;display:block;width:300px;height:250px;overflow:hidden';
       box.appendChild(f);
@@ -189,6 +189,56 @@
     }
   }
   function canRefresh(cfg) { return cfg.type === 'admax' || cfg.type === 'imobile'; }
+  function frameSrc(cfg) {
+    return '/ads/frame.html?' + (cfg.type === 'admax' ? 'admax=' + cfg.id : 'imobile=' + cfg.pid + '-' + cfg.mid + '-' + cfg.asid + (cfg.fallback ? '&fallback=' + cfg.fallback : ''));
+  }
+
+  // 結果画面の広告を早く出すための下準備（12/9 本人の「広告が出るまでタイムラグがある」への対応）。
+  // 前は結果画面が開いてから「広告の小窓 → 広告会社のスクリプト（別サイト・転送つき）→ 広告の問い合わせ → 広告の中身」を
+  // 順番に初めて取りに行っていたので、特に1回目は、広告会社のサーバーとの接続を作るところから待っていた。
+  // ゲームのページを開いて少したったら、広告会社のサーバーへ先につないでおき、小窓とスクリプトだけ先に取っておく（ブラウザのキャッシュに入る）。
+  // 広告そのもの（問い合わせ・表示）は今までどおり結果画面が開いてからなので、見えない所で広告が表示されることはない。
+  // やめるときは、init() の中の warmSoon(...) の行を消す。
+  var WARM_HOSTS = {
+    admax:   { conn: ['https://adm.shinobi.jp', 'https://admax.cnobi.jp'], dns: ['https://dmp.im-apps.net', 'https://sync.shinobi.jp'], js: 'https://adm.shinobi.jp/st/t.js' },
+    imobile: { conn: ['https://imp-adedge.i-mobile.co.jp'], dns: [], js: 'https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20220104' }
+  };
+  var warmed = false;
+  function warm(cfgs) {
+    if (warmed) return; warmed = true;
+    var done = {};
+    function link(rel, href) {
+      if (done[rel + href]) return; done[rel + href] = 1;
+      var l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l);
+    }
+    function get(url, cross) {
+      if (done[url] || !window.fetch) return; done[url] = 1;
+      // 広告会社のスクリプトは、小窓の <script> と同じ形（no-cors・Cookie つき）で取ると、あとでキャッシュがそのまま使われる
+      try { fetch(url, cross ? { mode: 'no-cors', credentials: 'include' } : {}).catch(function () {}); } catch (e) {}
+    }
+    var all = [];
+    cfgs.forEach(function (c) { all = all.concat(Array.isArray(c) ? c : [c]); });
+    all.forEach(function (cfg) {
+      if (!cfg || !canRefresh(cfg)) return;
+      get(frameSrc(cfg), false);
+      var kinds = cfg.type === 'imobile' && cfg.fallback ? ['imobile', 'admax'] : [cfg.type];
+      kinds.forEach(function (k) {
+        var h = WARM_HOSTS[k];
+        h.conn.forEach(function (u) { link('preconnect', u); });
+        h.dns.forEach(function (u) { link('dns-prefetch', u); });
+        get(h.js, true);
+      });
+    });
+  }
+  function warmSoon(cfgs) {
+    // ゲームの読み込みのじゃまをしないよう、ページの読み込みが終わってから
+    function go() { setTimeout(function () { warm(cfgs); }, 300); }
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    // 読み込みの終わりより先に「はじめる」が押されたら、そこで始める
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#startBtn')) warm(cfgs);
+    }, true);
+  }
 
   // 画面の下に貼りつく広告。結果画面が開くたびに新しい広告に入れ替える。×で閉じたら、そのページを開いている間は出さない。
   var sticky = null, stickyClosed = false;
@@ -206,7 +256,7 @@
     }
     var box = sticky.querySelector('.tpStickyBox'); box.innerHTML = '';
     var f = document.createElement('iframe');
-    f.src = '/ads/frame.html?admax=' + STICKY.id;
+    f.src = frameSrc(STICKY);
     f.title = AD_LABEL; f.width = 320; f.height = 50; f.scrolling = 'no'; f.loading = 'eager';
     f.style.cssText = 'border:0;display:block;width:320px;height:50px;overflow:hidden';
     box.appendChild(f);
@@ -227,6 +277,7 @@
     var result = document.getElementById('result');
     var btns = result && result.querySelector('.btns');
     if (!btns || !SLOTS.result) return;
+    warmSoon([SLOTS.result, STICKY.id && STICKY_PAGES.test(location.pathname) ? STICKY : null]);
     var host = null, shown = false;
     function check() {
       if (result.hidden) { shown = false; hideSticky(result); return; }
