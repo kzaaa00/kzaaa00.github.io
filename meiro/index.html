@@ -994,7 +994,9 @@ function poseOn(M,s,wrong){const L=M.route.length-1;s=clamp(s,0,L);
   if(wrong&&s>wrong.i){const c=M.route[wrong.i],k=s-wrong.i;return {x:cellX(M,c.x)+MZ_DX[wrong.wd]*k,z:cellZ(M,c.y)+MZ_DY[wrong.wd]*k,yaw:yawOf(wrong.wd)};}
   const j=Math.min(L-1,Math.floor(s)),a=M.route[j],b=M.route[j+1],k=s-j;
   return {x:lerp(cellX(M,a.x),cellX(M,b.x),k),z:lerp(cellZ(M,a.y),cellZ(M,b.y),k),yaw:yawOf(M.dirs[j])};}
-function Lay(){const cy=Math.round(clamp(H*.44,232,300));return {cy,look:{x0:6,x1:354,y0:100,y1:H-62},res:{x0:8,x1:212,y0:cy-146,y1:cy+146},ins:{x:220,y:cy-100,s:132}};}
+/* where the maze sits while it is shown from above: under the words and the time bar, wherever those really are on this screen (measured in syncUI) */
+let LOOKY=116;
+function Lay(){const cy=Math.round(clamp(H*.44,232,300));return {cy,look:{x0:6,x1:354,y0:LOOKY,y1:H-62},res:{x0:8,x1:212,y0:cy-146,y1:cy+146},ins:{x:220,y:cy-100,s:132}};}
 function topPose(M,r){const f=Math.tan(TOPF*Math.PI/360),ppu=Math.min((r.x1-r.x0)/(M.C+1),(r.y1-r.y0)/(M.Rw+1)),D=H/(ppu*2*f);
   return {p:V3((180-(r.x0+r.x1)/2)/ppu,D,(H/2-(r.y0+r.y1)/2)/ppu),yaw:0,pitch:-Math.PI/2,fov:TOPF};}
 function fpPose(P,pitch,bob){return {p:V3(P.x,EYE+(bob||0),P.z),yaw:P.yaw,pitch:pitch===undefined?PITCH:pitch,fov:FPF};}
@@ -1026,6 +1028,8 @@ const BAR=$('mzBar'),BARI=BAR.firstChild,GO=$('mzGo'),BL=$('mzL'),BR=$('mzR');GO
 const UIC={};function uiSet(k,v,f){if(UIC[k]!==v){UIC[k]=v;f(v);}}
 function syncUI(t){const on=G&&G.R&&$('title').hidden&&$('result').hidden&&!window.__noHud,ph=on?G.phase:'',look=ph==='look';
   uiSet('bar',look,v=>{BAR.hidden=!v;GO.hidden=!v;});
+  if(look){const c=cv.getBoundingClientRect(),k=c.width/360,q=$('hudTop'),pb=q.hidden||!k?0:(q.getBoundingClientRect().bottom-c.top)/k;
+    if(pb>20&&pb<H*.4){const bt=Math.round(pb+9);uiSet('bart',bt,v=>{BAR.style.top=v+'px';});LOOKY=bt+7+20;}}
   if(look)uiSet('barw',clamp(1-(t-G.ph0)/1000/lookT(G.R.lv),0,1).toFixed(3),v=>{BARI.style.transform='scaleX('+v+')';});
   const walk=ph==='walk',arr=walk&&G.armed,fl=walk&&t-G.okT<240&&t>=G.okT;
   for(const s of ['L','R']){const b=s==='L'?BL:BR,sel=(arr&&G.choice===s)||(fl&&G.okSide===s);
