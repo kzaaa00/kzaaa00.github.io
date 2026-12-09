@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>Making notes | tapitta</title>
+<meta name="description" content="Notes on how each tapitta mini game was made: the decisions, the dropped ideas and the numbers tested before release.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Making notes | tapitta">
+<meta property="og:description" content="Notes on how each tapitta mini game was made: the decisions, the dropped ideas and the numbers tested before release.">
+<meta property="og:url" content="https://tapitta.com/en/notes/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://tapitta.com/en/notes/">
+<style>
+:root{--display:"Dela Gothic One","Hiragino Sans",sans-serif;--body:"Zen Maru Gothic","Hiragino Sans",sans-serif}
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tp-bg);color:var(--tp-ink);font-family:var(--body);font-weight:500;line-height:1.7}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpCrumb{margin:0 0 6px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.count{margin:14px 0 0;font-size:13px;color:var(--tp-muted);font-weight:700}
+.tpCards h2{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.cat{padding:22px 0;border-top:1px solid var(--tp-line)}
+.cat:first-of-type{margin-top:22px}
+.cat h2{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.4;margin:0 0 6px}
+.cat h2 a{color:var(--tp-ink);text-decoration:none}
+.cat h2 a:hover{color:var(--tp-accent)}
+.cat h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--tp-muted);margin-left:10px}
+.cat p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.cat .ex{margin-top:8px;font-size:13.5px;color:var(--tp-muted)}
+.cat .ex a,.others a{color:var(--tp-accent);font-weight:700}
+.others{margin:28px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.nt{padding:22px 0;border-top:1px solid var(--tp-line)}
+.nt:first-of-type{margin-top:22px}
+.nt h2{font-size:18px;font-weight:900;line-height:1.45;margin:0 0 2px}
+.nt h2 a{color:var(--tp-ink);text-decoration:none}
+.nt h2 a:hover{color:var(--tp-accent)}
+.nt .meta{margin:0 0 8px;font-size:12.5px;color:var(--tp-muted)}
+.nt p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.nt ul{margin:8px 0 0;padding-left:1.2em;max-width:680px;font-size:14px;color:var(--tp-muted)}
+.nt .ex{margin-top:8px;font-size:13.5px}
+.nt .ex a{color:var(--tp-accent);font-weight:700}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted)}
+footer a{color:var(--tp-muted);margin-right:16px}
+a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/en/" aria-label="tapitta home">tapitta</a><nav aria-label="Site menu"><a href="/en/">Games</a><a href="/en/notes/">Making notes</a><a href="/en/about/">About</a></nav></div></header>
+<div class="wrap">
+<main>
+<p class="tpCrumb"><a href="/en/">All games</a></p>
+<h1>Making notes</h1>
+<p class="lead">Every tapitta game is made the same way: pick a theme, decide how the score works, then check by calculation how often a perfect score happens. Each game page ends with making notes on those decisions, the ideas that were dropped and the numbers tested before release. This page lists all of them, newest game first.</p>
+<p class="count">25 games (newest first)</p>
+<section class="nt"><h2><a href="/en/pinkytoe/#notes">Don't stub your pinky toe on the dresser.</a></h2><p class="meta">Swipe and trace games · Dec 9, 2026</p><p>Stubbing your pinky toe on the corner of a dresser hurts just to read about, and almost everyone has done it.</p><ul><li>Why a dresser corner</li><li>How the score works</li><li>How often a perfect score happens</li><li>Why 3D</li></ul><p class="ex"><a href="/en/pinkytoe/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/heavybox/#notes">Lift the heavy box without throwing out your back.</a></h2><p class="meta">Just-enough games · Dec 8, 2026</p><p>You lift a heavy box and your back goes. With year-end cleaning and moving season, plenty of adults know the feeling. "Throw out your back" needs no explanation.</p><ul><li>Why a heavy box</li><li>How the score works</li><li>How often a perfect score happens</li><li>What went into the picture</li></ul><p class="ex"><a href="/en/heavybox/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/straightface/#notes">Eat the wasabi sushi without letting it show.</a></h2><p class="meta">Spot and guess games · Dec 7, 2026</p><p>The wasabi hits, and you pretend it did not. Everyone can picture that face. Sushi and wasabi need no explanation in English either.</p><ul><li>Why wasabi</li><li>How the score works</li><li>How often a perfect score happens</li><li>The rare customers</li></ul><p class="ex"><a href="/en/straightface/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/beeptest/#notes">Run the beep test with your thumbs.</a></h2><p class="meta">Timing games · Dec 7, 2026</p><p>Many people can still hear the beeps of the school fitness test and smell the gym. The beep test is part of school PE in many countries.</p><ul><li>Why the beep test</li><li>How the score works</li><li>How far you can get</li><li>Picture and sound</li></ul><p class="ex"><a href="/en/beeptest/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/socks/#notes">Put your sock on standing up.</a></h2><p class="meta">Swipe and trace games · Dec 6, 2026</p><p>You could sit down, but you put your sock on standing on one leg and wobble. Everyone has done it, and the failure, toppling over sideways, is clear at a glance.</p><ul><li>Why socks</li><li>How the score works</li><li>How often a perfect score happens</li><li>Details</li></ul><p class="ex"><a href="/en/socks/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/snooze/#notes">Stop the alarm without opening your eyes.</a></h2><p class="meta">Spot and guess games · Dec 5, 2026</p><p>Groping for the alarm clock in the morning without opening your eyes is something everyone has done. The failures are easy to picture: knocking over a glass of water, slapping your phone or your glasses.</p><ul><li>Why an alarm clock</li><li>How the score works</li><li>How often a perfect score happens</li><li>Details</li></ul><p class="ex"><a href="/en/snooze/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/dominoes/#notes">How many dominoes can you line up?</a></h2><p class="meta">Timing games · Dec 4, 2026</p><p>Domino toppling works in any country and at any age. When you set them up, the gap is what you worry about, and "too far apart, so the chain stops" is a failure everyone has seen.</p><ul><li>Why dominoes</li><li>Why the game was rebuilt</li><li>How the score works</li><li>When to stop</li><li>What happens on long runs</li></ul><p class="ex"><a href="/en/dominoes/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/dustpan/#notes">Sweep it into the dustpan. Leave no line.</a></h2><p class="meta">Swipe and trace games · Dec 4, 2026</p><p>When you sweep into a dustpan, a thin line of dust stays at the edge. Back the dustpan up and sweep again, and the line is still there. Anyone who has cleaned a floor knows it.</p><ul><li>Why a dustpan</li><li>How the score works</li><li>No slow and careful swipes</li><li>How often a perfect score happens</li><li>The rare floors</li></ul><p class="ex"><a href="/en/dustpan/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/leanback/#notes">Lean back in your chair. Don't tip over.</a></h2><p class="meta">Just-enough games · Dec 3, 2026</p><p>Leaning back in class and balancing on the two back legs: anyone who went to school either did it or watched someone do it. The failure, tipping over with your feet pointing at the ceiling, is clear at a glance.</p><ul><li>Why a chair</li><li>How the score works</li><li>How often a perfect score happens</li><li>What went into the picture</li></ul><p class="ex"><a href="/en/leanback/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/protector/#notes">Apply the screen protector. No bubbles, no dust.</a></h2><p class="meta">Just-enough games · Dec 3, 2026</p><p>Put a screen protector on a new phone and you get a bubble, or one speck of dust that will not go away. It is a small failure almost everyone has had.</p><ul><li>Why a screen protector</li><li>How the score works</li><li>An arrow for first-timers</li><li>How often a perfect score happens</li><li>The rare phones</li></ul><p class="ex"><a href="/en/protector/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/bangs/#notes">Trim your own bangs. One straight cut.</a></h2><p class="meta">Swipe and trace games · Dec 2, 2026</p><p>Cutting your own bangs and taking off too much is a story people of any age know. Too short, slanted, jagged, or a bit left uncut: there are four ways to fail, and each one is obvious at a glance.</p><ul><li>Why bangs</li><li>How it plays</li><li>How the score works</li><li>How often a perfect score happens</li><li>The rare customers</li></ul><p class="ex"><a href="/en/bangs/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/jumpphoto/#notes">Take the jump photo. Everyone in the air at once.</a></h2><p class="meta">Timing games · Dec 2, 2026</p><p>Take a jump photo on a trip and someone has always landed already, or jumped too early. This game is about the photographer's "now!" moment. A photo with one friend still on the ground, or three friends lined up like a staircase, is funny at a glance.</p><ul><li>Why a jump photo</li><li>Why perfect means matching feet</li><li>How the score works</li><li>How often a perfect score happens</li><li>The rare snowy mountains</li></ul><p class="ex"><a href="/en/jumpphoto/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/pizza/#notes">Stretch the pizza cheese right before it snaps.</a></h2><p class="meta">Just-enough games · Nov 30, 2026</p><p>Five ideas were scored. Carrying miso soup without spilling, an eraser idea and a faucet idea were dropped because similar games already existed.</p><ul><li>Why pizza</li><li>How the score works</li><li>Signs you can see</li><li>How often a perfect score happens</li></ul><p class="ex"><a href="/en/pizza/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/key/#notes">Frozen hands. Get the key in the lock on the first try.</a></h2><p class="meta">Timing games · Dec 2, 2026</p><p>Five ideas were scored this time. Kicking a shoe off a swing was dropped because several apps with the same idea already existed. For a key in a keyhole, no game that has you put the key in by timing turned up, so this one won.</p><ul><li>Why a key</li><li>How the score works</li><li>How often a perfect score happens</li><li>What went into the picture</li></ul><p class="ex"><a href="/en/key/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/soy/#notes">Tear the soy sauce packet open in a straight line.</a></h2><p class="meta">Swipe and trace games · Nov 30, 2026</p><p>The first game started here was "snap disposable chopsticks exactly in half." But a game with the same idea already existed, so the work in progress was thrown away. With the same one-pull move, it became a soy sauce packet.</p><ul><li>Why a packet</li><li>How the score works</li><li>How often a perfect score happens</li><li>What went into the picture</li></ul><p class="ex"><a href="/en/soy/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/vacuum/#notes">Rewind the vacuum cord. Don’t get smacked.</a></h2><p class="meta">Just-enough games · Nov 29, 2026</p><p>Five ideas were scored. Opening a shaken soda, stacking soft serve high and blowing a big soap bubble were dropped because games with the same idea already existed.</p><ul><li>Why a vacuum cord</li><li>How the score works</li><li>Re-tuning the scoring</li><li>How often a perfect score happens</li><li>What went into the picture</li></ul><p class="ex"><a href="/en/vacuum/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/curtain/#notes">Close the curtain in one flick. No gap.</a></h2><p class="meta">Just-enough games · Nov 29, 2026</p><p>Five ideas were scored this time. The others were putting coins in a vending machine, lifting oden with chopsticks, opening a plastic shopping bag and addressing New Year's cards.</p><ul><li>Why a curtain</li><li>How the score works</li><li>The bedroom</li><li>How often a perfect score happens</li></ul><p class="ex"><a href="/en/curtain/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/mochi/#notes">Take the mochi off right before it bursts.</a></h2><p class="meta">Timing games · Nov 28, 2026</p><p>The first idea was "tear toilet paper along the perforation," but a similar game already existed, so it was dropped. An instant noodle idea was dropped for the same reason.</p><ul><li>Why mochi</li><li>How the score works</li><li>How often a perfect score happens</li><li>What went into the picture</li></ul><p class="ex"><a href="/en/mochi/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/straw/#notes">Scrunch the straw wrapper. Don’t tear it.</a></h2><p class="meta">Just-enough games · Nov 28, 2026</p><p>Five ideas were scored this time too. The top one was "peel a mandarin in one piece," but an app with the same idea already existed, so it was dropped.</p><ul><li>Why a straw wrapper</li><li>How the score works</li><li>Re-tuning the difficulty</li><li>How often a perfect score happens</li></ul><p class="ex"><a href="/en/straw/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/elevator/#notes">Hold the elevator. Let go at exactly the right time.</a></h2><p class="meta">Just-enough games · Nov 27, 2026</p><p>This game only exists on the English site. The Japanese site has a game about handing out free tissue packs in front of a train station, a habit that is mostly found in Japan. Instead of translating it, a new game was made for English: holding the elevator door for a stranger.</p><ul><li>Why an elevator</li><li>How the score works</li><li>The hard part</li></ul><p class="ex"><a href="/en/elevator/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/shampoo/#notes">Get exactly one pump of shampoo.</a></h2><p class="meta">Just-enough games · Nov 27, 2026</p><p>Most people have heard a rule of thumb for how much shampoo to use, like a coin-sized blob. Too much overflowing your hand, or too little so you pump again, are both easy to see.</p><ul><li>Why shampoo</li><li>How the score works</li><li>How often a perfect score happens</li><li>What went into the picture</li></ul><p class="ex"><a href="/en/shampoo/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/ketchup/#notes">Draw a ketchup heart without going over the lines.</a></h2><p class="meta">Swipe and trace games · Nov 26, 2026</p><p>Five ideas were scored. The top one was "pull out just one tissue," but it was decided by pull speed, the same shape as a game that had been dropped a little earlier.</p><ul><li>Why ketchup</li><li>How the score works</li><li>How often a perfect score happens</li></ul><p class="ex"><a href="/en/ketchup/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/label/#notes">Peel the bottle label off in one piece.</a></h2><p class="meta">Swipe and trace games · Nov 26, 2026</p><p>You pull along the perforation, the tear veers sideways, and the label is left on the bottle as a ring. Most people who sort their recycling have done it. A label left around the bottle like a belt is a failure you get at a glance.</p><ul><li>Why a bottle label</li><li>How the score works</li><li>Changes after release</li><li>How hard it is</li></ul><p class="ex"><a href="/en/label/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/tape/#notes">Find the end of the tape on the first try.</a></h2><p class="meta">Timing games · Nov 26, 2026</p><p>Scratching around a roll of clear tape with your nail because you cannot find the end: almost everyone has done it.</p><ul><li>Why tape</li><li>How the score works</li><li>How often a perfect score happens</li></ul><p class="ex"><a href="/en/tape/#notes">Read the making notes</a></p></section>
+<section class="nt"><h2><a href="/en/egg/#notes">Crack an egg with one hand. No shell allowed.</a></h2><p class="meta">Swipe and trace games · Nov 26, 2026</p><p>Cracking an egg with one hand is a favorite trick of people who cook a lot. Getting shell in the bowl and fishing it out with your fingers is a common failure.</p><ul><li>Why an egg</li><li>Rebuilt twice</li><li>How the score works</li><li>What went into the picture</li></ul><p class="ex"><a href="/en/egg/#notes">Read the making notes</a></p></section>
+</main>
+<footer><a href="/en/">Games</a><a href="/en/notes/">Making notes</a><a href="/en/about/">About &amp; contact</a><a href="/en/privacy/">Privacy</a><a href="/notes/" lang="ja">日本語</a><br>© 2026 kzaaa00</footer>
+</div>
+<script src="/ads/ads.js" defer></script>
+</body>
+</html>

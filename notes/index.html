@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>制作ノート｜tapitta</title>
+<meta name="description" content="tapitta のミニゲームを作ったときに決めたこと、ボツにした案、公開前に試した数字をまとめた制作ノートの一覧です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="制作ノート｜tapitta">
+<meta property="og:description" content="tapitta のミニゲームを作ったときに決めたこと、ボツにした案、公開前に試した数字をまとめた制作ノートの一覧です。">
+<meta property="og:url" content="https://tapitta.com/notes/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://tapitta.com/notes/">
+<style>
+:root{--display:"Dela Gothic One","Hiragino Sans",sans-serif;--body:"Zen Maru Gothic","Hiragino Sans",sans-serif}
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tp-bg);color:var(--tp-ink);font-family:var(--body);font-weight:500;line-height:1.7}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpCrumb{margin:0 0 6px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.count{margin:14px 0 0;font-size:13px;color:var(--tp-muted);font-weight:700}
+.tpCards h2{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.cat{padding:22px 0;border-top:1px solid var(--tp-line)}
+.cat:first-of-type{margin-top:22px}
+.cat h2{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.4;margin:0 0 6px}
+.cat h2 a{color:var(--tp-ink);text-decoration:none}
+.cat h2 a:hover{color:var(--tp-accent)}
+.cat h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--tp-muted);margin-left:10px}
+.cat p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.cat .ex{margin-top:8px;font-size:13.5px;color:var(--tp-muted)}
+.cat .ex a,.others a{color:var(--tp-accent);font-weight:700}
+.others{margin:28px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.nt{padding:22px 0;border-top:1px solid var(--tp-line)}
+.nt:first-of-type{margin-top:22px}
+.nt h2{font-size:18px;font-weight:900;line-height:1.45;margin:0 0 2px}
+.nt h2 a{color:var(--tp-ink);text-decoration:none}
+.nt h2 a:hover{color:var(--tp-accent)}
+.nt .meta{margin:0 0 8px;font-size:12.5px;color:var(--tp-muted)}
+.nt p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.nt ul{margin:8px 0 0;padding-left:1.2em;max-width:680px;font-size:14px;color:var(--tp-muted)}
+.nt .ex{margin-top:8px;font-size:13.5px}
+.nt .ex a{color:var(--tp-accent);font-weight:700}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted)}
+footer a{color:var(--tp-muted);margin-right:16px}
+a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ">tapitta</a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/notes/">制作ノート</a><a href="/about/">サイトについて</a></nav></div></header>
+<div class="wrap">
+<main>
+<p class="tpCrumb"><a href="/">ゲーム一覧</a></p>
+<h1>制作ノート</h1>
+<p class="lead">tapitta のゲームは、どれも「題材を選ぶ」「判定を決める」「満点がどれくらい出るかを計算で確かめる」という順で作っています。各ゲームのページの下に、そのとき決めたことやボツにした案、公開前に試した数字を「制作ノート」としてのせています。ここでは、そのノートを新しいゲームから順に並べました。</p>
+<p class="count">49本（新しい順）</p>
+<section class="nt"><h2><a href="/koyubi/#notes">タンスの角に、小指をぶつけずに歩け。</a></h2><p class="meta">なぞるゲーム · 2026年12月9日</p><p>タンスの角に足の小指をぶつける。言葉だけで痛い、ほぼ全員が経験していることです。英語圏でも「stub your toe」でそのまま通じます。</p><ul><li>なぜ、タンスの角か</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>3Dにした理由</li></ul><p class="ex"><a href="/koyubi/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/gikkuri/#notes">重い段ボールを、腰をやらずに持ち上げろ。</a></h2><p class="meta">力加減のゲーム · 2026年12月8日</p><p>重い箱を持ち上げて、腰が「グキッ」。年末の大掃除や引っ越しの時期で、身におぼえのある大人は多いはずです。英語圏でも「throw out your back」でそのまま通じます。</p><ul><li>なぜ、ぎっくり腰か</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/gikkuri/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/wasabi/#notes">わさび入りの寿司を、顔に出さずに食べきれ。</a></h2><p class="meta">見きわめのゲーム · 2026年12月7日</p><p>わさびが効いているのに、効いていないふりをする。あの数秒の顔は、だれでも思い浮かびます。寿司とわさびは、英語圏でもそのまま通じます。</p><ul><li>なぜ、わさびか</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>たまに出る、めずらしい客</li></ul><p class="ex"><a href="/wasabi/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/shuttle/#notes">シャトルランを、指で走れ。</a></h2><p class="meta">タイミングのゲーム · 2026年12月7日</p><p>体力テストのシャトルランは、あの音と体育館の空気まで思い出せる人が多いはずです。英語圏にも、学校の体力テストとして同じものがあります。</p><ul><li>なぜ、シャトルランか</li><li>判定の決め方</li><li>どこまで行けるか</li><li>絵と音で気をつけたところ</li></ul><p class="ex"><a href="/shuttle/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/ryu-no-hige/#notes">龍のひげ飴を、ちぎらずに倍々にしろ。</a></h2><p class="meta">なぞるゲーム · 2026年12月6日</p><p>龍のひげ飴は、飴のかたまりを引きのばしてはたたむのをくり返し、糸のように細くしていく中国のお菓子です。たたむたびに本数が2倍になります。その本数を、どこまで増やせるかを試すゲームです。</p><ul><li>どんなゲームか</li><li>遊び方の決め方</li><li>失敗の決まり</li><li>どこまで増えるか</li><li>自動操作の印</li></ul><p class="ex"><a href="/ryu-no-hige/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/kutsushita/#notes">くつ下を、立ったままはけ。</a></h2><p class="meta">なぞるゲーム · 2026年12月6日</p><p>座ればいいのに、立ったまま片足でくつ下をはいて、よろける。だれでもやったことがあり、失敗（横にばたんと倒れる）も一目で分かります。</p><ul><li>なぜ、くつ下か</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>こだわったところ</li></ul><p class="ex"><a href="/kutsushita/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/butsuri-janken/#notes">じゃんけんに負けても、物理で押し切れ。</a></h2><p class="meta">見きわめのゲーム · 2026年12月5日</p><p>じゃんけんは、だれでも知っています。「じゃんけんに負けたのに、腕力で押し切って勝つ」というばかばかしさは、説明がなくても一目で分かります。</p><ul><li>なぜ、物理じゃんけんか</li><li>判定の決め方</li><li>勝ち抜き戦にした理由</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/butsuri-janken/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/mezamashi/#notes">目覚ましを、目を開けずに止めろ。</a></h2><p class="meta">見きわめのゲーム · 2026年12月5日</p><p>朝、目を開けたくないまま、手さぐりで目覚ましを止める。だれでも一度はやったことがあります。失敗したときの絵（コップを倒して水びたし、スマホやメガネをたたく）も、すぐに想像できます。</p><ul><li>なぜ、目覚ましか</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>こだわったところ</li></ul><p class="ex"><a href="/mezamashi/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/domino/#notes">ドミノを、何枚並べて倒せるか。</a></h2><p class="meta">タイミングのゲーム · 2026年12月4日</p><p>ドミノ倒しは、国も年齢も問わず通じます。並べるときにいちばん気になるのは間隔で、「広すぎて途中で止まる」は、だれもが一度は見たことのある失敗です。</p><ul><li>なぜ、ドミノか</li><li>最初の版から作り直した理由</li><li>判定の決め方</li><li>どこでやめるか</li><li>長く続いたときの演出</li></ul><p class="ex"><a href="/domino/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/chiritori/#notes">ほこりを、線を残さずにちりとりに入れろ。</a></h2><p class="meta">なぞるゲーム · 2026年12月4日</p><p>ほうきでちりとりにはき入れると、ふちに細い線が残ります。ちりとりを下げてはき直しても、また残ります。掃除をしたことがある人なら、だれでも知っている光景です。</p><ul><li>なぜ、ちりとりか</li><li>判定の決め方</li><li>ゆっくり合わせる作戦を防いだところ</li><li>満点はどれくらい出るか</li><li>たまに出る、めずらしい床</li></ul><p class="ex"><a href="/chiritori/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/isu/#notes">椅子を、ひっくり返らずに限界まで傾けろ。</a></h2><p class="meta">力加減のゲーム · 2026年12月3日</p><p>授業中に椅子を後ろへ傾けて、後ろの2本の脚でゆらゆらする。学校に通った人なら、自分でやったか、だれかがやっているのを見たことがあるはずです。失敗したときの絵（後ろへひっくり返って、足が天井を向く）も、一目で分かります。</p><ul><li>なぜ、椅子か</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/isu/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/film/#notes">保護フィルムを、気泡もほこりも入れずに貼れ。</a></h2><p class="meta">力加減のゲーム · 2026年12月3日</p><p>新しいスマホに保護フィルムを貼ると、気泡が入ったり、ほこりが1つだけ残ったりします。年齢を問わず通じる、小さな失敗です。</p><ul><li>なぜ、保護フィルムか</li><li>判定の決め方</li><li>はじめての人のための矢印</li><li>満点はどれくらい出るか</li><li>たまに出る、めずらしいスマホ</li></ul><p class="ex"><a href="/film/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/maegami/#notes">前髪を、切りすぎずにまっすぐ切れ。</a></h2><p class="meta">なぞるゲーム · 2026年12月2日</p><p>自分で前髪を切ったら切りすぎた、という話は、年齢も性別も問わず通じます。短すぎ、ななめ、ガタガタ、切り残し。失敗の絵が4種類あって、どれも一目で分かります。</p><ul><li>なぜ、前髪か</li><li>遊び方の工夫</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>たまに出る、めずらしい人</li></ul><p class="ex"><a href="/maegami/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/jump/#notes">ジャンプ写真を、全員がそろった瞬間に撮れ。</a></h2><p class="meta">タイミングのゲーム · 2026年12月2日</p><p>旅行先でジャンプ写真を撮ると、1人だけもう着地していたり、1人だけ早かったりして、なかなかそろいません。撮る側の「いまだ」をゲームにしました。1人だけ地面にいる写真や、階段のようにバラバラの写真は、見ただけで笑えます。</p><ul><li>なぜ、ジャンプ写真か</li><li>満点の条件を「足の高さがそろう」にした理由</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>たまに出る、めずらしい雪山</li></ul><p class="ex"><a href="/jump/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/necktie/#notes">ネクタイを、まっすぐ締めろ。</a></h2><p class="meta">力加減のゲーム · 2026年12月1日</p><p>朝、鏡の前でネクタイを締めると、ゆるかったり、曲がっていたり、締めすぎて苦しかったりします。調べたかぎり、ゆるんだ結び目を1回引いて締め、まっすぐさと締まり具合を%で出す遊びは見つかりませんでした。</p><ul><li>なぜ、ネクタイか</li><li>判定の決め方</li><li>少しずつ寄せる作戦を防いだところ</li><li>満点はどれくらい出るか</li><li>顔が結果に反応する</li></ul><p class="ex"><a href="/necktie/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/mikan/#notes">こたつのみかんを、端ぎりぎりまで転がせ。</a></h2><p class="meta">力加減のゲーム · 2026年11月30日</p><p>5つの案に点をつけて選びました。たこ焼きを返す案やだるま落としの案は、同じ題材のゲームが多く、点が伸びませんでした。こたつのみかんを指で転がして、向かいまで届けるつもりが落としてしまう。冬に作るのにちょうどいい題材でした。</p><ul><li>なぜ、みかんか</li><li>判定の決め方</li><li>カメラを真上にした理由</li><li>満点はどれくらい出るか</li><li>たまに出る、めずらしいこたつ</li></ul><p class="ex"><a href="/mikan/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/mayuge/#notes">眉毛を、左右そろえて描け。</a></h2><p class="meta">なぞるゲーム · 2026年11月30日</p><p>5つの案に点をつけて選びました。肉まんの底の紙をはがす案は、同じころに作った「はがす・引く」ゲームと近いので見送りました。</p><ul><li>なぜ、眉毛か</li><li>判定の決め方</li><li>点線を出さない理由</li><li>満点はどれくらい出るか</li><li>顔の表情</li></ul><p class="ex"><a href="/mayuge/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/kagi/#notes">かじかんだ手で、鍵を一発で鍵穴にさせ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月30日</p><p>このときは、5つの案に点をつけて選びました。ブランコから靴を飛ばす案は、同じ遊びのアプリがすでにいくつもあると分かったので外しました。鍵を鍵穴にさす遊びは、調べたかぎりタイミングで鍵をさすものは見つからず、これに決めました。</p><ul><li>なぜ、鍵か</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/kagi/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/pizza/#notes">ピザのチーズを、ちぎれる直前までのばせ。</a></h2><p class="meta">力加減のゲーム · 2026年11月29日</p><p>5つの案に点をつけて選びました。味噌汁をこぼさずに運ぶ案、消しゴムの案、蛇口の案は、似た遊びのゲームがすでにあると分かったので外しました。</p><ul><li>なぜ、ピザか</li><li>判定の決め方</li><li>見て分かる合図</li><li>満点はどれくらい出るか</li></ul><p class="ex"><a href="/pizza/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/kobukuro/#notes">しょうゆの小袋を、まっすぐ開けろ。</a></h2><p class="meta">なぞるゲーム · 2026年11月29日</p><p>最初は「割り箸をまっすぐ半分に割る」ゲームを作り始めました。ところが、同じ遊びのゲームがすでにあると分かったので、作りかけを捨てました。同じ「引く向き1回」の操作で、しょうゆの小袋に変えました。</p><ul><li>なぜ、小袋か</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/kobukuro/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/soujiki/#notes">掃除機のコードを、バチンとさせずに巻き取れ。</a></h2><p class="meta">力加減のゲーム · 2026年11月28日</p><p>5つの案に点をつけて選びました。振った炭酸を開ける案、ソフトクリームを高く巻く案、シャボン玉を大きくする案は、同じ遊びのゲームがすでにあると分かったので外しました。</p><ul><li>なぜ、掃除機か</li><li>判定の決め方</li><li>点のつけ方を決め直したところ</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/soujiki/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/nekoball/#notes">転がってくるネコボールを、ほどける直前に撮れ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月28日</p><p>このゲームは、SNSで話題になった動画がもとになっています。夜の坂の街の石段を、くっついて丸い玉になった猫2匹が、1段ずつこちらへ転がり落ちてきます。下まで来るとほどけて、2匹とも何事もなかったように歩いていきます。</p><ul><li>もとになった動画</li><li>遊び方の決め方</li><li>判定の決め方</li><li>満点はどれくらい出るか</li></ul><p class="ex"><a href="/nekoball/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/curtain/#notes">カーテンを、一発でぴったり閉めろ。</a></h2><p class="meta">力加減のゲーム · 2026年11月28日</p><p>このときは、5つの案に点をつけて選びました。ほかの案は、自販機に小銭を入れる、おでんの具を箸で持ち上げる、レジ袋を開ける、年賀状の宛名を書く、でした。</p><ul><li>なぜ、カーテンか</li><li>判定の決め方</li><li>寝室の場面</li><li>満点はどれくらい出るか</li></ul><p class="ex"><a href="/curtain/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/strawbukuro/#notes">ストローの袋を、破らずにいちばん縮めろ。</a></h2><p class="meta">力加減のゲーム · 2026年11月27日</p><p>このときも5つの案に点をつけました。いちばん点が高かったのは「みかんの皮を一続きでむく」でしたが、同じ遊びのアプリがすでにあると分かったので外しました。</p><ul><li>なぜ、ストローの袋か</li><li>判定の決め方</li><li>難しさを決め直したところ</li><li>満点はどれくらい出るか</li></ul><p class="ex"><a href="/strawbukuro/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/nemurineko/#notes">駅で寝ている猫を、起こさずに真上から撮れ。</a></h2><p class="meta">力加減のゲーム · 2026年11月27日</p><p>このゲームは、SNSで話題になった2枚の写真がもとになっています。帰り道、駅の出口に置かれたペットキャリーの上で、小さな王冠をのせた猫が毛布をかけて寝ていた、という写真でした。</p><ul><li>もとになった写真</li><li>判定の決め方</li><li>満点の出やすさ</li><li>オチの絵</li></ul><p class="ex"><a href="/nemurineko/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/mochi/#notes">お餅を、破裂する直前で網から下ろせ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月27日</p><p>最初の案は「トイレットペーパーをミシン目で切る」でしたが、似たゲームがすでにあると分かったので外しました。カップ麺の案も、同じ理由で外しました。</p><ul><li>なぜ、焼き餅か</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/mochi/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/shampoo/#notes">シャンプーを、ワンプッシュでちょうど出せ。</a></h2><p class="meta">力加減のゲーム · 2026年11月26日</p><p>「シャンプーは500円玉くらい」という目安は、だれでも聞いたことがあります。出しすぎて手からあふれる失敗も、足りなくてもうワンプッシュする失敗も、絵で分かります。</p><ul><li>なぜ、シャンプーか</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/shampoo/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/kakinotane/#notes">ぶちまけた柿の種を、落ち葉とまちがえずに拾え。</a></h2><p class="meta">見きわめのゲーム · 2026年11月26日</p><p>このゲームは、SNSで話題になった写真がもとになっています。「柿の種を盛大にぶちまけた」という一言に、雨上がりの道に細長い落ち葉が一面に散らばった写真。落ち葉が柿の種にしか見えない、というオチでした。</p><ul><li>もとになった写真</li><li>遊び方の決め方</li><li>まちがえたときの決まり</li><li>満点はどれくらい出るか</li></ul><p class="ex"><a href="/kakinotane/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/nenrei/#notes">思い出だけで、年齢を当てます。</a></h2><p class="meta">見きわめのゲーム · 2026年11月26日</p><p>流行ったおもちゃやテレビ、学校の思い出についての質問に答えていくと、年齢をぴたりと当てる、というゲームです。ほかのゲームとちがって、腕前ではなく「その時代に何歳だったか」で決まります。</p><ul><li>どんなゲームか</li><li>しくみ</li><li>どれくらい当たるか</li><li>結果の称号</li></ul><p class="ex"><a href="/nenrei/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/tissue/#notes">駅前のティッシュを、10人全員に受け取らせろ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月26日</p><p>最初は「ティッシュを箱から1枚だけ引き抜く」ゲームを作りました。ところが、ほかの人がすでに同じ題材のゲームを作っていたと分かったので、作り直しました。</p><ul><li>作り直したいきさつ</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/tissue/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/ketchup/#notes">オムライスのケチャップを、はみ出さずにハートに描け。</a></h2><p class="meta">なぞるゲーム · 2026年11月25日</p><p>5つの案に点をつけて選びました。いちばん点が高かったのは「ティッシュを1枚だけ引き抜く」でしたが、引く速さで決まる型で、少し前に取り下げたゲームと同じ形でした。</p><ul><li>なぜ、ケチャップか</li><li>判定の決め方</li><li>満点はどれくらい出るか</li></ul><p class="ex"><a href="/ketchup/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/yuuhi/#notes">沈む夕日を、犬のおしりから出せ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月25日</p><p>このゲームは、SNSで話題になった写真がもとになっています。夕焼けの海辺で、犬が背中を丸めてふんばる横向きのシルエット。沈む夕日がちょうどおしりの真下に重なって、太陽を出しているように見える一枚でした。昔からある有名な写真が、また広まったものだと思われます。</p><ul><li>もとになった写真</li><li>遊び方の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/yuuhi/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/orca/#notes">プールのシャチになって、線ギリギリまで乗り上げろ。</a></h2><p class="meta">力加減のゲーム · 2026年11月24日</p><p>このゲームは、SNSで話題になった動画がもとになっています。水族館のプールで、シャチが水ぎわの浅いスロープに自分から乗り上げ、尾びれを上げて反った姿で遊んでいる、という場面でした。</p><ul><li>もとになった動画</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/orca/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/penguin/#notes">大好きで寄ってくるペンギンを、全員1枚に収めろ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月24日</p><p>このゲームは、SNSで話題になった動画がもとになっています。飼育員さんがスマホを向けると、ペンギンが次々に寄ってきて、カメラに迫ってくる、という場面でした。</p><ul><li>もとになった動画</li><li>作り直したいきさつ</li><li>判定の決め方</li><li>満点はどれくらい出るか</li></ul><p class="ex"><a href="/penguin/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/koppu/#notes">コップの水を、こぼさずに表面張力ギリギリまで注げ。</a></h2><p class="meta">力加減のゲーム · 2026年11月23日</p><p>コップに水をなみなみ注いで、ふちから少し盛り上がったところで止める。だれでもやったことがあって、こぼれる瞬間が絵になります。</p><ul><li>なぜ、コップの水か</li><li>判定の決め方</li><li>ねらいを見せた理由</li><li>満点はどれくらい出るか</li><li>絵と音で気をつけたところ</li></ul><p class="ex"><a href="/koppu/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/kaisatsu/#notes">改札で、止まらずにICカードをタッチしろ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月22日</p><p>5つの案に点をつけて選びました。ポテチの袋を開ける案も同じ点でしたが、速さで決まる型でした。その少し前に作った卵のゲーム（速さの型）で「感覚と結果が一致しない」という声が続いていたので、今回は避けて改札にしました。</p><ul><li>なぜ、改札か</li><li>判定の決め方</li><li>分かりやすくするために直したところ</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/kaisatsu/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/onigiri/#notes">コンビニおにぎりの海苔を、破らずに開けろ。</a></h2><p class="meta">なぞるゲーム · 2026年11月22日</p><p>コンビニのおにぎりを開けると、海苔の角がフィルムに残ってちぎれる。だれでも一度はやったことがあるはずです。</p><ul><li>なぜ、おにぎりか</li><li>判定の決め方</li><li>きれいに開けたらタイム勝負</li><li>どれくらい難しいか</li></ul><p class="ex"><a href="/onigiri/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/hamigaki/#notes">歯みがき粉を、はみ出さずに歯ブラシいっぱいに出せ。</a></h2><p class="meta">力加減のゲーム · 2026年11月21日</p><p>5つの案に点をつけたところ、「歯みがき粉」と「コップの水を表面張力ギリギリまで注ぐ」が同じ点でした。歯ブラシのほうが横長で画面の真ん中に収まり、垂れる、洗面台にポトリと落ちる、という失敗も絵として分かりやすいので、こちらにしました。コップの水は、2日後に別のゲームとして作りました。</p><ul><li>なぜ、歯みがき粉か</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/hamigaki/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/tsurikawa/#notes">満員電車で、つり革をつかめ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月21日</p><p>満員電車でつり革をつかみそこねて、となりの人にもたれてしまう。通勤や通学で電車に乗る人なら、たいてい覚えのある場面です。</p><ul><li>なぜ、つり革か</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>絵でこだわったところ</li></ul><p class="ex"><a href="/tsurikawa/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/label/#notes">ペットボトルのラベルを、一回で全部はがせ。</a></h2><p class="meta">なぞるゲーム · 2026年11月20日</p><p>ミシン目にそって引いたのに、途中で横にそれてラベルが輪のまま残る。ペットボトルを分別する人なら、ほとんどの人がやったことがあるはずです。ラベルが腹巻きのように残る失敗の絵も、すぐに分かります。</p><ul><li>なぜ、ラベルか</li><li>判定の決め方</li><li>公開してから変えたところ</li><li>どれくらい難しいか</li></ul><p class="ex"><a href="/label/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/tamago/#notes">卵を片手で割って、殻を1つも入れるな。</a></h2><p class="meta">なぞるゲーム · 2026年11月19日</p><p>卵を片手で割るのは、料理に慣れた人の得意技です。殻がボウルに入って、指でつまみ出すのも、よくある失敗です。</p><ul><li>なぜ、卵か</li><li>2回作り直したところ</li><li>判定の決め方</li><li>絵で気をつけたところ</li></ul><p class="ex"><a href="/tamago/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/hanketsu/#notes">六法を見ずに、判決を当てろ。</a></h2><p class="meta">見きわめのゲーム · 2026年11月19日</p><p>本当にあった裁判で、裁判所がどんな判決を出したかを当てるクイズです。常識で考えると逆に思える判決が多く、1問ごとに「へぇ」となるように選びました。</p><ul><li>どんなゲームか</li><li>問題の選び方で守ったこと</li><li>選択肢の作り方</li><li>出てくる事件</li></ul><p class="ex"><a href="/hanketsu/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/tape/#notes">セロハンテープの端を、一発で見つけろ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月19日</p><p>セロハンテープの端が見つからなくて、爪でぐるぐる探す。だれでもやったことがあるはずです。</p><ul><li>なぜ、セロハンテープか</li><li>判定の決め方</li><li>満点はどれくらい出るか</li></ul><p class="ex"><a href="/tape/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/jidoudoa/#notes">自動ドアに気づいてもらえ。</a></h2><p class="meta">力加減のゲーム · 2026年11月19日</p><p>自動ドアの前に立ったのに開かない。近づきすぎてガラスにぶつかりそうになる。だれでも一度は経験している、少し恥ずかしい場面です。</p><ul><li>なぜ、自動ドアか</li><li>判定の決め方</li><li>満点はどれくらい出るか</li><li>オチの絵</li></ul><p class="ex"><a href="/jidoudoa/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/natto/#notes">納豆のタレを、手につけずに開けろ。</a></h2><p class="meta">なぞるゲーム · 2026年11月19日</p><p>納豆のタレの小袋は、切り口からタレが飛んで指がべたべたになる、朝の小さなストレスの代表です。</p><ul><li>なぜ、納豆のタレか</li><li>遊び方を削ったところ</li><li>判定の決め方</li><li>たまに起きること</li></ul><p class="ex"><a href="/natto/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/shotoku/#notes">聖徳太子体験｜10人の話を、いっぺんに聞き分けろ。</a></h2><p class="meta">見きわめのゲーム · 2026年11月19日</p><p>聖徳太子は10人の話を一度に聞き分けた、という言い伝えがあります。本当にそんなことができるのか、自分の耳で試すゲームです。</p><ul><li>どんなゲームか</li><li>判定の決め方</li><li>声の作り方</li></ul><p class="ex"><a href="/shotoku/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/renji/#notes">電子レンジを、チンと鳴らさずに止めろ。</a></h2><p class="meta">タイミングのゲーム · 2026年11月19日</p><p>それまでに作ったゲームを見返すと、よく遊ばれたのは、日常の動作をひと言の変なルールにしたものでした。中でも料理や台所の場面が多くありました。</p><ul><li>なぜ、電子レンジか</li><li>目盛りのダイヤルにした理由</li><li>ズームで結果を見せる</li></ul><p class="ex"><a href="/renji/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/kidoku/#notes">既読をつけずに、全部読め。</a></h2><p class="meta">なぞるゲーム · 2026年11月19日</p><p>既読をつけたくない気まずさは、メッセージアプリを使う人ならほとんどの人が分かります。ゲームを作る人の外にも届く題材だと考えました。</p><ul><li>なぜ、既読か</li><li>遊び方の決め方</li><li>守ったこと</li></ul><p class="ex"><a href="/kidoku/#notes">制作ノートを読む</a></p></section>
+<section class="nt"><h2><a href="/yugiri/#notes">カップ焼きそばの湯切りで、麺を1本も落とすな。</a></h2><p class="meta">なぞるゲーム · 2026年11月19日</p><p>このゲームを作る前に、話題になった個人のブラウザゲーム106本と、それまでに自分で出したゲームの投稿30本を調べました。よく遊ばれたものには、リンクからすぐ遊べる、結果が人によってちがって見せたくなる、1回が短い、日本人ならだれでも知っている日常の動作、動画の最初の2秒で何をするか分かる、という共通点がありました。</p><ul><li>このサイトの最初の「本命」</li><li>判定の決め方</li><li>たまに起きること</li></ul><p class="ex"><a href="/yugiri/#notes">制作ノートを読む</a></p></section>
+</main>
+<footer><a href="/">ゲーム一覧</a><a href="/notes/">制作ノート</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/notes/" lang="en">English</a><br>© 2026 kzaaa00</footer>
+</div>
+<script src="/ads/ads.js" defer></script>
+</body>
+</html>
