@@ -22,6 +22,11 @@
     result: ADMAX_RESULT,
     list:   ADMAX_LIST
   };
+  // 画面の下に貼りつく広告（12/9 本人の依頼で、遊ばれていないゲームで試す）。結果画面が出ている間だけ出す（遊んでいる間は出さない）。
+  // id が空のあいだは何も出さない。AdMax の「スマホ 320×50」の枠（ふつうのバナー。AdMax 側のオーバーレイ設定は使わない）の ID を入れる。
+  // 試すゲームを増やすときは STICKY_PAGES に足す。やめるときは id を '' にする。
+  var STICKY = { type: 'admax', id: '19c43dde1f7f25ffa73da591748cd2b6' };  // 忍者AdMax「tapitta下固定」（スマホ 320×50）
+  var STICKY_PAGES = /^\/(koppu)\//;
   // 英語版（/en/ 以下）の枠。i-mobile は日本向けなので、AdSense の審査が通るまでは AdMax。
   // AdSense の審査が通ったら ADSENSE_OK を true にするだけで、英語版は AdSense に切り替わる。
   var ADSENSE_OK = false;
@@ -72,7 +77,7 @@
     setTimeout(function () {
       var a = document.activeElement;
       if (a && a.tagName === 'IFRAME') {
-        var w = a.closest && a.closest('.tpAd');
+        var w = a.closest && a.closest('.tpAd,.tpSticky');
         if (w) track('ad-tap-' + w.getAttribute('data-slot'));
       }
     }, 0);
@@ -128,7 +133,19 @@
       '.tpAd small{display:block;font-size:10px;letter-spacing:.1em;color:#8a8f99;margin-bottom:4px}' +
       '.tpAd .tpAdBox{min-height:250px;display:flex;align-items:center;justify-content:center}' +
       // 結果画面のボタンの列の中に置くとき。上のボタンとは 12+16=28px、下のボタンとは 20+12=32px あける（誤タップ防止）
-      '.btns .tpAdHost{width:100%}.btns .tpAdHost .tpAd{margin:16px auto 20px}';
+      '.btns .tpAdHost{width:100%}.btns .tpAdHost .tpAd{margin:16px auto 20px}' +
+      // 画面の下に貼りつく広告。X アプリの中では、下に X の「×・URL・再読み込み」のバー（約65px）があり、その上に出すと
+      // 「もう一回」「Xで共有」に重なる（誤タップのもと）ので、画面の上に貼りつける（結果画面の中身はその分下げる）
+      '.tpSticky{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;justify-content:center;align-items:center;' +
+      'padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);box-shadow:0 -2px 8px rgba(0,0,0,.15)}' +
+      'html.inx .tpSticky{top:0;bottom:auto;padding:4px 0;box-shadow:0 2px 8px rgba(0,0,0,.15)}' +
+      'html.inx .tpSticky .tpStickyX{top:auto;bottom:-14px}' +
+      '.tpSticky[hidden]{display:none}' +
+      '.tpSticky small{position:absolute;left:6px;top:2px;font-size:9px;color:#8a8f99;letter-spacing:.1em}' +
+      '.tpSticky .tpStickyX{position:absolute;right:4px;top:-14px;width:28px;height:28px;border-radius:50%;border:0;background:#5a5f69;color:#fff;font:700 15px/28px sans-serif;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.3)}' +
+      // 広告に隠れないよう、結果画面の下をその分あける
+      '#result.tpHasSticky{padding-bottom:calc(86px + 62px)!important}' +
+      'html.inx #result.tpHasSticky{padding-top:72px!important;padding-bottom:86px!important}';
     document.head.appendChild(s);
   }
 
@@ -173,6 +190,35 @@
   }
   function canRefresh(cfg) { return cfg.type === 'admax' || cfg.type === 'imobile'; }
 
+  // 画面の下に貼りつく広告。結果画面が開くたびに新しい広告に入れ替える。×で閉じたら、そのページを開いている間は出さない。
+  var sticky = null, stickyClosed = false;
+  function showSticky(result) {
+    if (!STICKY.id || !STICKY_PAGES.test(location.pathname) || stickyClosed) return;
+    style();
+    if (!sticky) {
+      sticky = document.createElement('div'); sticky.className = 'tpSticky'; sticky.setAttribute('data-slot', 'sticky');
+      sticky.innerHTML = '<small>' + AD_LABEL + '</small><div class="tpStickyBox"></div>' +
+        '<button type="button" class="tpStickyX" aria-label="' + (EN ? 'Close ad' : '広告を閉じる') + '">×</button>';
+      document.body.appendChild(sticky);
+      sticky.lastChild.addEventListener('click', function () {
+        stickyClosed = true; hideSticky(result); track('ad-close-sticky');
+      });
+    }
+    var box = sticky.querySelector('.tpStickyBox'); box.innerHTML = '';
+    var f = document.createElement('iframe');
+    f.src = '/ads/frame.html?admax=' + STICKY.id;
+    f.title = AD_LABEL; f.width = 320; f.height = 50; f.scrolling = 'no'; f.loading = 'eager';
+    f.style.cssText = 'border:0;display:block;width:320px;height:50px;overflow:hidden';
+    box.appendChild(f);
+    sticky.hidden = false;
+    result.classList.add('tpHasSticky');
+    track('ad-show-sticky');
+  }
+  function hideSticky(result) {
+    if (sticky) { sticky.hidden = true; sticky.querySelector('.tpStickyBox').innerHTML = ''; }
+    if (result) result.classList.remove('tpHasSticky');
+  }
+
   function init() {
     // 一覧ページ
     var list = document.getElementById('adList');
@@ -183,9 +229,10 @@
     if (!btns || !SLOTS.result) return;
     var host = null, shown = false;
     function check() {
-      if (result.hidden) { shown = false; return; }
+      if (result.hidden) { shown = false; hideSticky(result); return; }
       if (shown) return;
       shown = true;
+      showSticky(result);
       if (!host) {
         host = document.createElement('div'); host.className = 'tpAdHost';
         // 12/7 本人の判断で少し上に寄せた：前はボタンの列の一番下で、スマホでは広告がスクロールしないと見えなかった。
