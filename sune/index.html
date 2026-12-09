@@ -51,6 +51,23 @@ body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highli
 #title h1{font-family:var(--display);font-weight:400;font-size:clamp(17px,5.7vw,22px);line-height:1.4;margin:0 0 7px;color:var(--head)}
 #title .tcard p.lead{margin:0 0 10px;font-size:12.5px;line-height:1.55;font-weight:700}
 #title .tcard p.lead b{color:var(--red)}
+
+/* how to play, on the title card: the crank spins back, tap 1 at the mark, then it rolls forward and speeds up, taps 2 and 3 at the same mark (looks only) */
+#title .howto{display:flex;align-items:center;gap:9px;margin:0 0 10px;text-align:left}
+#title .howto svg{flex:0 0 auto;width:72px;height:72px;border-radius:14px;background:#eef2f7}
+#title .howto p.lead{margin:0;flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.5}
+#title .howto p.lead span{display:block}
+#title .howto p.lead span+span{margin-top:4px}
+#title .howto .dc{transform-origin:36px 42px;animation:dSpin 4.4s linear infinite}
+#title .howto .dh{transform-origin:60px 42px;opacity:0;animation:dHit 4.4s linear infinite}
+#title .howto .dn{font:900 15px var(--body);fill:#c22b38;text-anchor:middle;opacity:0}
+#title .howto .dn1{animation:dN1 4.4s linear infinite}#title .howto .dn2{animation:dN2 4.4s linear infinite}#title .howto .dn3{animation:dN3 4.4s linear infinite}
+@keyframes dSpin{0%{transform:rotate(200deg);opacity:0}5%{opacity:1}30%{transform:rotate(0deg)}54%{transform:rotate(180deg)}70%{transform:rotate(360deg)}90%{transform:rotate(360deg);opacity:1}96%,100%{transform:rotate(360deg);opacity:0}}
+@keyframes dHit{0%,29.9%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(.7)}39%{opacity:0;transform:scale(1.7)}53.9%{opacity:0;transform:scale(.6)}54%{opacity:1;transform:scale(.7)}63%{opacity:0;transform:scale(1.7)}69.9%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(.7)}79%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes dN1{0%,29.9%{opacity:0}30%,53.9%{opacity:1}54%,100%{opacity:0}}
+@keyframes dN2{0%,53.9%{opacity:0}54%,69.9%{opacity:1}70%,100%{opacity:0}}
+@keyframes dN3{0%,69.9%{opacity:0}70%,90%{opacity:1}96%,100%{opacity:0}}
+@media (max-height:600px){#title .howto{margin-bottom:8px}#title .howto svg{width:62px;height:62px}#title .howto p.lead{font-size:12px}}
 .btn{border:0;border-radius:14px;background:var(--red);color:#fff;font:900 18px var(--body);padding:15px 0;width:min(100%,300px);box-shadow:0 5px 0 var(--red-d);cursor:pointer}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9ccd2}
@@ -214,7 +231,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 
   <div id="title" class="panel"><div class="tcard">
     <h1>自転車のペダルを、<br>すねにぶつけずに<br>こぎ出せ。</h1>
-    <p class="lead">ペダルが<b>真ん前</b>に来たら<b>タップ</b>。<br>右、左、右と <b>3回</b> ふみこむ。<br>ずれが小さいほど高得点。<br>ふみ外すと、ペダルが<b>すね</b>に。</p>
+    <div class="howto"><svg class="demo" viewBox="0 0 84 84" aria-hidden="true"><line x1="4" y1="72" x2="80" y2="72" stroke="#c4ccd6" stroke-width="2" stroke-linecap="round"/><g class="dc"><line x1="36" y1="42" x2="12" y2="42" stroke="#8f97a6" stroke-width="4" stroke-linecap="round"/><rect x="5" y="39" width="14" height="6" rx="2" fill="#22242c"/></g><circle cx="36" cy="42" r="10" fill="#e4e8ee" stroke="#8f97a6" stroke-width="1.6"/><g class="dc"><line x1="36" y1="42" x2="60" y2="42" stroke="#aab2c0" stroke-width="4.5" stroke-linecap="round"/><rect x="53" y="39" width="14" height="6" rx="2" fill="#34373f"/><rect x="55" y="40.5" width="4" height="3" rx="1" fill="#ffb02e"/><rect x="61" y="40.5" width="4" height="3" rx="1" fill="#ffb02e"/></g><circle cx="36" cy="42" r="2.6" fill="#8f97a6"/><path d="M69 42 L78 36.5 L78 47.5 Z" fill="#ffd23f" stroke="#1f2a4d" stroke-width="1.2" stroke-linejoin="round"/><circle class="dh" cx="60" cy="42" r="10" fill="none" stroke="#c22b38" stroke-width="3"/><text class="dn dn1" x="60" y="22">1</text><text class="dn dn2" x="60" y="22">2</text><text class="dn dn3" x="60" y="22">3</text></svg><p class="lead"><span>ペダルが<b>黄色い印</b>に来たら<b>タップ</b>。</span><span>次のペダルも<b>同じ所</b>で。全部で<b>3回</b>。</span><span>ずれが小さいほど高得点。</span><span>大きく外すと、ペダルが<b>すね</b>に。</span></p></div>
     <button class="btn" id="startBtn" type="button">はじめる</button>
     <p class="fine">登場するものはすべて架空です。音が出ます。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
   </div>
@@ -265,7 +282,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 /* tapitta kit core: sound, clock, rounds, rare looks (looks only), HUD, result screen, result image, sharing.
    The game file defines GM (see README). Strings come from S (one language per page). */
 const $=id=>document.getElementById(id);
-const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "こぎ出し度", "hudReady": "ペダルが真ん前に来たら、タップ", "hudRide": "次は左足。真ん前で、タップ", "hudLast": "最後は右足。真ん前で、タップ", "word": "ガンッ", "tagOff": "ずれ {0}度", "stSum": "ずれの合計 {0}度", "stPerfect": "ずれの合計 {0}度。ぴったり", "stHit": "{0}回目を {1}度ふみ外した", "stNone": "{0}回目をふみそこねた", "tPerfect": "ペダルと話せる人", "t95": "信号ダッシュの王", "t85": "なめらかに出る人", "t70": "ふつうに出られる人", "t45": "ちょっとふらつく人", "tLow": "よろよろ出発の人", "tHit0": "一歩目でやった人", "tHit1": "左足でふみ外した人", "tHit2": "あと一歩だった人", "tBlind": "ペダルを見てない人", "early": "早い {0}度", "late": "遅い {0}度", "just": "ぴったり", "lEach": "1回目から {0}・{1}・{2}", "lRule": "合計 {0}度以下で満点。1度ごとに {1}点の減点", "lFail": "真ん前から {0}度より外でふむと、足がすべる", "fb": "いちばんずれたのは {0}回目（{1}度）", "fbPerfect": "3回とも、ほぼ真ん前でふんだ", "fbHit": "{0}回目でふみ外して、ペダルがすねに来た", "rk_flower": "花かごの自転車", "rk_racer": "赤いレーサー", "rk_snow": "雪の朝", "rk_neon": "ネオンの夜", "rk_moon": "月面サイクリング", "rk_gold": "黄金の自転車", "rk_rainbow": "虹の朝"},CFG={"slug": "sune", "url": "https://tapitta.com/sune/", "game": "自転車のペダルを、すねにぶつけずにこぎ出せ。", "share": "自転車のペダルを、すねにぶつけずにこぎ出せ", "creator": "@ordwxjhj", "hook": "__sune", "three": false, "theme": {"paper": "#fbf7f1", "accent": "#d8432c", "ink": "#24262b", "title": "#8a2414", "rule": "#1f2a4d", "sub": "#6f7480"}};
+const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "こぎ出し度", "hudReady": "ペダルが黄色い印に来たら、タップ", "hudRide": "2回目。次のペダルも印の所でタップ", "hudLast": "3回目。もう一度、印の所でタップ", "here": "ここに来たらタップ", "word": "ガンッ", "tagOff": "ずれ {0}度", "stSum": "ずれの合計 {0}度", "stPerfect": "ずれの合計 {0}度。ぴったり", "stHit": "{0}回目を {1}度ふみ外した", "stNone": "{0}回目をふみそこねた", "tPerfect": "ペダルと話せる人", "t95": "信号ダッシュの王", "t85": "なめらかに出る人", "t70": "ふつうに出られる人", "t45": "ちょっとふらつく人", "tLow": "よろよろ出発の人", "tHit0": "一歩目でやった人", "tHit1": "左足でふみ外した人", "tHit2": "あと一歩だった人", "tBlind": "ペダルを見てない人", "early": "早い {0}度", "late": "遅い {0}度", "just": "ぴったり", "lEach": "1回目から {0}・{1}・{2}", "lRule": "合計 {0}度以下で満点。1度ごとに {1}点の減点", "lFail": "真ん前から {0}度より外でふむと、足がすべる", "fb": "いちばんずれたのは {0}回目（{1}度）", "fbPerfect": "3回とも、ほぼ真ん前でふんだ", "fbHit": "{0}回目でふみ外して、ペダルがすねに来た", "rk_flower": "花かごの自転車", "rk_racer": "赤いレーサー", "rk_snow": "雪の朝", "rk_neon": "ネオンの夜", "rk_moon": "月面サイクリング", "rk_gold": "黄金の自転車", "rk_rainbow": "虹の朝"},CFG={"slug": "sune", "url": "https://tapitta.com/sune/", "game": "自転車のペダルを、すねにぶつけずにこぎ出せ。", "share": "自転車のペダルを、すねにぶつけずにこぎ出せ", "creator": "@ordwxjhj", "hook": "__sune", "three": false, "theme": {"paper": "#fbf7f1", "accent": "#d8432c", "ink": "#24262b", "title": "#8a2414", "rule": "#1f2a4d", "sub": "#6f7480"}};
 const fmt=(s,...a)=>String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const SHARE_URL=(()=>{const h=location.href;if(/^https?:\/\/tapitta\.com\//.test(h))return h.split('#')[0].split('?')[0];return CFG.url;})();
 const BODYF='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif',DISPF='"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
@@ -813,6 +830,13 @@ function scene(x,t){const L=LK(),a=Lay(),s=a.s,ph=G.phase,r=G.res,C=layers();
     x.strokeStyle=r.perfect?'#35b06a':'#e83c30';x.lineWidth=1.3;ln(x,0,0,Math.cos(dir)*(R+4),Math.sin(dir)*(R+4));x.lineWidth=2.6;x.beginPath();x.arc(0,0,R,Math.min(0,dir),Math.max(0,dir));x.stroke();}
   x.restore();
   /* words on top (screen px) */
+  /* how to play (looks only, never judged): a ring where the pedal should be when you tap; before the first tap, an arrow and a label under it */
+  if((ph==='ready'||ph==='ride')&&!SNAP&&G.plan===undefined){const gx=a.OX+CR*s,gy=a.FY-GR*s,pu=.5+.5*Math.sin(t/170),R=(ph==='ready'?9+1.2*pu:8)*s;
+    x.save();x.globalAlpha=ph==='ready'?1:.5;x.lineWidth=2.5;x.setLineDash([5,4]);x.lineDashOffset=-t/40;x.strokeStyle='rgba(31,42,77,.5)';circ(x,gx,gy,R+1.6);x.stroke();x.strokeStyle='#fff';circ(x,gx,gy,R);x.stroke();x.setLineDash([]);
+    if(ph==='ready'){x.font='900 14px '+FONT;const w=x.measureText(S.here).width+24,ty=Math.min(gy+R+44,H-24),bx=clamp(gx,w/2+8,352-w/2);
+      x.strokeStyle='#fff';x.lineWidth=2.5;x.lineCap='round';ln(x,gx,gy+R+8,gx,ty-14);x.fillStyle='#fff';x.beginPath();x.moveTo(gx,gy+R+3);x.lineTo(gx-6,gy+R+11);x.lineTo(gx+6,gy+R+11);x.closePath();x.fill();
+      x.fillStyle='rgba(22,28,54,.92)';rr(x,bx-w/2,ty-14,w,28,14);x.fill();x.fillStyle='#ffe9b8';x.textAlign='center';x.textBaseline='middle';x.fillText(S.here,bx,ty+.5);}
+    x.restore();}
   if(fx.hit>=0){const hp={x:a.OX+P.shin.x*s,y:a.FY-GR*s+P.shin.y*s},b=SNAP?1:ease(clamp(fx.hit/.1,0,1));x.save();x.translate(clamp(hp.x+5*s,70,300),hp.y-23*s);x.rotate(-.14);x.scale(b,b);x.font='900 '+Math.round(15*s)+'px '+FONT;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='#fff';x.lineWidth=7;x.strokeText(S.word,0,0);x.fillStyle='#e2372c';x.fillText(S.word,0,0);x.restore();}
   if(ph==='done'&&!failing&&SNAP){const i=r.worst,txt=fmt(S.tagOff,r.abs[i].toFixed(1));x.font='900 13px '+FONT;const w=x.measureText(txt).width+18,X=clamp(a.OX+(CR+22)*s,w/2+6,354-w/2),Y=a.FY-GR*s+((i===0?-r.es[i]:r.es[i])>=0?24:-24);
     x.fillStyle=r.perfect?'#35b06a':'#e2372c';rr(x,X-w/2,Y-11,w,22,11);x.fill();x.strokeStyle='#fff';x.lineWidth=2;rr(x,X-w/2,Y-11,w,22,11);x.stroke();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,X,Y+.5);}
