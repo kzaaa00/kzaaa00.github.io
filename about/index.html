@@ -46,6 +46,7 @@ footer a{color:var(--muted);margin-right:16px}
 .tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
 .tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
 .tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}
 .tpCats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .tpCats a{display:block;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--tp-ink);text-decoration:none}
 .tpCats a:hover{border-color:var(--tp-accent)}
@@ -53,7 +54,7 @@ footer a{color:var(--muted);margin-right:16px}
 </style><!--/tpHead-->
 </head>
 <body>
-<!--tpTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ">tapitta</a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/about/">サイトについて</a></nav></div></header><!--/tpTop-->
+<!--tpTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ">tapitta</a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/notes/">制作ノート</a><a href="/about/">サイトについて</a></nav></div></header><!--/tpTop-->
 <div class="wrap">
 <header><h1>このサイトについて</h1></header>
 <main class="doc">
@@ -61,7 +62,7 @@ footer a{color:var(--muted);margin-right:16px}
 <p>tapitta（タピッタ）は、スマホ向けの小さなブラウザゲームを公開しているサイトです。どのゲームも1回が数秒から数十秒で、リンクを開けばすぐに遊べます。結果はパーセントや本数などの数字と称号で出るので、友だちと比べたり、Xにシェアしたりして楽しめます。</p>
 <h2>ゲームの作り方</h2>
 <p>どのゲームも、身の回りでよくある「ちょっとした瞬間」を1つ選んで作っています。電子レンジを鳴る前に止める、ペットボトルのラベルを一回ではがす、納豆のタレを手につけずにかける。だれもが一度はやったことのある小さな挑戦を、指1本で遊べるタイミングや力加減のゲームにしています。</p>
-<p>各ゲームのページには、遊び方とうまくいくコツをのせています。ページの下には、そのゲームを作ったときに決めたことや、ボツにした案、公開前に試した数字をまとめた「制作ノート」もあります。ゲームは指の使い方で<a href="/category/">4つのカテゴリ</a>（タイミング、力加減、なぞる、見きわめ）に分けています。新しいゲームは、ほぼ毎日追加しています。</p>
+<p>各ゲームのページには、遊び方とうまくいくコツをのせています。ページの下には、そのゲームを作ったときに決めたことや、ボツにした案、公開前に試した数字をまとめた「制作ノート」もあります（<a href="/notes/">ノートの一覧</a>）。ゲームは指の使い方で<a href="/category/">4つのカテゴリ</a>（タイミング、力加減、なぞる、見きわめ）に分けています。新しいゲームは、ほぼ毎日追加しています。</p>
 <h2>ゲームの決まりごと</h2>
 <ul>
 <li><b>運ではなく腕で決まる。</b>毎回同じ条件で始まり、同じつもりの操作なら同じ結果になるように作っています。</li>

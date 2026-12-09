@@ -31,18 +31,18 @@ SKIP = {'omakase'}  # ゲームではない補助ページ（noindex）
 L = {
     'ja': dict(
         home='/', logo_label='tapitta トップ', menu='サイトメニュー',
-        nav=[('/', 'ゲーム一覧'), ('/category/', 'カテゴリ'), ('/about/', 'サイトについて')],
+        nav=[('/', 'ゲーム一覧'), ('/category/', 'カテゴリ'), ('/notes/', '制作ノート'), ('/about/', 'サイトについて')],
         crumb='ゲーム一覧', play='遊び方', tips='うまくいくコツ', about='このゲームについて',
         notes='制作ノート', lede='このゲームを作ったときに決めたことと、試した数字の記録です。',
         date='公開', rel_any='ほかのゲーム', more_cat='{t}をすべて見る', more_all='ゲーム一覧を見る',
-        foot=[('/', 'ゲーム一覧'), ('/about/', 'このサイトについて・お問い合わせ'), ('/privacy/', 'プライバシーポリシー')],
+        foot=[('/', 'ゲーム一覧'), ('/notes/', '制作ノート'), ('/about/', 'このサイトについて・お問い合わせ'), ('/privacy/', 'プライバシーポリシー')],
         other=('English', 'en'), foot_label='フッター', boiler=(r'架空', 45)),
     'en': dict(
         home='/en/', logo_label='tapitta home', menu='Site menu',
-        nav=[('/en/', 'Games'), ('/en/about/', 'About')],
+        nav=[('/en/', 'Games'), ('/en/notes/', 'Making notes'), ('/en/about/', 'About')],
         crumb='All games', play='How to play', tips='Tips', about='About this game',
         notes='Making notes', lede='What was decided while making this game, and the numbers that were tested.', date='Released', rel_any='More games', more_cat='', more_all='See all games',
-        foot=[('/en/', 'Games'), ('/en/about/', 'About & contact'), ('/en/privacy/', 'Privacy')],
+        foot=[('/en/', 'Games'), ('/en/notes/', 'Making notes'), ('/en/about/', 'About & contact'), ('/en/privacy/', 'Privacy')],
         other=('日本語', 'ja'), foot_label='Footer', boiler=(r'made up|fictional', 70)),
 }
 
@@ -56,7 +56,8 @@ TOP_CSS = '''.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-l
 .tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
 .tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
 .tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
-.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}'''
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}'''
 
 CARDS_CSS = '''.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
@@ -279,7 +280,7 @@ def build_page(s, lang, slug, g, ctx):
             b.append('<h2>%s</h2>' % l['about'] + ''.join('<p>%s</p>' % esc(x) for x in about))
     b.append('</div></div>\n<div class="tpBody">')
     if n.get('notes'):
-        b.append('<section class="tpNotes"><h2>%s</h2>' % l['notes'] + ('<p class="tpLede">%s</p>' % l['lede'] if l['lede'] else ''))
+        b.append('<section class="tpNotes" id="notes"><h2>%s</h2>' % l['notes'] + ('<p class="tpLede">%s</p>' % l['lede'] if l['lede'] else ''))
         if n.get('shot'):
             pre = '/' if lang == 'ja' else '/en/'
             b.append('<figure class="tpShot"><img src="%s%s/play.png" alt="%s" width="1200" height="630" loading="lazy"><figcaption>%s</figcaption></figure>'
@@ -341,17 +342,17 @@ def cats_nav(ctx):
 
 
 PAGE = '''<!doctype html>
-<html lang="ja">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<title>{title}｜tapitta</title>
+<title>{title}{sep}tapitta</title>
 <meta name="description" content="{desc}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{title}｜tapitta">
+<meta property="og:title" content="{title}{sep}tapitta">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary">
@@ -380,6 +381,16 @@ h1{{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,32px);li
 .cat .ex{{margin-top:8px;font-size:13.5px;color:var(--tp-muted)}}
 .cat .ex a,.others a{{color:var(--tp-accent);font-weight:700}}
 .others{{margin:28px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}}
+.nt{{padding:22px 0;border-top:1px solid var(--tp-line)}}
+.nt:first-of-type{{margin-top:22px}}
+.nt h2{{font-size:18px;font-weight:900;line-height:1.45;margin:0 0 2px}}
+.nt h2 a{{color:var(--tp-ink);text-decoration:none}}
+.nt h2 a:hover{{color:var(--tp-accent)}}
+.nt .meta{{margin:0 0 8px;font-size:12.5px;color:var(--tp-muted)}}
+.nt p{{margin:0;max-width:680px;font-size:15px;line-height:1.85}}
+.nt ul{{margin:8px 0 0;padding-left:1.2em;max-width:680px;font-size:14px;color:var(--tp-muted)}}
+.nt .ex{{margin-top:8px;font-size:13.5px}}
+.nt .ex a{{color:var(--tp-accent);font-weight:700}}
 footer{{margin-top:40px;padding-top:16px;border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted)}}
 footer a{{color:var(--tp-muted);margin-right:16px}}
 a:focus-visible{{outline:3px solid var(--tp-accent);outline-offset:2px}}
@@ -391,7 +402,7 @@ a:focus-visible{{outline:3px solid var(--tp-accent);outline-offset:2px}}
 <main>
 {body}
 </main>
-<footer><a href="/">ゲーム一覧</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" lang="en">English</a><br>© 2026 kzaaa00</footer>
+<footer>{foot}<br>© 2026 kzaaa00</footer>
 </div>
 <script src="/ads/ads.js" defer></script>
 </body>
@@ -399,9 +410,50 @@ a:focus-visible{{outline:3px solid var(--tp-accent);outline-offset:2px}}
 '''
 
 
-def page_html(title, desc, url, body):
+def page_html(title, desc, url, body, lang='ja', alt=None):
+    l = L[lang]
+    foot = ''.join('<a href="%s">%s</a>' % (h, esc(t)) for h, t in l['foot'])
+    olang = l['other'][1]
+    foot += '<a href="%s" lang="%s">%s</a>' % (alt or ('/' if olang == 'ja' else '/en/'), olang, l['other'][0])
     return PAGE.format(title=esc(title), desc=html.escape(desc), url=url, tokens=TOKENS, top_css=TOP_CSS, cards_css=CARDS_CSS,
-                       top=top_bar('ja'), body=body)
+                       top=top_bar(lang), body=body, lang=lang, sep='｜' if lang == 'ja' else ' | ', foot=foot)
+
+
+NOTES_TXT = {
+    'ja': dict(title='制作ノート', crumb=('/', 'ゲーム一覧'),
+               desc='tapitta のミニゲームを作ったときに決めたこと、ボツにした案、公開前に試した数字をまとめた制作ノートの一覧です。',
+               lead='tapitta のゲームは、どれも「題材を選ぶ」「判定を決める」「満点がどれくらい出るかを計算で確かめる」という順で作っています。各ゲームのページの下に、そのとき決めたことやボツにした案、公開前に試した数字を「制作ノート」としてのせています。ここでは、そのノートを新しいゲームから順に並べました。',
+               count='%d本（新しい順）', read='制作ノートを読む', play='遊んでみる'),
+    'en': dict(title='Making notes', crumb=('/en/', 'All games'),
+               desc='Notes on how each tapitta mini game was made: the decisions, the dropped ideas and the numbers tested before release.',
+               lead='Every tapitta game is made the same way: pick a theme, decide how the score works, then check by calculation how often a perfect score happens. Each game page ends with making notes on those decisions, the ideas that were dropped and the numbers tested before release. This page lists all of them, newest game first.',
+               count='%d games (newest first)', read='Read the making notes', play='Play it'),
+}
+
+
+def notes_pages(ctx):
+    """rel path -> 文。/notes/ と /en/notes/（制作ノートの一覧）。"""
+    out = {}
+    for lang, base in (('ja', ''), ('en', 'en/')):
+        t, pre = NOTES_TXT[lang], '/' + base
+        slugs = [s for s in ctx.in_cat(lang, None) if (ctx.notes[lang].get(s) or {}).get('notes')]
+        secs = []
+        for s in slugs:
+            n = ctx.notes[lang][s]
+            cat, date, _ = ctx.info(lang, s)
+            c = ctx.cat.get(cat)
+            meta = [c[lang + '_title']] if c and c.get(lang + '_title') else []
+            if date:
+                meta.append(fmt_date(date, lang))
+            first = n['notes'][0][1][0]
+            secs.append('<section class="nt"><h2><a href="%s%s/#notes">%s</a></h2>%s<p>%s</p><ul>%s</ul><p class="ex"><a href="%s%s/#notes">%s</a></p></section>'
+                        % (pre, s, ctx.cards[lang][s][0], ('<p class="meta">%s</p>' % esc(' · '.join(meta))) if meta else '', esc(first),
+                           ''.join('<li>%s</li>' % esc(h) for h, _ in n['notes']), pre, s, t['read']))
+        body = ('<p class="tpCrumb"><a href="%s">%s</a></p>\n<h1>%s</h1>\n<p class="lead">%s</p>\n<p class="count">%s</p>\n%s'
+                % (t['crumb'][0], esc(t['crumb'][1]), esc(t['title']), esc(t['lead']), t['count'] % len(slugs), '\n'.join(secs)))
+        out[base + 'notes/index.html'] = page_html(t['title'], t['desc'], SITE + pre + 'notes/', body, lang,
+                                                   '/en/notes/' if lang == 'ja' else '/notes/')
+    return out
 
 
 def category_pages(ctx):
@@ -427,7 +479,8 @@ def category_pages(ctx):
 
 def edit_sitemap(text, ctx):
     want = ['  <url><loc>%s/category/</loc></url>' % SITE] + ['  <url><loc>%s/category/%s/</loc></url>' % (SITE, c['id']) for c in ctx.site['cats']]
-    lines = [l for l in text.split('\n') if not re.match(r'\s*<url><loc>' + re.escape(SITE) + r'/category/', l)]
+    want += ['  <url><loc>%s/notes/</loc></url>' % SITE, '  <url><loc>%s/en/notes/</loc></url>' % SITE]
+    lines = [l for l in text.split('\n') if not re.match(r'\s*<url><loc>' + re.escape(SITE) + r'(/category/|/notes/|/en/notes/)', l)]
     i = lines.index('</urlset>')
     lines[i:i] = want
     return '\n'.join(lines)
@@ -452,6 +505,7 @@ def site_build(repo, index=None):
             cur = cur or read(os.path.join(repo, rel))
             plan[rel] = shell(cur, lang, both(path), cats_nav(ctx) if (path == '' and lang == 'ja') else '')
     plan.update(category_pages(ctx))
+    plan.update(notes_pages(ctx))
     plan['sitemap.xml'] = edit_sitemap(read(os.path.join(repo, 'sitemap.xml')), ctx)
     changed = []
     for rel, new in sorted(plan.items()):
