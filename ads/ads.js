@@ -37,6 +37,16 @@
   var ADSENSE_CLIENT = 'ca-pub-2540616238933875';
   var NO_ADS = /\/(ai-tegara-binta|ronten-binta|potechi)\//;
 
+  // X アプリの中のブラウザでは、結果画面の上の余白を詰める（12/9 本人の依頼。広告もその分上に上がる）。
+  // 各ゲームは上に「10〜18px＋画面上の切り欠きの分（safe-area）」をあけているが、X アプリの中では
+  // ページが切り欠きより下から始まるのに切り欠きの分も足されて、上に約50pxのすき間ができていた。
+  // X アプリの中（html.inx）だけ、上は 10px にする。戻すときはこの5行を消す。
+  if (document.documentElement.classList.contains('inx')) {
+    var inxTop = document.createElement('style'); inxTop.id = 'tpInxTop';
+    inxTop.textContent = 'html.inx #result{padding-top:10px!important}';
+    document.head.appendChild(inxTop);
+  }
+
   // アクセス計測（GoatCounter、Cookieなし）。ページ表示と、広告の表示・タップの目安を数える。
   var GC = 'https://tapitta.goatcounter.com/count';
   var gcQueue = [];
