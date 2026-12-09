@@ -73,7 +73,7 @@ ul.games>li>a:active,.tpCards a:active{transform:translateY(1px) scale(.98);box-
   <h1>tapitta</h1>
   <p>スマホで数秒遊べるミニゲームを作っています。カップ焼きそばの湯切り、納豆のタレ、改札のタッチなど。登録もインストールもいりません。結果は画像つきでXにシェアできます。</p>
 </header>
-<!--tpCats--><nav aria-label="カテゴリ"><ul class="tpCats"><li><a href="/category/timing/">タイミング<small>13本</small></a></li><li><a href="/category/control/">力加減<small>15本</small></a></li><li><a href="/category/trace/">なぞる<small>14本</small></a></li><li><a href="/category/judge/">見きわめ<small>7本</small></a></li></ul></nav><!--/tpCats-->
+<!--tpCats--><nav aria-label="カテゴリ"><ul class="tpCats"><li><a href="/category/timing/">タイミング<small>14本</small></a></li><li><a href="/category/control/">力加減<small>15本</small></a></li><li><a href="/category/trace/">なぞる<small>14本</small></a></li><li><a href="/category/judge/">見きわめ<small>8本</small></a></li></ul></nav><!--/tpCats-->
 <!--tpPick--><style>.tpPick{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .tpPickBtn{font:inherit;font-weight:900;font-size:15px;border:0;border-radius:999px;background:var(--tp-accent);color:#fff;padding:10px 18px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
 .tpPickBtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
@@ -94,6 +94,16 @@ if(busy||!g.length)return;busy=1;var n=red?1:16,k=0,last=-1,pick;o.hidden=false;
 function done(){o.className='tpPickOut';o.textContent='';var a=document.createElement('a'),im=document.createElement('img'),t=document.createElement('span'),go=document.createElement('span');
 a.href=pick.u;im.src=pick.i;im.alt='';t.className='t';t.textContent=pick.t;go.className='go';go.textContent=b.getAttribute('data-go');a.appendChild(im);a.appendChild(t);a.appendChild(go);o.appendChild(a);o.removeAttribute('aria-busy');b.textContent=b.getAttribute('data-again');busy=0}});})();</script><!--/tpPick-->
 <ul class="games">
+    <li><a href="/meiro/">
+      <img src="/meiro/play.png" alt="" width="1200" height="630" loading="lazy">
+      <h2>一度見た迷路を、記憶だけで抜けろ。</h2>
+      <p>迷路を上から見ておぼえたら、ネズミの目線で中を走る。分かれ道で右か左かをえらび、まちがえた先にはネコがいる。レベルが上がるほど迷路は広くなる。</p>
+    </a></li>
+    <li><a href="/sune/">
+      <img src="/sune/play.png" alt="" width="1200" height="630" loading="lazy">
+      <h2>自転車のペダルを、すねにぶつけずにこぎ出せ。</h2>
+      <p>空回りするペダルが真ん前に来た瞬間にタップして、右、左、右と3回ふみこむ。ふみ外すと、ペダルが回ってきてすねに当たる。</p>
+    </a></li>
     <li><a href="/koyubi/">
       <img src="/koyubi/play.png" alt="" width="1200" height="630" loading="lazy">
       <h2>タンスの角に、小指をぶつけずに歩け。</h2>

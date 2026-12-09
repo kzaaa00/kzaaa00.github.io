@@ -65,6 +65,8 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [wasabi](https://tapitta.com/wasabi/)
 - [gikkuri](https://tapitta.com/gikkuri/)
 - [koyubi](https://tapitta.com/koyubi/)
+- [sune](https://tapitta.com/sune/)
+- [meiro](https://tapitta.com/meiro/)
 
 ## 英語版（/en/）
 
@@ -89,3 +91,4 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [straightface](https://tapitta.com/en/straightface/)（日本語版 wasabi）
 - [heavybox](https://tapitta.com/en/heavybox/)（日本語版 gikkuri）
 - [pinkytoe](https://tapitta.com/en/pinkytoe/)（日本語版 koyubi）
+- [pedalshin](https://tapitta.com/en/pedalshin/)（日本語版 sune）

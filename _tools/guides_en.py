@@ -386,4 +386,21 @@ G = {
         'Everyone knows the pain of a pinky toe meeting a furniture corner. This is not a game about staying away from the corner. It is about how close you dare to go.',
         'Even a practiced player gets a perfect score about once in 200 tries.',
     ]),
+'pedalshin': dict(
+    play=[
+        'A rider on a morning street is about to push off. The right pedal is spinning backward, and the right foot is waiting just above it. Tap the screen the moment the pedal is straight ahead (the crank is level, at the yellow triangle) and the foot stomps down.',
+        'The bike starts to roll and the cranks turn forward. Tap again the moment the left pedal comes straight ahead, then once more for the right. The cranks keep speeding up, so the gap before the third tap is shorter than the gap before the second.',
+        'Your result is the push-off score. It adds up how many degrees each of your three taps was away from straight ahead. A total of 3.5 degrees or less is a perfect score, and every degree over that costs 1 point. Stomp more than 36 degrees off even once and your foot slips, the pedal swings round into your shin, and you score 0.',
+    ],
+    tips=[
+        'Keep your eyes on the yellow triangle and the pedal axle. Straight ahead is the instant the crank is level with the ground.',
+        'No need to rush the first tap. The pedal keeps spinning at the same speed, so let it go round once or twice and get the rhythm first.',
+        'The second and third taps won’t wait. The second comes about 0.56 seconds after the first, and the third about 0.4 seconds after that: one, two-three.',
+        'The result tells you whether each tap was early or late. If you keep coming in late, tap a little sooner than feels right.',
+        'Mashing doesn’t work. One tap away from straight ahead is enough to make your foot slip.',
+    ],
+    about=[
+        'If you have ever ridden a bike, you probably know the pain of a pedal to the shin. This game cuts out just the first three stomps of setting off and asks how cleanly you can hit them.',
+        'Even a practiced player gets a perfect score only about once in 200 tries.',
+    ]),
 }
