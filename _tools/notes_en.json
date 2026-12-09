@@ -1973,5 +1973,186 @@
     ]
    ]
   ]
+ },
+ "heavybox": {
+  "facts": [
+   [
+    "Controls",
+    "Drag the box upward"
+   ],
+   [
+    "Score",
+    "Back safety (%)"
+   ]
+  ],
+  "shot": "A person lifting a cardboard box in a room full of moving boxes",
+  "shot_cap": "The game screen. Put your finger on the box and drag it up.",
+  "notes": [
+   [
+    "Why a heavy box",
+    [
+     "You lift a heavy box and your back goes. With year-end cleaning and moving season, plenty of adults know the feeling. \"Throw out your back\" needs no explanation.",
+     "Around this time, the plan was to make games where a person's body reacts when you fail, not an object. In this one, both failures land on the body. Yank it and a lightning bolt hits your back and you freeze. Go too slowly and your arms give out and the box drops on your foot.",
+     "Five ideas were scored. \"Eat shaved ice without brain freeze\" tied, but it is not a December theme, so it was saved for summer."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Put your finger on the box and drag up, and the box rises 70 cm, from the floor to waist height. Move your finger down and the box goes down.",
+     "Lifting speed is worked out from how far the box rose in the last 0.25 seconds. The moment it goes over 60 cm per second, your back goes for 0%. Over 34 cm per second, a red line appears near the lower back as a warning (it does not affect the score).",
+     "Your arms only last 2.8 seconds after you grab the box. Your face gets redder as time passes, and from 1.5 seconds your arms and the box shake. At 2.8 seconds the box drops on your foot for 0%. Letting go partway also drops it on your foot.",
+     "The score comes from your fastest moment. At 26 cm per second or slower, it is a perfect score, and every 1 cm per second faster costs 3 points. The slowest speed that still lifts 70 cm in 2.8 seconds is 25 cm per second, so a perfect lift takes about 2.7 seconds with no fast spots anywhere."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with a model of how long a player means to take and how uneven their hand speed is. A practiced player gets a perfect score about once in 130 tries, but cutting it that close drops the box about once in 11. A player with very even hand speed gets up to once in 9.",
+     "First-time players throw out their back 2 times in 5. The safe plan of lifting in 2.4 seconds stops around 85% and almost never reaches 95%.",
+     "During final checks, a hole was found: lifting all the way before the 0.25-second speed window had passed counted as a perfect score. It was closed before release."
+    ]
+   ],
+   [
+    "What went into the picture",
+    [
+     "The result image shows which heights you were fast at, as a row of dots from green to red, so you know where to slow down next time.",
+     "Once in a while the box is a box with a cat in it, a box of oranges, a big present, a block of ice or a meteorite. Only the look changes. The weight and how long your arms last stay the same."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Back of steel",
+     "Perfect"
+    ],
+    [
+     "Could work for movers",
+     "95% or more"
+    ],
+    [
+     "Lifts with the legs",
+     "85% or more"
+    ],
+    [
+     "Feeling it tomorrow",
+     "70% or more"
+    ],
+    [
+     "Heating pad tonight",
+     "45% or more"
+    ],
+    [
+     "Your back is screaming",
+     "Under 45%"
+    ],
+    [
+     "Threw out your back",
+     "Went over 60 cm per second"
+    ],
+    [
+     "Worried about your toes",
+     "Arms gave out at 2.8 s"
+    ],
+    [
+     "Dropped it on your foot",
+     "Let go partway"
+    ]
+   ]
+  ]
+ },
+ "pinkytoe": {
+  "facts": [
+   [
+    "Controls",
+    "Slide your finger left and right"
+   ],
+   [
+    "Score",
+    "Close shave (%)"
+   ]
+  ],
+  "shot": "A bedroom seen from above, with a barefoot person walking past the corner of a dresser",
+  "shot_cap": "The game screen. Only the pinky toe is bright pink, so you can see what might hit.",
+  "notes": [
+   [
+    "Why a dresser corner",
+    [
+     "Stubbing your pinky toe on the corner of a dresser hurts just to read about, and almost everyone has done it.",
+     "This is the second game where a person's body reacts when you fail. The moment it hits, the toe turns red, and the person hops around holding one foot with tears flying.",
+     "The goal is not to stay far away but to pass as close to the corners as you dare. There was a game at an exhibition where you stub your toe on furniture on purpose, but its goal and controls are the opposite."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Put your finger on the screen and the person starts walking toward you at 84 cm per second. You cannot stop. Move your finger left or right and the body moves the same amount.",
+     "In the way are the corners of a dresser on the left, a TV stand on the right and a heater on the left. While the foot on that side swings forward and the pinky toe passes the corner, the gap between the outer edge of the toe and the furniture is measured. If the gap goes below 0, it hits right there. Walk without doing anything and the toe goes 7 cm into the first dresser.",
+     "The result is the three gaps added up. A total of 1.0 cm or less is a perfect score, and every 1 cm more costs 3 points. The room, the walking speed and the corner positions are the same every time."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was tested with a model of how much gap a player means to leave at each corner and how much their hand wobbles. A practiced player gets a perfect score about once in 220 tries. But the closer you cut it, the more you hit, and even practiced players stub their toe almost half the time. A first-time player gets a perfect score about once in 4,000.",
+     "The safe plan of leaving 4 cm at every corner never hits, but stops around 67%."
+    ]
+   ],
+   [
+    "Why 3D",
+    [
+     "Looking down on the room shows the gap between the toe and the corner as it is. The weight of a walking body, and the agony after a hit, also come across better in 3D.",
+     "The person is a free-to-use (CC0) 3D human model. At first it was a round doll-like figure, but on December 6 it was rebuilt with the human model. The feet sit exactly where the scoring numbers put them, so the toe you see is the toe that is scored.",
+     "Once in a while you get Santa or dinosaur pajamas, a snowy morning, a robot morning and more. Only the look changes."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Sees every corner",
+     "Perfect"
+    ],
+    [
+     "Pinky toe guardian",
+     "95% or more"
+    ],
+    [
+     "Corner skimmer",
+     "85% or more"
+    ],
+    [
+     "Fairly safe walker",
+     "70% or more"
+    ],
+    [
+     "Takes the long way",
+     "45% or more"
+    ],
+    [
+     "Scared of corners",
+     "Under 45%"
+    ],
+    [
+     "Lost to the dresser",
+     "Hit the dresser"
+    ],
+    [
+     "Lost to the TV stand",
+     "Hit the TV stand"
+    ],
+    [
+     "Stubbed at the last corner",
+     "Hit the heater"
+    ],
+    [
+     "Walked right into it",
+     "Went 3 cm or more into a corner"
+    ]
+   ]
+  ]
  }
 }
