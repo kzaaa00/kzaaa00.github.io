@@ -134,7 +134,7 @@ html.tight #rSub{line-height:1.5}
 .tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
 .tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
 .tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
-@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 16px}}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 12px}}
 /* Small touches: the logo letters hop, and game cards lift and press like buttons. */
 .tpLogo span{display:inline-block}
 .tpLogo:hover span,.tpLogo:active span{animation:tpHop .45s ease calc(var(--i)*45ms) both}
@@ -206,7 +206,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 </style><!--/tpDocCss-->
 </head>
 <body>
-<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ"><span style="--i:0">t</span><span style="--i:1">a</span><span style="--i:2">p</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">t</span><span style="--i:6">a</span></a><nav aria-label="サイトメニュー"><a href="/">ゲーム一覧</a><a href="/category/">カテゴリ</a><a href="/notes/">制作ノート</a><a href="/about/">サイトについて</a></nav></div></header>
+<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ"><span style="--i:0">t</span><span style="--i:1">a</span><span style="--i:2">p</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">t</span><span style="--i:6">a</span></a><nav aria-label="サイトメニュー"><a href="/">ゲーム</a><a href="/category/">カテゴリ</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">運営者情報</a></nav></div></header>
 <main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
 <div id="app">
   <canvas id="cv" aria-label="朝の住宅街の道を横から見た絵。自転車にまたがった人が、右足をペダルの上に浮かせている。ペダルは後ろへ空回りしている。"></canvas>
@@ -249,7 +249,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 <!--tpDocBody--></div>
 <div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/timing/">タイミングのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月9日</dd></div></dl><h2>遊び方</h2><ol><li>朝の道で、自転車にまたがった人がこぎ出そうとしています。右のペダルは後ろへ空回りしていて、右足はその上で待っています。ペダルが真ん前（クランクが水平で、黄色い三角の印の所）に来た瞬間に、画面をタップするとふみこみます。</li><li>ふみこむと自転車が走り出し、クランクが前へ回りはじめます。次は左のペダル、その次は右のペダルが真ん前に来た瞬間にタップします。回る速さはだんだん上がるので、2回目より3回目のほうが間が短くなります。</li><li>結果は「こぎ出し度」。3回のタップが真ん前から何度ずれていたかを足して決まります。合計が3.5度以下なら満点。そこから1度ずれるごとに1点の減点です。どれか1回でも36度より外でふむと、足がすべってペダルがすねに当たり、0点です。</li></ol><h2>うまくいくコツ</h2><ul><li>見るのは黄色い三角の印と、ペダルの軸です。クランクが地面と平行になった瞬間が真ん前です。</li><li>1回目は急がなくて大丈夫です。ペダルは同じ速さで回りつづけるので、1周か2周ながめて、リズムをつかんでからふみます。</li><li>2回目と3回目は待ってくれません。1回目をふんでから2回目までは約0.56秒、そこから3回目までは約0.4秒です。「タン、タ、タ」と詰まっていくリズムです。</li><li>結果には、3回それぞれが早かったか遅かったかが出ます。いつも遅いなら、思ったより少し早めにタップします。</li><li>連打はできません。真ん前から外れた所でタップすると、それだけで足がすべります。</li></ul><h2>このゲームについて</h2><p>自転車のペダルがすねに当たった、あの痛さ。こぎ出しの3歩だけを切り出して、ぴったりふめるかを競うゲームにしました。</p><p>慣れた人でも、満点は200回に1回ほどです。</p></div></div>
 <div class="tpBody"><section class="tpRel"><h2>タイミングのゲーム</h2><ul class="tpCards"><li><a href="/shuttle/"><img src="/shuttle/play.png" alt="" width="1200" height="630" loading="lazy"><h3>シャトルランを、指で走れ。</h3><p>画面をたたくと1歩すすむ。ドレミの音が鳴りおわる前に、向こうの線まで走る。レベルが上がるほど音は速くなる。指だけで、何回まで走れるか。</p></a></li><li><a href="/domino/"><img src="/domino/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ドミノを、何枚並べて倒せるか。</h3><p>タップするたびに、動く手がドミノを1枚置く。同じ大きさのドミノを、どこまでも。近すぎ・遠すぎの所で倒れるのが止まる。うまく並んだかは、倒れるまで分からない。</p></a></li><li><a href="/jump/"><img src="/jump/play.png" alt="" width="1200" height="630" loading="lazy"><h3>ジャンプ写真を、全員がそろった瞬間に撮れ。</h3><p>跳ぶ調子がばらばらの3人。全員が浮いて、足の高さがそろった瞬間に1回だけタップ。だれかが着地していたら0点。</p></a></li></ul><p class="tpMore"><a href="/category/timing/">タイミングのゲームをすべて見る</a></p></section></div></main>
-<footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/notes/">制作ノート</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/pedalshin/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
+<footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/pedalshin/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
 <script>(function(){
   var d=document.documentElement,t=document.getElementById('title'),st=document.getElementById('tpStage');
   if(!t||!st)return;
