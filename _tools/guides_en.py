@@ -454,4 +454,22 @@ G = {
         'The last sip of a juice box always slurps. The quieter you need to be, the more you want that last sip. This game is that trade-off, played with one finger.',
         'Even a practiced player gets a perfect score about once in 200 tries.',
     ]),
+'bunkbed': dict(
+    play=[
+        'You are asleep on your back in the bottom bunk. Press Start and the alarm clock rings. Flick a finger quickly up the screen, anywhere, and you sit bolt upright.',
+        'How fast you flick sets how high your head goes. A faster flick lifts you higher, and past a certain speed your head hits the bunk above. Hit it and the round ends there with a score of 0. Too slow and it does not count as a flick.',
+        'Each time you sit up, the gap between your head and the bunk above is shown. Then you fall back asleep and the alarm rings again. You sit up three times.',
+        'Your result is the closeness score, worked out from the three gaps added together. 3.0 cm or less in total is a perfect score, and each extra cm costs 0.7 points. Lying down, the gap is about 47 cm.',
+    ],
+    tips=[
+        'What counts is how fast your finger is moving just before it leaves the screen. The length of the flick does not matter. Short or long, the same speed lifts you to the same height.',
+        'Height goes up with the square of the speed. At 90% of the bonk speed the gap is about 6.5 cm. At 95% it is about 3 cm. The last little bit closes the gap quickly.',
+        'Start with a gentle flick and read the gap. Next time, go just a little faster.',
+        'It comes down to making the same flick three times. Put your finger in the same spot and move it the same distance each time, and the speed gets steadier.',
+        'One bonk and the score is 0. After two good ones, it can pay to hold back a little on the third.',
+    ],
+    about=[
+        'Anyone who has slept in a bottom bunk knows the bonk you get from sitting up too fast. This game is about stopping just short of it.',
+        'Even a practiced player gets a perfect score only about once in 150 tries.',
+    ]),
 }
