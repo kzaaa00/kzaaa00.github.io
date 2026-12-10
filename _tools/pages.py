@@ -564,13 +564,15 @@ def yomimono_pages(ctx):
             b.append('<h2>%s</h2>' % esc(head))
             if fig:
                 b.append('<figure><img src="%s%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>'
-                         % (base, fig['img'], esc(fig['alt']), fig['w'], fig['h'], esc(fig['cap'])))
+                         % ('' if fig['img'].startswith('/') else base, fig['img'], esc(fig['alt']), fig['w'], fig['h'], esc(fig['cap'])))
             b.extend('<p>%s</p>' % esc(x) for x in paras)
         g = a.get('game')
+        ex = []
         if g and g in ctx.cards['ja']:
-            t = ctx.cards['ja'][g][0]
-            b.append('<p class="ex"><a href="/%s/">「%s」を遊ぶ</a><a href="/%s/#notes">このゲームの制作ノート</a><a href="/yomimono/">読みものの一覧</a></p>'
-                     % (g, esc(t), g))
+            ex += ['<a href="/%s/">「%s」を遊ぶ</a>' % (g, esc(ctx.cards['ja'][g][0])), '<a href="/%s/#notes">このゲームの制作ノート</a>' % g]
+        ex += ['<a href="%s">%s</a>' % (h, esc(t)) for h, t in a.get('links', [])]
+        ex.append('<a href="/yomimono/">読みものの一覧</a>')
+        b.append('<p class="ex">%s</p>' % ''.join(ex))
         b.append('</article>')
         out['yomimono/%s/index.html' % a['slug']] = page_html(a['title'], a['desc'], SITE + base, '\n'.join(b), 'ja')
         items.append('<li><a class="card" href="%s"><img src="%s%s" alt="" width="1200" height="675" loading="lazy"><h2>%s</h2><p class="meta">%s</p><p>%s</p></a></li>'
