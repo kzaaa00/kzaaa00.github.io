@@ -293,6 +293,18 @@
    "date": "2026-12-10",
    "en": "bucketswing",
    "en_date": "2026-12-10"
+  },
+  "fumuna": {
+   "cat": "judge",
+   "date": "2026-12-10",
+   "en": "toybricks",
+   "en_date": "2026-12-10"
+  },
+  "zuzu": {
+   "cat": "timing",
+   "date": "2026-12-10",
+   "en": "juicebox",
+   "en_date": "2026-12-10"
   }
  },
  "en_only": {

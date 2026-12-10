@@ -420,4 +420,38 @@ G = {
         'Water stays in a swinging bucket because it gets pressed against the bottom. This game is about finding the slowest swing that still keeps it there.',
         'Even a practiced player gets a perfect score only about once in 200 tries.',
     ]),
+'toybricks': dict(
+    play=[
+        'You wake up in the middle of the night and have to walk from your bed to the hallway. The room is seen from above, and toy bricks are scattered over the floor. After you press Start, the light comes on for a moment. Use that time to remember where the bricks are.',
+        'When the light goes off, tap the screen. Your foot steps to where you tapped. Your left and right feet take turns, and one step can reach anywhere inside the dotted circle. Tap outside the circle and your foot goes as far as it can.',
+        'If your foot overlaps a brick even a little, you have stepped on it and the walk is over. Stepping over a brick is fine. When a foot lands in the bright hallway at the top, the room is cleared and you move on to the next one.',
+        'The first room has 10 bricks and 1.35 seconds of light. Each room adds 2 bricks and takes away 0.04 seconds of light. Your result is the number of rooms you cleared. Clear 10 rooms for a perfect score.',
+    ],
+    tips=[
+        'You do not have to remember every brick. It is easier to remember one clear lane with nothing in it.',
+        'You can take big steps. Four or five will get you to the hallway, and fewer steps means fewer chances to step on something.',
+        'In the dark you can still see your own feet and footprints. Use them to judge the distance to what you remembered.',
+        'When you clear a room, the light comes on and you can see how close you came. That helps you tune your sense of distance for the next room.',
+    ],
+    about=[
+        'Stepping on a toy brick in the dark with bare feet. Anyone who has lived with kids has done it at least once. This game is about that pain.',
+        'The tenth room has 28 bricks. Very few people will clear all ten.',
+    ]),
+'juicebox': dict(
+    play=[
+        'It is night and the baby is finally asleep. On the sofa next to the bassinet, you drink a juice box through a straw. After you press Start, you sip for as long as you hold the screen. Let go and you are done. You get one sip, with no second try.',
+        'The box caves in at the middle as you drink. It holds 200 ml and runs dry exactly 1.6 seconds after you start. If you keep sipping once the two sides have met, the straw slurps and the baby wakes up. A slurp scores 0.',
+        'After you let go, the juice already in the straw keeps coming for 0.12 seconds. So the last safe moment to let go is 1.48 seconds after you start.',
+        'Your score is based on how much is left in the box. Less than 0.1 ml left is a perfect score. You lose 2 points for every ml left, and 50 ml or more scores 0.',
+    ],
+    tips=[
+        'Watch the gap in the middle of the box. Let go just before the two sides touch.',
+        'The drinking speed is the same every time. Play a few rounds and let your hand learn the length.',
+        'Letting go early is safe, but just 0.1 seconds early leaves 12.5 ml and costs 25 points. Playing it safe lands you around 70.',
+        'In the result image the box turns see-through and shows the juice you left. It also tells you how much longer you could have sipped, so hold that much longer next time.',
+    ],
+    about=[
+        'The last sip of a juice box always slurps. The quieter you need to be, the more you want that last sip. This game is that trade-off, played with one finger.',
+        'Even a practiced player gets a perfect score about once in 200 tries.',
+    ]),
 }
