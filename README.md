@@ -71,6 +71,7 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [fumuna](https://tapitta.com/fumuna/)
 - [zuzu](https://tapitta.com/zuzu/)
 - [tobioki](https://tapitta.com/tobioki/)
+- [kao](https://tapitta.com/kao/)
 
 ## 英語版（/en/）
 

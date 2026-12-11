@@ -1,0 +1,1706 @@
+<!doctype html>
+<html lang="ja" class="tpDoc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
+<script>function __inxR(){var r=document.getElementById('app').getBoundingClientRect();if(!document.documentElement.classList.contains('inx'))return r;return {left:r.left,top:r.top,right:r.right,width:r.width,height:Math.max(200,r.height-76),bottom:r.bottom-76,x:r.x,y:r.y}}</script>
+<title>自分の顔を作って晒せ</title>
+<meta name="description" content="のっぺらぼうの顔に、目・まゆ・鼻・口・髪をのせて自分の顔を組み立てる。パーツは指でつかんで動かし、大きさや形、色も自由に変えられる。ほくろを貼ったり、しわを描いたりもできる。できた顔は証明写真になって、そのままXで共有できる。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="自分の顔を作って晒せ">
+<meta property="og:description" content="目・鼻・口・髪型をえらんで、自分の顔を組み立てる。できた顔は証明写真に。">
+<meta property="og:url" content="https://tapitta.com/kao/">
+<meta property="og:image" content="https://tapitta.com/kao/play.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#24262b; --muted:#6f7480; --paper:#f7f6f2; --red:#c22b38; --red-d:#7f1520; --gold:#ffd23f; --head:#1f2a4d; --bg:#e8dac6; --page:#2b2a27;
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page)}
+body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-touch-callout:none}
+#app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#app.shake{animation:shake .45s}
+@keyframes shake{15%{transform:translate(-9px,3px)}30%{transform:translate(8px,-3px)}45%{transform:translate(-6px,2px)}60%{transform:translate(4px,-1px)}75%{transform:translate(-2px,0)}}
+
+#hud{position:absolute;left:0;top:0;width:360px;transform-origin:0 0;pointer-events:none;z-index:20}
+#hud p{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;font:900 14px/1 var(--body);color:#fff;background:rgba(22,28,54,.86);border-radius:16px;padding:9px 12px 9px}
+#hud p[hidden],#ov[hidden],#tap[hidden]{display:none}
+#hudTop{top:calc(48px + env(safe-area-inset-top,0px))}
+#hudBot{bottom:26px;font-size:13px!important;color:#ffe9b8!important}
+#hud p#hudDots{top:calc(88px + env(safe-area-inset-top,0px));padding:5px 8px;display:flex;gap:6px;background:rgba(22,28,54,.7)}
+#hud p#hudDots[hidden]{display:none}
+#hudDots i{display:block;width:20px;height:20px;border-radius:50%;box-sizing:border-box;font:900 11px/20px var(--body);font-style:normal;text-align:center;color:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.35);line-height:16px}
+#hudDots i.dy{background:#ffd23f;border-color:#ffd23f;color:#1f2a4d}
+#hudDots i.dr{background:#e2343f;border-color:#e2343f;color:#fff}
+#hudDots i.dn{border-color:#fff;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+#ov{position:absolute;left:52px;width:256px;bottom:18px;height:84px;border-radius:20px;background:rgba(22,28,54,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#ovL{font:900 13px/1.2 var(--body);color:#ffe9b8}
+#ovN{font:400 36px/1.08 var(--display);color:#fff;display:block;font-variant-numeric:tabular-nums}
+#ovN.gold{color:var(--gold)}
+#ovN.fail{font-size:28px;color:#ffb4a8}
+#ovS{font:900 12px/1.25 var(--body);color:#ffd8b8;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tap{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+
+.panel{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));text-align:center}
+.panel[hidden]{display:none}
+#title{justify-content:flex-end;padding-bottom:10px;background:linear-gradient(rgba(40,30,20,0) 55%,rgba(40,30,20,.34))}
+#title .tcard{background:rgba(255,252,246,.96);border-radius:22px;padding:14px 18px 9px;width:min(100%,340px);box-shadow:0 14px 40px rgba(40,30,20,.34),0 0 0 1px rgba(255,255,255,.7) inset;margin-top:auto}
+#title .tcard .btn{width:100%}
+#title h1{font-family:var(--display);font-weight:400;font-size:clamp(17px,5.7vw,22px);line-height:1.4;margin:0 0 7px;color:var(--head)}
+#title .tcard p.lead{margin:0 0 10px;font-size:12.5px;line-height:1.55;font-weight:700}
+#title .tcard p.lead b{color:var(--red)}
+/* a small moving how-to picture beside the explanation (meta.py DEMO; COMMON.md 7-2) */
+#title .tcard p.lead .hw{display:flex;align-items:center;gap:9px;text-align:left}
+#title .tcard p.lead .hw svg.demo{flex:0 0 auto;width:74px;height:74px;border-radius:14px;background:#eef2f7}
+#title .tcard p.lead .hw .ht{flex:1 1 auto;min-width:0;display:block}
+.btn{border:0;border-radius:14px;background:var(--red);color:#fff;font:900 18px var(--body);padding:15px 0;width:min(100%,300px);box-shadow:0 5px 0 var(--red-d);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9ccd2}
+.btn.x{background:#000;box-shadow:0 5px 0 #444}
+.btn:focus-visible,#mute:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#title .fine{margin-top:9px;font-size:10.5px;line-height:1.5;color:var(--muted)}
+@media (max-height:600px){#title h1{font-size:19px;margin-bottom:5px}#title .btn{padding:10px 0;font-size:17px}#title .tcard{padding:10px 18px 6px}#title .tcard p.lead{margin-bottom:8px;font-size:12px;line-height:1.5}#title .fine{margin-top:8px;font-size:10px}}
+
+#result{background:linear-gradient(#fbf7f1,#efe6da);justify-content:flex-start;overflow-y:auto;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+#result .sheet{width:min(100%,420px);display:flex;flex-direction:column;gap:12px;text-align:left}
+#result h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0;border-bottom:3px solid var(--red);padding-bottom:6px;color:var(--head)}
+#rScore{margin:0;font-size:17px;font-weight:900;line-height:1.1}
+#rScore b{display:block;font-family:var(--display);font-weight:400;font-size:56px;color:var(--red);font-variant-numeric:tabular-nums;margin-top:2px;text-shadow:0 3px 0 rgba(120,20,30,.14)}
+#rScore b.fail{font-size:40px;line-height:1.3}
+#rScore b small{font-size:30px;margin-left:2px}
+/* the small square beside the big result (COMMON.md 9-2): shown only when the game gives GM.thumb */
+#rHead{display:flex;align-items:flex-start;gap:10px}
+#rMain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:12px}
+#rHead.th #rScore b{white-space:nowrap}
+#rThumb{flex:0 0 auto;width:136px;height:136px;margin:21px 0 0;padding:0;border:3px solid #fff;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(40,30,20,.24);cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+#rThumb[hidden]{display:none}
+#rThumb canvas{display:block;width:100%;height:100%}
+#rCount{font-size:15px;font-weight:900;margin:0;line-height:1.4}
+#rTitle{font-size:16px;font-weight:900;color:var(--red-d);margin:0}
+#rRare{margin:-4px 0 -2px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+#rRare[hidden]{display:none}
+#rRare b{font-weight:900;font-size:14px;line-height:1;color:#fff;padding:6px 13px 5px;white-space:nowrap;border-radius:999px;letter-spacing:.03em;background:#2f6fd6}
+#rRare.r2 b{background:linear-gradient(90deg,#b97a08,#e0a92a)}
+#rRare.r3 b{background:linear-gradient(90deg,#d63a6a,#8a4fd8,#2f8fd6)}
+#rRare.r4 b{background:linear-gradient(90deg,#0c9c9c,#3552d6)}
+#rRare.r5 b{background:linear-gradient(90deg,#17172a,#6a2c8c)}
+#rRare.r6 b{background:linear-gradient(90deg,#e23b3b,#ee8a1c,#d9b400,#2fa84f,#2f7fd6,#8a4fd8);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#rRare span{font-size:10.5px;font-weight:700;line-height:1.2;color:var(--muted);white-space:nowrap}
+#rRare i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid #c9ccd2;border-radius:6px;padding:1px 6px}
+#rRare em{flex-basis:100%;font-style:normal;font-size:min(11.5px,2.95vw);font-weight:900;line-height:1.35;color:#8a6508}
+#rSub{font-size:14px;font-weight:700;color:var(--muted);margin:0;line-height:1.7}
+#card{width:100%;border-radius:10px;border:0;box-shadow:0 8px 24px rgba(40,30,20,.24);display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#result .cap{font-size:12px;color:var(--muted);font-weight:700;margin:0 0 -4px}
+#result .btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px}
+#result .btns .btn{width:100%}
+#result .btns .btn[hidden],#result .btns .link[hidden]{display:none}
+#result .link{background:none;border:0;color:var(--muted);font:700 13px var(--body);text-decoration:underline;padding:2px 8px;cursor:pointer}
+#result .fine{font-size:11px;color:var(--muted);text-align:center;margin:6px 0 10px}
+.fine .me{color:inherit;font-weight:700;text-decoration:underline;margin-left:.5em;display:inline-block;padding:4px 0}
+#title .fine .me{margin:1px 0 0;padding:2px 0}
+#mute{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:var(--ink);border-radius:999px;font:700 11px var(--body);padding:4px 10px;cursor:pointer}
+#mute[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#app.shake{animation:none}}
+
+
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+/* X app in-app browser (12/1): the page stays full height; the game canvas stops 76px above the bottom so nothing to press sits under X's floating toolbar.
+   The 76px band is filled by stretching the canvas's bottom row (#inxfill). */
+html.inx #cv,html.inx #gl{height:calc(100% - 76px)!important}
+#inxfill{display:none}
+html.inx #inxfill{display:block;position:absolute;left:0;bottom:0;width:100%;height:76px;pointer-events:none}
+html.inx #title,html.inx #result{padding-bottom:86px}
+/* the result screen in the X app: a little tighter, so that play-again clears the bottom 84px on a 524px-high screen */
+html.inx #result{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+html.inx #result .sheet,html.inx #rMain{gap:8px}
+/* a small screen where the small picture pushed play-again off the first screen (core.js fitHead) */
+html.tight #result .sheet,html.tight #rMain{gap:8px}
+html.tight #rThumb{margin-top:14px}
+html.tight #rSub{line-height:1.5}
+
+/* ---- this game: the editor panel ---- */
+#app{background:#d3cabd}
+#ed{position:absolute;left:0;right:0;bottom:0;z-index:25;background:rgba(255,252,246,.975);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(40,30,20,.22);padding:4px 10px calc(8px + env(safe-area-inset-bottom,0px));touch-action:manipulation}
+#ed[hidden]{display:none}
+#ed{transition:transform .34s cubic-bezier(.5,0,.8,.4)}
+#ed.away{transform:translateY(108%);pointer-events:none}
+#result:not([hidden]) .sheet{animation:kRise .44s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes kRise{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+#rScore b.fail span{display:inline-block;transform-origin:20% 60%;animation:kStamp .5s .2s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes kStamp{from{transform:scale(2.6) rotate(-9deg);opacity:0}to{transform:none;opacity:1}}
+#rThumb{animation:kDrop .6s .3s cubic-bezier(.2,1.35,.4,1) both}
+@keyframes kDrop{from{transform:translateY(-34px) rotate(10deg);opacity:0}to{transform:rotate(2.5deg);opacity:1}}
+#edOpts button.on canvas{animation:kPick .28s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kPick{from{transform:scale(.86)}to{transform:none}}
+html.inx #ed{padding-bottom:84px}
+#edTabs{display:flex;gap:1px}
+#edTabs button{flex:1 1 0;min-width:0;border:0;background:none;font:900 12.5px var(--body);color:#9a968f;padding:9px 0 6px;border-bottom:3px solid #e6dfd4;white-space:nowrap;cursor:pointer}
+#edTabs button.done{color:var(--ink);border-bottom-color:#b9b2a6}
+#edTabs button.on{color:var(--red);border-bottom-color:var(--red)}
+#edSub{display:flex;gap:6px;padding:7px 0 0;overflow-x:auto;scrollbar-width:none}
+#edSub[hidden]{display:none}
+#edSub{gap:4px}
+#edSub button{flex:0 0 auto;border:1.5px solid #cfc8bd;background:#fff;border-radius:999px;font:700 11.5px var(--body);padding:4px 8px;color:var(--ink);cursor:pointer;white-space:nowrap}
+#edSub button.on{background:var(--head);border-color:var(--head);color:#fff}
+#edOpts{display:flex;gap:5px;overflow-x:auto;padding:8px 2px 5px;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none}
+#edOpts::-webkit-scrollbar,#edSub::-webkit-scrollbar,#edSw::-webkit-scrollbar{display:none}
+#edOpts button{flex:0 0 auto;width:70px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+#edOpts canvas{width:66px;height:66px;border-radius:12px;border:3px solid #fff;background:#e6ded2;box-shadow:0 1px 4px rgba(40,30,20,.3)}
+#edOpts button.on canvas{border-color:var(--red);box-shadow:0 0 0 2px rgba(194,43,56,.3)}
+#edOpts span{font:700 10.5px/1.2 var(--body);color:var(--ink);white-space:nowrap}
+#edOpts button.on span{color:var(--red);font-weight:900}
+#edSw{display:flex;align-items:center;gap:7px;padding:3px 2px 6px;overflow-x:auto;scrollbar-width:none}
+#edSw[hidden]{display:none}
+#edSw span{font:700 11px var(--body);color:var(--muted);white-space:nowrap}
+#edSw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b5aea3;padding:0;flex:0 0 auto;cursor:pointer}
+#edSw button.on{box-shadow:0 0 0 3px var(--red)}
+#edMode{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 2px 0}
+#edMode[hidden]{display:none}
+#edMode .seg{display:flex;background:#ebe4d8;border-radius:999px;padding:2px}
+#edMode .seg button{border:0;background:none;border-radius:999px;font:900 12px var(--body);color:#7d786f;padding:5px 12px;cursor:pointer;white-space:nowrap}
+#edMode .seg button.on{background:#fff;color:var(--red);box-shadow:0 1px 3px rgba(40,30,20,.25)}
+#edMode .spin{border:1.5px solid var(--head);background:#fff;color:var(--head);border-radius:999px;font:900 12px var(--body);padding:4px 12px;cursor:pointer;white-space:nowrap}
+#edMode .spin:active{background:var(--head);color:#fff}
+#edOpts[hidden]{display:none}
+#edOpts.tool canvas{border-radius:50%}
+#edSw button.free{width:auto;height:26px;border-radius:999px;padding:0 9px;font:900 10.5px/22px var(--body);color:#fff;text-shadow:0 0 3px rgba(0,0,0,.8);background:conic-gradient(#e44,#ee4,#4c4,#4cc,#44e,#e4e,#e44)}
+#edCol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px;padding:0 2px 3px}
+#edCol[hidden]{display:none}
+#edCol label{display:flex;flex-direction:column;font:700 10px/1.1 var(--body);color:var(--muted);min-width:0}
+#edCol input{width:100%;height:24px;margin:0;-webkit-appearance:none;appearance:none;background:var(--trk,#ccc) center/100% 8px no-repeat;border-radius:4px;touch-action:pan-y;cursor:pointer}
+#edCol input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 1px 3px rgba(40,30,20,.45)}
+#edCol input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+#edCol input::-moz-range-track{background:transparent}
+#edAct{display:flex;align-items:center;gap:8px;padding:2px 2px 5px}
+#edAct[hidden]{display:none}
+#edAct button{border:1.5px solid #cfc8bd;background:#fff;border-radius:999px;font:700 12px var(--body);padding:5px 12px;color:var(--ink);cursor:pointer}
+#edAct button:disabled{opacity:.35}
+#edAct span{margin-left:auto;font:700 11px var(--body);color:var(--muted)}
+#ghost{position:absolute;z-index:60;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:16px;border:3px solid var(--red);box-shadow:0 10px 24px rgba(40,30,20,.45);pointer-events:none;transform:rotate(-4deg) scale(1.06)}
+#edSl{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:6px 2px 2px;max-height:152px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#edSl[hidden]{display:none}
+#edSl label{display:flex;align-items:center;gap:5px;font:700 11px var(--body);color:var(--muted);min-width:0}
+#edSl label span{flex:0 0 auto;width:5.2em;white-space:nowrap}
+#edSl input{flex:1 1 auto;min-width:0;width:100%;height:30px;margin:0;touch-action:pan-y;-webkit-appearance:none;appearance:none;background:linear-gradient(#b9b2a6,#b9b2a6) center/2px 12px no-repeat,linear-gradient(#ddd6ca,#ddd6ca) center/100% 4px no-repeat;border-radius:2px;cursor:pointer}
+#edSl input.z{background:linear-gradient(#ddd6ca,#ddd6ca) center/100% 4px no-repeat}
+#edSl input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 4px rgba(40,30,20,.45)}
+#edSl input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 4px rgba(40,30,20,.45)}
+#edSl input::-moz-range-track{background:transparent}
+#edNav{display:flex;align-items:center;gap:8px;padding-top:3px}
+#edBack{border:0;background:none;font:700 13px var(--body);color:var(--muted);padding:10px 2px;cursor:pointer;white-space:nowrap}
+#edBack:disabled{opacity:.3}
+#edCount{font:900 12px var(--body);color:var(--muted);white-space:nowrap}
+#edNext{flex:1 1 auto;width:auto;padding:11px 0;font-size:16px}
+#edNext.fin{background:var(--head);box-shadow:0 5px 0 #0e1530}
+#edNext.fin:active{box-shadow:0 2px 0 #0e1530}
+#hint{position:absolute;left:50%;top:-36px;transform:translateX(-50%);margin:0;white-space:nowrap;font:900 12.5px/1 var(--body);color:#fff;background:rgba(22,28,54,.9);border-radius:16px;padding:7px 12px;pointer-events:none;animation:hintBob 1.1s ease-in-out infinite}
+#hint[hidden]{display:none}
+#hint::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:rgba(22,28,54,.9)}
+#hint.up::after{bottom:auto;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:rgba(22,28,54,.9)}
+@keyframes hintBob{50%{transform:translate(-50%,5px)}}
+#dice{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.8);border:1px solid rgba(0,0,0,.15);color:var(--ink);border-radius:999px;font:700 11px var(--body);padding:4px 10px;cursor:pointer}
+#dice[hidden],#undo[hidden]{display:none}
+#undo{position:absolute;left:112px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.8);border:1px solid rgba(0,0,0,.15);color:var(--ink);border-radius:999px;font:700 11px var(--body);padding:4px 10px;cursor:pointer}
+#undo:disabled{opacity:.4}
+#title{background:none}
+#rScore b.fail{font-size:40px;line-height:1.25}
+#rCount[hidden]{display:none}
+@media (max-height:600px){#edNav{padding-top:0}#edSw{padding-bottom:3px}#edSw button{width:23px;height:23px}#edOpts canvas{width:58px;height:58px}#edOpts button{width:62px}#edOpts{padding-top:6px}#edTabs button{padding:7px 0 5px}#edNext{padding:9px 0}#edSl input{height:26px}#edSl{max-height:108px}#edMode{padding-top:5px}#edMode .seg button{padding:4px 11px}}
+@media (prefers-reduced-motion:reduce){#hint,#result:not([hidden]) .sheet,#rScore b.fail span,#rThumb,#edOpts button.on canvas{animation:none}#ed{transition:none}}
+
+/* the result: the face in a larger square beside the words */
+#rSub[hidden]{display:none}
+#rThumb{width:min(50vw,210px,calc(100vw - 180px),calc(100vh - 380px));height:auto;aspect-ratio:1;min-width:136px;margin-top:4px}
+html.inx #rThumb{width:min(50vw,210px,calc(100vw - 180px),calc(100vh - 334px))}
+html.tight #rThumb{margin-top:4px}
+#rHead{align-items:center;gap:12px}
+#rMain{flex:1 1 0;min-width:0}
+
+/* the name, asked when the photo is taken */
+#nameBox{position:absolute;inset:0;z-index:30;background:rgba(20,18,16,.46);display:flex;align-items:flex-start;justify-content:center;padding:calc(16vh + env(safe-area-inset-top,0px)) 18px 0;animation:kFade .18s ease both}
+#nameBox[hidden]{display:none}
+#nameBox .nb{width:min(100%,360px);background:var(--paper);border-radius:18px;padding:18px 18px 10px;box-shadow:0 14px 34px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:12px;animation:kRise .3s cubic-bezier(.2,.9,.3,1.1) both}
+#nameBox .nq{margin:0;font:400 22px var(--display);color:var(--head)}
+#nameIn{width:100%;font:900 22px var(--body);text-align:center;padding:12px 10px;border:3px solid var(--head);border-radius:12px;background:#fff;color:var(--ink);outline:none;-webkit-user-select:text;user-select:text}
+#nameIn:focus{border-color:var(--red)}
+#nameBox .btn{width:100%}
+#nameBox .link{border:0;background:none;color:var(--muted);font:700 14px var(--body);text-decoration:underline;padding:6px 10px;cursor:pointer}
+html.inx #nameBox{padding-top:calc(9vh + env(safe-area-inset-top,0px))}
+@keyframes kFade{from{opacity:0}to{opacity:1}}
+#rHead.th #rScore b.nm,#rScore b.nm{line-height:1.2;word-break:break-all;white-space:normal}
+@media (prefers-reduced-motion:reduce){#nameBox,#nameBox .nb{animation:none}}
+
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
+<!--tpDocCss:v2--><link rel="canonical" href="https://tapitta.com/kao/">
+<style>
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 12px}}
+/* Small touches: the logo letters hop, and game cards lift and press like buttons. */
+.tpLogo span{display:inline-block}
+.tpLogo:hover span,.tpLogo:active span{animation:tpHop .45s ease calc(var(--i)*45ms) both}
+@keyframes tpHop{35%{transform:translateY(-6px) rotate(-8deg)}70%{transform:translateY(1px)}}
+ul.games>li>a,.tpCards a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+@media (hover:hover){ul.games>li>a:hover,.tpCards a:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--tp-line)}}
+ul.games>li>a:active,.tpCards a:active{transform:translateY(1px) scale(.98);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.tpLogo span{animation:none!important}ul.games>li>a,.tpCards a{transition:none;transform:none!important}}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+/* Page layout: menu / [game 480px | how to play] / notes / related games / footer. One column under 900px. */
+@media (prefers-color-scheme:dark){:root.tpDoc:not([data-theme="light"]){color-scheme:dark}}
+:root.tpDoc[data-theme="dark"]{color-scheme:dark}
+html:not(.tpDoc) .tpTop,html:not(.tpDoc) .tpIntro,html:not(.tpDoc) .tpBody,html:not(.tpDoc) .tpFoot{display:none}
+html:not(.tpDoc) .tpPage,html:not(.tpDoc) .tpLead,html:not(.tpDoc) #tpStage{display:contents}
+html.tpDoc,html.tpDoc body{height:auto;min-height:100%}
+html.tpDoc body{overflow:visible;background:var(--tp-bg);overscroll-behavior:auto}
+html.tpDoc #tpStage{--tp-h:400px;position:relative;width:100%;max-width:480px;margin:0 auto;height:var(--tp-h);overflow:hidden;background:var(--tp-stage)}
+@supports (height:100svh){html.tpDoc #tpStage{--tp-h:clamp(330px,calc(100svh - 200px),440px)}
+  html.tpDoc.inx #tpStage{--tp-h:clamp(330px,calc(100svh - 276px),440px)}}
+html.tpDoc #app{touch-action:auto}
+html.tpDoc #title{bottom:auto;height:var(--tp-h);touch-action:auto}
+html.tpDoc.inx #title{padding-bottom:24px}
+html.tpDoc #moreGames{display:none}
+html.tpDoc canvas#hud{visibility:hidden} /* the in-play hint layer would overlap the title text */
+.tpIntro,.tpBody{color:var(--tp-ink);font-weight:500;line-height:1.7;-webkit-user-select:text;user-select:text;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpPage{max-width:960px;margin:0 auto}
+.tpIntro{padding-block:16px 0;min-width:0}
+.tpBody{padding-block:8px 40px}
+.tpCrumb{margin:0 0 10px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+.tpFacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px;padding:10px 0;border-block:1px solid var(--tp-line);font-size:13px}
+.tpFacts div{display:flex;gap:6px}
+.tpFacts dt{color:var(--tp-muted);font-weight:700}
+.tpFacts dd{margin:0;font-weight:700}
+.tpIntro h2,.tpBody h2{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1.4;margin:26px 0 8px;text-wrap:balance}
+.tpBody>section>h2{font-size:22px;margin-top:40px;padding-top:26px;border-top:1px solid var(--tp-line)}
+.tpNotes h3{font-size:16px;font-weight:900;line-height:1.5;margin:24px 0 4px}
+.tpIntro p,.tpIntro li,.tpBody p,.tpBody li,.tpBody td,.tpBody th{font-size:15px;line-height:1.85}
+.tpIntro ol,.tpIntro ul{margin:0;padding-left:1.4em}
+.tpIntro li{margin:0 0 6px}
+.tpIntro p,.tpBody p{margin:0 0 10px}
+.tpNotes{max-width:680px}
+.tpNotes .tpLede{color:var(--tp-muted);font-size:13.5px}
+.tpShot{margin:14px 0 4px}
+.tpShot img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--tp-line);background:var(--tp-line)}
+.tpShot figcaption{font-size:12.5px;color:var(--tp-muted);margin-top:6px}
+.tpRanks{width:100%;border-collapse:collapse;margin:6px 0 0}
+.tpRanks th,.tpRanks td{text-align:left;padding:7px 0;border-bottom:1px solid var(--tp-line);vertical-align:top}
+.tpRanks th{font-weight:900;padding-right:14px;white-space:nowrap;font-size:14px}
+.tpRanks td{color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tpMore{margin-top:16px}
+.tpMore a{color:var(--tp-accent);font-weight:700}
+.tpIntro a:focus-visible,.tpBody a:focus-visible,.tpFoot a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpFoot{border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted);font-weight:500;line-height:1.7}
+.tpFoot .tpIn{max-width:960px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpFoot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px}
+.tpFoot a{color:var(--tp-muted)}
+html.inx .tpFoot .tpIn{padding-bottom:104px}
+@media (min-width:900px){
+  html.tpDoc .tpLead{display:grid;grid-template-columns:480px minmax(0,1fr);gap:36px;align-items:start;padding:28px 16px 0}
+  html.tpDoc #tpStage{--tp-h:520px;border-radius:16px;margin:0}
+  html.tpDoc .tpIntro{padding:0}
+}
+</style><!--/tpDocCss-->
+</head>
+<body>
+<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ"><span style="--i:0">t</span><span style="--i:1">a</span><span style="--i:2">p</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">t</span><span style="--i:6">a</span></a><nav aria-label="サイトメニュー"><a href="/">ゲーム</a><a href="/category/">カテゴリ</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">運営者情報</a></nav></div></header>
+<main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
+<div id="app">
+  <canvas id="cv" aria-label="証明写真のような顔の絵。下のパネルで目・鼻・口・髪型などをえらぶと、顔にのる。顔の上で指を動かすと、パーツが動く。"></canvas>
+
+  <div id="ed" hidden>
+    <p id="hint" hidden>自分に近い形をえらぶ</p>
+    <div id="edTabs"></div>
+    <div id="edSub" hidden></div>
+    <div id="edMode"></div>
+    <div id="edOpts"></div>
+    <div id="edSw" hidden></div>
+    <div id="edCol" hidden></div>
+    <div id="edSl" hidden></div>
+    <div id="edAct" hidden></div>
+    <div id="edNav"><button id="edBack" type="button">‹ もどる</button><span id="edCount"></span><button class="btn" id="edNext" type="button"></button></div>
+  </div>
+  <button id="dice" type="button" hidden>おまかせで作る</button>
+  <button id="undo" type="button" hidden disabled>1つ戻す</button>
+
+  <div id="title" class="panel"><div class="tcard">
+    <h1>自分の顔を<br>作って晒せ</h1>
+    <p class="lead"><span class="hw"><svg class="demo" viewBox="0 0 74 74" aria-hidden="true">
+<path d="M21 22C21 8 53 8 53 22L53 27C47 16 28 17 21 27Z" fill="#2a201b"/>
+<ellipse cx="37" cy="27" rx="14" ry="16.5" fill="#e6bc9b"/>
+<path d="M22 23C24 10 50 10 52 23C46 15 29 15 22 23Z" fill="#2a201b"/>
+<path d="M35.5 30.5Q37 34 38.5 30.5" fill="none" stroke="#b98a68" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M32.5 37.5Q37 40 41.5 37.5" fill="none" stroke="#a8545a" stroke-width="1.6" stroke-linecap="round"/>
+<g><g><ellipse cx="31" cy="25.5" rx="3.6" ry="2.2" fill="#fff"/><circle cx="31" cy="25.5" r="1.9" fill="#2a1a12"/><ellipse cx="43" cy="25.5" rx="3.6" ry="2.2" fill="#fff"/><circle cx="43" cy="25.5" r="1.9" fill="#2a1a12"/><animate attributeName="opacity" values="1;0;0;1" keyTimes="0;.333;.999;1" dur="3s" calcMode="discrete" repeatCount="indefinite"/></g>
+<g opacity="0"><path d="M27.4 25.8L34.6 25.2M39.4 25.2L46.6 25.8" stroke="#2a1a12" stroke-width="1.9" stroke-linecap="round"/><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.333;.666;1" dur="3s" calcMode="discrete" repeatCount="indefinite"/></g>
+<g opacity="0"><circle cx="31" cy="25.5" r="3.9" fill="#fff"/><circle cx="31" cy="25.5" r="2.5" fill="#2a1a12"/><circle cx="43" cy="25.5" r="3.9" fill="#fff"/><circle cx="43" cy="25.5" r="2.5" fill="#2a1a12"/><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.333;.666;1" dur="3s" calcMode="discrete" repeatCount="indefinite"/></g></g>
+<g fill="#fff" stroke="#cfc8bd" stroke-width="1.2"><rect x="6" y="50" width="18" height="18" rx="4"/><rect x="28" y="50" width="18" height="18" rx="4"/><rect x="50" y="50" width="18" height="18" rx="4"/></g>
+<g><ellipse cx="15" cy="59" rx="4.4" ry="2.6" fill="#f4efe9" stroke="#2a1a12" stroke-width=".8"/><circle cx="15" cy="59" r="2" fill="#2a1a12"/><path d="M32.5 59.4L41.5 58.6" stroke="#2a1a12" stroke-width="2.2" stroke-linecap="round"/><circle cx="59" cy="59" r="4.6" fill="#f4efe9" stroke="#2a1a12" stroke-width=".8"/><circle cx="59" cy="59" r="2.8" fill="#2a1a12"/></g>
+<rect x="6" y="50" width="18" height="18" rx="4" fill="none" stroke="#c22b38" stroke-width="2.4"><animate attributeName="x" values="6;28;50;6" keyTimes="0;.333;.666;1" dur="3s" calcMode="discrete" repeatCount="indefinite"/></rect>
+<circle cx="18" cy="66" r="5" fill="rgba(31,42,77,.78)" stroke="#fff" stroke-width="1.4"><animate attributeName="cx" values="18;18;40;40;62;62;18" keyTimes="0;.23;.333;.56;.666;.9;1" dur="3s" repeatCount="indefinite"/><animate attributeName="r" values="5;5;3.8;5;5;3.8;5;5;3.8;5" keyTimes="0;.02;.05;.1;.34;.37;.42;.67;.7;.75" dur="3s" repeatCount="indefinite"/></circle>
+</svg><span class="ht">のっぺらぼうに<b>目・鼻・口・髪</b>をのせて、自分の顔を組み立てる。<br><b>指でつかんで</b>動かす・大きくする・かたむける。<br>できた顔は<b>証明写真</b>に。Xで晒そう。</span></span></p>
+    <button class="btn" id="startBtn" type="button">はじめる</button>
+    <p class="fine">音が出ます。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
+  </div>
+    
+    
+  </div>
+
+  <div id="result" class="panel" hidden>
+    <div class="sheet">
+      <h2>できた顔</h2>
+      <div id="rHead"><div id="rMain">
+      <p id="rScore"></p>
+      <p id="rCount"></p>
+      <p id="rTitle"></p>
+      <p id="rRare" hidden></p>
+      </div><button id="rThumb" type="button" hidden aria-label="下の大きい結果画像を見る"><canvas id="rThumbC" width="560" height="560"></canvas></button></div>
+      <p id="rSub"></p>
+      <p class="cap" id="cap">画像を長押し（PCは右クリック）で保存できます。</p>
+      <div class="btns">
+        <button class="btn" id="retry" type="button">顔を直す</button>
+        <button class="btn x" id="shareX" type="button">Xで共有</button>
+        <button class="btn ghost" id="saveImg" type="button" hidden>画像を保存</button>
+        <button class="link" id="textOnly" type="button" hidden>文字だけでXに投稿</button>
+        <button class="link" id="fresh" type="button">最初から作りなおす</button>
+      </div>
+      <img id="card" alt="できあがった顔の証明写真">
+      <p class="fine"><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
+    </div>
+  </div>
+
+  <div id="nameBox" hidden><form class="nb" id="nameForm" autocomplete="off">
+    <p class="nq">この人の名前は？</p>
+    <input id="nameIn" type="text" maxlength="48" enterkeyhint="done" placeholder="名前を入れる" aria-label="名前">
+    <button class="btn" id="nameGo" type="submit">証明写真をとる</button>
+    <button class="link" id="nameSkip" type="button">名前なしでとる</button>
+  </form></div>
+
+  <button id="mute" type="button" aria-pressed="false">音 ON</button>
+</div>
+<!--tpDocBody--></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月11日</dd></div></dl><h2>遊び方</h2><ol><li>のっぺらぼうの顔に、りんかく、髪、まゆ、目、鼻、口、仕上げの順でパーツをのせていきます。下の見本を押すか、見本を指で顔まで運んで、置きたい所ではなします。上の見出しを押せば、いつでも前の手順に戻れます。</li><li>顔の上のパーツは、指でつかんで動かせます。2本指で広げると大きく、ひねるとかたむきます。「こまかく直す」では、目の開きやまゆの太さ、唇の厚みなどを1つずつ変えられます。色は「自由」で好きな色にできます。髪は長さ・ボリューム・うねり・白髪を変えられ、前髪を別にえらんだり、毛束やおだんごを足したり、指で髪を描いたりできます。</li><li>仕上げでは、ほくろやばんそうこうを好きな所に貼ったり、しわや影を指で描いたりできます。最後に「完成！」を押して名前を入れると（名前なしでもOK）、証明写真が撮れて、特徴といっしょに画像つきでXに共有できます。</li></ol><h2>うまくいくコツ</h2><ul><li>先にりんかくと髪を決めると、顔全体の感じがつかみやすくなります。</li><li>目と目の間、目とまゆの間を少し動かすだけで、別人になります。似せるなら形より位置です。</li><li>人の顔は左右で少しちがいます。「左右の高さ」を少しずらすと、急に本人らしくなります。</li><li>迷ったら「ルーレット」か「おまかせで作る」で出た顔から直していくのが早いです。失敗しても「1つ戻す」で戻れます。</li></ul><h2>このゲームについて</h2><p>自分の顔は毎日見ているのに、パーツで組み立てると意外と似ません。できた顔を晒しあうためのゲームです。</p><p>作った顔は端末の中にだけ残り、どこにも送られません。</p></div></div>
+<div class="tpBody"><section class="tpRel"><h2>ほかのゲーム</h2><ul class="tpCards"><li><a href="/tobioki/"><img src="/tobioki/play.png" alt="" width="1200" height="630" loading="lazy"><h3>二段ベッドで頭をぶつけずに飛び起きろ</h3><p>目覚ましが鳴ったら、画面を上へはじいて飛び起きる。はじく速さで頭の高さが決まる。上の段ギリギリほど高得点。速すぎると、ゴンッ。</p></a></li><li><a href="/zuzu/"><img src="/zuzu/play.png" alt="" width="1200" height="630" loading="lazy"><h3>紙パックのジュースを、ズズッと鳴らさずに飲みきれ。</h3><p>押している間だけ飲んで、指を離したらおしまい。パックがへこみきるとズズッと鳴って、寝ている赤ちゃんが起きる。鳴る直前まで飲みきるほど高得点。</p></a></li><li><a href="/fumuna/"><img src="/fumuna/play.png" alt="" width="1200" height="630" loading="lazy"><h3>暗い部屋を、ブロックを踏まずに歩け。</h3><p>明かりがついている一瞬でブロックの場所をおぼえて、暗闇の中をタップで1歩ずつ歩く。はだしで踏んだら終わり。部屋ごとにブロックがふえる。</p></a></li></ul><p class="tpMore"><a href="/">ゲーム一覧を見る</a></p></section></div></main>
+<footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
+<script>(function(){
+  var d=document.documentElement,t=document.getElementById('title'),st=document.getElementById('tpStage');
+  if(!t||!st)return;
+  function fit(){if(!d.classList.contains('tpDoc'))return;st.style.removeProperty('--tp-h');for(var i=0;i<4&&t.scrollHeight>t.clientHeight+1;i++)st.style.setProperty('--tp-h',(t.scrollHeight+2)+'px');}
+  function sync(){var doc=!t.hidden;if(doc===d.classList.contains('tpDoc')){fit();return;}
+    d.classList.toggle('tpDoc',doc);window.scrollTo(0,0);if(doc)fit();
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+  new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',fit);try{document.fonts.ready.then(fit);}catch(e){}
+  sync();
+})();</script><!--/tpDocBody-->
+<script>
+/* ===== face painter: everything is drawn in a 720x900 portrait space ===== */
+const PW=720,PH=900,CX=360;
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const hexc=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const rgba=(c,a)=>'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+(a===undefined?1:a)+')';
+
+/* a smooth curve through points (Catmull-Rom). f(u) with u in 0..1 */
+function spl(pts){const n=pts.length-1;return u=>{const x=clamp(u,0,1)*n,i=Math.min(n-1,Math.floor(x)),t=x-i;
+  const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(n,i+2)],t2=t*t,t3=t2*t;
+  return [.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          .5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];};}
+function tracePts(ctx,f,n,move){for(let i=0;i<=n;i++){const p=f(i/n);if(i===0&&move)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}}
+/* closed smooth path through points */
+function closedPath(ctx,pts){const n=pts.length;ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+    ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]);}ctx.closePath();}
+function openPath(ctx,pts,move){const n=pts.length;if(move!==false)ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let i=0;i<n-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(n-1,i+2)];
+    ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]);}}
+
+/* soft things */
+function devScale(ctx){const m=ctx.getTransform();return Math.sqrt(Math.abs(m.a*m.d-m.b*m.c));}
+/* blurred fill/stroke of any path (shadow trick: the real shape is drawn far off the canvas) */
+function soft(ctx,color,blur,fn,lw){const m=ctx.getTransform(),S=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c)),OFF=6000;
+  ctx.save();ctx.setTransform(m.a,m.b,m.c,m.d,m.e-OFF,m.f);ctx.shadowColor=color;ctx.shadowBlur=Math.max(.01,blur*S);ctx.shadowOffsetX=OFF;ctx.shadowOffsetY=0;
+  ctx.beginPath();fn(ctx);if(lw){ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#000';ctx.stroke();}else{ctx.fillStyle='#000';ctx.fill();}ctx.restore();}
+/* soft ellipse */
+function glow(ctx,x,y,rx,ry,c,a,rot,hard){ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.scale(rx,ry);
+  const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,rgba(c,a));g.addColorStop(hard||.45,rgba(c,a*(hard?.9:.6)));g.addColorStop(1,rgba(c,0));
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,1,0,7);ctx.fill();ctx.restore();}
+
+/* ---------- colours ---------- */
+const SKINS=[['色白','#f6ddcd'],['明るめ','#efcdb4'],['ふつう','#e6bc9b'],['健康的','#d6a680'],['日焼け','#bd8a62'],['こんがり','#9a6a48']];
+const HAIRCOLS=[['黒','#17120f'],['こげ茶','#33221a'],['茶','#5b3a25'],['明るい茶','#8a5f3c'],['金','#c9a468'],['グレー','#8d8d8f'],['白','#d9d8d4'],['赤','#8f2f2a'],['青','#2c4a78'],['ピンク','#d28aa6']];
+const hexOf=n=>'#'+('000000'+(n>>>0).toString(16)).slice(-6);
+function skinSetHex(h){const b=hexc(h);return {b,sh:mix(b,[132,58,36],.55),dp:mix(b,[74,28,16],.8),hi:mix(b,[255,247,236],.72),red:mix(b,[212,78,78],.62),lip:mix(b,[178,72,78],.6)};}
+function skinSet(i){return skinSetHex(SKINS[i][1]);}
+/* a colour picked freely (an integer rrggbb, -1 = use the swatch) wins over the swatch */
+function skinHex(st){return st.face.sc>=0?hexOf(st.face.sc):SKINS[st.face.skin][1];}
+function hairHex(st){return st.hair.cc>=0?hexOf(st.hair.cc):HAIRCOLS[st.hair.color][1];}
+function skinOf(st){return skinSetHex(skinHex(st));}
+/* how far a part can be moved and resized (state values run -1..1) */
+const YR=46,GR=30,XR=36;const sizeK=v=>Math.exp(v*.45);
+
+/* ---------- skin noise ---------- */
+let NOISE=null;
+function noiseCanvas(){if(NOISE)return NOISE;const n=256,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),im=x.createImageData(n,n),r=rng(7);
+  const g=new Float32Array(n*n);for(let i=0;i<g.length;i++)g[i]=r();
+  const at=(a,b)=>g[((b+n)%n)*n+((a+n)%n)];
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const fine=at(i,j),mid=(at(i>>1,j>>1)+at((i>>1)+1,j>>1)+at(i>>1,(j>>1)+1))/3,big=(at(i>>3,(j>>3)+40)+at((i>>3)+1,(j>>3)+41))/2;
+    const v=128+(fine-.5)*70+(mid-.5)*46+(big-.5)*30,k=(j*n+i)*4;im.data[k]=v+4;im.data[k+1]=v;im.data[k+2]=v-3;im.data[k+3]=255;}
+  x.putImageData(im,0,0);NOISE=c;return c;}
+
+/* ---------- head geometry ---------- */
+const SHAPES=[
+ {n:'たまご型',ws:180,wc:176,wm:160,wj:132,yj:650,wch:56,yc:742},
+ {n:'丸顔',ws:184,wc:188,wm:180,wj:156,yj:652,wch:78,yc:722},
+ {n:'面長',ws:174,wc:168,wm:154,wj:128,yj:676,wch:54,yc:780},
+ {n:'ベース型',ws:180,wc:182,wm:178,wj:168,yj:666,wch:74,yc:740},
+ {n:'逆三角',ws:186,wc:178,wm:152,wj:112,yj:646,wch:38,yc:750},
+ {n:'四角',ws:180,wc:182,wm:176,wj:166,yj:680,wch:96,yc:738},
+ {n:'しもぶくれ',ws:174,wc:186,wm:190,wj:178,yj:648,wch:88,yc:736},
+ {n:'ほっそり',ws:172,wc:160,wm:142,wj:116,yj:654,wch:46,yc:754},
+];
+function headGeo(st){const s=SHAPES[st.face.shape],F=st.face,kw=1+F.w*.09,dy=F.h*30,ck=F.cheek||0,jw=F.jaw||0,fo=F.fore||0;
+  const g={ws:s.ws*(1+F.w*.035)*(1+fo*.05),wc:s.wc*kw*(1+ck*.07+fo*.02),wm:s.wm*kw*(1+ck*.1+jw*.04),wj:s.wj*kw*(1+jw*.17+ck*.03),yj:s.yj+dy*.7,wch:s.wch*(1+F.w*.05)*(1+jw*.36),yc:s.yc+dy,top:150};
+  g.d=g.yc-742;return g;}
+function headR(g){return [[0,g.top],[g.ws*.5,g.top+13],[g.ws*.86,g.top+66],[g.ws,g.top+165],[g.ws*.975,385],[g.wc,470],[g.wm,560],[g.wj,g.yj],[lerp(g.wj,g.wch,.52)+7,lerp(g.yj,g.yc-24,.6)],[g.wch,g.yc-22],[0,g.yc]];}
+function headPts(g){const R=headR(g);const pts=R.map(p=>[CX+p[0],p[1]]);for(let i=R.length-2;i>0;i--)pts.push([CX-R[i][0],R[i][1]]);return pts;}
+function headPath(ctx,g){closedPath(ctx,headPts(g));}
+/* half width of the face at height y (for placing ears, hair, clipping) */
+function faceHalfW(g,y){const R=headR(g);
+  for(let i=0;i<R.length-1;i++)if(y>=R[i][1]&&y<=R[i+1][1]){const t=(y-R[i][1])/(R[i+1][1]-R[i][1]);return lerp(R[i][0],R[i+1][0],t);}return 0;}
+
+/* ---------- background, body ---------- */
+function drawBg(ctx){const g=ctx.createLinearGradient(0,0,0,PH);g.addColorStop(0,'#a9c3dc');g.addColorStop(1,'#c3d6e6');ctx.fillStyle=g;ctx.fillRect(0,0,PW,PH);
+  glow(ctx,CX,430,520,560,[236,244,251],.55);
+  const v=ctx.createRadialGradient(CX,440,300,CX,440,640);v.addColorStop(0,'rgba(40,60,90,0)');v.addColorStop(1,'rgba(40,60,90,.2)');ctx.fillStyle=v;ctx.fillRect(0,0,PW,PH);}
+function drawBody(ctx,st,g){const sk=skinOf(st),nw=Math.min(g.wj*.86,g.wm*.72)+6;
+  /* shoulders + top */
+  const top=[[CX-nw-8,790],[CX-nw-70,818],[CX-250,842],[CX-330,880],[CX-372,960],[CX+372,960],[CX+330,880],[CX+250,842],[CX+nw+70,818],[CX+nw+8,790]];
+  /* neck */
+  ctx.save();ctx.beginPath();ctx.moveTo(CX-nw,g.yj-40);ctx.bezierCurveTo(CX-nw+4,g.yj+60,CX-nw-2,770,CX-nw-30,806);ctx.lineTo(CX-nw-70,870);ctx.lineTo(CX+nw+70,870);ctx.lineTo(CX+nw+30,806);ctx.bezierCurveTo(CX+nw+2,770,CX+nw-4,g.yj+60,CX+nw,g.yj-40);ctx.closePath();
+  const ng=ctx.createLinearGradient(CX-nw,0,CX+nw,0);ng.addColorStop(0,rgba(mix(sk.b,sk.sh,.42)));ng.addColorStop(.35,rgba(mix(sk.b,sk.sh,.1)));ng.addColorStop(.6,rgba(mix(sk.b,sk.sh,.14)));ng.addColorStop(1,rgba(mix(sk.b,sk.sh,.55)));
+  ctx.fillStyle=ng;ctx.fill();ctx.clip();
+  /* the chin's shadow on the neck */
+  soft(ctx,rgba(mix(sk.sh,sk.dp,.5),.66),26,c=>{c.ellipse(CX+6,g.yc+6,g.wj*1.05,44,0,0,7);});
+  soft(ctx,rgba(sk.sh,.56),30,c=>{c.ellipse(CX+10,g.yc+34,g.wj*1.2,52,0,0,7);});
+  /* neck muscles, hollow */
+  soft(ctx,rgba(sk.sh,.22),9,c=>{c.moveTo(CX-nw+22,g.yc+40);c.quadraticCurveTo(CX-30,800,CX-14,826);},5);
+  soft(ctx,rgba(sk.sh,.22),9,c=>{c.moveTo(CX+nw-22,g.yc+40);c.quadraticCurveTo(CX+30,800,CX+14,826);},5);
+  glow(ctx,CX-8,g.yc+92,34,58,sk.hi,.16);
+  glow(ctx,CX,838,nw+50,30,sk.sh,.3);
+  ctx.globalCompositeOperation='soft-light';ctx.globalAlpha=.4;ctx.fillStyle=ctx.createPattern(noiseCanvas(),'repeat');ctx.fillRect(0,0,PW,PH);ctx.restore();
+  /* the top (a dark crew neck): the neckline is part of the outline */
+  const nl=nw+30,ny=800;
+  const body=c=>{c.moveTo(CX-nl-2,ny-6);c.bezierCurveTo(CX-nl-60,ny+12,CX-240,838,CX-326,876);c.bezierCurveTo(CX-352,890,CX-366,930,CX-372,960);c.lineTo(CX+372,960);c.bezierCurveTo(CX+366,930,CX+352,890,CX+326,876);c.bezierCurveTo(CX+240,838,CX+nl+60,ny+12,CX+nl+2,ny-6);
+    c.bezierCurveTo(CX+nl*.86,ny+46,CX-nl*.86,ny+46,CX-nl-2,ny-6);c.closePath();};
+  ctx.save();ctx.beginPath();body(ctx);const tg=ctx.createLinearGradient(0,790,0,900);tg.addColorStop(0,'#2d3542');tg.addColorStop(1,'#1d232d');ctx.fillStyle=tg;ctx.fill();ctx.clip();
+  glow(ctx,CX-180,872,170,60,[96,108,128],.4);glow(ctx,CX+200,880,160,60,[74,84,102],.28);
+  soft(ctx,'rgba(8,10,16,.45)',14,c=>{c.moveTo(CX-nl-40,846);c.quadraticCurveTo(CX,900,CX+nl+40,846);},9);
+  soft(ctx,'rgba(8,10,16,.4)',10,c=>{c.moveTo(CX-236,850);c.quadraticCurveTo(CX-270,880,CX-262,905);},6);
+  soft(ctx,'rgba(8,10,16,.4)',10,c=>{c.moveTo(CX+236,850);c.quadraticCurveTo(CX+270,880,CX+262,905);},6);
+  ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.55;ctx.fillStyle=ctx.createPattern(noiseCanvas(),'repeat');ctx.fillRect(0,0,PW,PH);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  /* collar rib */
+  const rib=(d)=>c=>{c.moveTo(CX-nl-2+d*.3,ny-6-d*.2);c.bezierCurveTo(CX-nl*.86,ny+46+d,CX+nl*.86,ny+46+d,CX+nl+2-d*.3,ny-6-d*.2);};
+  ctx.beginPath();rib(6)(ctx);ctx.lineWidth=13;ctx.strokeStyle='#262d39';ctx.stroke();
+  ctx.beginPath();rib(12.5)(ctx);ctx.lineWidth=1;ctx.strokeStyle='rgba(126,140,162,.34)';ctx.stroke();
+  ctx.beginPath();rib(0)(ctx);ctx.lineWidth=1.4;ctx.strokeStyle='rgba(8,10,16,.75)';ctx.stroke();
+  ctx.restore();
+  /* the collar's shadow on the skin */
+  ctx.save();ctx.beginPath();ctx.moveTo(CX-nl-2,ny-6);ctx.bezierCurveTo(CX-nl*.86,ny+46,CX+nl*.86,ny+46,CX+nl+2,ny-6);ctx.closePath();ctx.clip();
+  soft(ctx,rgba(sk.dp,.55),8,rib(-1),7);ctx.restore();
+}
+
+/* ---------- ears ---------- */
+function drawEars(ctx,st,g){const sk=skinOf(st);
+  for(const m of[-1,1]){const x0=CX+m*(faceHalfW(g,470)-5);ctx.save();ctx.translate(x0,0);ctx.scale(m,1);
+    const pts=[[-4,420],[14,406],[27,418],[30,452],[24,498],[14,530],[3,542],[-6,520]];
+    ctx.beginPath();closedPath(ctx,pts);const eg=ctx.createLinearGradient(0,0,40,0);eg.addColorStop(0,rgba(mix(sk.b,sk.sh,.34)));eg.addColorStop(1,rgba(mix(sk.b,sk.red,.2)));ctx.fillStyle=eg;ctx.fill();ctx.clip();
+    soft(ctx,rgba(sk.dp,.55),5,c=>{c.moveTo(8,424);c.bezierCurveTo(26,418,30,450,22,486);c.bezierCurveTo(18,506,12,516,8,524);},5);
+    soft(ctx,rgba(sk.dp,.5),4,c=>{c.ellipse(9,486,5,12,.2,0,7);});
+    soft(ctx,rgba(sk.hi,.4),3,c=>{c.moveTo(22,414);c.bezierCurveTo(36,424,36,460,29,494);},2.5);
+    if(m>0){ctx.fillStyle=rgba(sk.sh,.16);ctx.fillRect(-10,400,60,150);}
+    ctx.restore();}
+}
+
+/* ---------- head (skin) ---------- */
+function drawHead(ctx,st,g){const sk=skinOf(st);
+  ctx.save();ctx.beginPath();headPath(ctx,g);
+  const rg=ctx.createRadialGradient(CX-22,425,40,CX,440,330);rg.addColorStop(0,rgba(mix(sk.b,sk.hi,.3)));rg.addColorStop(.5,rgba(sk.b));rg.addColorStop(.82,rgba(mix(sk.b,sk.sh,.26)));rg.addColorStop(1,rgba(mix(sk.b,sk.sh,.5)));
+  ctx.fillStyle=rg;ctx.fill();ctx.clip();
+  /* the far side falls off a little (light from the upper left) */
+  const lg=ctx.createLinearGradient(CX-200,0,CX+210,0);lg.addColorStop(0,rgba(sk.sh,.1));lg.addColorStop(.2,rgba(sk.sh,0));lg.addColorStop(.62,rgba(sk.sh,0));lg.addColorStop(1,rgba(sk.sh,.34));ctx.fillStyle=lg;ctx.fillRect(0,0,PW,PH);
+  /* jaw and chin turning under */
+  const jg=ctx.createLinearGradient(0,g.yc-120,0,g.yc+4);jg.addColorStop(0,rgba(sk.sh,0));jg.addColorStop(.7,rgba(sk.sh,.14));jg.addColorStop(1,rgba(sk.sh,.42));ctx.fillStyle=jg;ctx.fillRect(0,g.yc-130,PW,140);
+  /* warm cheeks, forehead, chin */
+  glow(ctx,CX-102,535+g.d*.3,74,58,sk.red,.2);glow(ctx,CX+106,535+g.d*.3,70,58,sk.red,.17);
+  glow(ctx,CX-18,292,130,70,sk.hi,.34);glow(ctx,CX-96,505+g.d*.2,52,40,sk.hi,.2);glow(ctx,CX+84,505+g.d*.2,44,36,sk.hi,.12);
+  glow(ctx,CX-4,g.yc-44,46,30,sk.hi,.22);
+  /* temples and the sides of the forehead */
+  glow(ctx,CX-g.ws+4,330,54,120,sk.sh,.2);glow(ctx,CX+g.ws-4,330,64,130,sk.sh,.28);
+  /* cheek hollows */
+  glow(ctx,CX-g.wm+26,590+g.d*.4,44,70,sk.sh,.12,.2);glow(ctx,CX+g.wm-22,590+g.d*.4,50,74,sk.sh,.18,-.2);
+  /* pores and mottling */
+  ctx.globalCompositeOperation='soft-light';ctx.globalAlpha=.42;ctx.fillStyle=ctx.createPattern(noiseCanvas(),'repeat');ctx.fillRect(0,0,PW,PH);
+  ctx.restore();
+  /* a crisp but soft outline where the jaw meets the neck */
+  ctx.save();const pts=headPts(g);soft(ctx,rgba(sk.dp,.3),2,c=>{closedPath(c,pts);},1.5);ctx.restore();
+}
+
+/* ---------- eyes ---------- */
+const EYES=[
+ {n:'二重',w:36,inY:3,outY:-2,upH:15,upX:-.08,loH:8.5,ir:16.5,iy:-2.5,lid:2,cr:6,lash:.5},
+ {n:'一重',w:35,inY:3,outY:-3,upH:10.5,upX:0,loH:7.5,ir:16,iy:-.5,lid:0,cr:0,lash:.3},
+ {n:'奥二重',w:35.5,inY:3,outY:-2.5,upH:12.5,upX:-.04,loH:8,ir:16.2,iy:-1.5,lid:1,cr:2.6,lash:.4},
+ {n:'ぱっちり',w:36,inY:3,outY:-2,upH:19,upX:-.1,loH:10.5,ir:17.6,iy:-3.5,lid:2,cr:7.5,lash:.85},
+ {n:'たれ目',w:36,inY:0,outY:5,upH:15.5,upX:-.22,loH:8.5,ir:16.5,iy:-2,lid:2,cr:6,lash:.5},
+ {n:'つり目',w:37,inY:6,outY:-8,upH:13,upX:.12,loH:7.5,ir:16,iy:-2,lid:1,cr:3.4,lash:.5},
+ {n:'切れ長',w:41,inY:4,outY:-4,upH:10.5,upX:.05,loH:6.5,ir:15.4,iy:-1,lid:1,cr:3,lash:.45},
+ {n:'丸い目',w:32,inY:2,outY:0,upH:18.5,upX:-.02,loH:11.5,ir:17.2,iy:-3,lid:2,cr:5.5,lash:.6},
+ {n:'細い目',w:36,inY:2,outY:-2,upH:7,upX:0,loH:5,ir:15.5,iy:-.5,lid:0,cr:0,lash:.25},
+ {n:'ねむそう',w:36,inY:2,outY:1,upH:9.5,upX:-.1,loH:8.5,ir:16.5,iy:1,lid:2,cr:9,lash:.4},
+ {n:'三白眼',w:36,inY:4,outY:-4,upH:14,upX:.05,loH:9.5,ir:13.4,iy:-4.5,lid:1,cr:3,lash:.4},
+ {n:'じと目',w:37,inY:1,outY:-1,upH:6.5,upX:0,loH:9,ir:16.8,iy:.5,lid:2,cr:7,lash:.4},
+];
+function eyeCurves(E){const w=E.w,px=E.upX*w;
+  const up=[[-w,E.inY],[-w*.62+px*.5,E.inY-E.upH*.78],[px,-E.upH+Math.min(E.inY,E.outY)*.3],[w*.6+px*.4,E.outY-E.upH*.62],[w,E.outY]];
+  const lo=[[-w,E.inY],[-w*.5,E.inY+E.loH*.62],[w*.12,E.loH+(E.inY+E.outY)*.3],[w*.66,E.outY+E.loH*.66],[w,E.outY]];
+  return {up:spl(up),lo:spl(lo),upP:up,loP:lo};}
+const EYECOLS=[['こげ茶','#5a3620'],['黒','#241812'],['茶','#8a5a30'],['ヘーゼル','#96783a'],['グレー','#78838c'],['青','#4a78b0'],['緑','#4f8358']];
+function eyeHex(st){return st.eye.ec>=0?hexOf(st.eye.ec):EYECOLS[st.eye.col||0][1];}
+/* the chosen eye with the fine tuning applied */
+/* the eyelid can be chosen apart from the shape of the eye. E.lid: 0 single, 1 hidden double, 2 the shape's own double, 3 double that starts at the inner corner, 4 double that runs parallel */
+const LIDS=[{n:'そのまま'},{n:'一重'},{n:'奥二重'},{n:'末広二重'},{n:'平行二重'}];
+function eyeDef(st){const E=Object.assign({},EYES[st.eye.type]),P=st.eye,o=Math.exp((P.open||0)*.6);
+  if(P.lid){const was=E.lid;E.lid=[0,0,1,3,4][P.lid];E.cr=[0,0,3.2,6.2,6.6][P.lid];if(P.lid===1&&was>0)E.upH*=.87;if(P.lid===2&&was===2)E.upH*=.93;if(P.lid>=3&&was===0)E.upH*=1.15;}
+  E.cr*=Math.exp((P.crw||0)*.65);
+  E.upH*=o;E.loH*=lerp(1,o,.8);E.cr*=lerp(1,o,.5);E.w*=1+(P.wide||0)*.24;E.ir*=1+(P.iris||0)*.24;E.lash=clamp(E.lash+(P.lash||0)*.7,0,1.5);return E;}
+function eyeY(st,g){return 444+st.eye.y*YR+g.d*.08;}
+function eyeGap(st){return 83+st.eye.gap*GR;}
+function drawEyes(ctx,st,g){const sk=skinOf(st),E=eyeDef(st),P=st.eye,rr=rng(31+st.eye.type),ic=hexc(eyeHex(st));
+  const y=eyeY(st,g),gap=eyeGap(st),sc=1.13*sizeK(P.size),rot=-P.rot*.5;
+  for(const m of[-1,1]){ctx.save();ctx.translate(CX+m*gap,y+m*(P.dy||0)*16);const s1=sc*(1+m*(P.ds||0)*.22);ctx.scale(m*s1,s1);ctx.rotate(rot);
+    const C=eyeCurves(E),w=E.w;
+    /* the socket */
+    glow(ctx,-2,-E.upH-10,w*1.5,20,sk.sh,.3);glow(ctx,-w*1.06,-12,20,30,sk.sh,.3);glow(ctx,w*.4,E.loH+11,w*1.05,9,sk.sh,.2);
+    glow(ctx,w*.9,-4,16,14,sk.sh,.16);
+    if(E.lid===0)glow(ctx,0,-E.upH-9,w*.8,8,sk.hi,.22);
+    /* the opening */
+    ctx.save();ctx.beginPath();tracePts(ctx,C.up,24,true);for(let i=24;i>=0;i--){const p=C.lo(i/24);ctx.lineTo(p[0],p[1]);}ctx.closePath();ctx.clip();
+    ctx.fillStyle='#ece5e0';ctx.fillRect(-w-4,-40,w*2+8,80);
+    const sg=ctx.createLinearGradient(-w,0,w,0);sg.addColorStop(0,'rgba(150,92,84,.6)');sg.addColorStop(.22,'rgba(150,110,100,.05)');sg.addColorStop(.75,'rgba(120,96,92,.05)');sg.addColorStop(1,'rgba(110,76,70,.5)');ctx.fillStyle=sg;ctx.fillRect(-w-4,-40,w*2+8,80);
+    glow(ctx,-w+3,E.inY,9,7,[206,118,108],.95,0,.5);
+    /* iris */
+    const ix=-1,iy=E.iy,r=E.ir;
+    ctx.beginPath();ctx.arc(ix,iy,r+.9,0,7);ctx.fillStyle='rgba(24,12,8,.55)';ctx.fill();
+    const ig=ctx.createRadialGradient(ix,iy,0,ix,iy,r);ig.addColorStop(0,'#070403');ig.addColorStop(.4,'#0b0605');ig.addColorStop(.44,rgba(ic));ig.addColorStop(.7,rgba(mix(ic,[0,0,0],.3)));ig.addColorStop(.9,rgba(mix(ic,[0,0,0],.62)));ig.addColorStop(1,rgba(mix(ic,[0,0,0],.8)));
+    ctx.beginPath();ctx.arc(ix,iy,r,0,7);ctx.fillStyle=ig;ctx.fill();
+    ctx.lineWidth=.55;for(let i=0;i<54;i++){const a=rr()*6.283,r0=r*(.42+rr()*.08),r1=r*(.7+rr()*.24);ctx.strokeStyle=rr()<.55?rgba(mix(ic,[255,226,180],.4),.34):'rgba(16,8,4,.4)';ctx.beginPath();ctx.moveTo(ix+Math.cos(a)*r0,iy+Math.sin(a)*r0);ctx.lineTo(ix+Math.cos(a)*r1,iy+Math.sin(a)*r1);ctx.stroke();}
+    glow(ctx,ix+m*3.5,iy+r*.42,r*.6,r*.36,mix(ic,[255,232,190],.36),.3);
+    ctx.beginPath();ctx.arc(ix,iy,r*.39,0,7);ctx.fillStyle='#040202';ctx.fill();
+    /* the lid's shadow on the eyeball */
+    for(let k=0;k<3;k++){ctx.beginPath();tracePts(ctx,C.up,24,true);ctx.lineWidth=5+k*6;ctx.strokeStyle='rgba(28,14,12,'+(.3-.07*k)+')';ctx.stroke();}
+    /* catchlights (same side on both eyes) */
+    glow(ctx,ix-m*5.2,iy-5.6,3.6,4,[255,255,255],1,0,.6);glow(ctx,ix+m*5.6,iy+5.2,2.4,2,[255,255,255],.34);
+    /* the wet lower rim */
+    ctx.beginPath();for(let i=0;i<=24;i++){const p=C.lo(i/24);if(i)ctx.lineTo(p[0],p[1]-1.3);else ctx.moveTo(p[0],p[1]-1.3);}ctx.lineWidth=2.6;ctx.strokeStyle='rgba(226,170,160,.75)';ctx.stroke();
+    ctx.restore();
+    /* lower lid line */
+    ctx.beginPath();for(let i=2;i<=24;i++){const p=C.lo(i/24);if(i>2)ctx.lineTo(p[0],p[1]+.4);else ctx.moveTo(p[0],p[1]+.4);}ctx.lineWidth=1.25;ctx.strokeStyle=rgba(sk.dp,.5);ctx.stroke();
+    ctx.beginPath();for(let i=14;i<=24;i++){const p=C.lo(i/24);if(i>14)ctx.lineTo(p[0],p[1]+.2);else ctx.moveTo(p[0],p[1]+.2);}ctx.lineWidth=1.5;ctx.strokeStyle='rgba(40,20,16,.5)';ctx.stroke();
+    /* tear bag */
+    glow(ctx,2,E.loH+4.5+(E.inY+E.outY)*.3,w*.64,3.4,sk.hi,.3);
+    /* upper lash line: thicker toward the outside */
+    const N=28,U=[],O=[];for(let i=0;i<=N;i++){const t=i/N,p=C.up(t),q=C.up(Math.min(1,t+.01)),q0=C.up(Math.max(0,t-.01));let nx=-(q[1]-q0[1]),ny=q[0]-q0[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;if(ny>0){nx=-nx;ny=-ny;}
+      const th=(1.3+2.6*sstep(0,.72,t)-1.1*sstep(.82,1,t))*(.8+E.lash*.5);U.push(p);O.push([p[0]+nx*th,p[1]+ny*th,nx,ny]);}
+    const tail=C.up(1),tp=C.up(.97),tx=tail[0]-tp[0],ty=tail[1]-tp[1],tl=Math.hypot(tx,ty)||1,fl=3+E.lash*4;
+    ctx.beginPath();ctx.moveTo(U[0][0],U[0][1]);for(let i=1;i<=N;i++)ctx.lineTo(U[i][0],U[i][1]);ctx.lineTo(tail[0]+tx/tl*fl,tail[1]+ty/tl*fl-.6);for(let i=N;i>=0;i--)ctx.lineTo(O[i][0],O[i][1]);ctx.closePath();ctx.fillStyle='rgba(22,12,10,.94)';ctx.fill();
+    /* lashes */
+    ctx.lineCap='round';const nl=Math.round(7+E.lash*17);for(let i=0;i<nl;i++){const t=.36+.64*(i+rr()*.6)/nl,k=Math.min(N,Math.round(t*N)),o=O[k],len=(1.2+E.lash*7.2)*(.5+.65*sstep(.3,.9,t))*(.8+rr()*.4);
+      const ang=Math.atan2(o[3],o[2])+(.45+.6*t)+(rr()-.5)*.2;ctx.beginPath();ctx.moveTo(o[0],o[1]);ctx.quadraticCurveTo(o[0]+Math.cos(ang-.3)*len*.6,o[1]+Math.sin(ang-.3)*len*.6,o[0]+Math.cos(ang)*len,o[1]+Math.sin(ang)*len);ctx.lineWidth=.7+E.lash*.5;ctx.strokeStyle='rgba(20,10,8,'+(.45+E.lash*.4)+')';ctx.stroke();}
+    const nlo=Math.round(2+E.lash*9);for(let i=0;i<nlo;i++){const t=.45+.5*(i+rr()*.5)/nlo,p=C.lo(t),len=(1.6+E.lash*3)*(.8+rr()*.4),ang=1.25-.5*t+(rr()-.5)*.3;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]+Math.cos(ang)*len,p[1]+Math.sin(ang)*len);ctx.lineWidth=.6;ctx.strokeStyle='rgba(40,22,16,'+(.18+E.lash*.3)+')';ctx.stroke();}
+    /* the eyelid: a crease for a double lid, a full smooth lid for a single one */
+    const kf=E.lid===1?t=>sstep(.3,.72,t)*Math.pow(Math.sin(Math.PI*clamp(t*.96,0,1)),.45):E.lid===3?t=>sstep(0,.5,t)*(1-.2*sstep(.86,1,t)):E.lid===4?t=>.66+.34*Math.pow(Math.sin(Math.PI*clamp(.08+t*.86,0,1)),.6):t=>.25+.75*Math.pow(Math.sin(Math.PI*clamp(.08+t*.86,0,1)),.6);
+    if(E.lid===0||E.lid===1){/* the skin of the lid comes down over the roots of the lashes */
+      const cover=c=>{for(let i=0;i<=N;i++){const o2=O[i],d=E.lid===1?2.2*(1-sstep(.3,.7,i/N)):2.2;const x=o2[0]+o2[2]*(1.6-d*.5),yy=o2[1]+o2[3]*(1.6-d*.5);if(i)c.lineTo(x,yy);else c.moveTo(x,yy);}};
+      soft(ctx,rgba(mix(sk.b,sk.sh,.22),.8),1.6,cover,E.lid===1?2.6:3.4);
+      glow(ctx,-w*.1,-E.upH-8,w*.9,8,sk.hi,E.lid===1?.16:.26);
+      soft(ctx,rgba(sk.sh,.3),3.5,c=>{for(let i=0;i<=N;i++){const o2=O[i];const x=o2[0]+o2[2]*3.4,yy=o2[1]+o2[3]*3.4;if(i)c.lineTo(x,yy);else c.moveTo(x,yy);}},3);}
+    if(E.lid>0){const cr=E.cr,i0=E.lid===1?Math.round(N*.3):0,line=c=>{let mv=true;for(let i=i0;i<=N;i++){const t=i/N,o2=O[i],k2=kf(t);const x=o2[0]+o2[2]*cr*k2,yy=o2[1]+o2[3]*cr*k2;if(mv){c.moveTo(x,yy);mv=false;}else c.lineTo(x,yy);}
+        if(E.lid>=2){const o2=O[N];c.lineTo(o2[0]+o2[2]*cr*kf(1)+3.5,o2[1]+o2[3]*cr*kf(1)+2.2);}};
+      soft(ctx,rgba(sk.dp,.42),2.6,line,2.2);
+      ctx.beginPath();line(ctx);ctx.lineWidth=1.55;ctx.lineCap='round';ctx.strokeStyle=rgba(sk.dp,.74);ctx.stroke();
+      if(E.lid>=2)soft(ctx,rgba(sk.hi,.16),2,c=>{for(let i=3;i<=N-2;i++){const t=i/N,o2=O[i],k2=kf(t)*.5;const x=o2[0]+o2[2]*cr*k2,yy=o2[1]+o2[3]*cr*k2;if(i>3)c.lineTo(x,yy);else c.moveTo(x,yy);}},Math.max(1,cr*.35));}
+    ctx.restore();}
+}
+
+/* ---------- eyebrows ---------- */
+const BROWS=[
+ {n:'ふつう',L:92,T:15,arch:9,tilt:5,tail:5,den:1},
+ {n:'太い',L:98,T:23,arch:8,tilt:4,tail:5,den:1.5},
+ {n:'細い',L:90,T:8.5,arch:9,tilt:5,tail:5,den:.75},
+ {n:'平行',L:94,T:16,arch:2.5,tilt:1,tail:1,den:1.05},
+ {n:'アーチ',L:92,T:13,arch:17,tilt:5,tail:9,den:.95},
+ {n:'りりしい',L:96,T:18,arch:6,tilt:17,tail:-2,den:1.25},
+ {n:'困り眉',L:90,T:14,arch:5,tilt:-12,tail:8,den:.95},
+ {n:'短い',L:62,T:17,arch:5,tilt:3,tail:2,den:1.1},
+ {n:'薄い',L:88,T:14,arch:8,tilt:4,tail:5,den:.42},
+ {n:'ゲジ眉',L:102,T:28,arch:7,tilt:6,tail:4,den:2},
+ {n:'への字',L:94,T:16,arch:13,tilt:12,tail:14,den:1.1},
+ {n:'まろ眉',L:36,T:22,arch:3,tilt:0,tail:0,den:1.2},
+];
+function browColor(st){const h=hexc(hairHex(st)),lum=(h[0]*.3+h[1]*.59+h[2]*.11);return lum>150?mix(h,[70,55,45],.5):lum>90?mix(h,[40,26,18],.45):mix(h,[26,18,14],.3);}
+function browDef(st){const B=Object.assign({},BROWS[st.brow.type]),P=st.brow;
+  B.T*=Math.exp((P.thick||0)*.65);B.L*=1+(P.len||0)*.32;B.arch+=(P.arch||0)*10;B.den=clamp(B.den*Math.exp((P.den||0)*.8),.15,2.6);return B;}
+function browY(st,g){return 392+st.brow.y*YR+g.d*.05;}
+function browGap(st){return 87+st.brow.gap*GR;}
+function drawBrows(ctx,st,g){const B=browDef(st),P=st.brow,col=browColor(st);
+  const y=browY(st,g),gap=browGap(st),sc=sizeK(P.size),rot=-P.rot*.6;
+  for(const m of[-1,1]){const rr=rng(77+st.brow.type*13+(m>0?5:0));ctx.save();ctx.translate(CX+m*gap,y+m*(P.dy||0)*16);ctx.scale(m*sc,sc);ctx.rotate(rot);
+    const L=B.L,c=spl([[-L/2,B.tilt*.5+3],[-L*.2,B.tilt*.2-B.arch*.55],[L*.16,-B.tilt*.3-B.arch],[L*.36,-B.tilt*.42-B.arch*.55+B.tail*.3],[L/2,-B.tilt*.5+B.tail]]);
+    const th=t=>B.T*(t<.14?.62+t/.14*.38:1-Math.pow((t-.14)/.86,1.5)*.84);
+    const nrm=t=>{const a=c(Math.max(0,t-.02)),b=c(Math.min(1,t+.02));let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;return [dx/l,dy/l];};
+    const body=(cc,k)=>{for(let i=0;i<=20;i++){const t=i/20,p=c(t),d=nrm(t),h=th(t)*k;cc.lineTo(p[0]+d[1]*h,p[1]-d[0]*h);}for(let i=20;i>=0;i--){const t=i/20,p=c(t),d=nrm(t),h=th(t)*k;cc.lineTo(p[0]-d[1]*h,p[1]+d[0]*h);}cc.closePath();};
+    soft(ctx,rgba(col,.4*Math.min(1.35,B.den)),5,cc=>body(cc,.48));
+    soft(ctx,rgba(col,.55*Math.min(1.3,B.den)),2.6,cc=>body(cc,.34));
+    const n=Math.min(2600,Math.round(L*B.T*.5*B.den));ctx.lineCap='round';
+    for(let i=0;i<n;i++){const t=Math.pow(rr(),.95),v=(rr()+rr()-1)*.46,p=c(t),d=nrm(t),h=th(t);
+      const bx=p[0]+d[1]*v*h*-1,by=p[1]-d[0]*v*h*-1; /* v>0: toward the lower edge */
+      const up=lerp(1.15,.1,sstep(0,.36,t)),ca=Math.atan2(d[1],d[0]),ang=ca-up*(v>-.2?1:.5)+v*.55*sstep(.2,.5,t);
+      const len=(4+rr()*4.5)*(1-.3*t)*(B.T<10?.8:1)*(v<-.15?.7:1);
+      ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx+Math.cos(ang)*len*.55,by+Math.sin(ang)*len*.55,bx+Math.cos(ang)*len*.8+Math.cos(ca)*len*.34,by+Math.sin(ang)*len*.8+Math.sin(ca)*len*.34);
+      ctx.lineWidth=.65+rr()*.7;ctx.strokeStyle=rgba(col,(.25+rr()*.4)*(t>.88?.7:1));ctx.stroke();}
+    ctx.restore();}
+}
+
+/* ---------- nose ---------- */
+const NOSES=[
+ {n:'ふつう',w:46,len:0,tip:17,nos:.55,br:.5,brw:10},
+ {n:'小さい',w:39,len:-12,tip:14,nos:.45,br:.3,brw:8},
+ {n:'だんご鼻',w:53,len:0,tip:24,nos:.5,br:.25,brw:12},
+ {n:'高い',w:44,len:6,tip:16,nos:.4,br:1,brw:8.5},
+ {n:'低い',w:48,len:-8,tip:18,nos:.75,br:.08,brw:13},
+ {n:'上向き',w:46,len:-10,tip:17,nos:1,br:.3,brw:10},
+ {n:'長い',w:44,len:18,tip:16,nos:.4,br:.7,brw:9},
+ {n:'大きい',w:58,len:8,tip:22,nos:.7,br:.6,brw:13},
+ {n:'わし鼻',w:46,len:12,tip:15,nos:.3,br:1.1,brw:9,hook:1},
+ {n:'にんにく鼻',w:60,len:0,tip:21,nos:.85,br:.2,brw:13},
+];
+function noseDef(st){const N=Object.assign({},NOSES[st.nose.type]),P=st.nose;
+  N.len+=(P.len||0)*18;N.tip*=1+(P.tip||0)*.34;N.br=clamp(N.br+(P.br||0)*.7,0,1.4);N.nos=clamp(N.nos+(P.nos||0)*.5,.1,1.3);return N;}
+function noseY(st,g){return 560+st.nose.y*YR+g.d*.3+noseDef(st).len*.5;}
+function noseX(st){return (st.nose.x||0)*XR;}
+function noseW(st){return noseDef(st).w*sizeK(st.nose.size)*(1+st.nose.gap*.3);}
+function drawNose(ctx,st,g){const sk=skinOf(st),N=noseDef(st),P=st.nose;
+  const sc=sizeK(P.size),by=noseY(st,g),top=432+g.d*.08;
+  ctx.save();ctx.translate(CX+noseX(st),by);ctx.rotate((P.rot||0)*.3);ctx.scale(sc*(1+P.gap*.3),sc);const w=N.w,L=Math.max(40,(by-top)/sc); /* local: origin at the base of the nose */
+  /* bridge: light on the ridge, shade on the far side */
+  const k=.45+N.br*.55;
+  soft(ctx,rgba(sk.sh,.2*k+.06),9,c=>{c.moveTo(N.brw+3,-L+8);c.bezierCurveTo(N.brw-1,-L*.6,N.brw+2,-L*.34,w*.62,-30);},9);
+  soft(ctx,rgba(sk.sh,.1*k+.03),9,c=>{c.moveTo(-N.brw-3,-L+8);c.bezierCurveTo(-N.brw+1,-L*.6,-N.brw-2,-L*.34,-w*.62,-30);},8);
+  glow(ctx,-1.5,-L*.55,N.brw*.62,L*.42,sk.hi,.16+.3*N.br);
+  if(N.hook)glow(ctx,-1,-L*.62,N.brw*.8,14,sk.hi,.34);
+  /* the ball of the tip */
+  glow(ctx,2,-14,N.tip*1.35,N.tip*1.05,sk.sh,.1);
+  glow(ctx,-3,-25,N.tip*.62,N.tip*.5,sk.hi,.5);
+  glow(ctx,-4.5,-27,N.tip*.25,N.tip*.2,[255,255,255],.35);
+  /* shade under the tip */
+  glow(ctx,1,-3,N.tip*1.1,8,sk.sh,.36);
+  /* wings */
+  for(const m of[-1,1]){const a=m>0?1:.8;
+    soft(ctx,rgba(sk.dp,.5*a),2.6,c=>{c.moveTo(m*w*.74,-31);c.bezierCurveTo(m*w*1.04,-30,m*w*1.08,-6,m*w*.8,1);},2.4);
+    soft(ctx,rgba(sk.sh,.3*a),7,c=>{c.moveTo(m*w*.8,-34);c.bezierCurveTo(m*w*1.2,-32,m*w*1.22,-4,m*w*.86,5);},6);
+    glow(ctx,m*w*.74,-15,w*.2,10,sk.hi,m<0?.22:.1);
+    /* nostril */
+    const nx=m*w*.46,ny=-2.5-N.nos*2,rx=w*.27,ry=3+N.nos*5.2;
+    ctx.save();ctx.translate(nx,ny);ctx.rotate(-m*(.42-N.nos*.12));
+    const ng=ctx.createRadialGradient(0,0,0,0,0,1);ctx.scale(rx,ry);ng.addColorStop(0,'rgba(34,12,8,.96)');ng.addColorStop(.6,'rgba(44,16,10,.9)');ng.addColorStop(1,'rgba(70,28,18,0)');ctx.fillStyle=ng;ctx.beginPath();ctx.arc(0,0,1,0,7);ctx.fill();ctx.restore();
+    soft(ctx,rgba(sk.dp,.5),1.8,c=>{c.moveTo(m*w*.2,2.5);c.quadraticCurveTo(m*w*.5,7+N.nos*2,m*w*.8,1);},1.6);
+  }
+  /* the nose's shadow on the lip */
+  glow(ctx,5,11,w*.95,10,sk.sh,.3);glow(ctx,2,7,w*.5,5,sk.dp,.28);
+  ctx.restore();
+}
+
+/* ---------- mouth ---------- */
+const MOUTHS=[
+ {n:'ふつう',w:62,ut:12,lt:19,bow:4.5,lift:1,open:0},
+ {n:'うすい',w:62,ut:6.5,lt:11,bow:2.5,lift:0,open:0},
+ {n:'厚い',w:62,ut:17,lt:26,bow:5.5,lift:0,open:0},
+ {n:'大きい',w:78,ut:12,lt:19,bow:4.5,lift:2,open:0},
+ {n:'おちょぼ口',w:42,ut:13,lt:18,bow:5,lift:0,open:0},
+ {n:'にっこり',w:70,ut:10,lt:17,bow:3.5,lift:11,open:0},
+ {n:'への字',w:62,ut:11,lt:17,bow:4,lift:-9,open:0},
+ {n:'歯を見せる',w:74,ut:10,lt:16,bow:3.5,lift:12,open:20},
+ {n:'半開き',w:56,ut:12,lt:19,bow:4.5,lift:0,open:9},
+ {n:'アヒル口',w:58,ut:15,lt:18,bow:6.5,lift:7,open:0,duck:1},
+ {n:'一文字',w:66,ut:8,lt:13,bow:1.5,lift:0,open:0},
+ {n:'たらこ',w:66,ut:21,lt:30,bow:6,lift:0,open:0},
+];
+const LIPCOLS=[['そのまま',null],['ピンク','#d8707e'],['赤','#b8242e'],['ベージュ','#c08670'],['ローズ','#a84a5c']];
+function mouthDef(st){const M=Object.assign({},MOUTHS[st.mouth.type]),P=st.mouth;
+  M.ut*=Math.exp((P.upper||0)*.7);M.lt*=Math.exp((P.lower||0)*.7);M.lift+=(P.lift||0)*13;M.open=Math.max(0,M.open+(P.open||0)*18);return M;}
+function mouthY(st,g){return 628+st.mouth.y*YR+g.d*.58;}
+function mouthX(st){return (st.mouth.x||0)*XR;}
+function mouthW(st){return mouthDef(st).w*sizeK(st.mouth.size)*(1+st.mouth.gap*.3);}
+function lipHex(st){return st.mouth.lc>=0?hexOf(st.mouth.lc):LIPCOLS[st.mouth.lip||0][1];}
+function drawMouth(ctx,st,g){const sk=skinOf(st),M=mouthDef(st),P=st.mouth,rr=rng(55+st.mouth.type);
+  const sc=sizeK(P.size),y=mouthY(st,g);
+  const lc=lipHex(st),lip=lc?mix(hexc(lc),sk.b,.12):sk.lip,lipD=mix(lip,[70,20,24],.42),lipL=mix(lip,[255,236,230],.4);
+  ctx.save();ctx.translate(CX+mouthX(st),y);ctx.rotate((P.rot||0)*.3);ctx.scale(sc*(1+P.gap*.3),sc);const w=M.w,cy=-M.lift,op=M.open;
+  /* philtrum */
+  soft(ctx,rgba(sk.sh,.2),4,c=>{c.moveTo(-9,-M.ut-34);c.quadraticCurveTo(-11,-M.ut-16,-w*.2,-M.ut-3);},4);
+  soft(ctx,rgba(sk.sh,.26),4,c=>{c.moveTo(9,-M.ut-34);c.quadraticCurveTo(11,-M.ut-16,w*.2,-M.ut-3);},4);
+  glow(ctx,-1,-M.ut-13,6,12,sk.sh,.14);
+  /* shade under the lower lip, light on the chin side */
+  glow(ctx,2,M.lt+op+9,w*.6,9,sk.sh,.4);glow(ctx,0,M.lt+op+6,w*.3,4.5,sk.dp,.2);
+  /* corners */
+  for(const m of[-1,1]){glow(ctx,m*(w+3),cy+1,9,8,sk.sh,.32);}
+  /* the lip shapes */
+  const topE=[[-w,cy],[-w*.6,cy*.45-M.ut*.62],[-w*.2,-M.ut],[0,-M.ut+M.bow],[w*.2,-M.ut],[w*.6,cy*.45-M.ut*.62],[w,cy]];
+  const midU=[[-w,cy],[-w*.5,cy*.3+1],[-w*.14,-1.2],[0,1],[w*.14,-1.2],[w*.5,cy*.3+1],[w,cy]];           /* lower edge of the upper lip */
+  const midL=midU.map(p=>[p[0],p[1]+op*Math.pow(Math.max(0,1-Math.abs(p[0]/w)**2.2),.8)]);                /* upper edge of the lower lip */
+  const botE=[[-w,cy],[-w*.62,cy*.4+op*.55+M.lt*.55],[-w*.25,op+M.lt*.96],[0,op+M.lt],[w*.25,op+M.lt*.96],[w*.62,cy*.4+op*.55+M.lt*.55],[w,cy]];
+  if(M.duck){topE[2][1]-=2;topE[4][1]-=2;}
+  /* inside of an open mouth */
+  if(op>0){ctx.save();ctx.beginPath();openPath(ctx,midU);const r=midL.slice().reverse();for(let i=0;i<r.length;i++){if(i===0)ctx.lineTo(r[0][0],r[0][1]);}openPath(ctx,r,false);ctx.closePath();ctx.clip();
+    ctx.fillStyle='#2a0e0d';ctx.fillRect(-w,-30,w*2,80);
+    if(op>12){/* upper teeth */
+      const th=op*.68,tw=w*.2;ctx.fillStyle='#ebe6dc';ctx.beginPath();ctx.moveTo(-w*.86,cy*.5-4);ctx.quadraticCurveTo(0,-8,w*.86,cy*.5-4);ctx.lineTo(w*.8,cy*.3+th*.55);ctx.quadraticCurveTo(0,th+3,-w*.8,cy*.3+th*.55);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='rgba(120,100,90,.35)';ctx.lineWidth=.8;for(let i=-3;i<=3;i++){const x=(i+.5)*tw*(1-.035*Math.abs(i));ctx.beginPath();ctx.moveTo(x,-6);ctx.lineTo(x*1.02,th+2-Math.abs(i)*1.6);ctx.stroke();}
+      const tg=ctx.createLinearGradient(-w,0,w,0);tg.addColorStop(0,'rgba(40,14,12,.85)');tg.addColorStop(.28,'rgba(40,14,12,0)');tg.addColorStop(.72,'rgba(40,14,12,0)');tg.addColorStop(1,'rgba(40,14,12,.85)');ctx.fillStyle=tg;ctx.fillRect(-w,-30,w*2,80);
+      glow(ctx,0,op*.95,w*.5,op*.3,[150,60,66],.6);}
+    else{glow(ctx,0,2,w*.5,4,[230,224,214],.55);}
+    for(let k=0;k<3;k++){ctx.beginPath();openPath(ctx,midU);ctx.lineWidth=3+k*4;ctx.strokeStyle='rgba(30,8,8,'+(.34-.09*k)+')';ctx.stroke();}
+    ctx.restore();}
+  /* lower lip */
+  ctx.save();ctx.beginPath();openPath(ctx,midL);const rb=botE.slice().reverse();openPath(ctx,rb,false);ctx.closePath();
+  const lg=ctx.createLinearGradient(0,op,0,op+M.lt);lg.addColorStop(0,rgba(mix(lip,lipD,.3)));lg.addColorStop(.45,rgba(lip));lg.addColorStop(1,rgba(mix(lip,sk.b,.3)));ctx.fillStyle=lg;ctx.fill();ctx.clip();
+  glow(ctx,-w*.12,op+M.lt*.5,w*.36,M.lt*.3,lipL,.6);glow(ctx,-w*.2,op+M.lt*.42,w*.12,M.lt*.12,[255,255,255],.3);
+  for(const m of[-1,1])glow(ctx,m*w*.86,cy*.6+op*.4+M.lt*.3,w*.26,M.lt*.7,lipD,.42);
+  ctx.lineWidth=.7;for(let i=0;i<22;i++){const x=(rr()*2-1)*w*.7;ctx.strokeStyle=rgba(lipD,.1+rr()*.14);ctx.beginPath();ctx.moveTo(x,op+1);ctx.quadraticCurveTo(x*1.06,op+M.lt*.5,x*1.1,op+M.lt);ctx.stroke();}
+  ctx.restore();
+  /* upper lip (faces down, so it is darker) */
+  ctx.save();ctx.beginPath();openPath(ctx,topE);const ru=midU.slice().reverse();openPath(ctx,ru,false);ctx.closePath();
+  const ug=ctx.createLinearGradient(0,-M.ut,0,2);ug.addColorStop(0,rgba(mix(lip,sk.b,.25)));ug.addColorStop(.5,rgba(mix(lip,lipD,.22)));ug.addColorStop(1,rgba(mix(lip,lipD,.55)));ctx.fillStyle=ug;ctx.fill();ctx.clip();
+  for(const m of[-1,1])glow(ctx,m*w*.84,cy*.7-M.ut*.2,w*.26,M.ut*.9,lipD,.4);
+  glow(ctx,-w*.1,-M.ut*.62,w*.2,M.ut*.22,lipL,.28);
+  ctx.lineWidth=.7;for(let i=0;i<16;i++){const x=(rr()*2-1)*w*.6;ctx.strokeStyle=rgba(lipD,.1+rr()*.12);ctx.beginPath();ctx.moveTo(x,-M.ut);ctx.lineTo(x*.96,0);ctx.stroke();}
+  ctx.restore();
+  /* soften the outer edges into the skin */
+  soft(ctx,rgba(mix(lip,sk.b,.4),.5),2.2,c=>{openPath(c,topE);},1.6);
+  soft(ctx,rgba(mix(lip,sk.b,.5),.4),2.6,c=>{openPath(c,botE);},1.6);
+  soft(ctx,rgba(sk.hi,.34),2.5,c=>{c.moveTo(-w*.24,-M.ut-2.6);c.lineTo(0,-M.ut+M.bow-2.8);c.lineTo(w*.24,-M.ut-2.6);},2);
+  /* the line between the lips */
+  if(op<=0){soft(ctx,'rgba(52,16,16,.55)',2,c=>{openPath(c,midU);},2.2);
+    ctx.beginPath();openPath(ctx,midU);ctx.lineWidth=1.5;ctx.strokeStyle='rgba(48,14,14,.85)';ctx.lineCap='round';ctx.stroke();}
+  else{ctx.beginPath();openPath(ctx,midL);ctx.lineWidth=1;ctx.strokeStyle='rgba(60,18,18,.5)';ctx.stroke();}
+  for(const m of[-1,1]){glow(ctx,m*(w-1),cy,3.8,2.8,[54,18,14],.5);}
+  ctx.restore();
+}
+
+/* ===== hair: patches of strands between key strands ===== */
+let HK=1,HVS=0,HVV=0;const P=(x,y)=>[CX+x*HK,y];
+/* the hair colour set. It also carries the settings every patch reads: grey, shine, amount, wave */
+function hairCols(st){const h=st.hair,gr=Math.max(0,h.grey||0);let c=hexc(hairHex(st));if(gr)c=mix(c,[176,176,174],gr*.5);const lum=c[0]*.3+c[1]*.59+c[2]*.11;
+  return {c,dk:mix(c,[8,6,6],lum>150?.42:.55),lt:mix(c,lum>150?[255,250,240]:[150,120,96],lum>150?.5:.34),hl:mix(c,[255,244,226],lum>150?.7:.42),lum,grey:gr,shine:h.shine||0,den:h.den||0,wave:h.wave||0};}
+function rsKey(k,K){const f=spl(k),n=60,pts=[],len=[0];let L=0,prev=f(0);pts.push(prev);for(let i=1;i<=n;i++){const p=f(i/n);L+=Math.hypot(p[0]-prev[0],p[1]-prev[1]);len.push(L);pts.push(p);prev=p;}
+  const out=[];let j=0;for(let i=0;i<K;i++){const d=L*i/(K-1);while(j<n-1&&len[j+1]<d)j++;const t=(d-len[j])/((len[j+1]-len[j])||1);out.push([lerp(pts[j][0],pts[j+1][0],t),lerp(pts[j][1],pts[j+1][1],t)]);}return out;}
+function mkPatch(keys){if(keys.rs!==false)keys=keys.map(k=>rsKey(k,16));const K=keys[0].length,cols=[];for(let k=0;k<K;k++){const col=keys.map(s=>s[k]);cols.push(keys.length===2?(u=>[lerp(col[0][0],col[1][0],u),lerp(col[0][1],col[1][1],u)]):spl(col));}
+  return {K,cols,strand(u){const pts=[];for(let k=0;k<K;k++)pts.push(cols[k](u));return spl(pts);}};}
+function patchPoly(c,pt,tf,t0){tf=tf===undefined?.93:tf;t0=t0||0;const a=pt.strand(0),b=pt.strand(1),n=18;
+  for(let i=0;i<=n;i++){const p=a(lerp(t0,tf,i/n));if(i)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1]);}
+  for(let i=1;i<n;i++){const p=pt.strand(i/n)(tf);c.lineTo(p[0],p[1]);}
+  for(let i=n;i>=0;i--){const p=b(lerp(t0,tf,i/n));c.lineTo(p[0],p[1]);}
+  for(let i=n-1;i>0;i--){const p=pt.strand(i/n)(t0);c.lineTo(p[0],p[1]);}c.closePath();}
+/* o: n strands, seed, lw, jit, wave{a,f}, hl (0..1 or fn(u)), hlA, dark fn(u,t)->0..1, tips[min,max], fillTo, noFill, q quality */
+function drawPatch(ctx,keys,hc,o){const pt=mkPatch(keys),rr=rng(o.seed||1),rg=rng((o.seed||1)*131+7),q=o.q||1;
+  const dn=hc.den||0,thin=dn<0?1+dn*.82:1,wv=hc.wave||0,gr=hc.grey||0;
+  if(o.softRoot){soft(ctx,rgba(hc.dk,.6*thin),7,c=>patchPoly(c,pt,.5));}
+  if(!o.noFill){ctx.beginPath();patchPoly(ctx,pt,o.fillTo,o.fillT0);ctx.fillStyle=rgba(mix(hc.dk,hc.c,.25),(o.fillA===undefined?1:o.fillA)*thin);ctx.fill();}
+  const n=Math.max(6,Math.round(o.n*q*(dn<0?1+dn*.74:1+dn*.35))),tips=o.tips||[.93,1.03],lw=o.lw||[.9,2.1],seg=o.seg||12;let wave=o.wave,jit=o.jit===undefined?3:o.jit;
+  if(wv>0){wave={a:Math.min(15,(wave?wave.a:0)+wv*12),f:wave?wave.f:15};jit+=wv*4;}else if(wv<0){if(wave)wave={a:wave.a*(1+wv),f:wave.f};jit*=1+wv*.7;}
+  ctx.lineCap='round';ctx.lineJoin='round';
+  const one=(u,ta,tb,col,a,w,ph,jx)=>{const f=pt.strand(u);ctx.beginPath();let px=0,py=0;
+    for(let i=0;i<=seg;i++){const t=lerp(ta,tb,i/seg),p=f(Math.min(1,t)),p2=f(Math.min(1,t+.02)),p0=f(Math.max(0,t-.02));let nx=-(p2[1]-p0[1]),ny=p2[0]-p0[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+      let off=jx*t*jit;if(wave)off+=Math.sin(t*wave.f+ph)*wave.a*sstep(0,.2,t);
+      let x=p[0]+nx*off,y=p[1]+ny*off;if(t>1){x+=(p[0]-p0[0])*(t-1)*50;y+=(p[1]-p0[1])*(t-1)*50;}
+      if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
+    ctx.lineWidth=w/Math.sqrt(q)*(q<1?1.25:1);ctx.strokeStyle=rgba(col,a);ctx.stroke();};
+  for(let i=0;i<n;i++){const u=(i*.618034+rr()*.02)%1,first=i<n*.5,v=first?rr()*.4:.15+rr()*.85,d=o.dark?o.dark(u):0;
+    let col=mix(hc.dk,hc.lt,v*v*.85);if(d)col=mix(col,hc.dk,d*.7);if(gr&&rg()<gr*.6)col=mix([240,240,236],[170,170,172],rg()*.8);
+    one(u,(o.root||0)+(o.rootR?rr()*o.rootR:0),lerp(tips[0],tips[1],rr()),col,.5+rr()*.45,lerp(lw[0],lw[1],first?.5+rr()*.5:rr()*.7),rr()*6.28,rr()*2-1);}
+  if(o.hl!==undefined&&o.hl!==null){const nh=Math.round(n*(o.hlN||.3));for(let i=0;i<nh;i++){const u=rr(),hc0=(typeof o.hl==='function'?o.hl(u):o.hl)+(rr()-.5)*.09,w=.07+rr()*.1,d=o.dark?o.dark(u):0,a=Math.max(0,(o.hlA||.3)*(1+(hc.shine||0)*.95))*(.4+rr()*.6)*(1-d*.8),ph=rr()*6.28,jx=rr()*2-1,lw0=.8+rr()*.8;
+      one(u,Math.max(0,hc0-w),Math.min(1,hc0+w),hc.hl,a*.45,lw0,ph,jx);one(u,Math.max(0,hc0-w*.45),Math.min(1,hc0+w*.45),hc.hl,a*.7,lw0,ph,jx);}}
+  return pt;}
+
+/* ---- styles: each returns {back:[patch..],front:[patch..]}; a patch is {k:keys,o:options} ---- */
+const HAIRS=[];
+function hairGeo(g){const T=g.top-HVV,ws=g.ws,k=190/ws;return {T,ws:190,eW:faceHalfW(g,425)*k,cW:faceHalfW(g,520)*k,jW:faceHalfW(g,620)*k,
+  S:(m,v,sv,a)=>[CX+m*(ws+Math.max(2,sv+HVS))*Math.sin(a),315-(165+Math.max(2,v+HVV))*Math.cos(a)],
+  D:(m,sv,y)=>[CX+m*(faceHalfW(g,Math.min(y,470))+(sv>0?Math.max(2,sv+HVS):sv)),y]};}
+const mir=k=>k.map(p=>[2*CX-p[0],p[1]]);
+function burns(fr,eW,len){for(const m of[-1,1])fr.push({k:[[P(m*(eW+7),390),P(m*(eW+5),390+len*.5),P(m*(eW+1),390+len)],[P(m*(eW-9),388),P(m*(eW-8),388+len*.45),P(m*(eW-3),390+len*.8)]],o:{n:46,seed:8+m,lw:[.6,1.2],tips:[.45,1.05],fillTo:.35,noShadow:1}});}
+
+/* 0 short, bangs swept to one side, ears showing */
+HAIRS.push({n:'ショート',f(g){const {T,ws,eW,S,D}=hairGeo(g),v=22,sv=14,fr=[];
+  fr.push({k:[[S(-1,v,sv,.25),S(-1,v,sv,.42),S(-1,v,sv,.7),S(-1,v,sv,.95),S(-1,v,sv,1.2),S(-1,v,sv,1.45),D(-1,sv-2,362),D(-1,8,414)],
+              [P(-86,248),P(-104,240),P(-128,246),P(-158,276),D(-1,-10,346),D(-1,-8,404)]],o:{n:360,seed:3,hl:.4,dark:u=>u*.45}});
+  fr.push({k:[[S(-1,v,sv,.25),S(-1,v,sv,.08),S(1,v,sv,.1),S(1,v,sv,.4),S(1,v,sv,.7),S(1,v,sv,1),S(1,v,sv,1.25),S(1,v,sv,1.48),D(1,sv-2,362),D(1,8,414)],
+              [P(-64,190),P(10,172),P(ws*.6,214),P(ws*.9,290),D(1,-2,356),D(1,-4,404)],
+              [P(-78,224),P(-14,226),P(70,252),P(ws*.72,298),P(ws*.86,336),P(ws*.9,368)],
+              [P(-86,248),P(-44,262),P(24,290),P(86,316),P(128,336),P(152,350)]],o:{n:680,seed:5,hl:u=>.34+.1*u,dark:u=>sstep(.7,1,u)*.25}});
+  burns(fr,eW,58);return {back:[],front:fr,shadow:1};}});
+
+/* 1 cropped short, forehead showing */
+HAIRS.push({n:'短髪',f(g){const {T,ws,eW,S,D}=hairGeo(g),v=15,sv=7,fr=[];
+  const line=[[D(-1,-7,402),D(-1,sv,346),S(-1,v,sv,1.36),S(-1,v,sv,1.12)],[P(-156,286),P(-172,244),S(-1,v,sv,.98),S(-1,v,sv,.74)],[P(-118,252),P(-128,214),S(-1,v+2,sv,.6),S(-1,v+4,sv,.42)],[P(-56,240),P(-58,200),P(-52,T-v+8),P(-44,T-v-4)]];
+  const keys=line.concat([[P(0,237),P(0,196),P(0,T-v+4),P(0,T-v-6)]],line.slice().reverse().map(mir));
+  fr.push({k:keys,o:{n:1500,seed:4,lw:[.8,1.7],root:0,rootR:.1,tips:[.8,1.08],jit:5,softRoot:1,fillT0:.06,hl:u=>.55,hlA:.2,dark:u=>Math.abs(u-.5)*1.1}});
+  burns(fr,eW,50);return {back:[],front:fr,shadow:0};}});
+
+/* 2 buzz cut */
+HAIRS.push({n:'坊主',f(g){const {eW}=hairGeo(g);return {back:[],front:[],frontFn0(ctx,hc,q,sk){stubble(ctx,g,hc,q,1);}};}});
+
+/* 3 mushroom: heavy bangs down to the brows */
+HAIRS.push({n:'マッシュ',f(g){const {T,ws,eW,S,D}=hairGeo(g),v=30,sv=22,fr=[];
+  const L=[[P(-34,T-v+3),S(-1,v,sv,.4),S(-1,v,sv,.65),S(-1,v,sv,.9),S(-1,v,sv,1.18),S(-1,v,sv,1.42),D(-1,sv+2,372),D(-1,sv-2,430),D(-1,sv-10,468)],
+           [P(-22,T-v+1.5),P(-118,T+34),P(-170,262),P(-176,330),P(-170,392),P(-160,440)],
+           [P(-12,T-v+.5),P(-70,T+44),P(-104,262),P(-112,322),P(-110,366),P(-106,402)]];
+  const keys=L.concat([[P(0,T-v),P(-6,T+50),P(-10,262),P(-12,322),P(-12,362),P(-12,394)]],L.slice().reverse().map(mir));
+  fr.push({k:keys,o:{n:1500,seed:6,hl:u=>.3+.08*Math.cos((u-.5)*6),hlN:.36,jit:2.4,tips:[.95,1.02],dark:u=>Math.pow(Math.abs(u-.5)*2,3)*.5}});
+  return {back:[],front:fr,shadow:1};}});
+
+/* 4 centre part, ear length */
+HAIRS.push({n:'センター分け',f(g){const {T,ws,eW,S,D}=hairGeo(g),v=22,sv=18,fr=[];
+  for(const m of[-1,1])fr.push({k:[[P(0,T-v),S(m,v,sv,.25),S(m,v,sv,.5),S(m,v,sv,.75),S(m,v,sv,1),S(m,v,sv,1.25),S(m,v,sv,1.48),D(m,sv+3,400),D(m,sv-4,476)],
+      [P(0,200),P(m*52,T+34),P(m*132,232),P(m*174,300),D(m,-6,392),D(m,-10,468)],
+      [P(0,246),P(m*36,238),P(m*92,262),P(m*138,320),P(m*(eW-16),392),P(m*(eW-14),462)]],o:{n:640,seed:9+m,hl:u=>.36,dark:u=>sstep(.6,1,u)*.35,tips:[.9,1.03]}});
+  return {back:[],front:fr,shadow:1};}});
+
+/* 5 swept back, forehead showing */
+HAIRS.push({n:'オールバック',f(g){const {T,ws,eW,S,D}=hairGeo(g),v=30,sv=9,fr=[];
+  const line=[[D(-1,-7,404),D(-1,sv,350),S(-1,v-10,sv,1.34),S(-1,v-8,sv,1.02)],[P(-158,282),P(-178,240),S(-1,v-6,sv,.92),S(-1,v-2,sv,.62)],[P(-112,250),P(-126,204),S(-1,v,sv,.56),S(-1,v,sv,.32)],[P(-54,240),P(-58,190),P(-50,T-v+6),P(-40,T-v)]];
+  const keys=line.concat([[P(0,238),P(0,186),P(0,T-v+2),P(0,T-v-2)]],line.slice().reverse().map(mir));
+  fr.push({k:keys,o:{n:1500,seed:12,lw:[.9,1.9],tips:[.9,1.04],jit:2.5,softRoot:1,fillT0:.05,rootR:.07,hl:u=>.5,hlN:.4,hlA:.34,dark:u=>Math.abs(u-.5)*.9}});
+  burns(fr,eW,46);return {back:[],front:fr,shadow:0};}});
+
+/* long hair helpers: side curtains in front, a sheet behind */
+function longHair(g,o){const {T,ws,eW,cW,jW,S,D}=hairGeo(g),v=o.v,sv=o.sv,sx=sv+HVS/HK,yL=o.len,fr=[],bk=[];
+  const tuck=o.tuck||0,px=o.px||0;
+  bk.push({k:[[P(-(eW+sx+4),330),P(-(eW+sx+14),520),P(-(eW+sx+12+o.flare),yL-40),P(-(eW+sx+4+o.flare),yL)],[P(eW+sx+4,330),P(eW+sx+14,520),P(eW+sx+12+o.flare,yL-40),P(eW+sx+4+o.flare,yL)]],o:{n:Math.round(700+yL*.5),seed:21,dark:u=>.5+.3*Math.sin(u*3.14),tips:[.95,1.02],jit:3,wave:o.wave}});
+  for(const m of[-1,1]){const inner=o.inner(m);
+    const pa=Math.asin(clamp(Math.abs(px)*HK/(ws+sv),0,.9)),ps=px<0?-1:1;const k0=[S(ps,v,sv,pa)].concat(px&&m!==ps?[S(ps,v,sv,pa*.4),S(m,v,sv,.1)]:[]).concat([S(m,v,sv,Math.max(.25,px&&m===ps?pa+.15:.25)),S(m,v,sv,.5),S(m,v,sv,.75),S(m,v,sv,1),S(m,v,sv,1.25),S(m,v,sv,1.5),D(m,sv+6,430),D(m,sv+10+o.flare*.5,(430+yL)/2),[CX+m*(faceHalfW(g,470)+sv+HVS+6+o.flare),yL-30],[CX+m*(faceHalfW(g,470)+sv+HVS-2+o.flare-(o.curl||0)),yL]]);
+    fr.push({k:[k0].concat(inner),o:{n:Math.round(520+yL*.45),seed:30+m,hl:u=>o.hl||.2,hlN:.34,dark:u=>sstep(.55,1,u)*.4,tips:[.95,1.02],jit:3,wave:o.wave}});}
+  return {fr,bk};}
+/* 6 bob with bangs */
+HAIRS.push({n:'ボブ',f(g){const {T,ws,eW,cW,jW}=hairGeo(g),v=26,sv=24,yL=g.yc-34;
+  const H=longHair(g,{v,sv,len:yL,flare:4,curl:16,hl:.24,inner:m=>[[P(m*2,T-v+4),P(m*126,T+34),P(m*176,262),P(m*186,330),P(m*(eW-2),430),P(m*(cW+6),540),P(m*(jW+12),yL-40),P(m*(jW-6),yL-4)],
+     [P(m*3,T-v+14),P(m*100,T+48),P(m*150,262),P(m*164,330),P(m*(eW-22),420),P(m*(cW-12),530),P(m*(jW-4),yL-46),P(m*(jW-20),yL-10)]]});
+  bangs(H.fr,g,v,150,386,0,41);return {back:H.bk,front:H.fr,shadow:1};}});
+function bangs(fr,g,v,hw,y,sweep,seed,oo){const T=g.top-HVV;
+  const mk=(x,k)=>[P(x*.12+sweep*.2,T-v+3+Math.abs(x)*.04),P(x*.7+sweep*.5,T+44),P(x*.96+sweep*.9,270),P(x+sweep,330),P(x+sweep*1.1-k,y-(Math.abs(x)/hw)**2*6)];
+  fr.push({k:[mk(-hw,-4),mk(-hw*.5,-2),mk(0,0),mk(hw*.5,2),mk(hw,4)],o:Object.assign({n:820,seed,hl:u=>.32+.06*Math.cos((u-.5)*6),hlN:.36,jit:2.2,tips:[.95,1.02],dark:u=>Math.pow(Math.abs(u-.5)*2,3)*.3},oo||{})});}
+/* 7 shoulder length, side part */
+HAIRS.push({n:'セミロング',f(g){const {T,ws,eW,cW,jW}=hairGeo(g),v=24,sv=20,yL=836;
+  const H=longHair(g,{v,sv,len:yL,flare:10,curl:10,px:-56,hl:.2,inner:m=>m<0?[[P(-70,200),P(-112,T+40),P(-160,250),P(-178,320),P(-(eW+2),430),P(-(cW+4),600),P(-(jW+14),yL-60),P(-(jW+6),yL-6)],[P(-84,246),P(-106,240),P(-136,256),P(-160,300),P(-(eW-10),420),P(-(cW-4),600),P(-(jW+4),yL-70),P(-(jW-8),yL-12)]]
+     :[[P(-64,196),P(40,T+20),P(150,236),P(182,318),P(eW+2,430),P(cW+4,600),P(jW+14,yL-60),P(jW+6,yL-6)],[P(-78,228),P(-4,230),P(92,262),P(150,318),P(eW-12,400),P(cW-6,600),P(jW+2,yL-70),P(jW-10,yL-12)],[P(-84,246),P(-40,262),P(34,292),P(100,330),P(eW-30,388),P(cW-18,560),P(jW-6,yL-80),P(jW-18,yL-16)]]});
+  return {back:H.bk,front:H.fr,shadow:1};}});
+/* 8 long, straight bangs */
+HAIRS.push({n:'ロング',f(g){const {T,ws,eW,cW,jW}=hairGeo(g),v=24,sv=20,yL=930;
+  const H=longHair(g,{v,sv,len:yL,flare:6,hl:.17,inner:m=>[[P(m*2,T-v+4),P(m*126,T+34),P(m*176,262),P(m*184,330),P(m*(eW-2),430),P(m*(cW+2),620),P(m*(jW+16),820),P(m*(jW+14),yL)],
+     [P(m*3,T-v+14),P(m*100,T+48),P(m*150,262),P(m*162,330),P(m*(eW-22),420),P(m*(cW-14),620),P(m*(jW+2),820),P(m*(jW+2),yL)]]});
+  bangs(H.fr,g,v,148,388,0,43);return {back:H.bk,front:H.fr,shadow:1};}});
+/* 9 long, centre part, no bangs */
+HAIRS.push({n:'ロング分け',f(g){const {T,ws,eW,cW,jW}=hairGeo(g),v=20,sv=18,yL=930;
+  const H=longHair(g,{v,sv,len:yL,flare:8,hl:.18,inner:m=>[[P(0,200),P(m*56,T+32),P(m*136,232),P(m*176,304),P(m*(eW+0),430),P(m*(cW+2),620),P(m*(jW+18),820),P(m*(jW+14),yL)],
+     [P(0,246),P(m*38,238),P(m*96,262),P(m*142,322),P(m*(eW-14),410),P(m*(cW-10),620),P(m*(jW+4),820),P(m*(jW+2),yL)]]});
+  return {back:H.bk,front:H.fr,shadow:1};}});
+function bunDraw(ctx,cx,cy,r,hc,q,seed){const rr=rng(seed);ctx.beginPath();ctx.ellipse(cx,cy,r,r*.86,0,0,7);ctx.fillStyle=rgba(hc.dk);ctx.fill();
+  ctx.lineCap='round';const n=Math.round(520*q);for(let i=0;i<n;i++){const a0=rr()*6.283,rad=r*(.12+rr()*.9),len=.5+rr()*1.3,v=rr();ctx.beginPath();ctx.ellipse(cx,cy,rad,rad*.86,0,a0,a0+len);ctx.lineWidth=(.8+rr()*1.2)/Math.sqrt(q);ctx.strokeStyle=rgba(hc.grey&&rr()<hc.grey*.6?[226,226,222]:mix(hc.dk,hc.lt,v*v),.5+rr()*.4);ctx.stroke();}
+  for(let i=0;i<n*.2;i++){const a0=3.6+rr()*1.4,rad=r*(.4+rr()*.6),len=.2+rr()*.4;ctx.beginPath();ctx.ellipse(cx,cy,rad,rad*.86,0,a0,a0+len);ctx.lineWidth=1.1;ctx.strokeStyle=rgba(hc.hl,.3);ctx.stroke();}}
+/* 10 tied back */
+function tiedBack(g,v,seed){const {T,ws,eW,S,D}=hairGeo(g),sv=5;
+  const line=[[D(-1,-8,408),D(-1,sv-2,372),D(-1,sv+2,330),S(-1,v-4,sv,1.4)],[P(-160,284),P(-176,262),S(-1,v-2,sv,1.16),S(-1,v,sv,.96)],[P(-112,250),P(-134,222),S(-1,v,sv,.74),S(-1,v,sv,.5)],[P(-54,240),P(-62,206),P(-58,T-v+16),P(-48,T-v+2)]];
+  const keys=line.concat([[P(0,238),P(0,204),P(0,T-v+8),P(0,T-v)]],line.slice().reverse().map(mir));
+  return {k:keys,o:{n:1500,seed,lw:[.8,1.6],tips:[.92,1.02],jit:1.6,softRoot:1,fillT0:.05,rootR:.06,hl:u=>.42,hlN:.42,hlA:.3,dark:u=>Math.abs(u-.5)*.8}};}
+HAIRS.push({n:'ひとつ結び',f(g){const {eW,jW}=hairGeo(g),fr=[tiedBack(g,12,51)],bk=[];
+  bk.push({k:[[P(eW-30,560),P(eW+26,640),P(eW+52,760),P(eW+30,872)],[P(eW-70,580),P(eW-30,680),P(eW-6,780),P(eW-16,880)]],o:{n:380,seed:52,hl:.4,tips:[.9,1.04],jit:4}});
+  return {back:bk,front:fr,shadow:0,tail:1};}});
+/* 11 bun on top */
+HAIRS.push({n:'おだんご',f(g){const fr=[tiedBack(g,12,55)],T=g.top;
+  return {back:[],front:fr,shadow:0,backFn(ctx,hc,q){bunDraw(ctx,CX,T-46-HVV*.6,58+HVS*.5,hc,q,57);}};}});
+/* 12 wavy / permed short */
+HAIRS.push({n:'パーマ',f(g){const {T,ws,eW,S,D}=hairGeo(g),v=36,sv=30,fr=[];
+  const L=[[P(-34,T-v+3),S(-1,v,sv,.4),S(-1,v,sv,.65),S(-1,v,sv,.9),S(-1,v,sv,1.18),S(-1,v,sv,1.42),D(-1,sv+6,372),D(-1,sv+4,430),D(-1,sv-6,474)],
+           [P(-22,T-v+1.5),P(-118,T+30),P(-174,258),P(-182,330),P(-176,392),P(-166,446)],
+           [P(-12,T-v+.5),P(-70,T+40),P(-104,250),P(-114,300),P(-112,340),P(-108,372)]];
+  const keys=L.concat([[P(0,T-v),P(-6,T+46),P(-10,250),P(-12,296),P(-12,332),P(-12,360)]],L.slice().reverse().map(mir));
+  fr.push({k:keys,o:{n:900,seed:61,lw:[1.2,2.6],hl:u=>.34,hlN:.4,jit:9,wave:{a:6.5,f:30},tips:[.86,1.06],fillTo:.9,dark:u=>Math.pow(Math.abs(u-.5)*2,3)*.4}});
+  return {back:[],front:fr,shadow:1};}});
+/* 13 afro */
+HAIRS.push({n:'アフロ',f(g){const T=g.top,ws=g.ws;const blob=(ctx,hc,q,front)=>{const rr=rng(front?71:70),cx=CX,cy=268-HVV*.5,rx=ws+92+HVS*1.4,ry=206+HVV*1.2;
+    if(!front){ctx.beginPath();for(let i=0;i<=60;i++){const a=i/60*6.283,k=1+Math.sin(a*17)*.012+Math.sin(a*29)*.01;const x=cx+Math.cos(a)*rx*k,y=cy+Math.sin(a)*ry*k;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.fillStyle=rgba(hc.dk);ctx.fill();}
+    ctx.save();if(front){ctx.beginPath();ctx.rect(0,0,PW,cy+ry+10);/* keep the face open */const hw=ws*.9;ctx.moveTo(cx-hw,470);ctx.bezierCurveTo(cx-hw,250,cx+hw,250,cx+hw,470);ctx.lineTo(cx+hw,900);ctx.lineTo(cx-hw,900);ctx.closePath();ctx.clip('evenodd');
+      ctx.beginPath();for(let i=0;i<=60;i++){const a=i/60*6.283;const x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.clip();ctx.fillStyle=rgba(hc.dk);ctx.fillRect(0,0,PW,PH);}
+    ctx.lineCap='round';const n=Math.round(2600*q);for(let i=0;i<n;i++){const a=rr()*6.283,d=Math.sqrt(rr()),x=cx+Math.cos(a)*rx*d,y=cy+Math.sin(a)*ry*d,r=3+rr()*5,a0=rr()*6.283,v=rr(),lit=clamp(.55-(y-cy)/ry*.5-(x-cx)/rx*.2,0,1);
+      ctx.beginPath();ctx.arc(x,y,r,a0,a0+2+rr()*3);ctx.lineWidth=(1+rr()*1.3)/Math.sqrt(q);ctx.strokeStyle=rgba(mix(hc.dk,hc.lt,v*v*lit*1.3),.55+rr()*.4);ctx.stroke();}
+    ctx.restore();};
+  return {back:[],front:[],shadow:0,backFn(ctx,hc,q){blob(ctx,hc,q,0);},frontFn(ctx,hc,q){blob(ctx,hc,q,1);}};}});
+/* 14 thin on top, combed over */
+HAIRS.push({n:'バーコード',f(g){const {T,ws,eW,S,D}=hairGeo(g),fr=[];
+  for(const m of[-1,1])fr.push({k:[[S(m,6,8,1.22),S(m,6,9,1.45),D(m,9,360),D(m,7,416)],[P(m*(ws-34),258),P(m*(ws-22),300),D(m,-12,352),D(m,-9,404)]],o:{n:260,seed:81+m,lw:[.7,1.5],tips:[.9,1.03],softRoot:1,fillT0:.08,hl:.5,hlA:.2}});
+  fr.push({k:[[S(-1,4,6,1.2),P(-110,T+26),P(0,T+2),P(110,T+26),S(1,4,6,1.2)],[P(-(ws-30),262),P(-100,T+78),P(0,T+56),P(100,T+78),P(ws-30,262)]],o:{n:26,seed:83,noFill:1,lw:[.8,1.5],tips:[.97,1],jit:1,noShadow:1}});
+  burns(fr,eW,40);return {back:[],front:fr,shadow:0};}});
+/* 15 shaved */
+HAIRS.push({n:'スキンヘッド',f(g){return {back:[],front:[],frontFn0(ctx,hc,q,sk){glow(ctx,CX-40,g.top+70,70,34,[255,255,255],.2);}};}});
+
+/* stubble over the scalp */
+function stubble(ctx,g,hc,q,den){const T=g.top,ws=g.ws,rr=rng(91);
+  const line=x=>{const a=Math.abs(x)/ws;return a<.6?244+a*a*30:a<.93?255+(a-.6)*140:301+(a-.93)*1500;};
+  ctx.save();ctx.beginPath();headPath(ctx,g);ctx.clip();
+  const shape=c=>{c.moveTo(CX-ws-20,410);for(let x=-ws;x<=ws;x+=8)c.lineTo(CX+x,Math.min(410,line(x)));c.lineTo(CX+ws+20,410);c.lineTo(CX+ws+20,100);c.lineTo(CX-ws-20,100);c.closePath();};
+  soft(ctx,rgba(hc.dk,.5*den),7,shape);soft(ctx,rgba(hc.dk,.3*den),14,shape);
+  ctx.lineCap='round';const n=Math.round(5200*q*den);
+  for(let i=0;i<n;i++){const x=(rr()*2-1)*(ws+4),yl=Math.min(408,line(x)),y=T-4+rr()*(yl-T+10);if(y>yl+rr()*8-2)continue;const a=Math.atan2(y-300,x)+ (rr()-.5)*.8,l=1.5+rr()*2.4;
+    ctx.beginPath();ctx.moveTo(CX+x,y);ctx.lineTo(CX+x+Math.cos(a)*l,y+Math.sin(a)*l);ctx.lineWidth=(.7+rr()*.6)/Math.sqrt(q);ctx.strokeStyle=rgba(rr()<.8?hc.dk:hc.lt,.35+rr()*.4);ctx.stroke();}
+  glow(ctx,CX-40,T+70,90,40,[255,255,255],.1);ctx.restore();}
+/* bangs that go on top of any style */
+const BANGS=[{n:'そのまま'},{n:'ぱっつん'},{n:'左へ流す'},{n:'右へ流す'},{n:'うすめ'},{n:'みじかめ'}];
+function hairDef(st,g){const h=st.hair,vol=h.vol||0;HK=g.ws/190;HVS=vol>0?vol*28:vol*9;HVV=vol>0?vol*24:vol*7;
+  const H=HAIRS[h.on===0?15:h.style].f(g,st);
+  if(h.on!==0&&h.bang){const t=h.bang;if(!H.shadow){for(const p of H.front)p.o.noShadow=1;H.shadow=1;}
+    bangs(H.front,g,24,(t===4?124:148)*(1+(h.bw||0)*.42),(t===5?322:388)+(h.blen||0)*86,(t===2?-72:t===3?72:0)+(h.bsw||0)*84,45+t,t===4?{n:300,noFill:1,lw:[.9,1.9],jit:4,dark:()=>.9,hl:null}:null);}
+  HK=1;HVS=0;HVV=0;
+  /* length: everything below the ears is stretched or pulled up */
+  const lk=Math.exp((h.len||0)*.6);if(lk!==1){const seen=new Set();for(const a of[H.back,H.front])for(const pt of a)for(const k of pt.k)for(const p of k){if(seen.has(p))continue;seen.add(p);if(p[1]>410)p[1]=410+(p[1]-410)*lk;}}
+  return H;}
+function drawHairBack(ctx,st,g,q){const hc=hairCols(st),H=hairDef(st,g);for(const p of H.back)drawPatch(ctx,p.k,hc,Object.assign({q:q||1},p.o));if(H.backFn)H.backFn(ctx,hc,q||1);}
+function drawHairFront(ctx,st,g,q){const hc=hairCols(st),H=hairDef(st,g),sk=skinOf(st);
+  if(H.shadow&&H.front.length){ctx.save();ctx.beginPath();headPath(ctx,g);ctx.clip();
+    soft(ctx,rgba(sk.dp,.5),11,c=>{c.translate(2,11);for(const p of H.front){if(p.o.noShadow)continue;patchPoly(c,mkPatch(p.k),.97);}});ctx.restore();}
+  if(H.frontFn0)H.frontFn0(ctx,hc,q||1,sk);
+  for(const p of H.front)drawPatch(ctx,p.k,hc,Object.assign({q:q||1},p.o));
+  if(H.frontFn)H.frontFn(ctx,hc,q||1,sk);}
+
+/* ---------- hair put on freely: locks, tails, buns, a ribbon; and locks drawn with a finger ---------- */
+const HAIRPCS=[{n:'毛束'},{n:'細い毛束'},{n:'アホ毛'},{n:'しっぽ'},{n:'おだんご'},{n:'まき毛'},{n:'リボン'},{n:'ヘアピン'}];
+const HPENS=[{n:'太い毛束'},{n:'細い毛束'},{n:'1本ずつ'}];
+function lockKeys(L,w,c){return [[[-w*.26,0],[-w*.5,L*.14],[-w*.52+c*.3,L*.42],[-w*.3+c*.8,L*.78],[c-.5,L]],[[w*.26,0],[w*.5,L*.14],[w*.52+c*.3,L*.42],[w*.3+c*.8,L*.78],[c+.5,L]]];}
+function drawHairPiece(ctx,mk,hc,q,i){const t=mk.t,k=sizeK(mk.s||0),seed=400+t*17+i*7;
+  ctx.save();ctx.translate(mk.x,mk.y);ctx.rotate((mk.r||0)*Math.PI);ctx.scale(k,k);
+  const lock=(L,w,c,o)=>drawPatch(ctx,lockKeys(L,w,c),hc,Object.assign({seed,q,hl:.38,tips:[.9,1.04],jit:2},o));
+  if(t===0)lock(150,48,16,{n:170});
+  else if(t===1)lock(124,18,9,{n:56,lw:[.7,1.5]});
+  else if(t===2){const rr=rng(seed);ctx.lineCap='round';for(let j=0;j<6;j++){const a=(rr()-.5)*10,b=(rr()-.5)*12;ctx.beginPath();ctx.moveTo(a*.3,0);ctx.bezierCurveTo(-10+a,-26,2+b,-56,24+b,-58+a);ctx.lineWidth=1+rr()*.9;ctx.strokeStyle=rgba(mix(hc.dk,hc.lt,rr()*.6),.9);ctx.stroke();}}
+  else if(t===3)lock(330,78,-22,{n:340,wave:{a:3,f:13},jit:5,hl:.3});
+  else if(t===4)bunDraw(ctx,0,0,52,hc,q,seed);
+  else if(t===5){/* a ringlet: the lock itself snakes */const L=190,w=30,A=[],B=[];for(let j=0;j<=10;j++){const u=j/10,cx=Math.sin(u*Math.PI*3.2)*15*(.4+u*.6),hw=w*.5*(u<.1?.5+u*5:1-Math.pow((u-.1)/.9,1.6)*.85);A.push([cx-hw,u*L]);B.push([cx+hw,u*L]);}
+    drawPatch(ctx,[A,B],hc,{n:120,seed,q,hl:.3,hlN:.5,tips:[.92,1.03],jit:1.5,lw:[1,2.2],rs:false});}
+  else if(t===6){/* a ribbon */const wing=m=>{ctx.beginPath();ctx.moveTo(m*4,0);ctx.bezierCurveTo(m*18,-26,m*44,-26,m*46,-12);ctx.bezierCurveTo(m*48,2,m*46,18,m*40,22);ctx.bezierCurveTo(m*28,22,m*14,12,m*4,0);ctx.closePath();};
+    soft(ctx,'rgba(20,10,10,.4)',5,c=>{c.translate(2,5);c.ellipse(0,0,44,20,0,0,7);});
+    for(const m of[-1,1]){wing(m);const rg=ctx.createLinearGradient(0,-24,0,24);rg.addColorStop(0,'#d93a48');rg.addColorStop(1,'#96182a');ctx.fillStyle=rg;ctx.fill();ctx.save();ctx.clip();glow(ctx,m*30,-14,16,8,[255,190,190],.45);soft(ctx,'rgba(70,6,16,.6)',4,c=>{c.moveTo(m*6,0);c.quadraticCurveTo(m*24,2,m*40,10);},3);ctx.restore();}
+    for(const m of[-1,1]){ctx.beginPath();ctx.moveTo(m*3,6);ctx.lineTo(m*20,40);ctx.lineTo(m*6,34);ctx.lineTo(m*1,8);ctx.closePath();ctx.fillStyle='#a31d2e';ctx.fill();}
+    ctx.beginPath();ctx.ellipse(0,0,8,10,0,0,7);ctx.fillStyle='#b82336';ctx.fill();glow(ctx,-2,-3,4,4,[255,200,200],.5);}
+  else if(t===7){/* a hair pin */soft(ctx,'rgba(10,8,8,.5)',3,c=>{c.rect(-23,0,46,5);});const pg=ctx.createLinearGradient(0,-4,0,4);pg.addColorStop(0,'#f4e3a2');pg.addColorStop(.5,'#c9a03c');pg.addColorStop(1,'#8a6a1e');
+    ctx.beginPath();ctx.moveTo(-24,-3.5);ctx.lineTo(22,-3.5);ctx.quadraticCurveTo(27,0,22,3.5);ctx.lineTo(-24,3.5);ctx.quadraticCurveTo(-27,0,-24,-3.5);ctx.closePath();ctx.fillStyle=pg;ctx.fill();ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillRect(-18,-2.4,30,1);}
+  ctx.restore();}
+/* a lock along a line drawn with a finger */
+function drawHairStroke(ctx,k,hc,q,i){const p=k.p,t=k.t,pts=[];for(let j=0;j<p.length;j+=2)pts.push([p[j],p[j+1]]);if(pts.length<2)return;
+  if(t===2){const rr=rng(500+i);ctx.lineCap='round';ctx.lineJoin='round';for(let j=0;j<3;j++){const o=(j-1)*1.6;ctx.beginPath();openPath(ctx,pts.map(q2=>[q2[0]+o,q2[1]+o*.4]));ctx.lineWidth=1+rr()*.7;ctx.strokeStyle=rgba(mix(hc.dk,hc.lt,rr()*.6),.9);ctx.stroke();}return;}
+  const W=t===0?34:15,f=spl(pts),n=14,L=[],R=[];for(let j=0;j<=n;j++){const u=j/n,a=f(Math.max(0,u-.03)),b=f(Math.min(1,u+.03)),c=f(u);let nx=-(b[1]-a[1]),ny=b[0]-a[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+    const w=W*.5*(u<.12?.5+u/.12*.5:1-Math.pow((u-.12)/.88,1.7)*.9);L.push([c[0]+nx*w,c[1]+ny*w]);R.push([c[0]-nx*w,c[1]-ny*w]);}
+  let len=0;for(let j=1;j<pts.length;j++)len+=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);
+  drawPatch(ctx,[L,R],hc,{n:Math.round(clamp(len*W*.035,14,260)),seed:500+i*3,q,hl:.4,tips:[.94,1.03],jit:1.6,lw:t===0?[.9,2]:[.7,1.5]});}
+function drawHairAdds(ctx,st,z,q){const hc=hairCols(st);st.marks.forEach((m,i)=>{if(m.t>=HP0&&(m.z?1:0)===z)drawHairPiece(ctx,Object.assign({},m,{t:m.t-HP0}),hc,q||1,i);});
+  if(!z)st.ink.forEach((k,i)=>{if(k.t>=HI0)drawHairStroke(ctx,Object.assign({},k,{t:k.t-HI0}),hc,q||1,i);});}
+
+/* ===== finishing touches: glasses, beard, moles, lines, cheeks ===== */
+const GLASSES=[{n:'なし'},{n:'黒ぶち'},{n:'丸メガネ'},{n:'細ぶち'},{n:'ふちなし'},{n:'サングラス'}];
+const BEARDS=[{n:'なし'},{n:'青ひげ'},{n:'無精ひげ'},{n:'口ひげ'},{n:'あごひげ'},{n:'口＋あご'},{n:'もじゃもじゃ'}];
+const MOLES=[{n:'なし'},{n:'目の下'},{n:'口もと'},{n:'ほほ'},{n:'鼻の横'},{n:'あご'},{n:'泣きぼくろ2つ'}];
+const AGES=[{n:'なし'},{n:'クマ'},{n:'ほうれい線'},{n:'クマ＋ほうれい線'},{n:'しわ'},{n:'しわ多め'}];
+const CHEEKS=[{n:'なし'},{n:'ほんのり'},{n:'赤いほっぺ'},{n:'そばかす'},{n:'にきび'},{n:'赤ら顔'}];
+
+function drawSkinExtras(ctx,st,g){const sk=skinOf(st),ey=eyeY(st,g),ny=noseY(st,g),my=mouthY(st,g),X=st.ex,rr=rng(123);
+  const nw=noseW(st),mw=mouthW(st),eg=eyeGap(st),nxo=noseX(st),mxo=mouthX(st);
+  ctx.save();ctx.beginPath();headPath(ctx,g);ctx.clip();
+  /* cheeks */
+  if(X.cheek===1||X.cheek===2){const a=X.cheek===1?.2:.42;for(const m of[-1,1]){glow(ctx,CX+m*104,ny-28,66,44,[226,92,96],a);glow(ctx,CX+m*104,ny-28,40,26,[226,92,96],a*.5);}}
+  if(X.cheek===5){for(const m of[-1,1])glow(ctx,CX+m*100,ny-22,84,60,[214,82,76],.36);glow(ctx,CX,ny-22,40,34,[214,82,76],.4);glow(ctx,CX,g.yc-46,50,30,[214,82,76],.16);}
+  if(X.cheek===3){const fc=mix(sk.b,[130,74,44],.75);for(let i=0;i<150;i++){const m=rr()<.5?-1:1,a=rr()*6.283,d=Math.sqrt(rr());let x=CX+m*96+Math.cos(a)*d*76,y=ny-34+Math.sin(a)*d*38;if(rr()<.3){x=CX+(rr()*2-1)*30;y=ny-52+(rr()*2-1)*22;}
+      glow(ctx,x,y,1.2+rr()*1.9,1.1+rr()*1.6,fc,.3+rr()*.4,rr()*3,.6);}}
+  if(X.cheek===4){for(let i=0;i<13;i++){const m=rr()<.5?-1:1;let x=CX+m*(70+rr()*86),y=ny-56+rr()*110;if(i>9){x=CX+(rr()*2-1)*100;y=292+rr()*50;}const r=2.4+rr()*2.4;
+      glow(ctx,x,y,r*2.6,r*2.6,[214,70,70],.34);glow(ctx,x,y,r,r,[190,52,52],.62,0,.6);if(rr()<.5)glow(ctx,x-.6,y-.6,r*.42,r*.42,[255,236,210],.8,0,.6);}}
+  /* under-eye shadows */
+  if(X.age===1||X.age===3||X.age===5){for(const m of[-1,1]){ctx.save();ctx.translate(CX+m*eg,ey);ctx.scale(m,1);
+      glow(ctx,-4,25,44,13,[96,60,92],.34,.08);glow(ctx,-14,22,26,9,[80,52,80],.26,.12);
+      soft(ctx,rgba(sk.dp,.42),3,c=>{c.moveTo(-38,14);c.quadraticCurveTo(-8,36,34,25);},2);ctx.restore();}}
+  /* lines from the nose to the corners of the mouth */
+  if(X.age>=2){const a=X.age===2?.42:X.age===3?.46:X.age===4?.5:.66;for(const m of[-1,1]){
+      const p=c=>{c.moveTo(CX+nxo+m*(nw+3),ny-22);c.bezierCurveTo(CX+nxo+m*(nw+26),ny+8,CX+mxo+m*(mw+22),my-34,CX+mxo+m*(mw+20),my+10+(X.age>=4?14:0));};
+      soft(ctx,rgba(sk.dp,a),3.2,p,2.6);soft(ctx,rgba(sk.sh,a*.7),9,p,8);
+      soft(ctx,rgba(sk.hi,.22),6,c=>{c.moveTo(CX+nxo+m*(nw+18),ny-14);c.bezierCurveTo(CX+nxo+m*(nw+42),ny+12,CX+mxo+m*(mw+38),my-30,CX+mxo+m*(mw+36),my+6);},6);}}
+  if(X.age>=4){const a=X.age===4?.3:.46;
+    /* forehead */
+    for(let i=0;i<(X.age===4?2:3);i++){const y=296+i*24;soft(ctx,rgba(sk.dp,a),2.2,c=>{c.moveTo(CX-104+i*8,y+5);c.bezierCurveTo(CX-50,y-6,CX+50,y+7,CX+106-i*10,y+2);},1.7);}
+    /* between the brows, crow's feet, under the eyes, mouth corners */
+    for(const m of[-1,1]){soft(ctx,rgba(sk.dp,a*.9),2,c=>{c.moveTo(CX+m*9,ey-70);c.quadraticCurveTo(CX+m*12,ey-56,CX+m*8,ey-42);},1.6);
+      for(let k=0;k<3;k++)soft(ctx,rgba(sk.dp,a),1.8,c=>{const x=CX+m*(eg+48),y=ey-2;c.moveTo(x,y+k*5-4);c.quadraticCurveTo(x+m*14,y+k*8-10,x+m*26,y+k*13-14);},1.4);
+      soft(ctx,rgba(sk.dp,a*.9),2.2,c=>{c.moveTo(CX+m*(eg-34),ey+22);c.quadraticCurveTo(CX+m*eg,ey+33,CX+m*(eg+36),ey+22);},1.5);
+      soft(ctx,rgba(sk.dp,a),2.4,c=>{c.moveTo(CX+mxo+m*(mw+5),my+6);c.quadraticCurveTo(CX+mxo+m*(mw+12),my+24,CX+mxo+m*(mw+6),my+40);},1.8);}
+    if(X.age===5){for(const m of[-1,1]){glow(ctx,CX+m*(g.wm-40),my+6,40,60,sk.sh,.2);soft(ctx,rgba(sk.dp,.3),3,c=>{c.moveTo(CX+m*(eg-30),ey+30);c.quadraticCurveTo(CX+m*(eg+4),ey+46,CX+m*(eg+40),ey+34);},1.6);}}}
+  /* moles */
+  const mole=(x,y,r)=>{glow(ctx,x,y,r*1.7,r*1.7,[60,30,20],.35);glow(ctx,x,y,r,r,[46,24,16],.95,0,.7);glow(ctx,x-r*.3,y-r*.3,r*.3,r*.3,[150,110,90],.5);};
+  if(X.mole===1)mole(CX-eg-6,ey+40,3.4);if(X.mole===2)mole(CX+mw+10,my+20,3.3);if(X.mole===3)mole(CX+118,ny-6,3.8);if(X.mole===4)mole(CX-nw-14,ny-20,3);if(X.mole===5)mole(CX-22,g.yc-52,3.6);
+  if(X.mole===6){mole(CX+eg+28,ey+30,3);mole(CX+eg+12,ey+46,2.4);}
+  ctx.restore();
+}
+
+/* beard: short strokes scattered where den(x,y) says */
+function beardStrokes(ctx,g,col,den,n,len,lw,seed,alpha){const rr=rng(seed);ctx.lineCap='round';
+  for(let i=0;i<n;i++){const x=(rr()*2-1)*200,y=540+rr()*250;if(y>g.yc-1)continue;const d=den(x,y);if(d<=0||rr()>d)continue;if(Math.abs(x)>faceHalfW(g,Math.min(y,g.yc-.5))+2)continue;
+    const a=Math.PI/2+x*.0035+(rr()-.5)*.7,l=len*(.6+rr()*.8);ctx.beginPath();ctx.moveTo(CX+x,y);ctx.quadraticCurveTo(CX+x+Math.cos(a)*l*.5+(rr()-.5)*2,y+Math.sin(a)*l*.5,CX+x+Math.cos(a)*l,y+Math.sin(a)*l);
+    ctx.lineWidth=lw*(.7+rr()*.6);ctx.strokeStyle=rgba(col,alpha*(.5+rr()*.5));ctx.stroke();}}
+function drawBeard(ctx,st,g,q){q=q||1;const b=st.ex.beard;if(!b)return;const my=mouthY(st,g),ny=noseY(st,g),M=mouthDef(st),msc=sizeK(st.mouth.size),mw=mouthW(st),mxo=mouthX(st),col=browColor(st),hc=hairCols(st),sk=skinOf(st);
+  const lipTop=my-M.ut*msc-M.lift*.3,lipBot=my+(M.lt+M.open)*msc;
+  const fw=y=>faceHalfW(g,Math.min(y,g.yc-.5));
+  /* regions */
+  const mous=(x,y)=>{const ax=Math.abs(x-mxo),e=ax/(mw+18),top=ny+9+e*e*12,bot=lipTop-1+e*e*16;return ax<mw+18&&y>top&&y<bot?(.5+.5*sstep(0,6,y-top))*sstep(0,5,ax-4+(y-top)*.8)*sstep(mw+18,mw-2,ax):0;};
+  const chin=(x,y)=>{const ax=Math.abs(x);return ax<fw(y)&&y>lipBot+15-(ax<16?9:0)+ax*.05&&ax<64+ (y-lipBot)*.25?sstep(0,12,y-lipBot-6):0;};
+  const full=(x,y)=>{const ax=Math.abs(x),hw=fw(y);if(ax>hw)return 0;const up=ax<mw+4?lipBot+10:lerp(ny+14,ny-86,sstep(mw+4,g.wc,ax));const lm=(lipTop+lipBot)/2,e=Math.pow((x-mxo)/(mw+7),2)+Math.pow((y-lm)/((lipBot-lipTop)/2+6),2);return e>1&&y>up?sstep(0,26,y-up)*sstep(1,1.5,e):0;};
+  const any=(x,y)=>Math.max(mous(x,y),full(x,y));
+  ctx.save();
+  if(b===1){/* shaved shadow */ctx.beginPath();headPath(ctx,g);ctx.clip();const bc=mix(sk.b,[60,78,104],.75);
+    glow(ctx,CX,ny+20,mw+30,17,bc,.34);glow(ctx,CX,g.yc-44,g.wch+50,52,bc,.36);for(const m of[-1,1]){glow(ctx,CX+m*(g.wj-18),my+6,50,74,bc,.3,m*.3);glow(ctx,CX+m*(mw+12),my+22,30,34,bc,.24);}
+    glow(ctx,CX+mxo,my+5,mw+4,15,sk.b,.5);beardStrokes(ctx,g,mix(col,[40,50,70],.3),any,16000*q,1.2,.7/Math.sqrt(q),5,.26);}
+  if(b===2){ctx.beginPath();headPath(ctx,g);ctx.clip();soft(ctx,rgba(col,.16),12,c=>{c.rect(CX-150,ny+14,300,g.yc-ny);});glow(ctx,CX+mxo,my+4,mw+10,22,sk.b,.6);
+    beardStrokes(ctx,g,col,any,26000*q,3.2,.8/Math.sqrt(q),6,.6);}
+  if(b===3||b===5){soft(ctx,rgba(col,.5),4,c=>{c.moveTo(CX-mw-10,lipTop+8);c.quadraticCurveTo(CX,ny+2,CX+mw+10,lipTop+8);c.quadraticCurveTo(CX,lipTop-12,CX-mw-10,lipTop+8);});
+    beardStrokes(ctx,g,col,mous,9000*q,8,1.15/Math.sqrt(q),7,.8);beardStrokes(ctx,g,hc.lt,mous,1800*q,7,.9/Math.sqrt(q),8,.35);}
+  if(b===4||b===5){soft(ctx,rgba(col,.5),6,c=>{c.ellipse(CX,g.yc-30,56,30,0,0,7);});
+    beardStrokes(ctx,g,col,chin,12000*q,10,1.2/Math.sqrt(q),9,.8);beardStrokes(ctx,g,hc.lt,chin,2400*q,9,.9/Math.sqrt(q),10,.35);}
+  if(b===6){ctx.save();ctx.beginPath();headPath(ctx,g);ctx.clip();soft(ctx,rgba(col,.72),12,c=>{c.moveTo(CX-g.wc-10,ny-60);c.bezierCurveTo(CX-g.wm+10,my-30,CX-mw-30,my-10,CX-mw-8,lipBot+14);c.lineTo(CX+mw+8,lipBot+14);c.bezierCurveTo(CX+mw+30,my-10,CX+g.wm-10,my-30,CX+g.wc+10,ny-60);c.lineTo(CX+g.wc+20,g.yc+30);c.lineTo(CX-g.wc-20,g.yc+30);c.closePath();});ctx.restore();
+    soft(ctx,rgba(col,.55),4,c=>{c.moveTo(CX-mw-12,lipTop+9);c.quadraticCurveTo(CX,ny+2,CX+mw+12,lipTop+9);c.quadraticCurveTo(CX,lipTop-12,CX-mw-12,lipTop+9);});
+    beardStrokes(ctx,g,col,any,40000*q,13,1.3/Math.sqrt(q),11,.85);beardStrokes(ctx,g,hc.lt,any,7000*q,12,.9/Math.sqrt(q),12,.32);}
+  ctx.restore();
+}
+
+function glassY(st,g){return eyeY(st,g)+3+(st.ex.gy||0)*40;}
+function drawGlasses(ctx,st,g){const t=st.ex.glasses;if(!t)return;const y=glassY(st,g),gx=84,sk=skinOf(st),gk=sizeK((st.ex.gs||0)*.9),T=c=>{c.translate(CX,y);c.scale(gk,gk);c.translate(-CX,-y);};
+  const lens=(c,m,grow)=>{const x=CX+m*gx,gr=grow||0;if(t===2)c.ellipse(x,y,43+gr,41+gr,0,0,7);
+    else if(t===5){const w=54+gr,h=40+gr;c.moveTo(x-w,y-h+8);c.quadraticCurveTo(x,y-h-4,x+w,y-h+8);c.quadraticCurveTo(x+w+2,y+h*.6,x+w*.5,y+h);c.quadraticCurveTo(x,y+h+5,x-w*.5,y+h);c.quadraticCurveTo(x-w-2,y+h*.6,x-w,y-h+8);c.closePath();}
+    else{const w=(t===1?52:50)+gr,h=(t===1?36:t===3?27:30)+gr,r=t===1?13:10;c.moveTo(x-w+r,y-h);c.lineTo(x+w-r,y-h);c.quadraticCurveTo(x+w,y-h,x+w,y-h+r);c.lineTo(x+w-3,y+h-r*1.3);c.quadraticCurveTo(x+w-5,y+h,x+w-r*1.6,y+h);c.lineTo(x-w+r*1.6,y+h);c.quadraticCurveTo(x-w+5,y+h,x-w+3,y+h-r*1.3);c.lineTo(x-w,y-h+r);c.quadraticCurveTo(x-w,y-h,x-w+r,y-h);c.closePath();}};
+  const fw=t===1?7:t===2?3.2:t===3?2.4:t===5?6:.9,fc=t===1||t===5?[22,22,26]:t===2?[92,66,40]:t===3?[52,54,60]:[150,156,166];
+  const edge=t===2?43:t===5?56:52;
+  /* shadow of the frame on the face */
+  ctx.save();ctx.beginPath();headPath(ctx,g);ctx.clip();T(ctx);if(t!==4)soft(ctx,rgba(sk.dp,.4),5,c=>{c.translate(1,6);for(const m of[-1,1])lens(c,m);},fw);ctx.restore();
+  ctx.save();T(ctx);
+  /* lenses */
+  for(const m of[-1,1]){ctx.save();ctx.beginPath();lens(ctx,m);ctx.clip();const x=CX+m*gx;
+    if(t===5){const lg=ctx.createLinearGradient(0,y-44,0,y+44);lg.addColorStop(0,'rgba(14,14,18,.97)');lg.addColorStop(1,'rgba(44,40,44,.88)');ctx.fillStyle=lg;ctx.fillRect(x-70,y-60,140,120);
+      const hg=ctx.createLinearGradient(x-60,y-50,x+40,y+40);hg.addColorStop(0,'rgba(255,255,255,0)');hg.addColorStop(.3,'rgba(190,210,235,.26)');hg.addColorStop(.42,'rgba(255,255,255,0)');ctx.fillStyle=hg;ctx.fillRect(x-70,y-60,140,120);}
+    else{ctx.fillStyle='rgba(214,230,244,.07)';ctx.fillRect(x-70,y-60,140,120);const hg=ctx.createLinearGradient(x-50,y-50,x+50,y+50);hg.addColorStop(.1,'rgba(255,255,255,0)');hg.addColorStop(.26,'rgba(255,255,255,.2)');hg.addColorStop(.34,'rgba(255,255,255,0)');hg.addColorStop(.42,'rgba(255,255,255,.1)');hg.addColorStop(.47,'rgba(255,255,255,0)');ctx.fillStyle=hg;ctx.fillRect(x-70,y-60,140,120);}
+    ctx.restore();}
+  /* frame */
+  ctx.lineJoin='round';ctx.lineCap='round';
+  for(const m of[-1,1]){ctx.beginPath();lens(ctx,m);ctx.lineWidth=fw;ctx.strokeStyle=rgba(fc);ctx.stroke();
+    if(fw>2){ctx.save();ctx.beginPath();lens(ctx,m,-fw*.2);ctx.lineWidth=1;ctx.strokeStyle='rgba(255,255,255,.2)';ctx.setLineDash([60,200]);ctx.lineDashOffset=30;ctx.stroke();ctx.restore();}
+    /* temple to the ear, hinge */
+    const ex=CX+m*(gx+edge+(t===1||t===5?2:0)),tx=CX+m*(faceHalfW(g,y)+6)/gk;ctx.beginPath();ctx.moveTo(ex,y-(t===2?8:16));ctx.lineTo(tx,y-14);ctx.lineWidth=Math.max(2.2,fw*.8);ctx.strokeStyle=rgba(mix(fc,[0,0,0],.2));ctx.stroke();
+    if(t===1||t===5){ctx.fillStyle='rgba(210,214,222,.85)';ctx.beginPath();ctx.ellipse(ex-m*6,y-17,3.4,1.5,0,0,7);ctx.fill();}}
+  /* bridge and nose pads */
+  ctx.beginPath();const bx=gx-edge+ (t===2?1:0);ctx.moveTo(CX-bx,y-(t===2?6:11));ctx.quadraticCurveTo(CX,y-(t===2?17:20),CX+bx,y-(t===2?6:11));ctx.lineWidth=Math.max(2.4,fw*.85);ctx.strokeStyle=rgba(fc);ctx.stroke();
+  if(t===2||t===3||t===4){for(const m of[-1,1]){ctx.beginPath();ctx.ellipse(CX+m*(bx-3),y+12,2.6,5.4,m*.3,0,7);ctx.fillStyle='rgba(236,240,246,.5)';ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle='rgba(120,126,136,.6)';ctx.stroke();}}
+  ctx.restore();
+}
+
+/* ---------- things put anywhere on the face, and pen strokes ---------- */
+const MARKS=[{n:'ほくろ'},{n:'大きいほくろ'},{n:'にきび'},{n:'そばかす'},{n:'傷あと'},{n:'ばんそうこう'},{n:'あざ'},{n:'なみだ'}];
+function drawMark(ctx,mk,sk){const k=sizeK(mk.s||0),rr=rng(900+Math.round(mk.x)*7+Math.round(mk.y)*13+mk.t);
+  ctx.save();ctx.translate(mk.x,mk.y);ctx.rotate((mk.r||0)*Math.PI);ctx.scale(k,k);
+  const mole=r=>{glow(ctx,0,0,r*1.7,r*1.7,[60,30,20],.35);glow(ctx,0,0,r,r,[46,24,16],.95,0,.7);glow(ctx,-r*.3,-r*.3,r*.3,r*.3,[150,110,90],.5);};
+  if(mk.t===0)mole(3.4);
+  else if(mk.t===1){glow(ctx,1,2,11,10,sk.dp,.3);mole(6.4);}
+  else if(mk.t===2){const r=4;glow(ctx,0,0,r*2.8,r*2.8,[214,70,70],.4);glow(ctx,0,0,r,r,[190,52,52],.7,0,.6);glow(ctx,-.8,-.8,r*.42,r*.42,[255,236,210],.85,0,.6);}
+  else if(mk.t===3){const fc=mix(sk.b,[130,74,44],.75);for(let i=0;i<26;i++){const a=rr()*6.283,d=Math.sqrt(rr())*24;glow(ctx,Math.cos(a)*d*1.3,Math.sin(a)*d*.8,1.2+rr()*1.9,1.1+rr()*1.6,fc,.3+rr()*.4,rr()*3,.6);}}
+  else if(mk.t===4){const p=c=>{c.moveTo(-24,3);c.quadraticCurveTo(-4,-5,24,2);};soft(ctx,rgba(sk.dp,.4),3,p,5);soft(ctx,rgba(mix(sk.hi,[240,170,170],.5),.9),1.2,p,2.4);
+    ctx.lineCap='round';for(let i=-2;i<=2;i++){const x=i*9,y=-1.2-(4-i*i)*.6;ctx.beginPath();ctx.moveTo(x-1,y-4.5);ctx.lineTo(x+1,y+5);ctx.lineWidth=1.1;ctx.strokeStyle=rgba(sk.dp,.4);ctx.stroke();}}
+  else if(mk.t===5){const w=34,h=11.5,rd=6,body=c=>{c.moveTo(-w+rd,-h);c.lineTo(w-rd,-h);c.quadraticCurveTo(w,-h,w,-h+rd);c.lineTo(w,h-rd);c.quadraticCurveTo(w,h,w-rd,h);c.lineTo(-w+rd,h);c.quadraticCurveTo(-w,h,-w,h-rd);c.lineTo(-w,-h+rd);c.quadraticCurveTo(-w,-h,-w+rd,-h);c.closePath();};
+    soft(ctx,rgba(sk.dp,.5),4,c=>{c.translate(1.5,3);body(c);});ctx.beginPath();body(ctx);const bg=ctx.createLinearGradient(0,-h,0,h);bg.addColorStop(0,'#e9c39c');bg.addColorStop(1,'#d3a57c');ctx.fillStyle=bg;ctx.fill();
+    ctx.save();ctx.clip();ctx.fillStyle='rgba(120,80,50,.22)';for(let i=0;i<3;i++)for(let j=0;j<3;j++){for(const m of[-1,1]){ctx.beginPath();ctx.arc(m*(17+i*6),-6+j*6,.9,0,7);ctx.fill();}}
+    ctx.fillStyle='#f1dcc0';ctx.fillRect(-11,-h,22,h*2);ctx.fillStyle='rgba(120,80,50,.16)';ctx.fillRect(-11,-h,1,h*2);ctx.fillRect(10,-h,1,h*2);glow(ctx,-8,-h+2,26,5,[255,255,255],.3);ctx.restore();
+    ctx.beginPath();body(ctx);ctx.lineWidth=.7;ctx.strokeStyle='rgba(110,70,44,.45)';ctx.stroke();}
+  else if(mk.t===6){glow(ctx,0,0,30,22,[96,70,128],.42,.2);glow(ctx,5,3,17,12,[70,60,120],.4);glow(ctx,-12,-6,20,13,[150,150,70],.22);glow(ctx,7,7,13,9,[140,60,80],.28);}
+  else if(mk.t===7){const dr=c=>{c.moveTo(0,-15);c.bezierCurveTo(1.5,-6,6.5,1,6.5,6.5);c.bezierCurveTo(6.5,12.5,-6.5,12.5,-6.5,6.5);c.bezierCurveTo(-6.5,1,-1.5,-6,0,-15);c.closePath();};
+    soft(ctx,rgba(sk.dp,.35),2.5,c=>{c.translate(1,2);dr(c);});ctx.beginPath();dr(ctx);ctx.fillStyle='rgba(226,240,250,.34)';ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.stroke();
+    glow(ctx,-2.2,3.5,2.2,3.6,[255,255,255],.95,.3,.6);glow(ctx,2.6,8.5,2.4,1.5,[255,255,255],.5);soft(ctx,'rgba(255,255,255,.4)',1.5,c=>{c.moveTo(0,-15);c.lineTo(-.6,-36);},1.6);}
+  ctx.restore();}
+const PENS=[{n:'しわ'},{n:'かげ'},{n:'ひかり'},{n:'赤み'},{n:'毛'},{n:'黒ペン'}];
+function inkPath(c,p){if(p.length<4){c.moveTo(p[0],p[1]);c.lineTo(p[0]+.1,p[1]+.1);return;}const pts=[];for(let i=0;i<p.length;i+=2)pts.push([p[i],p[i+1]]);openPath(c,pts);}
+function drawInk(ctx,k,sk,hc){const f=c=>inkPath(c,k.p);
+  if(k.t===0){soft(ctx,rgba(sk.sh,.3),5,f,5);soft(ctx,rgba(sk.dp,.62),1.4,f,1.9);}
+  else if(k.t===1)soft(ctx,rgba(sk.sh,.36),11,f,15);
+  else if(k.t===2)soft(ctx,rgba(sk.hi,.42),11,f,15);
+  else if(k.t===3)soft(ctx,'rgba(224,88,92,.3)',12,f,18);
+  else if(k.t===4){soft(ctx,rgba(hc,.35),1.5,f,2.4);ctx.beginPath();f(ctx);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=1.5;ctx.strokeStyle=rgba(hc,.85);ctx.stroke();}
+  else{ctx.beginPath();f(ctx);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='rgba(18,12,12,.92)';ctx.stroke();}}
+/* mark types from HP0 and pen types from HI0 are hair (hair.js draws them) */
+const HP0=MARKS.length,HI0=PENS.length;
+function drawMarks(ctx,st,g){const sk=skinOf(st),hc=browColor(st);ctx.save();ctx.beginPath();headPath(ctx,g);ctx.clip();
+  for(const k of st.ink||[])if(k.t<HI0)drawInk(ctx,k,sk,hc);for(const m of st.marks||[])if(m.t<HP0)drawMark(ctx,m,sk);ctx.restore();}
+
+/* the last pass over the whole photo: a little grain and a soft vignette */
+function finishPhoto(ctx){ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.09;ctx.fillStyle=ctx.createPattern(noiseCanvas(),'repeat');ctx.fillRect(0,0,PW,PH);ctx.restore();
+  const v=ctx.createRadialGradient(CX,430,360,CX,450,700);v.addColorStop(0,'rgba(20,28,44,0)');v.addColorStop(1,'rgba(20,28,44,.2)');ctx.fillStyle=v;ctx.fillRect(0,0,PW,PH);}
+
+/* ===== the game: put parts on a bare face, move and shape them freely, get an ID photo, share it ===== */
+const $=id=>document.getElementById(id);
+const CFG={"slug": "kao", "hook": "__kao", "url": "https://tapitta.com/kao/", "share": "自分の顔を作って晒せ", "game": "自分の顔を作って晒せ", "label": "証明写真ができた", "big": "完成！", "cardHead": "これが私の顔です", "creator": "@ordwxjhj", "xuser": "ordwxjhj", "theme": {"paper": "#fbf7f1", "accent": "#c22b38", "ink": "#24262b", "title": "#7f1520", "rule": "#1f2a4d", "sub": "#6f7480"}};
+const SHARE_URL=CFG.url;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BODYF='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif',DISPF='"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+
+/* ---------- state ---------- */
+const PARTS=['hair','brow','eye','nose','mouth'],MAXM=60,MAXI=80;
+/* a new face starts bare: the parts are put on one by one */
+function defState(){return {
+  face:{shape:0,w:0,h:0,cheek:0,jaw:0,fore:0,skin:2,sc:-1},
+  hair:{on:0,style:0,color:0,cc:-1,bang:0,len:0,vol:0,wave:0,den:0,grey:0,shine:0,blen:0,bw:0,bsw:0},
+  brow:{on:0,type:0,y:0,gap:0,size:0,rot:0,thick:0,len:0,arch:0,den:0,dy:0},
+  eye:{on:0,type:0,lid:0,crw:0,y:0,gap:0,size:0,rot:0,open:0,wide:0,iris:0,lash:0,dy:0,ds:0,col:0,ec:-1},
+  nose:{on:0,type:0,x:0,y:0,gap:0,size:0,rot:0,len:0,tip:0,br:0},
+  mouth:{on:0,type:0,x:0,y:0,gap:0,size:0,rot:0,upper:0,lower:0,lift:0,open:0,lip:0,lc:-1},
+  ex:{glasses:0,gy:0,gs:0,beard:0,mole:0,age:0,cheek:0},marks:[],ink:[]};}
+function fullState(){const s=defState();for(const k of PARTS)s[k].on=1;return s;}
+const LIMITS={face:{shape:SHAPES.length,skin:SKINS.length},hair:{on:2,style:HAIRS.length,color:HAIRCOLS.length,bang:BANGS.length},brow:{on:2,type:BROWS.length},eye:{on:2,type:EYES.length,lid:LIDS.length,col:EYECOLS.length},nose:{on:2,type:NOSES.length},mouth:{on:2,type:MOUTHS.length,lip:LIPCOLS.length},ex:{glasses:GLASSES.length,beard:BEARDS.length,mole:1,age:AGES.length,cheek:CHEEKS.length}};
+const RGBF={sc:1,cc:1,lc:1,ec:1};
+function sane(o){const d=defState();try{
+  for(const k in d){if(Array.isArray(d[k]))continue;for(const f in d[k]){const v=o&&o[k]?o[k][f]:undefined;if(typeof v!=='number'||!isFinite(v))continue;const lim=LIMITS[k]&&LIMITS[k][f];d[k][f]=RGBF[f]?clamp(Math.round(v),-1,0xffffff):lim?clamp(Math.round(v),0,lim-1):clamp(v,-1,1);}}
+  if(o&&Array.isArray(o.marks))for(const m of o.marks.slice(0,MAXM)){if(m&&isFinite(m.x)&&isFinite(m.y)&&m.t>=0&&m.t<HP0+HAIRPCS.length)d.marks.push({t:m.t|0,x:clamp(+m.x,0,PW),y:clamp(+m.y,0,PH),s:clamp(+m.s||0,-1,1),r:clamp(+m.r||0,-1,1),z:m.z?1:0});}
+  if(o&&Array.isArray(o.ink))for(const k of o.ink.slice(0,MAXI)){if(k&&Array.isArray(k.p)&&k.p.length>=2&&k.p.length<=400&&k.p.every(n=>typeof n==='number'&&isFinite(n))&&k.t>=0&&k.t<HI0+HPENS.length)d.ink.push({t:k.t|0,p:k.p.map(n=>Math.round(n))});}
+  }catch(e){}return d;}
+const clone=o=>JSON.parse(JSON.stringify(o));
+let ST=defState(),STATS={t0:0,picks:0};
+function save(){try{localStorage.setItem('kao.v2',JSON.stringify(ST));}catch(e){}}
+function load(){try{const s=localStorage.getItem('kao.v2');if(s){ST=sane(JSON.parse(s));return true;}}catch(e){}return false;}
+/* one step back */
+const HIST=[];
+function pushHist(){const s=JSON.stringify(ST);if(HIST[HIST.length-1]===s)return;HIST.push(s);if(HIST.length>40)HIST.shift();$('undo').disabled=false;}
+function undo(){if(busy||!HIST.length)return;const cur=JSON.stringify(ST);let s=HIST.pop();if(s===cur&&HIST.length)s=HIST.pop();ST=sane(JSON.parse(s));$('undo').disabled=!HIST.length;sfx.tab();changed();save();renderStep();}
+
+/* ---------- layers (each is painted only when its part of the state changes) ---------- */
+const LAYERS=[
+ ['bg',s=>0,(x,s,g)=>drawBg(x)],
+ ['hairB',s=>[s.face,s.hair,QLOW],(x,s,g,q)=>drawHairBack(x,s,g,q)],
+ ['hairPB',s=>[s.hair,hairAdds(s,1)],(x,s,g,q)=>drawHairAdds(x,s,1,q)],
+ ['body',s=>[s.face],(x,s,g)=>{drawBody(x,s,g);drawEars(x,s,g);drawHead(x,s,g);}],
+ ['skinx',s=>[s.face,s.ex.age,s.ex.cheek,s.nose,s.mouth,s.eye.y,s.eye.gap],(x,s,g)=>drawSkinExtras(x,s,g)],
+ ['brow',s=>[s.face,s.brow,s.hair.color,s.hair.cc],(x,s,g)=>drawBrows(x,s,g)],
+ ['eye',s=>[s.face,s.eye],(x,s,g)=>drawEyes(x,s,g)],
+ ['nose',s=>[s.face,s.nose],(x,s,g)=>drawNose(x,s,g)],
+ ['mouth',s=>[s.face,s.mouth],(x,s,g)=>drawMouth(x,s,g)],
+ ['marks',s=>[s.face,s.marks.filter(m=>m.t<HP0),s.ink.filter(k=>k.t<HI0),s.hair.color,s.hair.cc],(x,s,g)=>drawMarks(x,s,g)],
+ ['beard',s=>[s.face,s.ex.beard,s.mouth,s.nose,s.hair.color,s.hair.cc],(x,s,g,q)=>drawBeard(x,s,g,q)],
+ ['hairF',s=>[s.face,s.hair,QLOW],(x,s,g,q)=>drawHairFront(x,s,g,q)],
+ ['hairPF',s=>[s.hair,hairAdds(s,0),s.ink.filter(k=>k.t>=HI0)],(x,s,g,q)=>drawHairAdds(x,s,0,q)],
+ ['glasses',s=>[s.face,s.ex.glasses,s.ex.gy,s.ex.gs,s.eye.y],(x,s,g)=>drawGlasses(x,s,g)],
+];
+function hairAdds(s,z){return s.marks.filter(m=>m.t>=HP0&&(m.z?1:0)===z);}
+const OFF={brow:s=>!s.brow.on,eye:s=>!s.eye.on,nose:s=>!s.nose.on,mouth:s=>!s.mouth.on,beard:s=>!s.ex.beard,glasses:s=>!s.ex.glasses,skinx:s=>!s.ex.age&&!s.ex.cheek,marks:s=>!s.marks.some(m=>m.t<HP0)&&!s.ink.some(k=>k.t<HI0),hairPB:s=>!hairAdds(s,1).length,hairPF:s=>!hairAdds(s,0).length&&!s.ink.some(k=>k.t>=HI0)};
+const isOff=(name,st)=>!!(OFF[name]&&OFF[name](st));
+const RS=(window.devicePixelRatio||1)>=2?1.25:1;
+const LC={};let QLOW=false,needSync=false;
+function layerCanvas(name){let L=LC[name];if(!L){const c=document.createElement('canvas');c.width=Math.round(PW*RS);c.height=Math.round(PH*RS);L=LC[name]={c,x:c.getContext('2d'),key:null,empty:false};}return L;}
+function syncLayers(st){const g=headGeo(st);let ch=false;
+  for(const [name,kf,fn] of LAYERS){const L=layerCanvas(name),off=isOff(name,st),key=off?'off':JSON.stringify(kf(st));if(L.key===key)continue;L.key=key;ch=true;L.empty=off;if(off)continue;
+    L.x.setTransform(1,0,0,1,0,0);L.x.clearRect(0,0,L.c.width,L.c.height);L.x.setTransform(RS,0,0,RS,0,0);fn(L.x,st,g,QLOW?.4:1);}
+  return ch;}
+/* a part that has just been put on bounces into place */
+const POP={};let RING=null;
+function popAt(k,st){const g=headGeo(st);return k==='hair'?[CX,300]:k==='brow'?[CX,browY(st,g)]:k==='eye'?[CX,eyeY(st,g)]:k==='nose'?[CX+noseX(st),noseY(st,g)-24]:k==='mouth'?[CX+mouthX(st),mouthY(st,g)]:k==='glasses'?[CX,glassY(st,g)]:k==='beard'?[CX,mouthY(st,g)+30]:[CX,460];}
+function pop(k,st){if(window.__noAnim)return;const [cx,cy]=popAt(k,st||ST),t=performance.now();for(const n of(k==='hair'?['hairB','hairF']:[k]))POP[n]={t,cx,cy};RING={t,cx,cy};sparks(cx,cy,k==='hair'?16:11);dirty=true;}
+/* little stars that fly out where a part lands, and a small jolt of the photo */
+let SPK=[],BUMP=0;
+function sparks(cx,cy,n){if(window.__noAnim)return;const t=performance.now();for(let i=0;i<n;i++){const a=Math.random()*6.283,v=.14+Math.random()*.24;SPK.push({t,x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.07,r:2.2+Math.random()*3.6,c:Math.random()<.5?'255,255,255':'255,228,140'});}BUMP=t;dirty=true;}
+/* paint the photo (or a part of it) from the layers. crop: {x,y,w,h} in photo space -> dest rect */
+function paintPhoto(ctx,crop,dx,dy,dw,dh,now){let anim=false;
+  for(const [name] of LAYERS){const L=LC[name];if(!L||L.empty)continue;const P=POP[name];
+    if(P&&now!==undefined){const k=(now-P.t)/320;if(k>=1)delete POP[name];else{anim=true;const s=1+.3*Math.pow(1-k,2)*Math.cos(k*6.5),px=dx+(P.cx-crop.x)*dw/crop.w,py=dy+(P.cy-crop.y)*dh/crop.h,drop=-34*Math.pow(Math.max(0,1-k*2.6),2)*dh/crop.h;
+      ctx.save();ctx.beginPath();ctx.rect(dx,dy,dw,dh);ctx.clip();ctx.globalAlpha=Math.min(1,.35+k*5);ctx.translate(px,py+drop);ctx.scale(s,s);ctx.translate(-px,-py);ctx.drawImage(L.c,crop.x*RS,crop.y*RS,crop.w*RS,crop.h*RS,dx,dy,dw,dh);ctx.restore();continue;}}
+    ctx.drawImage(L.c,crop.x*RS,crop.y*RS,crop.w*RS,crop.h*RS,dx,dy,dw,dh);}
+  return anim;}
+/* a full photo painted fresh at a given scale (for the result image) */
+function renderPhoto(st,scale){QLOW=false;const c=document.createElement('canvas');c.width=Math.round(PW*scale);c.height=Math.round(PH*scale);const x=c.getContext('2d');x.scale(scale,scale);const g=headGeo(st);
+  for(const [name,kf,fn] of LAYERS){if(isOff(name,st))continue;x.save();fn(x,st,g,1);x.restore();}finishPhoto(x);return c;}
+
+/* ---------- sound ---------- */
+let AC=null,MUTED=false;try{MUTED=localStorage.getItem('kao.mute')==='1';}catch(e){}
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function blip(f,d,v,type,f1){if(MUTED)return;const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f1||f*.7,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02);}
+function noise(d,v,f0,delay){if(MUTED)return;const a=audio();if(!a)return;const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2);
+  const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=f0;f.Q.value=.8;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+(delay||0));}
+const buzz=ms=>{try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}};
+const sfx={pick(){blip(660,.06,.05,'triangle');},tab(){blip(440,.07,.04,'triangle');},next(){blip(520,.08,.05,'triangle');setTimeout(()=>blip(780,.09,.05,'triangle'),70);},
+  /* a part lands on the face: a soft "pon", a little higher for each step */
+  place(i){const f=300+(i||0)*46;blip(f,.11,.1,'sine',f*1.9);noise(.035,.12,900);buzz(10);},off(){blip(420,.1,.06,'sine',200);},
+  tick(i){blip(700+(i%3)*90,.03,.035,'square');},chime(){blip(880,.14,.05,'triangle',880);setTimeout(()=>blip(1320,.2,.045,'triangle',1320),80);},focus(){blip(1900,.05,.045,'sine',1900);setTimeout(()=>blip(1900,.07,.045,'sine',1900),110);},whoosh(){noise(.22,.1,500);},stamp(){noise(.03,.2,1400);blip(240,.05,.07,'sine');buzz(6);},
+  shutter(){noise(.05,.5,2600);noise(.09,.4,1500,.09);blip(140,.08,.12,'square');},dice(){blip(500,.05,.04,'square');setTimeout(()=>blip(700,.05,.04,'square'),60);setTimeout(()=>blip(900,.07,.04,'square'),120);}};
+function setMute(m){MUTED=m;$('mute').textContent=m?'音 OFF':'音 ON';$('mute').setAttribute('aria-pressed',m?'true':'false');try{localStorage.setItem('kao.mute',m?'1':'0');}catch(e){}}
+$('mute').addEventListener('click',()=>{setMute(!MUTED);if(!MUTED)sfx.pick();});setMute(MUTED);
+
+/* ---------- the editor: steps, options, fine tuning ---------- */
+const SL={crw:'二重のはば',vol:'ボリューム',wave:'うねり',hden:'毛の量',grey:'白髪',shine:'ツヤ',blen:'前髪の長さ',bw:'前髪のはば',bsw:'流れ',y:'上下',gap:'はなれ具合',size:'大きさ',rot:'かたむき',w:'顔のはば',h:'あごの長さ',cheek:'ほおのはば',jaw:'あごのはば',fore:'おでこのはば',gapw:'横はば',x:'左右',thick:'太さ',len:'長さ',arch:'アーチ',den:'濃さ',dy:'左右の高さ',ds:'左右の大きさ',open:'開き',wide:'横はば',iris:'黒目の大きさ',lash:'まつ毛',tip:'鼻先の丸み',br:'鼻すじ',upper:'上くちびる',lower:'下くちびる',lift:'口角'};
+const sl=(k,list)=>list.map(f=>Array.isArray(f)?[k,f[0],f[1],f[2]]:[k,f,f]);
+const STEPS=[
+ {id:'face',n:'りんかく',opt:{k:'face',f:'shape',list:SHAPES,crop:[CX,440,330]},sw:{k:'face',f:'skin',cf:'sc',list:SKINS,lab:'肌の色'},sl:sl('face',['w','h','cheek','jaw','fore'])},
+ {id:'hair',n:'髪',subs:[
+   {n:'髪型',opt:{k:'hair',f:'style',list:HAIRS,crop:[CX,400,350],q:.3},sw:{k:'hair',f:'color',cf:'cc',list:HAIRCOLS,lab:'髪の色'},sl:sl('hair',['len','vol','wave',['den','hden'],['grey','grey',0],'shine'])},
+   {n:'前髪',opt:{k:'hair',f:'bang',list:BANGS,crop:[CX,330,230],q:.3},sl:sl('hair',['blen','bw','bsw'])},
+   {n:'毛を足す',tool:'mark',tk:'hp',off:HP0,list:HAIRPCS},
+   {n:'髪を描く',tool:'pen',tk:'hpen',off:HI0,list:HPENS}]},
+ {id:'brow',n:'まゆ',opt:{k:'brow',f:'type',list:BROWS,crop:[CX,404,150]},sl:sl('brow',['y','gap','size','rot','thick','len','arch','den','dy'])},
+ {id:'eye',n:'目',subs:[
+   {n:'目の形',opt:{k:'eye',f:'type',list:EYES,crop:[CX,440,70],one:1},sw:{k:'eye',f:'col',cf:'ec',list:EYECOLS,lab:'目の色'},sl:sl('eye',['y','gap','size','rot','open','wide','iris','lash','dy','ds'])},
+   {n:'まぶた（一重・二重）',opt:{k:'eye',f:'lid',list:LIDS,crop:[CX,440,70],one:1},sl:sl('eye',['crw'])}]},
+ {id:'nose',n:'鼻',opt:{k:'nose',f:'type',list:NOSES,crop:[CX,520,110]},sl:sl('nose',['y','x','size',['gap','gapw'],'len','tip','br','rot'])},
+ {id:'mouth',n:'口',opt:{k:'mouth',f:'type',list:MOUTHS,crop:[CX,630,112]},sw:{k:'mouth',f:'lip',cf:'lc',list:LIPCOLS,lab:'唇の色'},sl:sl('mouth',['y','x','size',['gap','gapw'],'upper','lower','lift','open','rot'])},
+ {id:'ex',n:'仕上げ',subs:[
+   {n:'メガネ',opt:{k:'ex',f:'glasses',list:GLASSES,crop:[CX,446,170]},sl:[['ex','gy','y'],['ex','gs','size']]},
+   {n:'ひげ',opt:{k:'ex',f:'beard',list:BEARDS,crop:[CX,640,170],q:.5}},
+   {n:'しわ・クマ',opt:{k:'ex',f:'age',list:AGES,crop:[CX,500,230]}},
+   {n:'ほっぺ',opt:{k:'ex',f:'cheek',list:CHEEKS,crop:[CX,520,220]}},
+   {n:'はる',tool:'mark',tk:'mark',off:0,list:MARKS},
+   {n:'かく',tool:'pen',tk:'pen',off:0,list:PENS}]},
+];
+const STEPOF={face:0,hair:1,brow:2,eye:3,nose:4,mouth:5};
+let STEP=0,SUB=0,PM=0,MODE='title',hintOn=true,dragHint=true,dirty=true,busy=false;
+const TOOL={mark:0,pen:0,hp:0,hpen:0};let SELM=-1;
+/* the stickers / strokes that belong to the open tool */
+const inTool=(u,t)=>t>=u.off&&t<u.off+u.list.length;
+const toolCount=u=>(u.tool==='mark'?ST.marks:ST.ink).filter(a=>inTool(u,a.t)).length;
+const ed=$('ed');
+const curSub=()=>{const s=STEPS[STEP];return s.subs?s.subs[SUB]:s;};
+const curOpt=()=>curSub().opt;
+const isPart=k=>PARTS.includes(k);
+const isMov=()=>['brow','eye','nose','mouth'].includes(STEPS[STEP].id);
+/* colours: the swatches, and one free colour */
+function rgb2hsl(c){const r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d>1e-4){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360;}return [h,Math.min(1,s),l];}
+function hsl2int(h,s,l){const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;let r=0,g=0,b=0;if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+  return (Math.round((r+m)*255)<<16)|(Math.round((g+m)*255)<<8)|Math.round((b+m)*255);}
+function swHex(sw,i){const v=sw.list[i][1];if(v)return v;const l=skinOf(ST).lip;return hexOf((l[0]<<16)|(l[1]<<8)|(l[2]|0));}
+function buildEditor(){
+  $('edTabs').innerHTML=STEPS.map((s,i)=>`<button type="button" data-i="${i}">${escH(s.n)}</button>`).join('');
+  $('edTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;goStep(+b.dataset.i,true);});
+  $('edSub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;SUB=+b.dataset.i;PM=0;SELM=-1;sfx.tab();renderStep();});
+  $('edMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.m==='spin'){spin();return;}PM=+b.dataset.m;sfx.tab();renderStep();});
+  $('edOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;if(trayClickOff){trayClickOff=false;return;}pickOpt(+b.dataset.i);});
+  $('edSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const sw=curSub().sw;pushHist();
+    if(b.dataset.i==='free'){if(ST[sw.k][sw.cf]<0)ST[sw.k][sw.cf]=parseInt(swHex(sw,ST[sw.k][sw.f]).slice(1),16);}else{ST[sw.k][sw.f]=+b.dataset.i;ST[sw.k][sw.cf]=-1;}
+    picked();renderSw();queueThumbs();});
+  $('edCol').addEventListener('input',e=>{const sw=curSub().sw;if(!sw||e.target.tagName!=='INPUT')return;if(!colPushed){pushHist();colPushed=true;}const v=[...$('edCol').querySelectorAll('input')].map(r=>+r.value);ST[sw.k][sw.cf]=hsl2int(v[0],v[1],v[2]);QLOW=true;paintFree();needSync=true;});
+  $('edCol').addEventListener('change',()=>{colPushed=false;QLOW=false;changed();save();queueThumbs();});
+  $('edSl').addEventListener('input',e=>{const r=e.target;if(r.tagName!=='INPUT')return;if(!slPushed){pushHist();slPushed=true;}let v=+r.value;if(Math.abs(v)<.06)v=0;ST[r.dataset.k][r.dataset.f]=v;QLOW=r.dataset.k==='face'||r.dataset.k==='hair';dragHint=false;showHint();needSync=true;});
+  $('edSl').addEventListener('change',()=>{slPushed=false;QLOW=false;changed();save();queueThumbs();});
+  $('edAct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const u=curSub(),t=u.tool,key=t==='mark'?'marks':'ink',a=ST[key];if(!toolCount(u))return;pushHist();
+    if(b.dataset.a==='z'){const m=a[SELM];if(m){m.z=m.z?0:1;sfx.pick();changed();save();renderAct();}return;}
+    if(b.dataset.a==='all')ST[key]=a.filter(v=>!inTool(u,v.t));else if(t==='mark'&&SELM>=0&&a[SELM]&&inTool(u,a[SELM].t))a.splice(SELM,1);else{let i=a.length-1;while(i>=0&&!inTool(u,a[i].t))i--;if(i>=0)a.splice(i,1);}
+    SELM=-1;sfx.off();changed();save();renderAct();});
+  $('edNext').addEventListener('click',()=>{if(busy)return;if(STEP<STEPS.length-1){goStep(STEP+1);sfx.next();}else askName();});
+  $('edBack').addEventListener('click',()=>{if(busy)return;if(STEP>0)goStep(STEP-1,true);});
+  $('dice').addEventListener('click',()=>{randomize();});
+  $('undo').addEventListener('click',undo);
+}
+let slPushed=false,colPushed=false,hairHint=true;
+/* choose an option. i=-1 takes the part off. drop: where on the photo it was let go */
+function pickOpt(i,drop){const u=curSub(),o=u.opt;
+  if(u.tool){TOOL[u.tk]=i;SELM=-1;sfx.pick();markSel();renderAct();showHint();return;}
+  const k=o.k,part=isPart(k);
+  if(i<0){if(!ST[k].on)return;pushHist();ST[k].on=0;STATS.picks++;sfx.off();changed();save();markSel();showHint();return;}
+  if(!drop&&ST[k][o.f]===i&&(!part||ST[k].on))return;
+  pushHist();if(o.f==='bang'&&!ST.hair.on)ST.hair.style=15;ST[k][o.f]=i;if(part)ST[k].on=1;if(drop)placeAt(k,drop[0],drop[1]);
+  STATS.picks++;hintOn=false;changed();save();markSel();syncSliders();showHint();
+  const nm=k==='ex'?o.f:k;if(nm!=='face'&&nm!=='age'&&nm!=='cheek'&&(k!=='ex'||i>0))pop(nm);else RING=null;
+  if(k==='ex'&&i===0)sfx.off();else sfx.place(STEP);if(drop)queueThumbs();}
+/* put a part where the finger let go of it */
+function placeAt(k,fx,fy){const g=headGeo(ST),P=ST[k],c=v=>clamp(Math.round(v*50)/50,-1,1);
+  if(k==='brow'){P.y=c(P.y+(fy-browY(ST,g))/YR);if(Math.abs(fx-CX)>36)P.gap=c(P.gap+(Math.abs(fx-CX)-browGap(ST))/GR);}
+  else if(k==='eye'){P.y=c(P.y+(fy-eyeY(ST,g))/YR);if(Math.abs(fx-CX)>36)P.gap=c(P.gap+(Math.abs(fx-CX)-eyeGap(ST))/GR);}
+  else if(k==='nose'){P.y=c(P.y+(fy+24-noseY(ST,g))/YR);P.x=Math.abs(fx-CX)<16?0:c((fx-CX)/XR);}
+  else if(k==='mouth'){P.y=c(P.y+(fy-mouthY(ST,g))/YR);P.x=Math.abs(fx-CX)<16?0:c((fx-CX)/XR);}}
+function picked(){STATS.picks++;hintOn=false;showHint();sfx.pick();changed();save();}
+function hintText(){const u=curSub(),o=u.opt;
+  if(u.tool==='mark')return [u.tk==='hp'?'好きな所をタップして足す。2本指で大きさ・向き':'顔の好きな所をタップして貼る',''];if(u.tool==='pen')return [u.tk==='hpen'?'指でなぞった所に髪が生える':'顔を指でなぞって描く',''];
+  if(PM===1)return null;
+  if(o&&isPart(o.k)&&!ST[o.k].on)return [STEP===1?'髪をえらんで顔にのせる':'えらぶか、顔まで指で運んでのせる',''];
+  if(STEP===1&&!hintOn&&hairHint)return [SUB===1?'前髪を指で上下・左右に動かせる':'髪を指で上下に引くと長さ。2本指でボリューム','up'];
+  if(hintOn)return ['自分に近い形をえらぶ',''];
+  if(dragHint&&isMov())return ['指でつかんで動かす。2本指で大きさ・かたむき','up'];return null;}
+function showHint(){const h=$('hint');if(MODE!=='edit'){h.hidden=true;return;}const t=hintText();if(!t){h.hidden=true;return;}h.textContent=t[0];h.className=t[1];h.hidden=false;}
+function changed(){syncLayers(ST);dirty=true;}
+function goStep(i,snd){STEP=i;SUB=0;PM=0;SELM=-1;if(snd)sfx.tab();renderStep();}
+function renderStep(){const s=STEPS[STEP],u=curSub(),o=u.opt,fine=(u.sl||[]).length>0;if(!fine)PM=0;
+  [...$('edTabs').children].forEach((b,i)=>{b.classList.toggle('on',i===STEP);b.classList.toggle('done',i!==STEP&&stepDone(i));});
+  $('edSub').hidden=!s.subs;if(s.subs)$('edSub').innerHTML=s.subs.map((v,i)=>`<button type="button" data-i="${i}" class="${i===SUB?'on':''}">${escH(v.n)}</button>`).join('');
+  $('edMode').hidden=!!u.tool;$('edMode').innerHTML=(fine?`<span class="seg"><button type="button" data-m="0" class="${PM===0?'on':''}">形をえらぶ</button><button type="button" data-m="1" class="${PM===1?'on':''}">こまかく直す</button></span>`:'<span></span>')+(o?'<button type="button" data-m="spin" class="spin">ルーレット</button>':'');
+  const list=u.tool?u.list:o.list,none=!u.tool&&isPart(o.k)&&o.f==='type';
+  $('edOpts').hidden=PM===1;$('edOpts').className=u.tool?'tool':'';
+  $('edOpts').innerHTML=(none?'<button type="button" data-i="-1"><canvas width="132" height="132"></canvas><span>なし</span></button>':'')+list.map((it,i)=>`<button type="button" data-i="${i}"><canvas width="132" height="132"></canvas><span>${escH(it.n)}</span></button>`).join('');
+  $('edOpts').scrollLeft=0;markSel(true);
+  $('edSw').hidden=!u.sw||PM===1;renderSw();
+  const L=u.sl||[];$('edSl').hidden=PM!==1;$('edSl').innerHTML=L.map(([k,f,lab,mn])=>`<label><span>${SL[lab]}</span><input type="range" min="${mn===0?0:-1}" max="1" step="0.02" value="${ST[k][f]}" data-k="${k}" data-f="${f}" class="${mn===0?'z':''}" aria-label="${SL[lab]}"></label>`).join('');$('edSl').scrollTop=0;
+  $('edAct').hidden=!u.tool;renderAct();
+  const last=STEP===STEPS.length-1;$('edNext').textContent=last?'完成！証明写真にする':'つぎは「'+STEPS[STEP+1].n+'」';$('edNext').classList.toggle('fin',last);
+  $('edBack').disabled=STEP===0;$('edCount').textContent=(STEP+1)+' / '+STEPS.length;
+  showHint();queueThumbs();dirty=true;}
+const stepDone=i=>{const id=STEPS[i].id;return id==='face'?true:id==='ex'?!!(ST.ex.glasses||ST.ex.beard||ST.ex.age||ST.ex.cheek||ST.marks.some(m=>m.t<HP0)||ST.ink.some(k=>k.t<HI0)):id==='hair'?!!(ST.hair.on||ST.marks.some(m=>m.t>=HP0)||ST.ink.some(k=>k.t>=HI0)):!!ST[id].on;};
+function renderSw(){const sw=curSub().sw;if(!sw||PM===1){$('edCol').hidden=true;return;}const free=ST[sw.k][sw.cf]>=0;
+  $('edSw').innerHTML=`<span>${escH(sw.lab)}</span>`+sw.list.map((it,i)=>`<button type="button" data-i="${i}" aria-label="${escH(it[0])}" class="${!free&&ST[sw.k][sw.f]===i?'on':''}" style="background:${swHex(sw,i)}"></button>`).join('')+`<button type="button" data-i="free" class="free${free?' on':''}" aria-label="自由な色">自由</button>`;
+  $('edCol').hidden=!free;if(free){const h=rgb2hsl(hexc(hexOf(ST[sw.k][sw.cf])));$('edCol').innerHTML=[['色あい',0,360,1,h[0]],['あざやかさ',0,1,.01,h[1]],['明るさ',.06,.94,.01,h[2]]].map(a=>`<label><span>${a[0]}</span><input type="range" min="${a[1]}" max="${a[2]}" step="${a[3]}" value="${a[4]}" aria-label="${a[0]}"></label>`).join('');paintFree();}
+  if(free)try{$('edSw').scrollLeft=9999;}catch(e){}}
+function paintFree(){const sw=curSub().sw,r=[...$('edCol').querySelectorAll('input')];if(!sw||r.length<3)return;const h=+r[0].value,s=+r[1].value,l=+r[2].value,hx=(a,b,c)=>hexOf(hsl2int(a,b,c));
+  r[0].style.setProperty('--trk','linear-gradient(90deg,'+[0,60,120,180,240,300,359].map(a=>hx(a,Math.max(.25,s),l)).join(',')+')');
+  r[1].style.setProperty('--trk','linear-gradient(90deg,'+hx(h,0,l)+','+hx(h,1,l)+')');r[2].style.setProperty('--trk','linear-gradient(90deg,'+hx(h,s,.06)+','+hx(h,s,.5)+','+hx(h,s,.94)+')');
+  const f=$('edSw').querySelector('.free');if(f)f.style.background=hexOf(ST[sw.k][sw.cf]);}
+function renderAct(){const u=curSub(),t=u.tool;if(!t)return;const n=toolCount(u),sel=t==='mark'&&SELM>=0&&ST.marks[SELM]&&inTool(u,ST.marks[SELM].t)?ST.marks[SELM]:null;
+  $('edAct').innerHTML=`<button type="button" data-a="one"${n?'':' disabled'}>${sel?'えらんだ物を消す':'1つ消す'}</button><button type="button" data-a="all"${n?'':' disabled'}>全部消す</button>`+(sel&&u.tk==='hp'?`<button type="button" data-a="z">${sel.z?'顔の前に出す':'頭のうしろへ'}</button>`:'')+`<span>${n}</span>`;}
+function markSel(scroll){const u=curSub(),o=u.opt,v=u.tool?TOOL[u.tk]:(isPart(o.k)&&!ST[o.k].on?-1:ST[o.k][o.f]);
+  [...$('edOpts').children].forEach(b=>{const i=+b.dataset.i,on=i===v&&!(o&&o.k==='hair'&&!ST.hair.on);b.classList.toggle('on',on);if(scroll&&on&&i>3){try{$('edOpts').scrollLeft=b.offsetLeft-120;}catch(e){}}});}
+function syncSliders(){[...$('edSl').querySelectorAll('input')].forEach(r=>{r.value=ST[r.dataset.k][r.dataset.f];});}
+
+/* thumbnails: the current face with that one option swapped in, cut to the part */
+let TQ=[],TGEN=0;
+function queueThumbs(){TGEN++;const gen=TGEN,u=curSub();TQ=[...$('edOpts').querySelectorAll('button')].map(b=>({c:b.firstChild,i:+b.dataset.i,u,gen}));pumpThumbs();}
+let pumping=false;
+function pumpThumbs(){if(pumping)return;pumping=true;const stepFn=()=>{const t0=performance.now();while(TQ.length&&performance.now()-t0<10){const j=TQ.shift();if(j.gen===TGEN)(j.u.tool?drawToolThumb:drawThumb)(j.c,j.u,j.i);}if(TQ.length)requestAnimationFrame(stepFn);else pumping=false;};requestAnimationFrame(stepFn);}
+function drawThumb(c,u,i){const o=u.opt,x=c.getContext('2d'),st=clone(ST);if(i<0)st[o.k].on=0;else{st[o.k][o.f]=i;if(isPart(o.k))st[o.k].on=1;}
+  const g=headGeo(st);let h=o.crop[2],cx=o.crop[0],cy=o.crop[1];if(o.one){h*=Math.max(1,sizeK(st.eye.size)*(1+Math.max(0,st.eye.wide)*.24));cx=CX-eyeGap(st);}const k=c.width/(h*2);
+  /* follow the part when it has been moved */
+  if(o.k==='brow')cy=browY(st,g)+12;else if(o.k==='eye')cy=eyeY(st,g)-(o.one?8+st.eye.dy*16:4);else if(o.k==='nose'){cy=noseY(st,g)-40;cx=CX+noseX(st);}else if(o.k==='mouth'){cy=mouthY(st,g)+2;cx=CX+mouthX(st);}
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
+  for(const [name,kf,fn] of LAYERS){if(isOff(name,st)||(o.one&&(name==='hairF'||name==='hairPF'||name==='glasses')))continue;const L=LC[name],same=L&&L.key===JSON.stringify(kf(st));
+    if(same){x.setTransform(1,0,0,1,0,0);x.drawImage(L.c,(cx-h)*RS,(cy-h)*RS,h*2*RS,h*2*RS,0,0,c.width,c.height);}
+    else{x.setTransform(k,0,0,k,-(cx-h)*k,-(cy-h)*k);x.save();fn(x,st,g,o.q||.6);x.restore();}}}
+function drawToolThumb(c,u,i){const x=c.getContext('2d'),sk=skinOf(ST),w=c.width;x.setTransform(1,0,0,1,0,0);x.fillStyle=rgba(sk.b);x.fillRect(0,0,w,w);glow(x,w*.4,w*.4,w*.6,w*.5,sk.hi,.3);
+  if(u.tk==='hp'){const hc=hairCols(ST),f=[[.6,0,-46],[.72,0,-44],[1.5,-10,30],[.34,6,-56],[.95,0,0],[.56,0,-50],[1.15,0,-4],[2,0,0]][i];x.setTransform(f[0],0,0,f[0],w/2+f[1],w/2+f[2]);drawHairPiece(x,{t:i,x:0,y:0,s:0,r:0},hc,.8,1);return;}
+  if(u.tk==='hpen'){x.setTransform(1.5,0,0,1.5,w/2,w/2);drawHairStroke(x,{t:i,p:[-24,-30,-16,-8,-2,10,16,22,26,34]},hairCols(ST),.8,1);return;}
+  x.setTransform(2.2,0,0,2.2,w/2,w/2);if(u.tool==='mark')drawMark(x,{t:i,x:0,y:i===7?6:0,s:i===5?-.5:i===3||i===6?-.3:0,r:i===5?-.08:0},sk);
+  else drawInk(x,{t:i,p:[-22,8,-12,-6,-2,6,8,-6,20,6]},sk,browColor(ST));}
+
+/* the roulette: the options of this step spin and stop on one */
+const ri=n=>Math.floor(Math.random()*n);
+function spin(){const o=curOpt();if(busy||!o)return;pushHist();const k=o.k,n=o.list.length,lo=(k==='ex')?1:0,part=isPart(k);PM=0;if(!$('edSl').hidden)renderStep();
+  const done=()=>{busy=false;QLOW=false;STATS.picks++;hintOn=false;changed();save();markSel(true);showHint();pop(k==='ex'?o.f:k);{const c=popAt(k==='ex'?o.f:k,ST);sparks(c[0],c[1],12);}sfx.place(STEP);sfx.chime();queueThumbs();};
+  const set=v=>{ST[k][o.f]=v;if(part)ST[k].on=1;},cur=()=>part&&!ST[k].on?-1:ST[k][o.f],start=cur();
+  /* never the one showing now, and it never stops on the one it started from */
+  const other=last=>{let v;do{v=lo+ri(n-lo);}while(n-lo>1&&(v===cur()||(last&&n-lo>2&&v===start)));return v;};
+  if(window.__noAnim){set(other(true));done();return;}
+  busy=true;QLOW=true;const D=[55,55,60,70,80,95,115,140,175,220];let j=0;
+  const tick=()=>{set(other(j===D.length-1));changed();markSel(true);sfx.tick(j);if(++j<D.length)setTimeout(tick,D[j]);else setTimeout(done,120);};tick();}
+/* the whole face at once: the parts land one after another */
+function randomState(){const r=Math.random,rs=a=>Math.round((r()+r()-1)*(a||.5)*50)/50,T=fullState();
+  T.face.shape=ri(SHAPES.length);T.face.skin=ST.face.skin;T.face.sc=ST.face.sc;if(r()<.4){T.face.skin=ri(4);T.face.sc=-1;}for(const f of['w','h','cheek','jaw'])T.face[f]=rs(.6);
+  T.hair.style=ri(HAIRS.length);T.hair.color=r()<.6?0:r()<.7?1+ri(3):ri(HAIRCOLS.length);T.hair.bang=r()<.75?0:ri(BANGS.length);T.hair.vol=rs(.5);T.hair.wave=r()<.7?0:rs(.8);T.hair.len=rs(.4);if(r()<.15)T.hair.grey=Math.round(r()*40)/50;
+  for(const k of['brow','eye','nose','mouth']){T[k].type=ri(LIMITS[k].type);T[k].y=rs(.3);T[k].size=rs(.4);T[k].gap=rs(.3);}
+  T.brow.rot=rs(.25);T.eye.rot=rs(.25);T.brow.thick=rs(.4);T.eye.open=rs(.3);T.eye.dy=rs(.15);T.brow.dy=rs(.2);T.nose.len=rs(.4);T.mouth.lift=rs(.4);T.eye.col=r()<.75?0:ri(EYECOLS.length);
+  T.mouth.lip=r()<.7?0:ri(LIPCOLS.length);T.ex.glasses=r()<.7?0:ri(GLASSES.length);T.ex.beard=r()<.75?0:ri(BEARDS.length);T.ex.age=r()<.6?0:ri(AGES.length);T.ex.cheek=r()<.6?0:ri(CHEEKS.length);
+  if(r()<.3)T.marks.push({t:0,x:CX+(r()<.5?-1:1)*(40+r()*90),y:470+r()*190,s:0,r:0});return T;}
+function randomize(){if(busy)return;pushHist();const T=randomState();STATS.picks++;hintOn=false;SELM=-1;
+  if(window.__noAnim){ST=T;changed();save();renderStep();return;}
+  busy=true;sfx.dice();const B=defState();B.face=T.face;ST=B;changed();renderStep();
+  const seq=['hair','brow','eye','nose','mouth','ex'];let j=0;
+  const stepFn=()=>{const k=seq[j];if(k==='ex'){ST.ex=T.ex;ST.marks=T.marks;changed();if(T.ex.glasses)pop('glasses');if(T.ex.beard)pop('beard');}else{ST[k]=T[k];changed();pop(k);}sfx.place(j);markSel(true);
+    if(++j<seq.length)setTimeout(stepFn,170);else{busy=false;save();renderStep();}};setTimeout(stepFn,260);}
+
+/* ---------- the main canvas ---------- */
+const cv=$('cv'),cx2=cv.getContext('2d');let W=360,H=640,DPR=1,VW=360,VH=640;
+function resize(){const r=__inxR();DPR=Math.min(window.devicePixelRatio||1,3);VW=r.width;VH=r.height;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);dirty=true;}
+addEventListener('resize',resize);if(window.visualViewport)visualViewport.addEventListener('resize',resize);
+/* where the photo sits: above the panel that is showing */
+let PR={x:0,y:0,w:10,h:10,crop:{x:0,y:0,w:PW,h:PH}},CROP=null;
+const CROPS={full:{x:70,y:92,w:580,h:725},mid:{x:110,y:150,w:500,h:625},brow:{x:160,y:205,w:400,h:500},eye:{x:160,y:205,w:400,h:500},nose:{x:160,y:250,w:400,h:500},mouth:{x:160,y:292,w:400,h:500},title:{x:0,y:40,w:PW,h:PH-60}};
+function photoRect(){const cb=cv.getBoundingClientRect();let top,bot,want;
+  if(MODE==='edit'){bot=ed.getBoundingClientRect().top-cb.top-($('hint').hidden?10:40);top=VH<560?8:50;
+    const id=STEPS[STEP].id,feat=['brow','eye','nose','mouth'].includes(id);want=!feat?CROPS.full:(bot-top<250?CROPS[id]:CROPS.mid);}
+  else if(SHOOT){/* the shot: the panel is gone, the photo comes to the middle */const e=window.__noAnim?1:Math.min(1,(performance.now()-SHOOT.t)/420),k=1-Math.pow(1-e,3),F=SHOOT.from,cr=CROPS.full,aw=VW-36,ah=VH-150;let w=aw,h=w*cr.h/cr.w;if(h>ah){h=ah;w=h*cr.w/cr.h;}
+    const T={x:(VW-w)/2,y:56+(ah-h)/2,w,h},c={};for(const a of['x','y','w','h'])c[a]=lerp(F.crop[a],cr[a],k);CROP=c;PR={x:lerp(F.x,T.x,k),y:lerp(F.y,T.y,k),w:lerp(F.w,T.w,k),h:lerp(F.h,T.h,k),crop:c};return PR;}
+  else{const tc=document.querySelector('#title .tcard').getBoundingClientRect();bot=tc.top-cb.top-12;top=48;want=CROPS.title;}
+  if(!CROP||MODE!=='edit'||window.__noAnim)CROP=Object.assign({},want);
+  else if(!GEST){let far=0;for(const k of['x','y','w','h']){const d=want[k]-CROP[k];far=Math.max(far,Math.abs(d));CROP[k]+=d*.24;}if(far>.5)dirty=true;else CROP=Object.assign({},want);}
+  const crop=CROP,availH=Math.max(100,bot-top),availW=VW-(top<40?250:28);
+  let h=availH,w=h*crop.w/crop.h;if(w>availW){w=availW;h=w*crop.h/crop.w;}
+  PR={x:(VW-w)/2,y:top+(availH-h)/2,w,h,crop};return PR;}
+function draw(now){const x=cx2;x.setTransform(DPR,0,0,DPR,0,0);
+  const bg=x.createLinearGradient(0,0,0,VH);bg.addColorStop(0,'#d9d2c7');bg.addColorStop(1,'#c9c0b3');x.fillStyle=bg;x.fillRect(0,0,VW,VH);
+  const r=photoRect(),b=Math.max(4,r.w*.028),k=r.w/r.crop.w;
+  let sB=1,ang=0;if(BUMP){const u=(now-BUMP)/210;if(u<1){sB=1+.02*Math.sin(u*Math.PI);dirty=true;}else BUMP=0;}
+  const sdt=SHOOT?now-SHOOT.t:-1;if(sdt>SHOT_AT){const u=Math.min(1,(sdt-SHOT_AT)/360),e=1-Math.pow(1-u,3);ang=-.035*e;sB*=1-.035*e+.05*Math.sin(Math.min(1,u*2.2)*Math.PI)*(1-u);}
+  x.save();x.translate(r.x+r.w/2,r.y+r.h/2);x.rotate(ang);x.scale(sB,sB);x.translate(-(r.x+r.w/2),-(r.y+r.h/2));
+  x.save();x.shadowColor='rgba(40,30,20,.35)';x.shadowBlur=18*DPR;x.shadowOffsetY=6*DPR;x.fillStyle=TRAYOVER?'#ffe9a8':'#fbfaf7';x.fillRect(r.x-b,r.y-b,r.w+b*2,r.h+b*2);x.restore();
+  x.imageSmoothingQuality='high';if(paintPhoto(x,r.crop,r.x,r.y,r.w,r.h,now))dirty=true;
+  /* things in photo space on top: the stroke being drawn, the chosen sticker, the ring of a part that just landed */
+  x.save();x.beginPath();x.rect(r.x,r.y,r.w,r.h);x.clip();x.translate(r.x-r.crop.x*k,r.y-r.crop.y*k);x.scale(k,k);
+  if(GEST&&GEST.kind==='pen'){if(GEST.ink.t>=HI0)drawHairStroke(x,Object.assign({},GEST.ink,{t:GEST.ink.t-HI0}),hairCols(ST),.6,ST.ink.length);else{x.save();x.beginPath();headPath(x,headGeo(ST));x.clip();drawInk(x,GEST.ink,skinOf(ST),browColor(ST));x.restore();}}
+  if(MODE==='edit'&&curSub().tool==='mark'&&SELM>=0&&ST.marks[SELM]&&inTool(curSub(),ST.marks[SELM].t)){const m=ST.marks[SELM];x.beginPath();x.arc(m.x,m.y,(m.t>=HP0?44:30)*sizeK(m.s),0,7);x.setLineDash([5,5]);x.lineWidth=1.6/k*1.2;x.strokeStyle='rgba(255,255,255,.95)';x.stroke();x.setLineDash([]);}
+  if(RING){const t=(now-RING.t)/420;if(t>=1||!(t>=0))RING=null;else{x.beginPath();x.arc(RING.cx,RING.cy,30+110*t,0,7);x.lineWidth=7*(1-t);x.strokeStyle='rgba(255,255,255,'+(.8*(1-t))+')';x.stroke();dirty=true;}}
+  if(SPK.length){SPK=SPK.filter(q=>now-q.t<540);for(const q of SPK){const dt=now-q.t,u=dt/540,px=q.x+q.vx*dt,py=q.y+q.vy*dt+.00042*dt*dt,rr=q.r*(1-u*u)*1.7;
+      x.beginPath();x.moveTo(px,py-rr*2);x.quadraticCurveTo(px,py,px+rr*2,py);x.quadraticCurveTo(px,py,px,py+rr*2);x.quadraticCurveTo(px,py,px-rr*2,py);x.quadraticCurveTo(px,py,px,py-rr*2);x.fillStyle='rgba('+q.c+','+(1-u)+')';x.fill();}if(SPK.length)dirty=true;}
+  x.restore();
+  /* the viewfinder before the shot: corners, a focus box that closes on the face and turns green */
+  if(SHOOT&&sdt<SHOT_AT){const a=Math.min(1,sdt/200),m=12,L=Math.min(34,r.w*.1);x.save();x.globalAlpha=a;x.lineCap='round';x.lineWidth=3;x.strokeStyle='rgba(255,255,255,.95)';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=4;
+    for(const [cx,cy,sx,sy] of [[r.x+m,r.y+m,1,1],[r.x+r.w-m,r.y+m,-1,1],[r.x+m,r.y+r.h-m,1,-1],[r.x+r.w-m,r.y+r.h-m,-1,-1]]){x.beginPath();x.moveTo(cx+sx*L,cy);x.lineTo(cx,cy);x.lineTo(cx,cy+sy*L);x.stroke();}
+    const fk=1-Math.pow(1-Math.min(1,sdt/FOCUS_AT),3),fs=lerp(1.5,1,fk),fx=r.x+(CX-r.crop.x)*k,fy=r.y+(470-r.crop.y)*k,fw=300*k*fs,fh=360*k*fs,ok2=sdt>=FOCUS_AT,fl=fw*.16;
+    x.strokeStyle=ok2?'#7dff8a':'rgba(255,255,255,.95)';x.lineWidth=ok2?3.5:2.5;for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const px=fx+sx*fw/2,py=fy+sy*fh/2;x.beginPath();x.moveTo(px-sx*fl,py);x.lineTo(px,py);x.lineTo(px,py-sy*fl);x.stroke();}
+    x.restore();
+    x.save();x.globalAlpha=a;x.textAlign='center';x.textBaseline='middle';x.font='400 22px '+DISPF;x.fillStyle='#1f2a4d';x.fillText(ok2?'はい、チーズ':'動かないで…',VW/2,Math.min(VH-34,r.y+r.h+b+34));x.restore();dirty=true;}
+  x.restore();
+  if(FLASH>0){x.fillStyle='rgba(255,255,255,'+FLASH+')';x.fillRect(0,0,VW,VH);}
+}
+let FLASH=0,flashT=0;
+const FOCUS_AT=480,SHOT_AT=900,RESULT_AT=1560;let SHOOT=null;
+function loop(t){requestAnimationFrame(loop);
+  if(MODE==='title')demoTick(t);
+  if(MODE==='shoot'&&SHOOT){const dt=performance.now()-SHOOT.t;dirty=true;
+    if(!SHOOT.beep&&dt>=FOCUS_AT){SHOOT.beep=true;sfx.focus();}
+    if(!SHOOT.shot&&dt>=SHOT_AT){SHOOT.shot=true;sfx.shutter();buzz(30);flashT=performance.now();FLASH=1;}
+    if(dt>=RESULT_AT){MODE='done';showResult();}}
+  if(flashT){const k=(t-flashT)/420;FLASH=k>=1?0:1-k;if(k>=1)flashT=0;dirty=true;}
+  if(needSync){needSync=false;changed();}
+  if(dirty){dirty=false;draw(performance.now());}}
+new MutationObserver(()=>{dirty=true;}).observe($('hint'),{attributes:true,attributeFilter:['hidden']});
+
+/* title screen: a bare face that gets its parts one by one, then keeps changing (the moving example) */
+let DEMO=null,demoNext=0,demoI=0;
+const DEMOSEQ=[['hair','on',1],['brow','on',1],['eye','on',1],['nose','on',1],['mouth','on',1],['eye','type',4],['hair','style',6],['mouth','type',5],['brow','type',1],['nose','type',2],['ex','glasses',2],['eye','size',.7],['mouth','y',.5],['eye','gap',.6],['hair','style',12],['ex','glasses',0],['eye','type',3],['brow','type',6],['mouth','type',7],null];
+function demoTick(t){if(!DEMO){DEMO=defState();syncLayers(DEMO);dirty=true;demoNext=t+700;demoI=0;return;}
+  if(t<demoNext)return;const s=DEMOSEQ[demoI%DEMOSEQ.length];demoI++;if(!s){DEMO=defState();syncLayers(DEMO);dirty=true;demoNext=t+700;return;}
+  DEMO[s[0]][s[1]]=s[2];if(s[0]!=='ex'&&s[1]!=='on')DEMO[s[0]].on=1;syncLayers(DEMO);if(typeof s[2]==='number'&&(s[1]==='on'||s[1]==='type'||s[1]==='style'||s[2]>=1))pop(s[0]==='ex'?s[1]:s[0],DEMO);dirty=true;demoNext=t+(demoI<=5?620:820);}
+
+/* ---------- fingers on the photo: grab a part and move it, two fingers to resize and turn, stick things on, draw ---------- */
+const PT=new Map();let GEST=null;
+function toPhoto(e){const b=cv.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top,k=PR.crop.w/PR.w;return {x:PR.crop.x+(px-PR.x)*k,y:PR.crop.y+(py-PR.y)*k,k,inside:px>=PR.x&&px<=PR.x+PR.w&&py>=PR.y&&py<=PR.y+PR.h};}
+/* which part is under the finger (the part of the open step wins when it is close) */
+function partAt(fx,fy){const g=headGeo(ST),c=[];
+  if(ST.brow.on)for(const m of[-1,1])c.push(['brow',CX+m*browGap(ST),browY(ST,g),50,m]);
+  if(ST.eye.on)for(const m of[-1,1])c.push(['eye',CX+m*eyeGap(ST),eyeY(ST,g),46,m]);
+  if(ST.nose.on)c.push(['nose',CX+noseX(ST),noseY(ST,g)-26,48,0]);
+  if(ST.mouth.on)c.push(['mouth',CX+mouthX(ST),mouthY(ST,g)+4,54,0]);
+  let best=null,bd=9;const cur=STEPS[STEP].id;
+  for(const a of c){let d=Math.hypot(fx-a[1],(fy-a[2])*1.25)/a[3];if(a[0]===cur)d*=.62;if(d<bd){bd=d;best=a;}}
+  if(best&&bd<1.1)return {id:best[0],m:best[4]||(fx<CX?-1:1)};
+  if(isMov()&&ST[cur].on)return {id:cur,m:fx<CX?-1:1};
+  if(cur==='ex'&&SUB===0&&ST.ex.glasses)return {id:'glasses',m:1};
+  if(cur==='face')return {id:'face',m:fx<CX?-1:1};
+  if(cur==='hair'&&ST.hair.on&&SUB<2)return {id:SUB===1&&ST.hair.bang?'bang':'hair',m:1};return null;}
+const ROTK={brow:.6,eye:.5,nose:.3,mouth:.3};
+function startGest(e){const f=toPhoto(e);if(!f.inside)return;const u=curSub();
+  if(u.tool==='pen'){if(ST.ink.length>=MAXI){sfx.off();return;}GEST={kind:'pen',ink:{t:u.off+TOOL[u.tk],p:[Math.round(f.x),Math.round(f.y)]}};dirty=true;return;}
+  if(u.tool==='mark'){let hit=-1,bd=u.tk==='hp'?46:34;ST.marks.forEach((m,i)=>{if(!inTool(u,m.t))return;const d=Math.hypot(f.x-m.x,f.y-m.y);if(d<bd*Math.max(1,sizeK(m.s))){bd=d;hit=i;}});
+    if(hit<0){if(ST.marks.length>=MAXM){sfx.off();return;}pushHist();{const tt=TOOL[u.tk];ST.marks.push({t:u.off+tt,x:Math.round(f.x),y:Math.round(f.y),s:0,r:0,z:u.tk==='hp'&&(tt===3||tt===4)?1:0});}hit=ST.marks.length-1;sfx.stamp();STATS.picks++;hintOn=false;changed();RING={t:performance.now(),cx:f.x,cy:f.y};}
+    SELM=hit;const m=ST.marks[hit];GEST={kind:'mark',i:hit,sx:e.clientX,sy:e.clientY,k:f.k,mx:m.x,my:m.y,moved:false};renderAct();dirty=true;return;}
+  const p=partAt(f.x,f.y);if(!p)return;
+  if(STEPOF[p.id]!==undefined&&STEPOF[p.id]!==STEP){goStep(STEPOF[p.id],true);}
+  GEST={kind:'part',id:p.id,m:p.m,sx:e.clientX,sy:e.clientY,k:f.k,P0:clone(gobj(p.id)),moved:false};}
+const gobj=id=>id==='glasses'?ST.ex:id==='bang'?ST.hair:ST[id];
+function gestObj(){return GEST.kind==='mark'?ST.marks[GEST.i]:gobj(GEST.id);}
+function moveGest(e){const G=GEST;
+  if(G.kind==='pen'){const f=toPhoto(e),p=G.ink.p,n=p.length;if(n<(G.ink.t>=HI0?120:240)&&Math.hypot(f.x-p[n-2],f.y-p[n-1])>4){p.push(Math.round(f.x),Math.round(f.y));dirty=true;}return;}
+  const dx=(e.clientX-G.sx)*G.k,dy=(e.clientY-G.sy)*G.k;if(!G.moved){if(Math.hypot(dx,dy)<3)return;G.moved=true;if(G.kind==='part'||G.kind==='mark')pushHist();}
+  const c=v=>clamp(v,-1,1);
+  if(G.kind==='mark'){const m=ST.marks[G.i];if(!m)return;m.x=clamp(Math.round(G.mx+dx),0,PW);m.y=clamp(Math.round(G.my+dy),0,PH);needSync=true;return;}
+  const id=G.id,P=gestObj(),P0=G.P0;
+  if(id==='brow'||id==='eye'){P.y=c(P0.y+dy/YR);P.gap=c(P0.gap+G.m*dx/GR);}
+  else if(id==='nose'||id==='mouth'){P.y=c(P0.y+dy/YR);let x=P0.x+dx/XR;if(Math.abs(x)<.08)x=0;P.x=c(x);}
+  else if(id==='glasses'){P.gy=c(P0.gy+dy/40);}
+  else if(id==='face'){P.h=c(P0.h+dy/70);P.w=c(P0.w+G.m*dx/40);QLOW=true;}
+  else if(id==='hair'){P.len=c(P0.len+dy/120);QLOW=true;hairHint=false;}
+  else if(id==='bang'){P.blen=c(P0.blen+dy/86);P.bsw=c(P0.bsw+dx/84);QLOW=true;hairHint=false;}
+  dragHint=false;showHint();needSync=true;syncSliders();}
+/* two fingers: the distance between them is the size, the turn is the tilt */
+function pinchVals(){const a=[...PT.values()];return {d:Math.hypot(a[1].x-a[0].x,a[1].y-a[0].y)||1,a:Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x)};}
+function startPinch(){const G=GEST;if(!G||G.kind==='pen')return;if(!G.moved){G.moved=true;pushHist();}const P=gestObj();if(!P)return;G.pinch=Object.assign(pinchVals(),{P0:clone(P)});}
+function movePinch(){const G=GEST,v=pinchVals(),q=G.pinch,P=gestObj();if(!P)return;const c=x=>clamp(x,-1,1),ds=Math.log(v.d/q.d)/.45;let da=v.a-q.a;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+  if(G.kind==='mark'){P.s=c(q.P0.s+ds);P.r=c(q.P0.r+da/Math.PI);}
+  else if(G.id==='glasses')P.gs=c(q.P0.gs+ds/.9);
+  else if(G.id==='face'){P.w=c(q.P0.w+ds*1.6);QLOW=true;}
+  else if(G.id==='hair'){P.vol=c(q.P0.vol+ds*1.5);QLOW=true;hairHint=false;}
+  else if(G.id==='bang'){P.bw=c(q.P0.bw+ds*1.5);QLOW=true;hairHint=false;}
+  else{P.size=c(q.P0.size+ds);const k=ROTK[G.id];if(Math.abs(da)>.06)P.rot=c(q.P0.rot+(G.id==='nose'||G.id==='mouth'?da/k:-G.m*da/k));}
+  dragHint=false;showHint();needSync=true;syncSliders();}
+function endGest(){const G=GEST;GEST=null;if(!G)return;
+  if(G.kind==='pen'){pushHist();ST.ink.push(G.ink);STATS.picks++;hintOn=false;changed();save();renderAct();showHint();return;}
+  if(G.moved){QLOW=false;changed();save();queueThumbs();}else if(G.kind==='mark'){save();}
+  dirty=true;}
+cv.addEventListener('pointerdown',e=>{if(MODE!=='edit'||busy)return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId);}catch(_){}
+  if(PT.size===1)startGest(e);else if(PT.size===2&&GEST)startPinch();});
+cv.addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!GEST)return;
+  if(PT.size>=2&&GEST.pinch)movePinch();else if(PT.size===1&&!GEST.pinch)moveGest(e);});
+const upGest=e=>{if(!PT.has(e.pointerId))return;PT.delete(e.pointerId);if(PT.size===0)endGest();};
+cv.addEventListener('pointerup',upGest);cv.addEventListener('pointercancel',upGest);
+
+/* carry a part from the row up onto the face and let it go where it should sit */
+let TD=null,TRAYOVER=false,trayClickOff=false;
+const overPhoto=e=>{const b=cv.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;return px>=PR.x-10&&px<=PR.x+PR.w+10&&py>=PR.y-10&&py<=PR.y+PR.h+10;};
+$('edOpts').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||busy||MODE!=='edit'||curSub().tool||+b.dataset.i<0)return;TD={i:+b.dataset.i,x:e.clientX,y:e.clientY,id:e.pointerId,b,g:null};});
+$('edOpts').addEventListener('pointermove',e=>{if(!TD||e.pointerId!==TD.id)return;
+  if(!TD.g){const up=TD.y-e.clientY,dx=Math.abs(e.clientX-TD.x);if(up<14||up<dx*1.2)return;const g=document.createElement('canvas');g.width=g.height=132;g.id='ghost';g.getContext('2d').drawImage(TD.b.firstChild,0,0);$('app').appendChild(g);TD.g=g;try{$('edOpts').setPointerCapture(e.pointerId);}catch(_){}sfx.pick();}
+  const a=$('app').getBoundingClientRect();TD.g.style.left=(e.clientX-a.left)+'px';TD.g.style.top=(e.clientY-a.top-34)+'px';const o=overPhoto(e);if(o!==TRAYOVER){TRAYOVER=o;dirty=true;}});
+const endTray=(e,cancel)=>{if(!TD||e.pointerId!==TD.id)return;const T=TD;TD=null;if(!T.g)return;T.g.remove();TRAYOVER=false;dirty=true;trayClickOff=true;setTimeout(()=>{trayClickOff=false;},80);
+  if(cancel||!overPhoto(e))return;const f=toPhoto({clientX:e.clientX,clientY:e.clientY-34});pickOpt(T.i,[f.x,f.y]);};
+$('edOpts').addEventListener('pointerup',e=>endTray(e,false));$('edOpts').addEventListener('pointercancel',e=>endTray(e,true));
+
+/* ---------- result ---------- */
+const TRAIT={brow:[null,'太眉','細眉','平行眉','アーチ眉','りりしい眉','困り眉','短い眉','薄い眉','ゲジ眉','への字眉','まろ眉'],
+  nose:[null,'小さい鼻','だんご鼻','高い鼻','低い鼻','上向きの鼻','長い鼻','大きい鼻','わし鼻','にんにく鼻'],
+  mouth:[null,'うすい唇','厚い唇','大きい口','おちょぼ口','にっこり口','への字口','歯を見せる口','半開きの口','アヒル口','一文字口','たらこ唇'],
+  face:[null,'丸顔','面長','ベース顔','逆三角顔','四角顔','しもぶくれ','ほっそり顔'],
+  hair:{2:'坊主',11:'おだんご',12:'パーマ',13:'アフロ',14:'バーコード',15:'スキンヘッド'},glasses:[null,'メガネ','丸メガネ','メガネ','メガネ','サングラス'],beard:[null,'青ひげ','無精ひげ','口ひげ','あごひげ','ひげ','もじゃひげ']};
+function traits(st){const a=[],add=v=>{if(v&&a.length<5)a.push(v);},on=k=>st[k].on;
+  if(!on('eye')&&!on('nose')&&!on('mouth')&&!on('brow'))a.push('のっぺらぼう');
+  else{ {const e=st.eye;if(!on('eye'))add('目なし');else if(e.lid&&e.type<=2)add(LIDS[e.lid].n);else{add(EYES[e.type].n);if(e.lid)add(LIDS[e.lid].n);}}add(on('brow')?TRAIT.brow[st.brow.type]:'まゆなし');add(on('nose')?TRAIT.nose[st.nose.type]:'鼻なし');add(on('mouth')?TRAIT.mouth[st.mouth.type]:'口なし');}
+  add(TRAIT.glasses[st.ex.glasses]);add(TRAIT.beard[st.ex.beard]);add(on('hair')?TRAIT.hair[st.hair.style]:'スキンヘッド');if(on('hair')&&st.hair.grey>.45)add('白髪');add(TRAIT.face[st.face.shape]);
+  if(st.marks.some(m=>m.t<2))add('ほくろ');if(st.marks.some(m=>m.t===5))add('ばんそうこう');return a.slice(0,5);}
+const traitStr=st=>traits(st).join('・');
+/* the name of the person made: kept apart from the face, cleared by "start over" */
+let NAME='';try{NAME=cleanName(localStorage.getItem('kao.name')||'');}catch(e){}
+function cleanName(v){return String(v||'').replace(/[\s\u3000]+/g,' ').replace(/[@＠#＃<>]/g,'').replace(/https?:\/\/\S*/gi,'').trim().slice(0,48);}
+function setName(v){NAME=cleanName(v);try{localStorage.setItem('kao.name',NAME);}catch(e){}}
+function askName(){if(MODE!=='edit'||busy)return;const b=$('nameBox'),i=$('nameIn');i.value=NAME;b.hidden=false;sfx.tab();
+  setTimeout(()=>{try{i.focus({preventScroll:true});i.select();}catch(e){}},60);}
+function closeName(go,keep){const b=$('nameBox');if(b.hidden)return;const i=$('nameIn');try{i.blur();}catch(e){}b.hidden=true;if(!go)return;setName(keep?i.value:'');setTimeout(finish,go==='now'?0:180);}
+$('nameForm').addEventListener('submit',e=>{e.preventDefault();closeName(1,true);});
+$('nameSkip').addEventListener('click',()=>closeName(1,false));
+$('nameBox').addEventListener('pointerdown',e=>{if(e.target.id==='nameBox')closeName(0);});
+function shareText(){return CFG.share+'　'+(G.res&&G.res.name?'「'+G.res.name+'」':'')+'【'+traitStr(ST)+'】\n'+SHARE_URL;}
+const G={res:null,cardFile:null,cardCanvas:null,photo:null};
+function fmtTime(ms){const s=Math.max(1,Math.round(ms/1000));return s<60?s+'秒':Math.floor(s/60)+'分'+(s%60)+'秒';}
+function finish(){if(MODE!=='edit'||busy)return;G.res={name:NAME,traits:traitStr(ST),time:performance.now()-STATS.t0,picks:STATS.picks};
+  for(const k in POP)delete POP[k];RING=null;SPK=[];GEST=null;PT.clear();
+  SHOOT={t:performance.now(),from:{x:PR.x,y:PR.y,w:PR.w,h:PR.h,crop:Object.assign({},PR.crop)},beep:false,shot:false};
+  $('dice').hidden=true;$('undo').hidden=true;$('mute').hidden=true;$('hint').hidden=true;
+  if(window.__noAnim){sfx.shutter();flashT=performance.now();FLASH=1;dirty=true;MODE='done';setTimeout(showResult,260);return;}
+  MODE='shoot';ed.classList.add('away');sfx.whoosh();dirty=true;}
+function fitFont(x,txt,max,size,min,mk){let s=size;x.font=mk(s);while(x.measureText(txt).width>max&&s>min){s-=.5;x.font=mk(s);}return s;}
+async function showResult(){const r=G.res;
+  {const nm=r.name,b=nm?nm:CFG.big,fs=nm?Math.max(nm.length>24?14:18,Math.min(40,Math.floor(($('rMain').clientWidth||140)/Math.max(1,nm.length)))):0;
+   $('rScore').innerHTML=escH(nm?'氏名':CFG.label)+'<b class="fail'+(nm?' nm':'')+'"'+(nm?' style="font-size:'+fs+'px"':'')+'><span>'+escH(b)+'</span></b>';}
+  $('rTitle').textContent='【'+r.traits+'】';$('rCount').textContent='';$('rCount').hidden=true;$('rSub').textContent='';$('rSub').hidden=true;
+  G.photo=renderPhoto(ST,1.5);
+  /* the small square beside the result: the face */
+  {const c=$('rThumbC'),x=c.getContext('2d'),S=c.width,P=G.photo,TS=852,TY=18,k=S/TS,pad=(TS-PW)/2*k,q=P.width/PW;x.imageSmoothingQuality='high';
+   /* the whole face, hair to chin: the photo is narrower than the square, so its two edges are drawn out to the sides */
+   const t=document.createElement('canvas');t.width=2;t.height=28;const tx=t.getContext('2d');tx.imageSmoothingQuality='high';
+   tx.drawImage(P,0,TY*q,6,TS*q,0,0,2,28);x.drawImage(t,0,0,1,28,0,0,pad+1,S);tx.drawImage(P,P.width-6,TY*q,6,TS*q,0,0,2,28);x.drawImage(t,1,0,1,28,S-pad-1,0,pad+1,S);x.drawImage(P,0,TY*q,P.width,TS*q,pad,0,PW*k,S);$('rThumb').hidden=false;$('rHead').classList.add('th');}
+  $('card').style.visibility='hidden';ed.hidden=true;$('dice').hidden=true;$('undo').hidden=true;$('hint').hidden=true;QLOW=false;$('result').hidden=false;$('result').scrollTop=0;$('mute').hidden=true;
+  G.cardFile=null;setShareUI();
+  try{$('card').src=await drawCard();$('card').style.visibility='visible';}catch(e){}
+  try{const bl=await new Promise(res=>G.cardCanvas.toBlob(res,'image/png'));if(bl)G.cardFile=new File([bl],CFG.slug+'-result.png',{type:'image/png'});}catch(e){}
+  setShareUI();}
+$('rThumb').addEventListener('click',()=>{const r=$('result'),top=Math.max(0,$('card').offsetTop-12);try{r.scrollTo({top,behavior:'smooth'});}catch(e){r.scrollTop=top;}});
+async function drawCard(){try{await document.fonts.ready;}catch(e){}
+  const TH=CFG.theme,k=3,w=360,ph=414,band=46,c=document.createElement('canvas'),hd2=G.res.name?G.res.name:CFG.cardHead;
+  /* the heading: one line if it fits at 22px or more, else two lines split where both halves are about the same width */
+  let lines=[hd2],fs;{const m=c.getContext('2d');fs=fitFont(m,hd2,w-28,38,22,s=>`400 ${s}px ${DISPF}`);
+    if(m.measureText(hd2).width>w-28){const ch=[...hd2],split=n=>{m.font=`400 22px ${DISPF}`;const tot=m.measureText(hd2).width,out=[];let st=0;
+        for(let j=1;j<n;j++){let i=st+1;while(i<ch.length-(n-j)&&m.measureText(ch.slice(0,i).join('')).width<tot*j/n)i++;out.push(ch.slice(st,i).join(''));st=i;}out.push(ch.slice(st).join(''));return out;};
+      const fit=ls=>Math.min(...ls.map(t=>fitFont(m,t,w-28,30,11,s=>`400 ${s}px ${DISPF}`)));
+      lines=split(2);fs=fit(lines);if(fs<18){const l3=split(3),f3=fit(l3);if(f3>fs){lines=l3;fs=f3;}}}}
+  const lh=Math.round(fs*1.18),hd=104+(lines.length-1)*lh;c.width=w*k;c.height=(hd+ph+band)*k;const x=c.getContext('2d');x.scale(k,k);
+  x.fillStyle=TH.paper;x.fillRect(0,0,w,hd);x.textBaseline='alphabetic';x.textAlign='center';
+  x.fillStyle=TH.accent;x.font=`400 ${fs}px ${DISPF}`;lines.forEach((t,i)=>x.fillText(t,w/2,52+i*lh));
+  const ti='【'+G.res.traits+'】';x.fillStyle=TH.title;fitFont(x,ti,w-16,17,10,s=>`900 ${s}px ${BODYF}`);x.fillText(ti,w/2,hd-20);
+  x.fillStyle=TH.rule;x.fillRect(0,hd-3,w,3);
+  /* the photo: full width, cut top and bottom a little */
+  const sc=G.photo.width/PW,sy=30,sh=PH-30-42;x.imageSmoothingQuality='high';x.drawImage(G.photo,0,sy*sc,PW*sc,sh*sc,0,hd,w,ph);
+  x.fillStyle=TH.ink;x.fillRect(0,hd+ph,w,band);x.textBaseline='middle';
+  const cr='作った人 '+CFG.creator;x.font=`700 9.5px ${BODYF}`;const cw=x.measureText(cr).width;
+  x.textAlign='left';x.fillStyle='#fff';fitFont(x,CFG.game,w-28-cw-10,14,7.5,s=>`400 ${s}px ${DISPF}`);x.fillText(CFG.game,12,hd+ph+band/2);
+  x.textAlign='right';x.fillStyle='#ffd23f';x.font=`700 9.5px ${BODYF}`;x.fillText(cr,w-12,hd+ph+band/2);
+  G.cardCanvas=c;return c.toDataURL('image/png');}
+
+/* ---------- sharing (the same as the other games) ---------- */
+function canShareFile(){try{return TOUCH&&!!G.cardFile&&!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[G.cardFile],text:'x'});}catch(e){return false;}}
+function canShareText(){return TOUCH&&!!navigator.share;}
+function setShareUI(){const f=canShareFile(),t=canShareText();$('shareX').textContent=f?'結果画像つきでXに共有':'Xで共有';$('textOnly').hidden=!f;$('saveImg').hidden=f||!G.cardFile;
+  $('cap').textContent=f?'共有メニューでXを選ぶと、画像つきで投稿できます。':t?'共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。':'結果画像は「画像を保存」か、下の画像の長押しで保存できます。';}
+function openIntent(){const url='https://x.com/intent/post?text='+encodeURIComponent(shareText());const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+async function shareTextOnly(){if(!canShareText()){openIntent();return;}try{await navigator.share({text:shareText()});}catch(e){if(e&&e.name==='AbortError')return;openIntent();}}
+$('shareX').addEventListener('click',async()=>{if(!canShareFile()){shareTextOnly();return;}try{await navigator.share({files:[G.cardFile],text:shareText()});}catch(e){if(e&&e.name==='AbortError')return;shareTextOnly();}});
+$('textOnly').addEventListener('click',shareTextOnly);
+$('saveImg').addEventListener('click',()=>{if(!G.cardFile)return;const u=URL.createObjectURL(G.cardFile);const a=document.createElement('a');a.href=u;a.download=CFG.slug+'-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);});
+/* "share" and "quote" side by side: shown once this game's post id is in /xposts.json */
+const XUSER=CFG.xuser;let XPOST='';
+const SH2=document.createElement('div');SH2.id='jkShare';SH2.hidden=true;
+SH2.innerHTML='<div><button type="button" class="btn x" data-k="post">Xで共有</button><button type="button" class="btn x" data-k="quote">引用で共有</button></div><p>「引用で共有」は、この作品のXの投稿を引用する形で出せます。</p>';
+$('shareX').after(SH2);
+function xPostUrl(){return 'https://x.com/'+XUSER+'/status/'+XPOST;}
+function quoteText(){return shareText()+'\n'+xPostUrl();}
+function xOpen(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+async function shareQuote(){const text=quoteText();
+  if(canShareFile()){try{await navigator.share({files:[G.cardFile],text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  if(canShareText()){try{await navigator.share({text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  xOpen('https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(xPostUrl()));}
+SH2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G.res)return;if(b.dataset.k==='post')$('shareX').click();else shareQuote();});
+function setXpost(v){v=String(v||'');if(!/^\d{5,25}$/.test(v))return false;XPOST=v;SH2.hidden=false;$('result').classList.add('sh2');return true;}
+try{if(!setXpost(window.__XPOST||new URLSearchParams(location.search).get('xpost')))
+  fetch('/xposts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{setXpost((j||{})[CFG.slug]);}).catch(()=>{});}catch(e){}
+
+/* ---------- start ---------- */
+function begin(keep){MODE='edit';if(!keep){STATS={t0:performance.now(),picks:0};}
+  SHOOT=null;ed.classList.remove('away');$('title').hidden=true;$('result').hidden=true;$('mute').hidden=false;ed.hidden=false;$('dice').hidden=false;$('undo').hidden=false;$('undo').disabled=!HIST.length;
+  for(const k in POP)delete POP[k];RING=null;for(const k in LC)LC[k].key=null;syncLayers(ST);if(!keep){STEP=0;SUB=0;PM=0;}renderStep();dirty=true;}
+$('startBtn').addEventListener('click',()=>{audio();sfx.next();begin(false);});
+$('retry').addEventListener('click',()=>{audio();sfx.tab();hintOn=false;begin(true);});
+$('fresh').addEventListener('click',()=>{audio();sfx.tab();pushHist();ST=defState();save();setName('');STATS={t0:performance.now(),picks:0};STEP=0;SUB=0;PM=0;hintOn=true;dragHint=true;begin(true);});
+buildEditor();load();resize();requestAnimationFrame(loop);
+try{document.fonts.ready.then(()=>{dirty=true;});}catch(e){}
+window[CFG.hook]={get ST(){return ST;},set ST(v){ST=sane(v);changed();},G,begin,finish,askName,setName,get NAME(){return NAME;},goStep,randomize,spin,undo,pickOpt,shareText,traits,renderPhoto,fullState,defState,LC,get PR(){return PR;},get MODE(){return MODE;},get STEP(){return STEP;},get busy(){return busy;}};
+window.__ready=true;
+
+</script>
+<!--moregames:v1 タイトル画面の左上に「他のゲーム」、結果画面のボタンの下に「ほかのゲームで遊ぶ」。遊んでいる最中は出さない。-->
+<style>
+#moreGames{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:#24262b;border-radius:999px;font:700 11px "Zen Maru Gothic","Hiragino Sans",sans-serif;line-height:1.5;padding:4px 10px;text-decoration:none}
+#moreGames[hidden]{display:none}
+#moreGames:focus-visible,#moreGamesBtn:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+#result .btns a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+</style>
+<script>
+(function(){
+  var title=document.getElementById('title'),result=document.getElementById('result');
+  var mute=document.getElementById('mute'),host=(mute&&mute.parentNode)||document.getElementById('app')||document.body;
+  var a=document.createElement('a');a.id='moreGames';a.href='/';a.textContent='‹ 他のゲーム';host.appendChild(a);
+  function sync(){a.hidden=title?title.hidden:!!(result&&!result.hidden);}
+  [title,result].forEach(function(el){if(el)new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['hidden']});});
+  sync();
+  var btns=result&&result.querySelector('.btns');
+  if(btns){var b=document.createElement('a');b.id='moreGamesBtn';b.className='btn ghost';b.href='/';b.textContent='ほかのゲームで遊ぶ';btns.appendChild(b);}
+})();
+</script>
+<script src="/ads/ads.js" defer></script>
+
+<script>(function(){if(!document.documentElement.classList.contains('inx'))return;var app=document.getElementById('app'),src=[document.getElementById('cv')].filter(Boolean);if(!app||!src.length)return;var f=document.createElement('canvas');f.id='inxfill';var last=src[src.length-1];last.parentNode.insertBefore(f,last.nextSibling);var x=f.getContext('2d');function tick(){try{var w=Math.max(1,Math.round(f.clientWidth)),h=76;if(f.width!==w)f.width=w;if(f.height!==h)f.height=h;for(var i=0;i<src.length;i++){var c=src[i];if(c.width&&c.height)x.drawImage(c,0,c.height-2,c.width,2,0,0,w,h)}}catch(e){}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();</script>
+</body>
+</html>
