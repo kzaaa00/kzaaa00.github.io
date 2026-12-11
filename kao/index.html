@@ -238,6 +238,13 @@ html.inx #nameBox{padding-top:calc(9vh + env(safe-area-inset-top,0px))}
 #rHead.th #rScore b.nm,#rScore b.nm{line-height:1.2;word-break:break-all;white-space:normal}
 @media (prefers-reduced-motion:reduce){#nameBox,#nameBox .nb{animation:none}}
 
+/* share and quote side by side, as in the other games */
+#result.sh2 #shareX{display:none}
+#jkShare{width:100%}
+#jkShare[hidden]{display:none}
+#jkShare>div{display:flex;gap:8px}
+#jkShare .btn{flex:1 1 0;width:auto;min-width:0;padding:15px 0;font-size:16px;white-space:nowrap}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpDocCss:v2--><link rel="canonical" href="https://tapitta.com/kao/">
@@ -1689,7 +1696,7 @@ $('saveImg').addEventListener('click',()=>{if(!G.cardFile)return;const u=URL.cre
 /* "share" and "quote" side by side: shown once this game's post id is in /xposts.json */
 const XUSER=CFG.xuser;let XPOST='';
 const SH2=document.createElement('div');SH2.id='jkShare';SH2.hidden=true;
-SH2.innerHTML='<div><button type="button" class="btn x" data-k="post">Xで共有</button><button type="button" class="btn x" data-k="quote">引用で共有</button></div><p>「引用で共有」は、この作品のXの投稿を引用する形で出せます。</p>';
+SH2.innerHTML='<div><button type="button" class="btn x" data-k="post">Xで共有</button><button type="button" class="btn x" data-k="quote">引用で共有</button></div>';
 $('shareX').after(SH2);
 function xPostUrl(){return 'https://x.com/'+XUSER+'/status/'+XPOST;}
 function quoteText(){return shareText()+'\n'+xPostUrl();}
