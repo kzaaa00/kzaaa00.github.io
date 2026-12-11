@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="ja" class="tpDoc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(/Twitter/i.test(navigator.userAgent)||/[?&]inx=1/.test(location.search))document.documentElement.classList.add("inx")}catch(e){}</script>
+<script>function __inxR(){var r=document.getElementById('app').getBoundingClientRect();if(!document.documentElement.classList.contains('inx'))return r;return {left:r.left,top:r.top,right:r.right,width:r.width,height:Math.max(200,r.height-76),bottom:r.bottom-76,x:r.x,y:r.y}}</script>
+<title>卒業アルバムの写真で半目にならずに写れ</title>
+<meta name="description" content="卒業アルバムの写真を撮る日。カメラマンの指が「2、1」と出て、その次にシャッターが切られる。タップでまばたき。撮られる直前にまばたきを済ませるほど、目がぱっちり写って高得点。まばたきの途中で撮られると、半目でアルバムに載る。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="卒業アルバムの写真で半目にならずに写れ">
+<meta property="og:description" content="撮られる直前に、まばたきを済ませる。まばたきの途中で撮られると、半目でアルバムに載る。">
+<meta property="og:url" content="https://tapitta.com/hanme/">
+<meta property="og:image" content="https://tapitta.com/hanme/play.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#24262b; --muted:#6f7480; --paper:#f7f6f2; --red:#c22b38; --red-d:#7f1520; --gold:#ffd23f; --head:#1f2a4d; --bg:#e8dac6; --page:#2b2a27;
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page)}
+body{font-family:var(--body);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-touch-callout:none}
+#app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#app.shake{animation:shake .45s}
+@keyframes shake{15%{transform:translate(-9px,3px)}30%{transform:translate(8px,-3px)}45%{transform:translate(-6px,2px)}60%{transform:translate(4px,-1px)}75%{transform:translate(-2px,0)}}
+
+#hud{position:absolute;left:0;top:0;width:360px;transform-origin:0 0;pointer-events:none;z-index:20}
+#hud p{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;font:900 14px/1 var(--body);color:#fff;background:rgba(22,28,54,.86);border-radius:16px;padding:9px 12px 9px}
+#hud p[hidden],#ov[hidden],#tap[hidden]{display:none}
+#hudTop{top:calc(48px + env(safe-area-inset-top,0px))}
+#hudBot{bottom:26px;font-size:13px!important;color:#ffe9b8!important}
+#hud p#hudDots{top:calc(88px + env(safe-area-inset-top,0px));padding:5px 8px;display:flex;gap:6px;background:rgba(22,28,54,.7)}
+#hud p#hudDots[hidden]{display:none}
+#hudDots i{display:block;width:20px;height:20px;border-radius:50%;box-sizing:border-box;font:900 11px/20px var(--body);font-style:normal;text-align:center;color:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.35);line-height:16px}
+#hudDots i.dy{background:#ffd23f;border-color:#ffd23f;color:#1f2a4d}
+#hudDots i.dr{background:#e2343f;border-color:#e2343f;color:#fff}
+#hudDots i.dn{border-color:#fff;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+#ov{position:absolute;left:52px;width:256px;bottom:18px;height:84px;border-radius:20px;background:rgba(22,28,54,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#ovL{font:900 13px/1.2 var(--body);color:#ffe9b8}
+#ovN{font:400 36px/1.08 var(--display);color:#fff;display:block;font-variant-numeric:tabular-nums}
+#ovN.gold{color:var(--gold)}
+#ovN.fail{font-size:28px;color:#ffb4a8}
+#ovS{font:900 12px/1.25 var(--body);color:#ffd8b8;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tap{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+
+.panel{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));text-align:center}
+.panel[hidden]{display:none}
+#title{justify-content:flex-end;padding-bottom:10px;background:linear-gradient(rgba(40,30,20,0) 55%,rgba(40,30,20,.34))}
+#title .tcard{background:rgba(255,252,246,.96);border-radius:22px;padding:14px 18px 9px;width:min(100%,340px);box-shadow:0 14px 40px rgba(40,30,20,.34),0 0 0 1px rgba(255,255,255,.7) inset;margin-top:auto}
+#title .tcard .btn{width:100%}
+#title h1{font-family:var(--display);font-weight:400;font-size:clamp(17px,5.7vw,22px);line-height:1.4;margin:0 0 7px;color:var(--head)}
+#title .tcard p.lead{margin:0 0 10px;font-size:12.5px;line-height:1.55;font-weight:700}
+#title .tcard p.lead b{color:var(--red)}
+/* a small moving how-to picture beside the explanation (meta.py DEMO; COMMON.md 7-2) */
+#title .tcard p.lead .hw{display:flex;align-items:center;gap:9px;text-align:left}
+#title .tcard p.lead .hw svg.demo{flex:0 0 auto;width:74px;height:74px;border-radius:14px;background:#eef2f7}
+#title .tcard p.lead .hw .ht{flex:1 1 auto;min-width:0;display:block}
+.btn{border:0;border-radius:14px;background:var(--red);color:#fff;font:900 18px var(--body);padding:15px 0;width:min(100%,300px);box-shadow:0 5px 0 var(--red-d);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9ccd2}
+.btn.x{background:#000;box-shadow:0 5px 0 #444}
+.btn:focus-visible,#mute:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#title .fine{margin-top:9px;font-size:10.5px;line-height:1.5;color:var(--muted)}
+@media (max-height:600px){#title h1{font-size:19px;margin-bottom:5px}#title .btn{padding:10px 0;font-size:17px}#title .tcard{padding:10px 18px 6px}#title .tcard p.lead{margin-bottom:8px;font-size:12px;line-height:1.5}#title .fine{margin-top:8px;font-size:10px}}
+
+#result{background:linear-gradient(#fbf7f1,#efe6da);justify-content:flex-start;overflow-y:auto;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+#result .sheet{width:min(100%,420px);display:flex;flex-direction:column;gap:12px;text-align:left}
+#result h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0;border-bottom:3px solid var(--red);padding-bottom:6px;color:var(--head)}
+#rScore{margin:0;font-size:17px;font-weight:900;line-height:1.1}
+#rScore b{display:block;font-family:var(--display);font-weight:400;font-size:56px;color:var(--red);font-variant-numeric:tabular-nums;margin-top:2px;text-shadow:0 3px 0 rgba(120,20,30,.14)}
+#rScore b.fail{font-size:40px;line-height:1.3}
+#rScore b small{font-size:30px;margin-left:2px}
+/* the small square beside the big result (COMMON.md 9-2): shown only when the game gives GM.thumb */
+#rHead{display:flex;align-items:flex-start;gap:10px}
+#rMain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:12px}
+#rHead.th #rScore b{white-space:nowrap}
+#rThumb{flex:0 0 auto;width:136px;height:136px;margin:21px 0 0;padding:0;border:3px solid #fff;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(40,30,20,.24);cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+#rThumb[hidden]{display:none}
+#rThumb canvas{display:block;width:100%;height:100%}
+#rCount{font-size:15px;font-weight:900;margin:0;line-height:1.4}
+#rTitle{font-size:16px;font-weight:900;color:var(--red-d);margin:0}
+#rRare{margin:-4px 0 -2px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+#rRare[hidden]{display:none}
+#rRare b{font-weight:900;font-size:14px;line-height:1;color:#fff;padding:6px 13px 5px;white-space:nowrap;border-radius:999px;letter-spacing:.03em;background:#2f6fd6}
+#rRare.r2 b{background:linear-gradient(90deg,#b97a08,#e0a92a)}
+#rRare.r3 b{background:linear-gradient(90deg,#d63a6a,#8a4fd8,#2f8fd6)}
+#rRare.r4 b{background:linear-gradient(90deg,#0c9c9c,#3552d6)}
+#rRare.r5 b{background:linear-gradient(90deg,#17172a,#6a2c8c)}
+#rRare.r6 b{background:linear-gradient(90deg,#e23b3b,#ee8a1c,#d9b400,#2fa84f,#2f7fd6,#8a4fd8);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#rRare span{font-size:10.5px;font-weight:700;line-height:1.2;color:var(--muted);white-space:nowrap}
+#rRare i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid #c9ccd2;border-radius:6px;padding:1px 6px}
+#rRare em{flex-basis:100%;font-style:normal;font-size:min(11.5px,2.95vw);font-weight:900;line-height:1.35;color:#8a6508}
+#rSub{font-size:14px;font-weight:700;color:var(--muted);margin:0;line-height:1.7}
+#card{width:100%;border-radius:10px;border:0;box-shadow:0 8px 24px rgba(40,30,20,.24);display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#result .cap{font-size:12px;color:var(--muted);font-weight:700;margin:0 0 -4px}
+#result .btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px}
+#result .btns .btn{width:100%}
+#result .btns .btn[hidden],#result .btns .link[hidden]{display:none}
+#result .link{background:none;border:0;color:var(--muted);font:700 13px var(--body);text-decoration:underline;padding:2px 8px;cursor:pointer}
+#result .fine{font-size:11px;color:var(--muted);text-align:center;margin:6px 0 10px}
+.fine .me{color:inherit;font-weight:700;text-decoration:underline;margin-left:.5em;display:inline-block;padding:4px 0}
+#title .fine .me{margin:1px 0 0;padding:2px 0}
+#mute{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:var(--ink);border-radius:999px;font:700 11px var(--body);padding:4px 10px;cursor:pointer}
+#mute[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#app.shake{animation:none}}
+
+
+/* X app in-app browser: its floating toolbar covers ~65px at the bottom and is not in safe-area (12/1) */
+/* X app in-app browser (12/1): the page stays full height; the game canvas stops 76px above the bottom so nothing to press sits under X's floating toolbar.
+   The 76px band is filled by stretching the canvas's bottom row (#inxfill). */
+html.inx #cv,html.inx #gl{height:calc(100% - 76px)!important}
+#inxfill{display:none}
+html.inx #inxfill{display:block;position:absolute;left:0;bottom:0;width:100%;height:76px;pointer-events:none}
+html.inx #title,html.inx #result{padding-bottom:86px}
+/* the result screen in the X app: a little tighter, so that play-again clears the bottom 84px on a 524px-high screen */
+html.inx #result{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+html.inx #result .sheet,html.inx #rMain{gap:8px}
+/* a small screen where the small picture pushed play-again off the first screen (core.js fitHead) */
+html.tight #result .sheet,html.tight #rMain{gap:8px}
+html.tight #rThumb{margin-top:14px}
+html.tight #rSub{line-height:1.5}
+
+
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
+<!--tpDocCss:v2--><link rel="canonical" href="https://tapitta.com/hanme/">
+<link rel="alternate" hreflang="ja" href="https://tapitta.com/hanme/">
+<link rel="alternate" hreflang="en" href="https://tapitta.com/en/yearbook/">
+<link rel="alternate" hreflang="x-default" href="https://tapitta.com/hanme/">
+<style>
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 12px}}
+/* Small touches: the logo letters hop, and game cards lift and press like buttons. */
+.tpLogo span{display:inline-block}
+.tpLogo:hover span,.tpLogo:active span{animation:tpHop .45s ease calc(var(--i)*45ms) both}
+@keyframes tpHop{35%{transform:translateY(-6px) rotate(-8deg)}70%{transform:translateY(1px)}}
+ul.games>li>a,.tpCards a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+@media (hover:hover){ul.games>li>a:hover,.tpCards a:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--tp-line)}}
+ul.games>li>a:active,.tpCards a:active{transform:translateY(1px) scale(.98);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.tpLogo span{animation:none!important}ul.games>li>a,.tpCards a{transition:none;transform:none!important}}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+/* Page layout: menu / [game 480px | how to play] / notes / related games / footer. One column under 900px. */
+@media (prefers-color-scheme:dark){:root.tpDoc:not([data-theme="light"]){color-scheme:dark}}
+:root.tpDoc[data-theme="dark"]{color-scheme:dark}
+html:not(.tpDoc) .tpTop,html:not(.tpDoc) .tpIntro,html:not(.tpDoc) .tpBody,html:not(.tpDoc) .tpFoot{display:none}
+html:not(.tpDoc) .tpPage,html:not(.tpDoc) .tpLead,html:not(.tpDoc) #tpStage{display:contents}
+html.tpDoc,html.tpDoc body{height:auto;min-height:100%}
+html.tpDoc body{overflow:visible;background:var(--tp-bg);overscroll-behavior:auto}
+html.tpDoc #tpStage{--tp-h:400px;position:relative;width:100%;max-width:480px;margin:0 auto;height:var(--tp-h);overflow:hidden;background:var(--tp-stage)}
+@supports (height:100svh){html.tpDoc #tpStage{--tp-h:clamp(330px,calc(100svh - 200px),440px)}
+  html.tpDoc.inx #tpStage{--tp-h:clamp(330px,calc(100svh - 276px),440px)}}
+html.tpDoc #app{touch-action:auto}
+html.tpDoc #title{bottom:auto;height:var(--tp-h);touch-action:auto}
+html.tpDoc.inx #title{padding-bottom:24px}
+html.tpDoc #moreGames{display:none}
+html.tpDoc canvas#hud{visibility:hidden} /* the in-play hint layer would overlap the title text */
+.tpIntro,.tpBody{color:var(--tp-ink);font-weight:500;line-height:1.7;-webkit-user-select:text;user-select:text;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpPage{max-width:960px;margin:0 auto}
+.tpIntro{padding-block:16px 0;min-width:0}
+.tpBody{padding-block:8px 40px}
+.tpCrumb{margin:0 0 10px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+.tpFacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px;padding:10px 0;border-block:1px solid var(--tp-line);font-size:13px}
+.tpFacts div{display:flex;gap:6px}
+.tpFacts dt{color:var(--tp-muted);font-weight:700}
+.tpFacts dd{margin:0;font-weight:700}
+.tpIntro h2,.tpBody h2{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1.4;margin:26px 0 8px;text-wrap:balance}
+.tpBody>section>h2{font-size:22px;margin-top:40px;padding-top:26px;border-top:1px solid var(--tp-line)}
+.tpNotes h3{font-size:16px;font-weight:900;line-height:1.5;margin:24px 0 4px}
+.tpIntro p,.tpIntro li,.tpBody p,.tpBody li,.tpBody td,.tpBody th{font-size:15px;line-height:1.85}
+.tpIntro ol,.tpIntro ul{margin:0;padding-left:1.4em}
+.tpIntro li{margin:0 0 6px}
+.tpIntro p,.tpBody p{margin:0 0 10px}
+.tpNotes{max-width:680px}
+.tpNotes .tpLede{color:var(--tp-muted);font-size:13.5px}
+.tpShot{margin:14px 0 4px}
+.tpShot img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--tp-line);background:var(--tp-line)}
+.tpShot figcaption{font-size:12.5px;color:var(--tp-muted);margin-top:6px}
+.tpRanks{width:100%;border-collapse:collapse;margin:6px 0 0}
+.tpRanks th,.tpRanks td{text-align:left;padding:7px 0;border-bottom:1px solid var(--tp-line);vertical-align:top}
+.tpRanks th{font-weight:900;padding-right:14px;white-space:nowrap;font-size:14px}
+.tpRanks td{color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tpMore{margin-top:16px}
+.tpMore a{color:var(--tp-accent);font-weight:700}
+.tpIntro a:focus-visible,.tpBody a:focus-visible,.tpFoot a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+.tpFoot{border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted);font-weight:500;line-height:1.7}
+.tpFoot .tpIn{max-width:960px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpFoot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px}
+.tpFoot a{color:var(--tp-muted)}
+html.inx .tpFoot .tpIn{padding-bottom:104px}
+@media (min-width:900px){
+  html.tpDoc .tpLead{display:grid;grid-template-columns:480px minmax(0,1fr);gap:36px;align-items:start;padding:28px 16px 0}
+  html.tpDoc #tpStage{--tp-h:520px;border-radius:16px;margin:0}
+  html.tpDoc .tpIntro{padding:0}
+}
+</style><!--/tpDocCss-->
+</head>
+<body>
+<!--tpDocTop--><header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ"><span style="--i:0">t</span><span style="--i:1">a</span><span style="--i:2">p</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">t</span><span style="--i:6">a</span></a><nav aria-label="サイトメニュー"><a href="/">ゲーム</a><a href="/category/">カテゴリ</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">運営者情報</a></nav></div></header>
+<main class="tpPage"><div class="tpLead"><div id="tpStage"><!--/tpDocTop-->
+<div id="app">
+  <canvas id="cv" aria-label="写真を撮る青い幕の前に、ブレザーを着た生徒が正面を向いている。右下に、指で数を出すカメラマンの手。"></canvas>
+  <div id="hud" aria-hidden="true"><p id="hudTop" hidden></p><p id="hudDots" hidden></p><p id="hudBot" hidden></p><div id="ov" hidden><span id="ovL">ぱっちり度</span><b id="ovN"></b><span id="ovS"></span></div><i id="tap" hidden></i></div>
+
+  <div id="title" class="panel"><div class="tcard">
+    <h1>卒業アルバムの写真で<br>半目にならずに<br>写れ</h1>
+    <p class="lead"><span class="hw"><svg class="demo" viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" fill="#7fa6c9"/><path d="M12 84q2-24 30-24t30 24z" fill="#27324f"/><circle cx="42" cy="38" r="23" fill="#2b2320"/><ellipse cx="42" cy="41" rx="20" ry="21" fill="#f1c9a5"/><path d="M22 38q2-22 20-22t20 22q-8-12-20-10t-20 10z" fill="#2b2320"/><path d="M35 51q7 6 14 0" fill="none" stroke="#8a2f2c" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="34" cy="41" rx="3.6" ry="4.6" fill="#17110e"><animate attributeName="ry" values="4.6;4.6;.5;.5;4.6;4.6" keyTimes="0;.6;.64;.68;.73;1" dur="2.8s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="41" rx="3.6" ry="4.6" fill="#17110e"><animate attributeName="ry" values="4.6;4.6;.5;.5;4.6;4.6" keyTimes="0;.6;.64;.68;.73;1" dur="2.8s" repeatCount="indefinite"/></ellipse><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.12;0.13;0.44;0.45;1" dur="2.8s" repeatCount="indefinite"/><circle cx="70" cy="15" r="11" fill="#1f2a4d"/><text x="70" y="20.5" font-size="16" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">2</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.45;0.46;0.76;0.77;1" dur="2.8s" repeatCount="indefinite"/><circle cx="70" cy="15" r="11" fill="#1f2a4d"/><text x="70" y="20.5" font-size="16" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">1</text></g><circle cx="15" cy="70" r="7" fill="#c22b38" opacity="0"><animate attributeName="opacity" values="0;0;.95;.95;0;0" keyTimes="0;.56;.6;.7;.76;1" dur="2.8s" repeatCount="indefinite"/><animate attributeName="r" values="10;10;7;7;7" keyTimes="0;.56;.62;.7;1" dur="2.8s" repeatCount="indefinite"/></circle><rect width="84" height="84" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;0;.95;0;0" keyTimes="0;.77;.79;.92;1" dur="2.8s" repeatCount="indefinite"/></rect></svg><span class="ht">タップで<b>まばたき</b>。全部で<b>3枚</b>。<br>指が<b>2、1</b>、その次に撮られる。<br>まばたきは、撮られる前に。<br>終えてすぐ撮られると<b>ぱっちり</b>。<br>途中で撮られると、<b>半目</b>で0点。</span></span></p>
+    <button class="btn" id="startBtn" type="button">はじめる</button>
+    <p class="fine">登場するものはすべて架空です。音が出ます。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
+  </div>
+    
+    
+  </div>
+
+  <div id="result" class="panel" hidden>
+    <div class="sheet">
+      <h2>撮れた写真</h2>
+      <div id="rHead"><div id="rMain">
+      <p id="rScore"></p>
+      <p id="rCount"></p>
+      <p id="rTitle"></p>
+      <p id="rRare" hidden></p>
+      </div><button id="rThumb" type="button" hidden aria-label="下の大きい結果画像を見る"><canvas id="rThumbC" width="408" height="408"></canvas></button></div>
+      <p id="rSub"></p>
+      <p class="cap" id="cap">画像を長押し（PCは右クリック）で保存できます。</p>
+      <div class="btns">
+        <button class="btn" id="retry" type="button">もう一回</button>
+        <button class="btn x" id="shareX" type="button">Xで共有</button>
+        <button class="btn ghost" id="saveImg" type="button" hidden>画像を保存</button>
+        <button class="link" id="textOnly" type="button" hidden>文字だけでXに投稿</button>
+      </div>
+      <img id="card" alt="ぱっちり度と、アルバムに載る写真">
+      <p class="fine">登場するものはすべて架空です。<a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
+    </div>
+  </div>
+
+  <button id="mute" type="button" aria-pressed="false">音 ON</button>
+</div>
+<!--tpDocBody--></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/timing/">タイミングのゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月12日</dd></div></dl><h2>遊び方</h2><ol><li>卒業アルバムにのせる写真を、3枚つづけて撮ります。カメラマンが右下で指を「2」「1」と出し、その次の拍でシャッターを切ります。指が出る間かくは、1枚ごとに決まっています（1枚目は0.6秒、2枚目は0.45秒、3枚目は0.75秒）。</li><li>画面のどこでも、タップするとまばたきをします。まばたきは0.3秒かかります。目は、まばたきの直後がいちばんぱっちりしていて、時間がたつほどかわいて細くなります。</li><li>結果は「ぱっちり度」。まばたきが終わってからシャッターまでの時間を、3枚ぶん足して決まります。合計が0.1秒以下なら満点。そこから0.01秒ふえるごとに0.7点の減点です。</li><li>まばたきの途中でシャッターが切られると、半目（または目をつぶった顔）で写ります。アルバムにのるのは、その1枚。その場で終わりで0点です。まばたきをしないまま撮られた写真は、1.5秒あいたものとして数えます。</li></ol><h2>うまくいくコツ</h2><ul><li>シャッターは、指の「1」が出てから、「2」と「1」の間と同じだけ待った所です。「2、1、カシャ」と口で数えるとつかめます。</li><li>まばたきは0.3秒かかるので、タップは「カシャ」の0.3秒と少し前。「1」と「カシャ」の真ん中あたりが目安です。</li><li>2枚目はテンポが速く、3枚目はおそくなります。前の1枚の調子のまま押すと、半目になります。</li><li>まばたきは何回してもかまいません。数えるのは、シャッターの前の最後の1回だけです。</li><li>撮れた写真の上に、目を開けてから何秒で撮られたかが出ます。数字が大きかった1枚を、次は少しおそく押します。</li></ul><h2>このゲームについて</h2><p>集合写真や証明写真で、なぜか自分だけ半目。撮られる直前にまばたきを済ませておけば、目は開いたまま写ります。そのタイミングをねらうゲームです。</p><p>慣れた人でも、満点は200回に1回ほどです。</p></div></div>
+<div class="tpBody"><section class="tpRel"><h2>タイミングのゲーム</h2><ul class="tpCards"><li><a href="/zuzu/"><img src="/zuzu/play.png" alt="" width="1200" height="630" loading="lazy"><h3>紙パックのジュースを、ズズッと鳴らさずに飲みきれ。</h3><p>押している間だけ飲んで、指を離したらおしまい。パックがへこみきるとズズッと鳴って、寝ている赤ちゃんが起きる。鳴る直前まで飲みきるほど高得点。</p></a></li><li><a href="/sune/"><img src="/sune/play.png" alt="" width="1200" height="630" loading="lazy"><h3>自転車のペダルを、すねにぶつけずにこぎ出せ。</h3><p>空回りするペダルが真ん前に来た瞬間にタップして、右、左、右と3回ふみこむ。ふみ外すと、ペダルが回ってきてすねに当たる。</p></a></li><li><a href="/shuttle/"><img src="/shuttle/play.png" alt="" width="1200" height="630" loading="lazy"><h3>シャトルランを、指で走れ。</h3><p>画面をたたくと1歩すすむ。ドレミの音が鳴りおわる前に、向こうの線まで走る。レベルが上がるほど音は速くなる。指だけで、何回まで走れるか。</p></a></li></ul><p class="tpMore"><a href="/category/timing/">タイミングのゲームをすべて見る</a></p></section></div></main>
+<footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/yearbook/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
+<script>(function(){
+  var d=document.documentElement,t=document.getElementById('title'),st=document.getElementById('tpStage');
+  if(!t||!st)return;
+  function fit(){if(!d.classList.contains('tpDoc'))return;st.style.removeProperty('--tp-h');for(var i=0;i<4&&t.scrollHeight>t.clientHeight+1;i++)st.style.setProperty('--tp-h',(t.scrollHeight+2)+'px');}
+  function sync(){var doc=!t.hidden;if(doc===d.classList.contains('tpDoc')){fit();return;}
+    d.classList.toggle('tpDoc',doc);window.scrollTo(0,0);if(doc)fit();
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}}
+  new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',fit);try{document.fonts.ready.then(fit);}catch(e){}
+  sync();
+})();</script><!--/tpDocBody-->
+<script>
+/* tapitta kit core: sound, clock, rounds, rare looks (looks only), HUD, result screen, result image, sharing.
+   The game file defines GM (see README). Strings come from S (one language per page). */
+const $=id=>document.getElementById(id);
+const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "ぱっちり度", "hudN": "{0}枚目。撮られる前に、まばたきを終える", "hint": "どこでもタップ＝まばたき", "wordHalf": "半目！", "wordShut": "目つぶり！", "tagGap": "目を開けて {0}秒", "tagDry": "目がカラカラ", "tagSum": "合計 {0}秒", "stSum": "目を開けて 合計 {0}秒", "stPerfect": "合計 {0}秒。奇跡の3枚", "stHalf": "{0}枚目が半目", "stShut": "{0}枚目で目をつぶった", "tPerfect": "写真うつりの天才", "t95": "奇跡の一枚の人", "t85": "写真うつりがいい人", "t70": "ふつうの写り", "t45": "眠そうな写り", "tLow": "目がかわいた人", "tDry": "目をかっぴらく人", "tHalf0": "一枚目から半目", "tHalf": "半目でアルバムに載る人", "tShut": "寝ているように写る人", "lFail": "まばたきを始めて {0}秒で撮られた", "lBlink": "まばたきは {0}秒かかる", "lGaps": "目を開けてから {0}秒・{1}秒・{2}秒", "lRule": "合計 {0}秒以下で満点。0.01秒ごとに {1}点の減点", "fbFail": "タップは、撮られる {0}秒より前に", "fbDry": "まばたきをしなかった写真がある。撮られる前にタップ", "fb": "いちばん間があいたのは {0}枚目の {1}秒", "rk_pink": "ピンクの幕", "rk_green": "緑の幕", "rk_night": "夜空の幕", "rk_snow": "雪の日の写真", "rk_space": "宇宙の写真", "rk_gold": "金の写真", "rk_rainbow": "虹色の幕"},CFG={"slug": "hanme", "url": "https://tapitta.com/hanme/", "game": "卒業アルバムの写真で半目にならずに写れ", "share": "卒業アルバムの写真で半目にならずに写れ", "creator": "@ordwxjhj", "hook": "__hanme", "three": false, "theme": {"paper": "#f4f7fb", "accent": "#e0262f", "ink": "#2a2230", "title": "#27324f", "rule": "#1f2a4d", "sub": "#6f7480"}};
+const fmt=(s,...a)=>String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const SHARE_URL=(()=>{const h=location.href;if(/^https?:\/\/tapitta\.com\//.test(h))return h.split('#')[0].split('?')[0];return CFG.url;})();
+const BODYF='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif',DISPF='"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function lerp(a,b,k){return a+(b-a)*k;}
+function ease(k){k=clamp(k,0,1);return k*k*(3-2*k);}
+function rnd(i){const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
+function mix(a,b,k){const A=hex(a),B=hex(b);k=clamp(k,0,1);return 'rgb('+Math.round(lerp(A[0],B[0],k))+','+Math.round(lerp(A[1],B[1],k))+','+Math.round(lerp(A[2],B[2],k))+')';}
+function escH(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+/* ---------- sound ---------- */
+let AC=null,muted=false;
+try{muted=localStorage.getItem(CFG.slug+'-mute')==='1';}catch(e){}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+let NB=null;
+function nbuf(){if(!NB){const len=AC.sampleRate*1;NB=AC.createBuffer(1,len,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}return NB;}
+function noise(dur,vol,freq,delay=0,type='bandpass',q=1){
+  if(muted||!AC)return;const t=AC.currentTime+delay,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  s.buffer=nbuf();s.loop=true;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+dur+.02);
+}
+function tone(f,dur,type='sine',vol=.05,delay=0,f2){
+  if(muted||!AC)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02);
+}
+function syncMute(){$('mute').textContent=muted?S.soundOff:S.soundOn;$('mute').setAttribute('aria-pressed',String(muted));}
+syncMute();
+$('mute').addEventListener('click',e=>{e.stopPropagation();muted=!muted;try{localStorage.setItem(CFG.slug+'-mute',muted?'1':'0');}catch(err){}syncMute();});
+$('mute').addEventListener('pointerdown',e=>e.stopPropagation());
+
+/* ---------- clock, view ---------- */
+let MAN=false,MT=0;const now=()=>MAN?MT:performance.now();
+const cv=$('cv');
+let W=360,H=640,SC=1,DPR=1;
+function resize(){const r=__inxR();DPR=Math.min(3,window.devicePixelRatio||1);SC=r.width/360;W=360;H=r.height/SC;
+  if(!CFG.three){cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);}
+  {const a=$('app'),ls=(a.clientWidth||r.width)/360;$('hud').style.transform='scale('+ls+')';$('hud').style.height=(((a.clientHeight||r.height)-(document.documentElement.classList.contains('inx')?76:0))/ls)+'px';   /* inx: the HUD ends where the canvas ends (the height is set here, not in CSS, because the HUD is scaled) */}
+  if(typeof GM!=='undefined'&&GM.resize)GM.resize(r.width,r.height);}
+function tsOf(e){const n=performance.now();const t=e&&e.timeStamp;return (t&&Math.abs(n-t)<1000)?t:n;}
+function ptOf(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/SC,y:(e.clientY-r.top)/SC};}
+
+/* ---------- rare looks: one draw per round, looks only. The judge never sees G.rare. ---------- */
+const RODDS=[1,1/10,1/50,1/300,1/1e4,1/1e6,1/2e7];
+const RNAME=[null,S.r1,S.r2,S.r3,S.r4,S.r5,S.r6];
+const LOTTO=S.lotto;
+function rareOf(r){let acc=0;for(let n=6;n>=1;n--){acc+=RODDS[n];if(r<acc)return n;}return 0;}
+/* tiers the game left out fall back to a normal round (their share is not handed to another tier) */
+function pickRare(u=Math.random(),v=Math.random()){const n=rareOf(u);const ks=n&&GM.rare[n];if(!ks||!ks.length)return {rare:0,kind:''};return {rare:n,kind:ks[Math.min(ks.length-1,Math.floor(v*ks.length))]};}
+function rareLabel(){return G&&G.rare?RNAME[G.rare]+S.rsep+S['rk_'+G.rareKind]:'';}
+/* the tier's odds, small, beside the tag (COMMON.md 10, 12/3). The top tier has its own lottery line instead. */
+function rareOdds(){return G&&G.rare&&G.rare<6?S.odds.replace('{0}',RNAME[G.rare]).replace('{1}',S['o'+G.rare]):'';}
+
+/* ---------- rounds ---------- */
+let G=null,ROUND=0,PREV=null;
+function newRound(o){o=o||{};let R,forced=false;
+  if(o.rare!==undefined){const n=o.rare|0,ks=(n&&GM.rare[n])||[];R=n&&ks.length?{rare:n,kind:ks.indexOf(o.kind)>=0?o.kind:ks[0]}:{rare:0,kind:''};forced=R.rare>0;}
+  else if(o.r!==undefined)R=pickRare(o.r,o.v===undefined?0:o.v);
+  else R=pickRare();
+  ROUND++;G={phase:'ready',round:ROUND,t0:now(),rare:R.rare,rareKind:R.kind,forced,res:null,plan:undefined,snap:null,snapped:false,shown:false,played:false,o};
+  GM.init(G,o);}
+function finish(res,t){G.res=res;G.phase='done';G.tj=t===undefined?now():t;}
+const T_OV=.15,T_NUM=.8;
+function step(t){
+  GM.step(t);
+  if(G.phase==='done'){const a=(t-G.tj)/1000;
+    if(!G.played&&a>=(GM.sfxAt||.95)){G.played=true;if(GM.resultSfx)GM.resultSfx(G.res);}
+    if(!G.snapped&&a>=(GM.snapAt||.45)){G.snapped=true;takeSnap(t);}
+    if(a>=(GM.showAt||2.1)&&!G.shown){G.shown=true;showResult();}}
+}
+
+/* ---------- HUD (DOM, driven by the clock so frame-by-frame capture shows it too) ---------- */
+const HUDC={};
+function setTxt(id,s){if(HUDC[id]===s)return;HUDC[id]=s;const e=$(id);e.textContent=s||'';e.hidden=!s;}
+function hudSync(t){
+  const playing=G&&$('title').hidden&&$('result').hidden;
+  const h=playing&&GM.hud?GM.hud(t)||{}:{};
+  setTxt('hudTop',window.__noHud?'':h.top||'');setTxt('hudBot',window.__noHud?'':h.bot||'');
+  /* round marks under the top line (a game of several rounds): h.dots is one letter a round: y done, r failed, n now, o still to come */
+  {const hd=$('hudDots'),d=window.__noHud?null:h.dots,k=d?d.join(''):'';if(hd&&HUDC.hudDots!==k){HUDC.hudDots=k;hd.hidden=!d;hd.innerHTML=d?d.map((c,i)=>'<i class="d'+c+'">'+(i+1)+'</i>').join(''):'';}}
+  const ov=$('ov');
+  if(playing&&G.phase==='done'&&!window.__noHud){const a=(t-G.tj)/1000;
+    if(a>=T_OV){const r=G.res,B=GM.big(r),f=clamp((a-T_OV)/T_NUM,0,1);
+      const txt=B.fail?B.n:(B.v*(1-Math.pow(1-f,3))).toFixed(B.dp===undefined?1:B.dp)+B.u;
+      const pop=f<1?1:1+.12*Math.max(0,1-(a-T_OV-T_NUM)/.25)*Math.sin(Math.min(1,(a-T_OV-T_NUM)/.25)*Math.PI);
+      ov.hidden=false;ov.style.opacity=clamp((a-T_OV)/.2,0,1).toFixed(2);
+      setTxt('ovS',GM.status(r));
+      const n=$('ovN');if(HUDC.ovN!==txt){HUDC.ovN=txt;n.textContent=txt;}n.style.transform='scale('+pop.toFixed(3)+')';n.className=B.fail?'fail':(GM.isPerfect&&GM.isPerfect(r)&&f>=1?'gold':'');
+    }else ov.hidden=true;
+  }else ov.hidden=true;
+  const tp=$('tap');if(TAP.on&&window.__showTap&&playing){tp.hidden=false;tp.style.left=TAP.x+'px';tp.style.top=TAP.y+'px';}else tp.hidden=true;
+}
+const TAP={on:false,x:0,y:0};
+function tapMark(x,y,on){TAP.on=!!on;TAP.x=x;TAP.y=y;}
+
+function render(t){GM.render(t);}
+function tick(t){if(G)step(t);if(!window.__skipDraw)render(t);hudSync(t);}   /* __skipDraw: checks step the clock without painting (three.js is slow without a GPU) */
+window.__frame=t=>{MT=t;tick(t);};
+window.__manual=on=>{MAN=!!on;};
+function loop(){requestAnimationFrame(loop);if(!MAN)tick(performance.now());}
+
+/* ---------- result ---------- */
+let SNAP=false;
+function takeSnap(t){
+  t=t===undefined?now():t;SNAP=true;
+  try{render(t);const b=GM.crop(),r=cv.width/360;const c=document.createElement('canvas');c.width=cv.width;c.height=Math.round((b.y1-b.y0)*r);
+    c.getContext('2d').drawImage(cv,0,Math.round(b.y0*r),cv.width,c.height,0,0,c.width,c.height);G.snap=c;G.snapH=b.y1-b.y0;G.snapY0=b.y0;}catch(e){}
+  SNAP=false;try{render(t);}catch(e){}
+}
+function bigStr(r){const B=GM.big(r);return B.fail?{n:B.n,u:''}:{n:B.v.toFixed(B.dp===undefined?1:B.dp),u:B.u};}
+function quoteT(s){return S.q0+s+S.q1;}
+function shareText(){const b=bigStr(G.res),st=GM.status(G.res),ti=GM.title(G.res);
+  return fmt(S.shareFmt,CFG.share,b.u?S.label:'',b.n,b.u,st,ti,SHARE_URL);}
+async function showResult(){
+  const r=G.res,b=bigStr(r);
+  $('rScore').innerHTML=escH(S.label)+'<b'+(b.u?'':' class="fail"')+'><span>'+escH(b.n)+(b.u?'<small>'+escH(b.u)+'</small>':'')+'</span></b>';
+  $('rCount').textContent=GM.status(r);
+  $('rTitle').textContent=quoteT(GM.title(r));
+  {const rb=$('rRare');if(G.rare){rb.className='r'+G.rare;rb.innerHTML='<b>'+escH(rareLabel())+'</b>'+(G.rare<6?'<span>'+escH(rareOdds())+'</span>':'')+(G.forced?'<i>'+escH(S.testTag)+'</i>':'')+(G.rare===6?'<em>'+escH(LOTTO)+'</em>':'');rb.hidden=false;}else{rb.hidden=true;rb.innerHTML='';}}
+  const lines=GM.lines(r).slice();
+  if(PREV)lines.push(fmt(S.prev,bigStr(PREV).n+bigStr(PREV).u,GM.status(PREV)));
+  $('rSub').innerHTML=lines.map(escH).join('<br>');
+  PREV=r;
+  if(!G.snap&&GM.thumb)takeSnap();
+  drawThumb();
+  $('card').style.visibility='hidden';$('result').hidden=false;$('result').scrollTop=0;$('mute').hidden=true;
+  fitHead();
+  G.cardFile=null;setShareUI();
+  try{$('card').src=await drawCard();$('card').style.visibility='visible';}catch(e){}
+  try{fitHead();}catch(e){}
+  try{const bl=await new Promise(res=>G.cardCanvas.toBlob(res,'image/png'));if(bl)G.cardFile=new File([bl],CFG.slug+'-result.png',{type:'image/png'});}catch(e){}
+  setShareUI();
+}
+/* the small square beside the big result (COMMON.md 9-2): the part of the result picture worth seeing, cut out as a square.
+   The game gives GM.thumb(result) -> {x,y,s} in the 360-wide screen (inside GM.crop()); without it nothing is shown. Tapping it scrolls to the full result image. */
+function drawThumb(){const th=$('rThumb'),hd=$('rHead');let q=null;try{q=GM.thumb&&G.snap?GM.thumb(G.res):null;}catch(e){}
+  if(!q){th.hidden=true;hd.classList.remove('th');return;}
+  const k=G.snap.width/360,sh=G.snapH,c=$('rThumbC'),x=c.getContext('2d'),s=Math.min(q.s,360,sh),sx=clamp(q.x,0,360-s),sy=clamp(q.y-(G.snapY0||0),0,sh-s);
+  x.clearRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(G.snap,sx*k,sy*k,s*k,s*k,0,0,c.width,c.height);th.hidden=false;hd.classList.add('th');}
+/* never over the number: first the square gets smaller (136 -> 96), then the number */
+function fitHead(){const th=$('rThumb'),b=$('rScore').querySelector('b'),de=document.documentElement;de.classList.remove('tight');$('rCount').style.fontSize=$('rTitle').style.fontSize='';if(!b)return;b.style.fontSize='';if(th.hidden||$('result').hidden)return;
+  const sp=b.firstElementChild,W0=$('rHead').clientWidth,need=()=>sp.getBoundingClientRect().width;let T=clamp(Math.round(W0*.39),104,136),fs=parseFloat(getComputedStyle(b).fontSize);
+  th.style.width=th.style.height=T+'px';
+  while(need()>W0-T-10&&T-4>=96){T-=4;th.style.width=th.style.height=T+'px';}
+  while(need()>W0-T-10&&fs>26){fs-=2;b.style.fontSize=fs+'px';}
+  /* the picture narrows the text beside it, so long lines wrap: if play-again left the first screen, close the gaps, then shrink the picture */
+  const lim=innerHeight-(de.classList.contains('inx')?84:0),over=()=>$('retry').getBoundingClientRect().bottom+$('result').scrollTop>lim;
+  if(over())de.classList.add('tight');
+  while(over()&&T-4>=96){T-=4;th.style.width=th.style.height=T+'px';}
+  /* still off: a line that wraps only because of the picture goes back to one line in slightly smaller type (left alone if that is not enough) */
+  const one=(el,min)=>{let f=parseFloat(getComputedStyle(el).fontSize);const f0=f,two=()=>el.getBoundingClientRect().height>f*2.1;while(two()&&f>min){f-=.5;el.style.fontSize=f+'px';}if(two()){el.style.fontSize='';}return f0;};
+  if(over())one($('rCount'),12.5);if(over())one($('rTitle'),13.5);}
+$('rThumb').addEventListener('click',()=>{const r=$('result'),top=Math.max(0,$('card').offsetTop-12);try{r.scrollTo({top,behavior:'smooth'});}catch(e){r.scrollTop=top;}});
+addEventListener('resize',()=>{try{fitHead();}catch(e){}});
+/* the number's font may arrive after the result is on the screen (it is wider than the stand-in), so fit again then */
+try{document.fonts.addEventListener('loadingdone',()=>{try{fitHead();}catch(e){}});}catch(e){}
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+function canShareFile(){try{return TOUCH&&!!G.cardFile&&!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[G.cardFile],text:'x'});}catch(e){return false;}}
+function canShareText(){return TOUCH&&!!navigator.share;}
+function setShareUI(){
+  const f=canShareFile(),t=canShareText();
+  $('shareX').textContent=f?S.shareImg:S.share;
+  $('textOnly').hidden=!f;
+  $('saveImg').hidden=f||!G.cardFile;
+  $('cap').textContent=f?S.capFile:t?S.capText:S.capSave;
+}
+function openIntent(){
+  const url='https://x.com/intent/post?text='+encodeURIComponent(shareText());
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+}
+async function shareTextOnly(){
+  if(!canShareText()){openIntent();return;}
+  try{await navigator.share({text:shareText()});}catch(e){if(e&&e.name==='AbortError')return;openIntent();}
+}
+$('shareX').addEventListener('click',async()=>{
+  if(!canShareFile()){shareTextOnly();return;}
+  try{await navigator.share({files:[G.cardFile],text:shareText()});}
+  catch(e){if(e&&e.name==='AbortError')return;shareTextOnly();}
+});
+$('textOnly').addEventListener('click',shareTextOnly);
+$('saveImg').addEventListener('click',()=>{
+  if(!G.cardFile)return;const u=URL.createObjectURL(G.cardFile);
+  const a=document.createElement('a');a.href=u;a.download=CFG.slug+'-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+});
+$('retry').addEventListener('click',()=>{begin();});
+
+const RCOL=[0,['#2f6fd6','#2f6fd6'],['#b97a08','#e0a92a'],['#d63a6a','#8a4fd8','#2f8fd6'],['#0c9c9c','#3552d6'],['#17172a','#6a2c8c'],['#e23b3b','#ee8a1c','#d9b400','#2fa84f','#2f7fd6','#8a4fd8']];
+function fitFont(x,txt,max,size,min,mk){let s=size;x.font=mk(s);while(x.measureText(txt).width>max&&s>min){s-=.5;x.font=mk(s);}return s;}
+async function drawCard(){
+  try{await document.fonts.ready;}catch(e){}
+  if(!G.snap)takeSnap();
+  const TH=CFG.theme,k=3,w=360,r=G.res,b=bigStr(r),st=GM.status(r),ti=quoteT(GM.title(r)),fb=GM.feedback(r);
+  const sh=G.snapH||200,rare=rareLabel(),lot=G.rare===6,hd=212+(rare?(lot?50:43):0),top0=hd,fbTop=top0+sh+3,fbH=44,band=46,bottom=fbTop+fbH;
+  const c=document.createElement('canvas');c.width=w*k;c.height=(bottom+band)*k;const x=c.getContext('2d');x.scale(k,k);
+  x.fillStyle=TH.paper;x.fillRect(0,0,w,hd);
+  x.textBaseline='alphabetic';x.textAlign='center';
+  x.fillStyle=TH.sub;x.font=`900 16px ${BODYF}`;x.fillText(S.label,w/2,32);
+  let fs=b.u?96:64;x.font=`400 ${fs}px ${DISPF}`;let tw=x.measureText(b.n).width;
+  while(tw*1.3>w-30&&fs>36){fs-=4;x.font=`400 ${fs}px ${DISPF}`;tw=x.measureText(b.n).width;}
+  x.font=`400 ${Math.round(fs*.45)}px ${DISPF}`;let pw=b.u?x.measureText(b.u).width+4:0;
+  /* a long unit (an English word): shrink until number and unit fit the card together */
+  while(b.u&&tw+pw>w-20&&fs>36){fs-=4;x.font=`400 ${fs}px ${DISPF}`;tw=x.measureText(b.n).width;x.font=`400 ${Math.round(fs*.45)}px ${DISPF}`;pw=x.measureText(b.u).width+4;}
+  const sx=(w-(tw+pw))/2;x.textAlign='left';x.fillStyle=TH.accent;x.font=`400 ${fs}px ${DISPF}`;x.fillText(b.n,sx,124);
+  if(b.u){x.font=`400 ${Math.round(fs*.45)}px ${DISPF}`;x.fillText(b.u,sx+tw+4,124);}
+  x.textAlign='center';x.fillStyle=TH.ink;fitFont(x,st,w-20,17,10,s=>`900 ${s}px ${BODYF}`);x.fillText(st,w/2,160);
+  x.fillStyle=TH.title;fitFont(x,ti,w-16,19,11,s=>`900 ${s}px ${BODYF}`);x.fillText(ti,w/2,192);
+  if(rare){
+    x.font=`900 15px ${BODYF}`;const tg=G.forced?S.testTag:'';const rw=x.measureText(rare).width;x.font=`700 10px ${BODYF}`;const gw=tg?x.measureText(tg).width+8:0;
+    const bw=rw+32+gw,bx=(w-bw)/2,by=203,gg=x.createLinearGradient(bx,0,bx+bw,0);
+    {const C=RCOL[G.rare];C.forEach((cc,i)=>gg.addColorStop(C.length>1?i/(C.length-1):0,cc));}
+    x.fillStyle=gg;rr(x,bx,by,bw,26,13);x.fill();x.fillStyle='#fff';x.textBaseline='middle';x.textAlign='left';x.font=`900 15px ${BODYF}`;x.fillText(rare,bx+16,by+13.5);
+    if(tg){x.font=`700 10px ${BODYF}`;x.globalAlpha=.9;x.fillText(tg,bx+16+rw+8,by+14);x.globalAlpha=1;}
+    x.textBaseline='alphabetic';x.textAlign='center';
+    if(lot){x.fillStyle='#8a6508';fitFont(x,LOTTO,w-20,12.5,8,s=>`900 ${s}px ${BODYF}`);x.fillText(LOTTO,w/2,by+45);}
+    else{x.fillStyle=TH.sub;x.font=`700 10.5px ${BODYF}`;x.fillText(rareOdds(),w/2,by+39.5);}}
+  x.fillStyle=TH.rule;x.fillRect(0,top0-3,w,3);
+  try{x.drawImage(G.snap,0,0,G.snap.width,G.snap.height,0,top0,w,sh);}catch(e){x.fillStyle=TH.paper;x.fillRect(0,top0,w,sh);}
+  x.fillStyle=TH.ink;x.fillRect(0,fbTop-3,w,3);x.fillStyle=TH.paper;x.fillRect(0,fbTop,w,fbH);
+  x.fillStyle=TH.sub;fitFont(x,fb,w-20,14,9,s=>`700 ${s}px ${BODYF}`);
+  x.textBaseline='middle';x.fillText(fb,w/2,fbTop+fbH/2);
+  x.fillStyle=TH.ink;x.fillRect(0,bottom,w,band);
+  const cr=fmt(S.cardBy,CFG.creator);
+  x.font=`700 9.5px ${BODYF}`;const cw=x.measureText(cr).width;
+  x.textAlign='left';x.fillStyle='#fff';fitFont(x,CFG.game,w-28-cw-10,14,7.5,s=>`400 ${s}px ${DISPF}`);
+  x.fillText(CFG.game,12,bottom+band/2);
+  x.textAlign='right';x.fillStyle='#ffd23f';x.font=`700 9.5px ${BODYF}`;x.fillText(cr,w-12,bottom+band/2);
+  G.cardCanvas=c;
+  return c.toDataURL('image/png');
+}
+
+/* ---------- start ---------- */
+function begin(o){newRound(o);$('title').hidden=true;$('result').hidden=true;$('mute').hidden=false;}
+function play(plan,o){begin(o);G.plan=plan||{};}
+function free(){return !!G&&G.plan===undefined&&$('title').hidden&&$('result').hidden;}   /* a person may touch the game now */
+function boot(){
+  $('startBtn').addEventListener('click',()=>{ac();begin();});
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+  newRound({rare:0});G.phase='title';ROUND=0;
+  addEventListener('resize',resize);try{visualViewport.addEventListener('resize',resize);}catch(e){}
+  resize();requestAnimationFrame(loop);
+  window[CFG.hook]=Object.assign({get G(){return G;},get PREV(){return PREV;},set PREV(v){PREV=v;},begin,play,finish,rareOf,pickRare,RODDS,RNAME,LOTTO,RARE:GM.rare,rareLabel,rareOdds,shareText,showResult,takeSnap,drawCard,S,CFG,get H(){return H;},get SC(){return SC;}},GM.api||{});
+  window.__ready=true;
+}
+
+/* ---------- the rules (sim.js uses this same file) ----------
+   Photo day. Three photos are taken, one after another. For each one the photographer shows two fingers, then one, then the shutter clicks: always one beat apart.
+   A tap is a blink. It takes 0.30 s (the lids go down, stay shut, come up). Eyes are at their widest just after a blink and then slowly dry.
+   What counts is how long before each click the last blink ended (the gap, in hundredths of a second), added up over the three photos: the shorter the better.
+   A click while the lids are moving or shut: half-closed eyes (or shut eyes) in the photo, and that is the one that goes in the yearbook. The round ends there.
+   The beat is 0.60 s for the first photo, 0.45 s for the second, 0.75 s for the third: the same every round. Nothing is random. */
+const NS=3;
+const BEAT=[.60,.45,.75];          /* seconds between "2", "1" and the click, for each photo */
+const LEAD=.25,AFTER=.45;          /* before the first finger comes up; how long a taken photo stays on the screen */
+const B_DOWN=.10,B_SHUT=.08,B_UP=.12,BL=B_DOWN+B_SHUT+B_UP;   /* a blink */
+const GCAP=1500;                   /* ms: a gap longer than this counts as this (the eyes are as dry as they get) */
+const TP=100,KP=.07;                /* the three gaps add up to 100 ms or less: perfect. 0.07 points off per ms over that (0.7 per 0.01 s) */
+const r1=v=>Math.round(v*10)/10;
+/* how far the lids are down (0 open, 1 shut) u seconds into a blink */
+function lidAt(u){if(u<0||u>=BL)return 0;if(u<B_DOWN)return u/B_DOWN;if(u<B_DOWN+B_SHUT)return 1;return 1-(u-B_DOWN-B_SHUT)/B_UP;}
+/* gaps: ms from the end of the last blink to the click, for the photos taken so far. fail: {i, lid (0..1 at the click), u (s into the blink)} or null */
+function judge(gaps,fail){
+  const g=gaps.map(v=>Math.min(GCAP,Math.max(0,Math.round(v/10)*10)));   /* each gap is counted in hundredths of a second, as it is shown */
+  if(fail)return {fail:fail.i,lid:fail.lid,shut:fail.lid>=.999,u:fail.u,pc:0,perfect:false,gaps:g,n:g.length};
+  if(g.length<NS)return {pending:true,gaps:g,n:g.length,fail:-1};
+  let sum=0,best=0,worst=0;for(let i=0;i<NS;i++){sum+=g[i];if(g[i]<g[best])best=i;if(g[i]>g[worst])worst=i;}
+  const perfect=sum<=TP,pc=perfect?100:Math.min(99.9,Math.max(0,r1(100-KP*(sum-TP))));
+  return {fail:-1,pc,perfect,gaps:g,n:NS,sum,best,worst,dry:g.filter(v=>v>=GCAP).length};}
+if(typeof module!=='undefined')module.exports={NS,BEAT,LEAD,AFTER,B_DOWN,B_SHUT,B_UP,BL,GCAP,TP,KP,lidAt,judge};
+
+/* ---------- photo day: three photos for the yearbook, one after another (rules in score.js).
+   You see what the camera sees: a student in front of the studio backdrop. The photographer's hand at the bottom right shows two fingers, then one, then the shutter clicks.
+   A tap is a blink (0.30 s). What counts is how soon before each click the blink was over. A click during the blink: half-closed eyes in the photo, and the round ends there.
+   Looks (rare rounds) change the backdrop, the clothes and the hair: the beats, the blink and the scoring are the same. ---------- */
+const cx=cv.getContext('2d');
+const FONT='"Zen Maru Gothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
+const END0=400;                                   /* the round starts as if the last blink had ended this many ms earlier */
+function Lay(){const CY=Math.round(clamp(H*.45,246,330));return {CY,HX:292,HY:Math.round(clamp(H-86,CY+196,H-64))};}
+
+const SFX={
+  beat(n){tone(n===2?587:659,.09,'triangle',.05);},
+  click(){noise(.05,.12,3200,0,'highpass',.7);noise(.09,.07,900,.03,'bandpass',1.2);tone(1320,.05,'square',.02,.01);},
+  blink(){tone(240,.05,'sine',.025,0,180);},
+  oops(){tone(392,.12,'square',.03,.1,311);tone(311,.2,'square',.03,.24,233);},
+  happy(){[523,659,784,1047].forEach((f,i)=>tone(f,.13,'triangle',.05,i*.09));},
+  ok(){tone(523,.1,'triangle',.04);tone(659,.14,'triangle',.04,.1);},
+  hmm(){tone(392,.14,'triangle',.04);},
+  sad(){tone(330,.16,'triangle',.04,0,262);tone(247,.22,'triangle',.04,.16,196);}
+};
+
+/* ----- looks ----- */
+const LOOKS={
+  '':{bg0:'#7fa6c9',bg1:'#4f7ba6',blot:'#a9c6e0',coat:'#27324f',coat2:'#1d2740',shirt:'#ffffff',tie:'#c8323c',hair:'#2b2320',skin:'#f1c9a5',skin2:'#e0b089',iris:'#5a3d2b'},
+  pink:{bg0:'#f2b6c9',bg1:'#d9849f',blot:'#fbd9e3',coat:'#7a3550',coat2:'#62283f',tie:'#f6d04a',hair:'#3a2a26'},
+  green:{bg0:'#a9cfae',bg1:'#6fa57a',blot:'#cfe8d2',coat:'#2f5a3c',coat2:'#24482f',tie:'#e9c23a',hair:'#2b2320'},
+  night:{bg0:'#27305c',bg1:'#141a3a',blot:'#3a4580',coat:'#3a3f66',coat2:'#2c3152',tie:'#ffd23f',hair:'#1c1a22',stars:1},
+  snow:{bg0:'#e6eef4',bg1:'#b9cad8',blot:'#ffffff',coat:'#b23a34',coat2:'#93302b',tie:'#2f5a3c',hair:'#2b2320',snow:1,scarf:'#ffffff'},
+  space:{bg0:'#0b0f26',bg1:'#05060f',blot:'#1b2146',coat:'#e8ecf2',coat2:'#c9d1dc',shirt:'#c9d1dc',tie:'#39e6f0',hair:'#2b2320',stars:1,space:1},
+  gold:{bg0:'#f6d86a',bg1:'#d9a92a',blot:'#fff3b0',coat:'#c7961a',coat2:'#a87c12',shirt:'#fff7d6',tie:'#fffbe6',hair:'#b98612',skin:'#ffe9a0',skin2:'#f0cf70',iris:'#8a6410',gold:1},
+  rainbow:{bg0:'#ffffff',bg1:'#efe9ff',blot:'#ffffff',coat:'#ffffff',coat2:'#e6dcff',tie:'#ff7a9a',hair:'#7a5cf0',rain:1}
+};
+function LK(){return Object.assign({},LOOKS[''],LOOKS[G&&G.rareKind||'']||{});}
+
+/* ---------- the blink and the click ---------- */
+function shotT(i){return G.ts+2*BEAT[i]*1000;}                     /* when photo i is taken (G.ts = when its first finger comes up) */
+function lidNow(t){return G.bt>=0?lidAt((t-G.bt)/1000):0;}
+function endOf(){return G.bt>=0?G.bt+BL*1000:G.end0;}              /* when the last blink ended (or will end) */
+function takeNow(tc){const i=G.i,u=G.bt>=0?(tc-G.bt)/1000:9;G.tc=tc;SFX.click();
+  if(u>=0&&u<BL){G.fail={i,lid:lidAt(u),u};G.shots.push({lid:lidAt(u),d:0,fail:true});const r=judge(G.gaps,G.fail);SFX.oops();finish(r,tc+420);return;}
+  const gap=tc-endOf();G.gaps.push(gap);G.shots.push({lid:0,d:Math.min(GCAP,gap)/1000,fail:false});G.phase='shown';}
+function doTap(ts){if(!G||G.phase!=='count')return false;if(ts>=shotT(G.i))takeNow(shotT(G.i));if(G.phase!=='count')return false;
+  if(G.bt>=0&&ts<G.bt+BL*1000)return false;G.bt=ts;G.tapped=true;G.taps++;SFX.blink();return true;}
+cv.addEventListener('pointerdown',e=>{if(!free()||!G||G.phase!=='count')return;e.preventDefault();ac();doTap(tsOf(e));});
+
+/* plan (checks, pictures): {gap: [ms from the end of the blink to the click, for each photo; null = no blink], bad: {i, u: seconds into the blink at the click}, wait: seconds before the first finger} */
+function mkPlan(o){o=o||{};return {wait:o.wait===undefined?LEAD:o.wait,gap:o.gap||[150,150,150],bad:o.bad||null};}
+
+const d2=v=>v.toFixed(2);
+const GM={
+  rare:{1:['pink','green'],2:['night'],3:['snow'],4:['space'],5:['gold'],6:['rainbow']},
+  init(g){g.i=-1;g.ts=0;g.tc=0;g.bt=-1;g.end0=0;g.gaps=[];g.shots=[];g.fail=null;g.tapped=false;g.taps=0;g.beat=0;g.pt=[];},
+  step(t){
+    if(G.phase==='ready'){const pl=G.plan,T0=G.t0+(pl!==undefined?pl.wait:LEAD)*1000;G.end0=G.t0-END0;
+      if(t>=T0){G.phase='count';G.i=0;G.ts=T0;G.beat=0;G.pt=[];}}
+    if(G.phase==='count'){const i=G.i,B=BEAT[i]*1000,tc=shotT(i),pl=G.plan;
+      if(G.beat<1&&t>=G.ts){G.beat=1;SFX.beat(2);}
+      if(G.beat<2&&t>=G.ts+B){G.beat=2;SFX.beat(1);}
+      if(pl!==undefined&&!G.pt[i]){const b=pl.bad&&pl.bad.i===i?pl.bad:null,g=pl.gap[i],tt=b?tc-b.u*1000:(g===null||g===undefined?Infinity:tc-BL*1000-g);
+        if(t>=tt){G.pt[i]=1;doTap(tt);}}
+      if(G.phase==='count'&&t>=tc)takeNow(tc);}
+    if(G.phase==='shown'&&t>=G.tc+AFTER*1000){
+      if(G.i>=NS-1){finish(judge(G.gaps,null),G.tc+AFTER*1000);}
+      else{G.i++;G.ts=G.tc+(AFTER+LEAD)*1000;G.phase='count';G.beat=0;}}
+  },
+  hud(t){
+    if(G.phase==='done'||G.phase==='title')return {};
+    const k=G.shots.length,dots=[];for(let i=0;i<NS;i++)dots.push(i<k?(G.shots[i].fail?'r':'y'):(i===Math.max(0,G.i)&&G.phase!=='shown'?'n':'o'));
+    return {top:fmt(S.hudN,Math.max(0,G.i)+1),dots,bot:''};
+  },
+  render(t){cx.setTransform(cv.width/360,0,0,cv.width/360,0,0);scene(cx,t);
+    if(G.plan!==undefined&&G.bt>=0&&t-G.bt<160&&t>=G.bt&&G.phase==='count'){const a=Lay();tapMark(104,a.HY-84,true);}else tapMark(0,0,false);},
+  crop(){const a=Lay();return {y0:Math.max(0,a.CY-152),y1:Math.min(H,a.CY+168)};},
+  thumb(r){const a=Lay();return {x:54,y:a.CY-142,s:252};},
+  big(r){return {v:r.pc,u:'%'};},
+  isPerfect(r){return r.perfect;},
+  status(r){return r.fail>=0?fmt(r.shut?S.stShut:S.stHalf,r.fail+1):fmt(r.perfect?S.stPerfect:S.stSum,d2(r.sum/1000));},
+  title(r){
+    if(r.fail>=0)return r.shut?S.tShut:r.fail===0?S.tHalf0:S.tHalf;
+    if(r.perfect)return S.tPerfect;
+    if(r.dry>=NS)return S.tDry;
+    return r.pc>=95?S.t95:r.pc>=85?S.t85:r.pc>=70?S.t70:r.pc>=45?S.t45:S.tLow;},
+  lines(r){
+    if(r.fail>=0)return [fmt(S.lFail,d2(r.u)),fmt(S.lBlink,d2(BL))];
+    return [fmt(S.lGaps,d2(r.gaps[0]/1000),d2(r.gaps[1]/1000),d2(r.gaps[2]/1000)),fmt(S.lRule,d2(TP/1000),r1(KP*10))];},
+  feedback(r){return r.fail>=0?fmt(S.fbFail,d2(BL)):r.dry>0?S.fbDry:fmt(S.fb,r.worst+1,d2(r.gaps[r.worst]/1000));},
+  resultSfx(r){if(r.perfect)SFX.happy();else if(r.pc>=85)SFX.ok();else if(r.pc>=50)SFX.hmm();else SFX.sad();},
+  get showAt(){return G&&G.res&&G.res.fail>=0?1.3:1.3;},snapAt:.6,sfxAt:.8,
+  api:{doTap,mkPlan,judge,lidAt,Lay,NS,BEAT,BL,TP,KP,state(){return G&&G.phase==='count'?{i:G.i,tc:shotT(G.i),now:now(),blinking:G.bt>=0&&now()<G.bt+BL*1000}:null;}}
+};
+
+/* ---------- drawing ---------- */
+function circ(x,X,Y,r){x.beginPath();x.arc(X,Y,r,0,7);}
+function ell(x,X,Y,a,b){x.beginPath();x.ellipse(X,Y,a,b,0,0,7);}
+function pill(x,X,Y,txt,bg,fg,px){x.font='900 '+px+'px '+FONT;const w=x.measureText(txt).width+px*1.1,h=px*1.7;x.fillStyle=bg;rr(x,X-w/2,Y-h/2,w,h,h/2);x.fill();x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,X,Y+px*.06);}
+function star4(x,X,Y,r){x.beginPath();for(let i=0;i<8;i++){const q=i*Math.PI/4,r2=i%2?r*.3:r;x.lineTo(X+Math.cos(q)*r2,Y+Math.sin(q)*r2);}x.closePath();}
+function hue(t,o){return 'hsl('+Math.round((t/9+o)%360)+',85%,72%)';}
+
+/* the studio backdrop */
+function backdrop(x,t,L){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,L.bg0);g.addColorStop(1,L.bg1);x.fillStyle=g;x.fillRect(0,0,360,H);
+  x.fillStyle=L.blot;for(let i=0;i<9;i++){x.globalAlpha=.10+.08*rnd(i+3);ell(x,rnd(i)*360,rnd(i+11)*H,60+rnd(i+5)*70,40+rnd(i+7)*50);x.fill();}x.globalAlpha=1;
+  if(L.rain){for(let i=0;i<6;i++){x.fillStyle=hue(t,i*60);x.globalAlpha=.35;x.fillRect(i*60,0,60,H);}x.globalAlpha=1;}
+  if(L.stars){x.fillStyle='#fff';for(let i=0;i<46;i++){const tw=.5+.5*Math.sin(t/400+i);x.globalAlpha=.4+.6*tw;x.fillRect(rnd(i+20)*360,rnd(i+60)*H,1.8,1.8);}x.globalAlpha=1;}
+  if(L.space){x.fillStyle='#f2c14e';circ(x,58,150,26);x.fill();x.strokeStyle='#ffe9a8';x.lineWidth=4;x.beginPath();x.ellipse(58,150,42,9,-.4,0,7);x.stroke();}
+  if(L.snow){x.fillStyle='#fff';for(let i=0;i<26;i++){const u=(rnd(i+5)+t/5200*(.6+rnd(i)))%1;circ(x,(rnd(i+40)*360+Math.sin(t/900+i)*8),u*H,1.6+rnd(i+9)*2);x.fill();}}
+  if(L.gold){x.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<10;i++){const u=(t/1400+rnd(i))%1;star4(x,20+rnd(i+3)*320,40+rnd(i+7)*(H-80),3+4*Math.sin(u*Math.PI));x.fill();}}
+  const v=x.createRadialGradient(180,H*.45,120,180,H*.45,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.22)');x.fillStyle=v;x.fillRect(0,0,360,H);}
+
+/* one eye, at the origin. lid 0 open .. 1 shut; o = how wide it is held open (1 fresh, .66 dry); k = how dry (0..1); sp = sparkle 0..1 */
+function eye(x,sd,lid,o,k,sp,L){const rx=18,ry=14*o;
+  x.save();ell(x,0,0,rx,ry);x.clip();x.fillStyle=k>.5?mix('#ffffff','#ffd9d4',(k-.5)*1.6):'#fff';x.fillRect(-rx,-ry,rx*2,ry*2);
+  if(k>.35){x.strokeStyle='rgba(214,70,70,'+(k*.8).toFixed(2)+')';x.lineWidth=1;for(let j=0;j<4;j++){x.beginPath();x.moveTo(sd*rx,(j-1.5)*5);x.quadraticCurveTo(sd*rx*.6,(j-1.5)*4+2,sd*rx*.38,(j-1.5)*2.5);x.stroke();x.beginPath();x.moveTo(-sd*rx,(j-1.5)*5);x.quadraticCurveTo(-sd*rx*.6,(j-1.5)*4-2,-sd*rx*.42,(j-1.5)*2.5);x.stroke();}}
+  const iy=-3.6*Math.sin(Math.PI*clamp(lid,0,1))*(lid<.999?1:0);
+  x.fillStyle=L.iris;circ(x,0,iy,10);x.fill();x.fillStyle='#17110e';circ(x,0,iy,4.8);x.fill();x.fillStyle='#fff';circ(x,3.6,iy-3.8,2.6);x.fill();
+  if(sp>0){x.globalAlpha=sp;x.fillStyle='#fff';star4(x,-4.5,iy+3.5,4.2);x.fill();circ(x,3.6,iy-3.8,3.6);x.fill();x.globalAlpha=1;}
+  /* the lid comes down from the top */
+  const c=lerp(-2*ry,1.25*ry,lid);x.fillStyle=L.skin;x.beginPath();x.moveTo(-rx-1,0);x.quadraticCurveTo(0,c,rx+1,0);x.lineTo(rx+1,-ry-3);x.lineTo(-rx-1,-ry-3);x.closePath();if(lid>.01)x.fill();
+  x.restore();
+  x.strokeStyle='#2a1d18';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(-rx,0);x.quadraticCurveTo(0,c,rx,0);x.stroke();
+  x.strokeStyle=L.skin2;x.lineWidth=1.6;x.beginPath();x.moveTo(-rx*.9,ry*.55);x.quadraticCurveTo(0,ry*1.25,rx*.9,ry*.55);x.stroke();
+  if(lid>.02&&lid<.999){x.strokeStyle=L.skin2;x.lineWidth=1.4;x.beginPath();x.moveTo(-rx*.8,-ry*.75);x.quadraticCurveTo(0,-ry*1.5,rx*.8,-ry*.75);x.stroke();}}
+
+/* the student, head centre at (X, Y). st: {lid, o, k, sp} */
+function student(x,X,Y,st,L,t){x.save();x.translate(X,Y);
+  /* shoulders and blazer */
+  x.fillStyle=L.coat;x.beginPath();x.moveTo(-150,H);x.lineTo(-146,176);x.quadraticCurveTo(-138,118,-62,100);x.lineTo(62,100);x.quadraticCurveTo(138,118,146,176);x.lineTo(150,H);x.closePath();x.fill();
+  x.fillStyle=L.skin2;rr(x,-25,64,50,52,14);x.fill();
+  x.fillStyle=L.shirt;x.beginPath();x.moveTo(-40,98);x.lineTo(0,150);x.lineTo(40,98);x.lineTo(26,92);x.lineTo(0,118);x.lineTo(-26,92);x.closePath();x.fill();
+  x.fillStyle=L.shirt;x.beginPath();x.moveTo(-30,104);x.lineTo(0,196);x.lineTo(30,104);x.lineTo(0,122);x.closePath();x.fill();
+  x.fillStyle=L.tie;x.beginPath();x.moveTo(-9,124);x.lineTo(9,124);x.lineTo(6,138);x.lineTo(13,H);x.lineTo(-13,H);x.lineTo(-6,138);x.closePath();x.fill();
+  x.fillStyle=L.coat2;x.beginPath();x.moveTo(-44,96);x.lineTo(-10,H);x.lineTo(-62,H);x.lineTo(-76,150);x.closePath();x.fill();x.beginPath();x.moveTo(44,96);x.lineTo(10,H);x.lineTo(62,H);x.lineTo(76,150);x.closePath();x.fill();
+  if(L.scarf){x.fillStyle=L.scarf;rr(x,-52,84,104,34,16);x.fill();x.fillStyle='rgba(0,0,0,.08)';for(let j=0;j<6;j++)x.fillRect(-44+j*16,86,6,30);}
+  /* head */
+  x.fillStyle=L.hair;ell(x,0,-8,86,92);x.fill();
+  x.fillStyle=L.skin;ell(x,-78,8,11,16);x.fill();ell(x,78,8,11,16);x.fill();
+  x.fillStyle=L.skin;ell(x,0,4,76,84);x.fill();
+  x.fillStyle=L.hair;x.beginPath();x.moveTo(-78,-6);x.quadraticCurveTo(-84,-92,0,-94);x.quadraticCurveTo(84,-92,78,-6);x.quadraticCurveTo(70,-44,40,-52);x.quadraticCurveTo(8,-40,-22,-52);x.quadraticCurveTo(-60,-52,-78,-6);x.closePath();x.fill();
+  if(L.rain){x.strokeStyle=hue(t,0);x.lineWidth=5;x.beginPath();x.arc(0,-8,89,Math.PI*1.1,Math.PI*1.9);x.stroke();}
+  /* cheeks, nose, mouth */
+  x.fillStyle='rgba(240,120,110,.28)';ell(x,-48,36,15,10);x.fill();ell(x,48,36,15,10);x.fill();
+  x.strokeStyle=L.skin2;x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(-4,26);x.quadraticCurveTo(0,32,6,27);x.stroke();
+  const strain=st.k;
+  x.fillStyle='#8a2f2c';x.beginPath();x.moveTo(-26,48);x.quadraticCurveTo(0,54-strain*3,26,48);x.quadraticCurveTo(0,82-strain*14,-26,48);x.closePath();x.fill();
+  x.fillStyle='#fff';x.beginPath();x.moveTo(-22,49.5);x.quadraticCurveTo(0,54.5-strain*3,22,49.5);x.quadraticCurveTo(0,62-strain*5,-22,49.5);x.closePath();x.fill();
+  /* brows: they pull together as the eyes dry */
+  x.strokeStyle=L.hair;x.lineWidth=5;for(const sd of [-1,1]){x.beginPath();x.moveTo(sd*50,-26+strain*3);x.quadraticCurveTo(sd*32,-35-st.sp*2,sd*15,-28-strain*7);x.stroke();}
+  for(const sd of [-1,1]){x.save();x.translate(sd*32,4);eye(x,sd,st.lid,st.o,st.k,st.sp,L);x.restore();}
+  /* tears when dry */
+  if(st.k>.5){const a=(st.k-.5)*2;x.fillStyle='rgba(120,190,240,'+(.85*a).toFixed(2)+')';for(const sd of [-1,1]){const X0=sd*53,Y0=12+((t/700+(sd>0?.4:0))%1)*5;x.beginPath();x.moveTo(X0,Y0-8);x.quadraticCurveTo(X0+6,Y0+2,X0,Y0+5);x.quadraticCurveTo(X0-6,Y0+2,X0,Y0-8);x.fill();}}
+  if(L.space){x.strokeStyle='rgba(190,240,255,.95)';x.lineWidth=5;x.fillStyle='rgba(190,240,255,.16)';ell(x,0,-2,104,112);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(-56,-58,9,22,.6,0,7);x.fill();}
+  x.restore();}
+
+/* the photographer's hand: n fingers up (2, 1, or 0 = a fist) */
+function hand(x,X,Y,n,pop){x.save();x.translate(X,Y);const s=1+.12*pop;x.scale(s,s);
+  x.fillStyle='#3a3f4c';x.beginPath();x.moveTo(-20,48);x.lineTo(24,48);x.lineTo(60,150);x.lineTo(-6,150);x.closePath();x.fill();
+  x.fillStyle='#e9bd98';x.strokeStyle='#b98562';x.lineWidth=2;
+  const fin=(fx,up,w)=>{rr(x,fx-w/2,up?-46:-8,w,up?54:26,w/2);x.fill();x.stroke();};
+  fin(-13,n>=1,15);fin(4,n>=2,15);fin(19,false,13);
+  rr(x,-24,0,54,50,16);x.fill();x.stroke();
+  rr(x,-31,14,20,15,7.5);x.fill();x.stroke();
+  x.restore();}
+
+function scene(x,t){
+  const L=LK(),a=Lay(),ph=G.phase,title=ph==='title'||G.i<0&&ph!=='ready';
+  const res=ph==='done'?G.res:null,frozen=!title&&(ph==='shown'||ph==='done'),tt=frozen?G.tc:t;
+  /* the face */
+  let st={lid:0,o:1,k:0,sp:0};
+  if(title){const u=(t/1000)%3.2;st.lid=lidAt(u-2.2);}
+  else if(frozen){const s=G.shots[G.shots.length-1];const k=clamp((s.d-.35)/1.1,0,1);st={lid:s.lid,o:1-.34*k,k,sp:s.fail?0:clamp(1-s.d/.22,0,1)};}
+  else{const lid=lidNow(tt),d=Math.max(0,(tt-endOf())/1000),k=lid>0?0:clamp((d-.35)/1.1,0,1);st={lid,o:1-.34*k,k,sp:lid>0?0:clamp(1-d/.22,0,1)};
+    if(G.bt>=0&&tt<G.bt+BL*1000){const d0=Math.max(0,(G.bt-(G.pe||G.end0))/1000),k0=clamp((d0-.35)/1.1,0,1);st.o=1-.34*k0*(1-clamp((tt-G.bt)/(B_DOWN*1000),0,1));}}
+  if(G.bt>=0&&!frozen&&tt>=G.bt+BL*1000)G.pe=G.bt+BL*1000;
+  const fail=G.fail,uf=fail?(SNAP?1:clamp((t-G.tc)/450,0,1)):0,z=1+.3*ease(uf);
+  /* on the title the student stands higher, so that the face is not behind the card; it comes down as the round starts */
+  const up=title?-150:(SNAP||frozen)?0:-150*(1-ease((t-G.t0)/240));
+  x.save();if(fail){x.translate(180,a.CY+4);x.scale(z,z);x.translate(-180,-a.CY-4);}
+  backdrop(x,t,L);student(x,180,a.CY+up,st,L,frozen?G.tc:t);
+  x.restore();
+  /* the hand counts 2, 1 */
+  if(!title&&!SNAP){const B=ph==='count'?BEAT[G.i]*1000:0,n=ph==='count'&&t>=G.ts?(t<G.ts+B?2:1):0;
+    if(ph==='count'||ph==='ready'){const tb=n===2?G.ts:n===1?G.ts+B:-1e9,pop=clamp(1-(t-tb)/180,0,1);hand(x,a.HX,a.HY,n,pop);
+      if(n){x.fillStyle='rgba(22,28,54,.86)';circ(x,a.HX-4,a.HY-78,21+3*pop);x.fill();x.fillStyle='#fff';x.font='900 26px '+FONT;x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),a.HX-4,a.HY-77);}}}
+  /* where to tap, until the first tap of the first round (a person only) */
+  if(!title&&!SNAP&&G.plan===undefined&&G.round===1&&!G.tapped&&(ph==='count'||ph==='ready')){const al=.8+.2*Math.sin(t/240),X=104,Y=a.HY-84,r=22+4*Math.sin(t/240);
+    x.globalAlpha=al;x.strokeStyle='#fff';x.lineWidth=4;circ(x,X,Y,r);x.stroke();x.fillStyle='rgba(255,255,255,.35)';circ(x,X,Y,r-6);x.fill();x.globalAlpha=1;pill(x,X,Y+46,S.hint,'rgba(22,28,54,.86)','#fff',13);}
+  /* the photo that was just taken: a white edge, and what the camera caught */
+  if(frozen){const c=GM.crop();x.strokeStyle='#fff';x.lineWidth=10;x.strokeRect(5,c.y0+5,350,c.y1-c.y0-10);
+    const s=G.shots[G.shots.length-1];
+    if(fail){if(SNAP||t-G.tc>140)pill(x,180,c.y0+36,fail.lid>=.999?S.wordShut:S.wordHalf,'#e2343f','#fff',20);}
+    else if(res){if(SNAP||t-G.tj>100)pill(x,180,c.y0+34,fmt(S.tagSum,d2(res.sum/1000)),'#1f2a4d','#fff',16);}
+    else pill(x,180,c.y0+34,s.d*1000>=GCAP?S.tagDry:fmt(S.tagGap,d2(s.d)),'#1f2a4d','#fff',15);
+    if(!SNAP){const u=(t-G.tc)/220;if(u<1){x.fillStyle='rgba(255,255,255,'+(.95*(1-u)).toFixed(2)+')';x.fillRect(0,0,360,H);}}}
+}
+
+boot();
+
+</script>
+<!--moregames:v1 タイトル画面の左上に「他のゲーム」、結果画面のボタンの下に「ほかのゲームで遊ぶ」。遊んでいる最中は出さない。-->
+<style>
+#moreGames{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);color:#24262b;border-radius:999px;font:700 11px "Zen Maru Gothic","Hiragino Sans",sans-serif;line-height:1.5;padding:4px 10px;text-decoration:none}
+#moreGames[hidden]{display:none}
+#moreGames:focus-visible,#moreGamesBtn:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+#result .btns a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+</style>
+<script>
+(function(){
+  var title=document.getElementById('title'),result=document.getElementById('result');
+  var mute=document.getElementById('mute'),host=(mute&&mute.parentNode)||document.getElementById('app')||document.body;
+  var a=document.createElement('a');a.id='moreGames';a.href='/';a.textContent='‹ 他のゲーム';host.appendChild(a);
+  function sync(){a.hidden=title?title.hidden:!!(result&&!result.hidden);}
+  [title,result].forEach(function(el){if(el)new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['hidden']});});
+  sync();
+  var btns=result&&result.querySelector('.btns');
+  if(btns){var b=document.createElement('a');b.id='moreGamesBtn';b.className='btn ghost';b.href='/';b.textContent='ほかのゲームで遊ぶ';btns.appendChild(b);}
+})();
+</script>
+<script src="/ads/ads.js" defer></script>
+<script>(function(){if(!document.documentElement.classList.contains('inx'))return;var app=document.getElementById('app'),src=[document.getElementById('gl'),document.getElementById('cv'),document.getElementById('hud')].filter(Boolean);if(!app||!src.length)return;var f=document.createElement('canvas');f.id='inxfill';var last=src[src.length-1];last.parentNode.insertBefore(f,last.nextSibling);var x=f.getContext('2d');function tick(){try{var w=Math.max(1,Math.round(f.clientWidth)),h=76;if(f.width!==w)f.width=w;if(f.height!==h)f.height=h;for(var i=0;i<src.length;i++){var c=src[i];if(c.width&&c.height)x.drawImage(c,0,c.height-2,c.width,2,0,0,w,h)}}catch(e){}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();</script>
+</body>
+</html>

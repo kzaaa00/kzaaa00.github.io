@@ -315,6 +315,12 @@
   "kao": {
    "cat": null,
    "date": "2026-12-11"
+  },
+  "hanme": {
+   "cat": "timing",
+   "date": "2026-12-12",
+   "en": "yearbook",
+   "en_date": "2026-12-12"
   }
  },
  "en_only": {

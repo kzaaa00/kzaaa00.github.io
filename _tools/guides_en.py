@@ -472,4 +472,22 @@ G = {
         'Anyone who has slept in a bottom bunk knows the bonk you get from sitting up too fast. This game is about stopping just short of it.',
         'Even a practiced player gets a perfect score only about once in 150 tries.',
     ]),
+'yearbook': dict(
+    play=[
+        'Three photos are taken for the yearbook, one after another. At the bottom right the photographer holds up two fingers, then one, and clicks the shutter on the next beat. The beat is fixed for each photo: 0.6 seconds for the first, 0.45 for the second, 0.75 for the third.',
+        'Tap anywhere on the screen to blink. A blink takes 0.3 seconds. Your eyes are at their widest right after a blink, and they dry out and narrow as time goes by.',
+        'Your result is the wide-eyed score. It adds up, over the three photos, the time from the end of your blink to the click. A total of 0.1 seconds or less is a perfect score, and every 0.01 seconds over that costs 0.7 points.',
+        'If the shutter clicks in the middle of a blink, the photo catches your eyes half shut (or fully shut). That is the one that goes in the yearbook. The round ends right there with a score of 0. A photo taken with no blink before it counts as a 1.5 second wait.',
+    ],
+    tips=[
+        'The click comes after the "1", as long after it as the "1" came after the "2". Count "two, one, click" out loud to get it.',
+        'A blink takes 0.3 seconds, so tap a little more than 0.3 seconds before the click. About halfway between the "1" and the click is a good start.',
+        'The second photo is faster and the third is slower. Keep the pace of the photo before and you get caught mid-blink.',
+        'You can blink as many times as you like. Only the last blink before the click counts.',
+        'Each photo shows how long your eyes had been open when it was taken. Next time, tap a little later on the one with the biggest number.',
+    ],
+    about=[
+        'In every group photo, somehow you are the one caught mid-blink. Finish a blink just before the shutter and your eyes stay open for the shot. This game is about hitting that moment.',
+        'Even a practiced player gets a perfect score only about once in 200 tries.',
+    ]),
 }
