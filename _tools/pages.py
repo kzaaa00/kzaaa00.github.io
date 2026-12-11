@@ -381,6 +381,21 @@ def picker(lang):
             % (PICK_CSS, esc(label), esc(again), esc(go), esc(btn), PICK_JS))
 
 
+def yomi_box():
+    """トップの「読みもの」。新しい記事3本の題名だけを並べる（画像なし、一覧の上に小さく）。"""
+    path = os.path.join(HERE, 'yomimono_ja.json')
+    if not os.path.isfile(path):
+        return ''
+    arts = sorted(json.load(open(path, encoding='utf-8')), key=lambda a: a['date'], reverse=True)[:3]
+    li = ''.join('<li><a href="/yomimono/%s/">%s</a><small>%s</small></li>' % (a['slug'], esc(a['title']), jdate(a['date'])) for a in arts)
+    return ('<style>.tpYomi{margin:18px 0 0;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:14px;padding:12px 16px}'
+            '.tpYomi h2{margin:0 0 6px;font-size:14px;color:var(--tp-muted);font-weight:700}.tpYomi h2 a{float:right;font-size:13px;color:var(--tp-accent)}'
+            '.tpYomi ul{margin:0;padding:0;list-style:none}.tpYomi li{padding:5px 0;border-top:1px solid var(--tp-line);font-size:14px;line-height:1.5}'
+            '.tpYomi li:first-child{border-top:0}.tpYomi li a{color:var(--tp-ink);font-weight:700;text-decoration:none}.tpYomi li a:hover{color:var(--tp-accent)}'
+            '.tpYomi small{display:block;color:var(--tp-muted);font-size:12px}</style>'
+            '<section class="tpYomi" aria-label="読みもの"><h2>読みもの<a href="/yomimono/">すべて見る</a></h2><ul>%s</ul></section>' % li)
+
+
 def cats_nav(ctx):
     items = ''.join('<li><a href="/category/%s/">%s<small>%d本</small></a></li>' % (c['id'], esc(c['ja']), len(ctx.in_cat('ja', c['id'])))
                     for c in ctx.site['cats'])
@@ -613,7 +628,7 @@ def site_build(repo, index=None):
             rel = base + path + 'index.html'
             cur = (index or {}).get(lang) if path == '' and index else None
             cur = cur or read(os.path.join(repo, rel))
-            plan[rel] = shell(cur, lang, both(path), cats_nav(ctx) if (path == '' and lang == 'ja') else '', top=(path == ''))
+            plan[rel] = shell(cur, lang, both(path), (cats_nav(ctx) + yomi_box()) if (path == '' and lang == 'ja') else '', top=(path == ''))
     plan.update(category_pages(ctx))
     plan.update(notes_pages(ctx))
     plan.update(yomimono_pages(ctx))
