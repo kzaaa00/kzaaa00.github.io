@@ -1178,7 +1178,7 @@ function drawGlasses(ctx,st,g){const t=st.ex.glasses;if(!t)return;const y=glassY
 }
 
 /* ---------- things put anywhere on the face, and pen strokes ---------- */
-const MARKS=[{n:'ほくろ'},{n:'大きいほくろ'},{n:'にきび'},{n:'そばかす'},{n:'傷あと'},{n:'ばんそうこう'},{n:'あざ'},{n:'なみだ'}];
+const MARKS=[{n:'ほくろ'},{n:'大きいほくろ'},{n:'にきび'},{n:'そばかす'},{n:'傷あと'},{n:'ばんそうこう'},{n:'あざ'},{n:'なみだ'},{n:'イボ'}];
 function drawMark(ctx,mk,sk){const k=sizeK(mk.s||0),rr=rng(900+Math.round(mk.x)*7+Math.round(mk.y)*13+mk.t);
   ctx.save();ctx.translate(mk.x,mk.y);ctx.rotate((mk.r||0)*Math.PI);ctx.scale(k,k);
   const mole=r=>{glow(ctx,0,0,r*1.7,r*1.7,[60,30,20],.35);glow(ctx,0,0,r,r,[46,24,16],.95,0,.7);glow(ctx,-r*.3,-r*.3,r*.3,r*.3,[150,110,90],.5);};
@@ -1197,6 +1197,11 @@ function drawMark(ctx,mk,sk){const k=sizeK(mk.s||0),rr=rng(900+Math.round(mk.x)*
   else if(mk.t===7){const dr=c=>{c.moveTo(0,-15);c.bezierCurveTo(1.5,-6,6.5,1,6.5,6.5);c.bezierCurveTo(6.5,12.5,-6.5,12.5,-6.5,6.5);c.bezierCurveTo(-6.5,1,-1.5,-6,0,-15);c.closePath();};
     soft(ctx,rgba(sk.dp,.35),2.5,c=>{c.translate(1,2);dr(c);});ctx.beginPath();dr(ctx);ctx.fillStyle='rgba(226,240,250,.34)';ctx.fill();ctx.lineWidth=.8;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.stroke();
     glow(ctx,-2.2,3.5,2.2,3.6,[255,255,255],.95,.3,.6);glow(ctx,2.6,8.5,2.4,1.5,[255,255,255],.5);soft(ctx,'rgba(255,255,255,.4)',1.5,c=>{c.moveTo(0,-15);c.lineTo(-.6,-36);},1.6);}
+  else if(mk.t===8){/* a wart: a raised, rough bump a little darker than the skin */const r=7.5,base=mix(sk.b,[150,108,84],.32);
+    glow(ctx,1.8,2.8,r*1.55,r*1.35,sk.dp,.42);
+    ctx.beginPath();for(let i=0;i<=24;i++){const a=i/24*6.283,q=r*(1+.09*Math.sin(a*7+1)+.06*Math.sin(a*11));if(i)ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q*.9);else ctx.moveTo(Math.cos(a)*q,Math.sin(a)*q*.9);}ctx.closePath();const gg=ctx.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r);gg.addColorStop(0,rgba(mix(base,[255,236,214],.3)));gg.addColorStop(.68,rgba(base));gg.addColorStop(1,rgba(mix(base,sk.dp,.5)));ctx.fillStyle=gg;ctx.fill();
+    for(let i=0;i<24;i++){const a=rr()*6.283,d=Math.sqrt(rr())*r*.8,x=Math.cos(a)*d,y=Math.sin(a)*d*.9,rd=1+rr()*1.4;glow(ctx,x+.5,y+.7,rd,rd,mix(base,sk.dp,.6),.55);glow(ctx,x-.35,y-.45,rd*.5,rd*.5,mix(base,[255,240,222],.4),.5);}
+    glow(ctx,-r*.38,-r*.42,r*.3,r*.2,[255,246,236],.18);}
   ctx.restore();}
 const PENS=[{n:'しわ'},{n:'かげ'},{n:'ひかり'},{n:'赤み'},{n:'毛'},{n:'黒ペン'}];
 function inkPath(c,p){if(p.length<4){c.moveTo(p[0],p[1]);c.lineTo(p[0]+.1,p[1]+.1);return;}const pts=[];for(let i=0;i<p.length;i+=2)pts.push([p[i],p[i+1]]);openPath(c,pts);}
@@ -1245,8 +1250,8 @@ function sane(o){const d=defState();try{
   }catch(e){}return d;}
 const clone=o=>JSON.parse(JSON.stringify(o));
 let ST=defState(),STATS={t0:0,picks:0};
-function save(){try{localStorage.setItem('kao.v2',JSON.stringify(ST));}catch(e){}}
-function load(){try{const s=localStorage.getItem('kao.v2');if(s){ST=sane(JSON.parse(s));return true;}}catch(e){}return false;}
+function save(){try{localStorage.setItem('kao.v2',JSON.stringify(Object.assign({mv:9},ST)));}catch(e){}}
+function load(){try{const s=localStorage.getItem('kao.v2');if(s){const o=JSON.parse(s);if(o&&!o.mv&&Array.isArray(o.marks))for(const m of o.marks)if(m&&m.t>=8)m.t++;ST=sane(o);return true;}}catch(e){}return false;}
 /* one step back */
 const HIST=[];
 function pushHist(){const s=JSON.stringify(ST);if(HIST[HIST.length-1]===s)return;HIST.push(s);if(HIST.length>40)HIST.shift();$('undo').disabled=false;}
@@ -1624,7 +1629,7 @@ function traits(st){const a=[],add=v=>{if(v&&a.length<5)a.push(v);},on=k=>st[k].
   if(!on('eye')&&!on('nose')&&!on('mouth')&&!on('brow'))a.push('のっぺらぼう');
   else{ {const e=st.eye;if(!on('eye'))add('目なし');else if(e.lid&&e.type<=2)add(LIDS[e.lid].n);else{add(EYES[e.type].n);if(e.lid)add(LIDS[e.lid].n);}}add(on('brow')?TRAIT.brow[st.brow.type]:'まゆなし');add(on('nose')?TRAIT.nose[st.nose.type]:'鼻なし');add(on('mouth')?TRAIT.mouth[st.mouth.type]:'口なし');}
   add(TRAIT.glasses[st.ex.glasses]);add(TRAIT.beard[st.ex.beard]);add(on('hair')?TRAIT.hair[st.hair.style]:'スキンヘッド');if(on('hair')&&st.hair.grey>.45)add('白髪');if(st.face.chin)add(CHINS[st.face.chin].n);else if((st.face.cleft||-1)>0)add('割れあご');add(TRAIT.face[st.face.shape]);
-  if(st.marks.some(m=>m.t<2))add('ほくろ');if(st.marks.some(m=>m.t===5))add('ばんそうこう');return a.slice(0,5);}
+  if(st.marks.some(m=>m.t<2))add('ほくろ');if(st.marks.some(m=>m.t===5))add('ばんそうこう');if(st.marks.some(m=>m.t===8))add('イボ');return a.slice(0,5);}
 const traitStr=st=>traits(st).join('・');
 /* the name of the person made: kept apart from the face, cleared by "start over" */
 let NAME='';try{NAME=cleanName(localStorage.getItem('kao.name')||'');}catch(e){}
