@@ -481,11 +481,23 @@ const SHAPES=[
  {n:'しもぶくれ',ws:174,wc:186,wm:190,wj:178,yj:648,wch:88,yc:736},
  {n:'ほっそり',ws:172,wc:160,wm:142,wj:116,yj:654,wch:46,yc:754},
 ];
+/* chin: a preset (added to the sliders) and six sliders */
+const CHINS=[{n:'そのまま'},{n:'丸いあご',cw:.5,cpt:-.55},{n:'とがったあご',cw:-.45,cpt:.95,cl:.25},{n:'四角いあご',cw:.95,cpt:-1,ey:.3},{n:'割れあご',cw:.3,cpt:-.35,cleft:1},{n:'しゃくれ',cl:1,cw:.15,cpt:-.25,jut:1},{n:'短いあご',cl:-.9,cpt:-.15},{n:'二重あご',cw:.6,cpt:-.6,cl:.45,dbl:1}];
+function chinV(st,f){const C=CHINS[st.face.chin||0]||CHINS[0];return clamp((st.face[f]||0)+(C[f]||0),-1.5,1.5);}
 function headGeo(st){const s=SHAPES[st.face.shape],F=st.face,kw=1+F.w*.09,dy=F.h*30,ck=F.cheek||0,jw=F.jaw||0,fo=F.fore||0;
   const g={ws:s.ws*(1+F.w*.035)*(1+fo*.05),wc:s.wc*kw*(1+ck*.07+fo*.02),wm:s.wm*kw*(1+ck*.1+jw*.04),wj:s.wj*kw*(1+jw*.17+ck*.03),yj:s.yj+dy*.7,wch:s.wch*(1+F.w*.05)*(1+jw*.36),yc:s.yc+dy,top:150};
+  {const C=CHINS[F.chin||0]||CHINS[0],cw=chinV(st,'cw'),cpt=chinV(st,'cpt'),cl=chinV(st,'cl'),ey=chinV(st,'ey');
+   g.wch*=Math.exp(cw*.42);g.yc+=cl*24;g.yj+=ey*30;g.yj=Math.min(g.yj,g.yc-56);g.wch=Math.min(g.wch,g.wj-8);
+   g.cpt=cpt;g.cx=clamp(F.cx||0,-1,1)*18;g.cleft=clamp(((F.cleft==null?-1:F.cleft)+1)/2+(C.cleft||0),0,1);g.jut=C.jut||0;g.dbl=C.dbl||0;}
   g.d=g.yc-742;return g;}
-function headR(g){return [[0,g.top],[g.ws*.5,g.top+13],[g.ws*.86,g.top+66],[g.ws,g.top+165],[g.ws*.975,385],[g.wc,470],[g.wm,560],[g.wj,g.yj],[lerp(g.wj,g.wch,.52)+7,lerp(g.yj,g.yc-24,.6)],[g.wch,g.yc-22],[0,g.yc]];}
-function headPts(g){const R=headR(g);const pts=R.map(p=>[CX+p[0],p[1]]);for(let i=R.length-2;i>0;i--)pts.push([CX-R[i][0],R[i][1]]);return pts;}
+function headR(g){const R=[[0,g.top],[g.ws*.5,g.top+13],[g.ws*.86,g.top+66],[g.ws,g.top+165],[g.ws*.975,385],[g.wc,470],[g.wm,560],[g.wj,g.yj],[lerp(g.wj,g.wch,.52)+7,lerp(g.yj,g.yc-24,.6)],...chinTip(g)];
+  /* a pointed chin: pull the lower outline toward a slightly full V from the jaw corner to the tip */
+  const p=Math.max(0,g.cpt||0);if(p>0)for(const q of R){if(q[1]<=g.yj||q[0]===0)continue;const t=(q[1]-g.yj)/(g.yc-g.yj),xl=g.wj*(1-t)+16*Math.sin(Math.PI*t);q[0]=lerp(q[0],xl,Math.min(1,p)*.85*(1-.45*sstep(.72,1,t)));}
+  return R;}
+function chinTip(g){const p=Math.max(0,g.cpt||0),fl=Math.max(0,-(g.cpt||0));return [[g.wch,g.yc-22+fl*6],[g.wch*(.52+.22*fl),g.yc-6+fl*4.5],[0,g.yc]];}
+/* the lower jaw can lean to one side */
+function chinShift(g,y){return g.cx?g.cx*sstep(g.yj-70,g.yc,y):0;}
+function headPts(g){const R=headR(g);const pts=R.map(p=>[CX+p[0]+chinShift(g,p[1]),p[1]]);for(let i=R.length-2;i>0;i--)pts.push([CX-R[i][0]+chinShift(g,R[i][1]),R[i][1]]);return pts;}
 function headPath(ctx,g){closedPath(ctx,headPts(g));}
 /* half width of the face at height y (for placing ears, hair, clipping) */
 function faceHalfW(g,y){const R=headR(g);
@@ -557,6 +569,12 @@ function drawHead(ctx,st,g){const sk=skinOf(st);
   glow(ctx,CX-102,535+g.d*.3,74,58,sk.red,.2);glow(ctx,CX+106,535+g.d*.3,70,58,sk.red,.17);
   glow(ctx,CX-18,292,130,70,sk.hi,.34);glow(ctx,CX-96,505+g.d*.2,52,40,sk.hi,.2);glow(ctx,CX+84,505+g.d*.2,44,36,sk.hi,.12);
   glow(ctx,CX-4,g.yc-44,46,30,sk.hi,.22);
+  if(g.jut){const my=mouthY(st,g),y=lerp(my,g.yc,.42);glow(ctx,CX+g.cx*.5,y,58,12,sk.sh,.42);glow(ctx,CX-6+g.cx,g.yc-30,56,26,sk.hi,.3);}
+  if(g.dbl){const x=CX+g.cx*.9,y=g.yc-30,w=g.wch+26;
+    soft(ctx,rgba(mix(sk.sh,sk.dp,.35),.5),5,c=>{c.moveTo(x-w,y-14);c.quadraticCurveTo(x,y+12,x+w,y-14);},3);
+    glow(ctx,x-6,y+16,w*.8,13,sk.hi,.26);glow(ctx,x,y-8,w*.9,10,sk.sh,.16);}
+  if(g.cleft>.02){const a=g.cleft,x=CX+g.cx*.95;glow(ctx,x,g.yc-14,9,15,sk.sh,.34*a);soft(ctx,rgba(mix(sk.sh,sk.dp,.3),.36*a),5,c=>{c.moveTo(x,g.yc-27);c.quadraticCurveTo(x+1,g.yc-15,x,g.yc-2);},2+a*1.4);
+    glow(ctx,x-16,g.yc-20,14,15,sk.hi,.3*a);glow(ctx,x+16,g.yc-20,13,14,sk.hi,.2*a);}
   /* temples and the sides of the forehead */
   glow(ctx,CX-g.ws+4,330,54,120,sk.sh,.2);glow(ctx,CX+g.ws-4,330,64,130,sk.sh,.28);
   /* cheek hollows */
@@ -708,7 +726,7 @@ const NOSES=[
  {n:'にんにく鼻',w:60,len:0,tip:21,nos:.85,br:.2,brw:13},
 ];
 function noseDef(st){const N=Object.assign({},NOSES[st.nose.type]),P=st.nose;
-  N.len+=(P.len||0)*18;N.tip*=1+(P.tip||0)*.34;N.br=clamp(N.br+(P.br||0)*.7,0,1.4);N.nos=clamp(N.nos+(P.nos||0)*.5,.1,1.3);return N;}
+  N.len+=(P.len||0)*18;N.tip*=1+(P.tip||0)*.34;N.br=clamp(N.br+(P.br||0)*.7,0,1.4);N.nos=clamp(N.nos+(P.nos||0)*.8,0,1.6);return N;}
 function noseY(st,g){return 560+st.nose.y*YR+g.d*.3+noseDef(st).len*.5;}
 function noseX(st){return (st.nose.x||0)*XR;}
 function noseW(st){return noseDef(st).w*sizeK(st.nose.size)*(1+st.nose.gap*.3);}
@@ -733,9 +751,9 @@ function drawNose(ctx,st,g){const sk=skinOf(st),N=noseDef(st),P=st.nose;
     soft(ctx,rgba(sk.sh,.3*a),7,c=>{c.moveTo(m*w*.8,-34);c.bezierCurveTo(m*w*1.2,-32,m*w*1.22,-4,m*w*.86,5);},6);
     glow(ctx,m*w*.74,-15,w*.2,10,sk.hi,m<0?.22:.1);
     /* nostril */
-    const nx=m*w*.46,ny=-2.5-N.nos*2,rx=w*.27,ry=3+N.nos*5.2;
+    const nx=m*w*.46,ny=-2.5-N.nos*2,rx=w*(.2+.07*N.nos),ry=1.3+N.nos*6.4,op=clamp(.4+N.nos*.65,.32,1);
     ctx.save();ctx.translate(nx,ny);ctx.rotate(-m*(.42-N.nos*.12));
-    const ng=ctx.createRadialGradient(0,0,0,0,0,1);ctx.scale(rx,ry);ng.addColorStop(0,'rgba(34,12,8,.96)');ng.addColorStop(.6,'rgba(44,16,10,.9)');ng.addColorStop(1,'rgba(70,28,18,0)');ctx.fillStyle=ng;ctx.beginPath();ctx.arc(0,0,1,0,7);ctx.fill();ctx.restore();
+    const ng=ctx.createRadialGradient(0,0,0,0,0,1);ctx.scale(rx,ry);ng.addColorStop(0,'rgba(34,12,8,'+(.96*op)+')');ng.addColorStop(.6,'rgba(44,16,10,'+(.9*op)+')');ng.addColorStop(1,'rgba(70,28,18,0)');ctx.fillStyle=ng;ctx.beginPath();ctx.arc(0,0,1,0,7);ctx.fill();ctx.restore();
     soft(ctx,rgba(sk.dp,.5),1.8,c=>{c.moveTo(m*w*.2,2.5);c.quadraticCurveTo(m*w*.5,7+N.nos*2,m*w*.8,1);},1.6);
   }
   /* the nose's shadow on the lip */
@@ -976,6 +994,22 @@ HAIRS.push({n:'バーコード',f(g){const {T,ws,eW,S,D}=hairGeo(g),fr=[];
 /* 15 shaved */
 HAIRS.push({n:'スキンヘッド',f(g){return {back:[],front:[],frontFn0(ctx,hc,q,sk){glow(ctx,CX-40,g.top+70,70,34,[255,255,255],.2);}};}});
 
+/* 16 wolf: a shaggy layered top, choppy see-through bangs, close at the cheeks and thin tails flicking out at the nape */
+HAIRS.push({n:'ウルフ',f(g){const {T,ws,eW,cW,jW,S,D}=hairGeo(g),v=40,sv=32,sx=sv+HVS/HK,fr=[],bk=[];
+  /* tails behind the neck: thin, flicking out, ragged ends */
+  for(const m of[-1,1]){
+    bk.push({k:[[P(m*(eW+sx-4),396),P(m*(eW+sx+6),500),P(m*(jW+40),640),P(m*(jW+96),780)],[P(m*(eW-6),410),P(m*(eW-4),520),P(m*(jW+10),660),P(m*(jW+54),790)]],o:{n:300,seed:160+m,dark:u=>.3+.3*u,tips:[.6,1.05],fillTo:.55,jit:7,lw:[.9,2.1],hl:.42,hlN:.3,hlA:.24,wave:{a:3,f:10}}});
+    bk.push({k:[[P(m*(eW-24),430),P(m*(eW-26),560),P(m*(jW-4),690),P(m*(jW+28),812)],[P(m*(eW-60),440),P(m*(eW-62),570),P(m*(jW-36),700),P(m*(jW-12),818)]],o:{n:180,seed:170+m,dark:u=>.55,tips:[.55,1.04],fillTo:.5,jit:7,lw:[.8,1.9],wave:{a:3,f:12}}});}
+  /* sides: fluffy at the temples, then hugging the cheeks, cut in steps */
+  for(const m of[-1,1]){
+    fr.push({k:[[P(m*2,T-v+4),S(m,v,sv,.3),S(m,v,sv,.6),S(m,v,sv,.9),S(m,v,sv,1.18),S(m,v,sv,1.44),D(m,sv+4,404),D(m,sv-8,468),[CX+m*(faceHalfW(g,520)+sx-26),528],[CX+m*(faceHalfW(g,560)+sx-44),584]],
+                [P(m*3,T-v+12),P(m*116,T+30),P(m*168,258),P(m*182,320),P(m*(eW-4),404),P(m*(eW-14),462),P(m*(cW-30),506),[CX+m*(faceHalfW(g,560)+sx-50),586]],
+                [P(m*4,T-v+22),P(m*94,T+46),P(m*142,262),P(m*156,316),P(m*(eW-26),384),P(m*(eW-34),422),P(m*(eW-40),450),P(m*(eW-44),470)]],
+      o:{n:1000,seed:150+m,hl:u=>.28+.04*u,hlN:.36,dark:u=>sstep(.55,1,u)*.4,tips:[.48,1.05],fillTo:.55,jit:6.5,lw:[.9,2.2],wave:{a:2.6,f:11},noShadow:1}});}
+  /* choppy bangs, see-through */
+  bangs(fr,g,v,140,368,0,147,{n:620,fillA:.4,fillTo:.7,jit:7,tips:[.6,1.05],lw:[1,2.4],hlN:.4,wave:{a:2.6,f:9},dark:u=>Math.pow(Math.abs(u-.5)*2,3)*.35});
+  return {back:bk,front:fr,shadow:1};}});
+
 /* stubble over the scalp */
 function stubble(ctx,g,hc,q,den){const T=g.top,ws=g.ws,rr=rng(91);
   const line=x=>{const a=Math.abs(x)/ws;return a<.6?244+a*a*30:a<.93?255+(a-.6)*140:301+(a-.93)*1500;};
@@ -1187,15 +1221,15 @@ const TOUCH=matchMedia('(pointer:coarse)').matches;
 const PARTS=['hair','brow','eye','nose','mouth'],MAXM=60,MAXI=80;
 /* a new face starts bare: the parts are put on one by one */
 function defState(){return {
-  face:{shape:0,w:0,h:0,cheek:0,jaw:0,fore:0,skin:2,sc:-1},
+  face:{shape:0,w:0,h:0,cheek:0,jaw:0,fore:0,chin:0,cw:0,cpt:0,cl:0,ey:0,cx:0,cleft:-1,skin:2,sc:-1},
   hair:{on:0,style:0,color:0,cc:-1,bang:0,len:0,vol:0,wave:0,den:0,grey:0,shine:0,blen:0,bw:0,bsw:0},
   brow:{on:0,type:0,y:0,gap:0,size:0,rot:0,thick:0,len:0,arch:0,den:0,dy:0},
   eye:{on:0,type:0,lid:0,crw:0,y:0,gap:0,size:0,rot:0,open:0,wide:0,iris:0,lash:0,dy:0,ds:0,col:0,ec:-1},
-  nose:{on:0,type:0,x:0,y:0,gap:0,size:0,rot:0,len:0,tip:0,br:0},
+  nose:{on:0,type:0,x:0,y:0,gap:0,size:0,rot:0,len:0,tip:0,br:0,nos:0},
   mouth:{on:0,type:0,x:0,y:0,gap:0,size:0,rot:0,upper:0,lower:0,lift:0,open:0,lip:0,lc:-1},
   ex:{glasses:0,gy:0,gs:0,beard:0,mole:0,age:0,cheek:0},marks:[],ink:[]};}
 function fullState(){const s=defState();for(const k of PARTS)s[k].on=1;return s;}
-const LIMITS={face:{shape:SHAPES.length,skin:SKINS.length},hair:{on:2,style:HAIRS.length,color:HAIRCOLS.length,bang:BANGS.length},brow:{on:2,type:BROWS.length},eye:{on:2,type:EYES.length,lid:LIDS.length,col:EYECOLS.length},nose:{on:2,type:NOSES.length},mouth:{on:2,type:MOUTHS.length,lip:LIPCOLS.length},ex:{glasses:GLASSES.length,beard:BEARDS.length,mole:1,age:AGES.length,cheek:CHEEKS.length}};
+const LIMITS={face:{shape:SHAPES.length,chin:CHINS.length,skin:SKINS.length},hair:{on:2,style:HAIRS.length,color:HAIRCOLS.length,bang:BANGS.length},brow:{on:2,type:BROWS.length},eye:{on:2,type:EYES.length,lid:LIDS.length,col:EYECOLS.length},nose:{on:2,type:NOSES.length},mouth:{on:2,type:MOUTHS.length,lip:LIPCOLS.length},ex:{glasses:GLASSES.length,beard:BEARDS.length,mole:1,age:AGES.length,cheek:CHEEKS.length}};
 const RGBF={sc:1,cc:1,lc:1,ec:1};
 function sane(o){const d=defState();try{
   for(const k in d){if(Array.isArray(d[k]))continue;for(const f in d[k]){const v=o&&o[k]?o[k][f]:undefined;if(typeof v!=='number'||!isFinite(v))continue;const lim=LIMITS[k]&&LIMITS[k][f];d[k][f]=RGBF[f]?clamp(Math.round(v),-1,0xffffff):lim?clamp(Math.round(v),0,lim-1):clamp(v,-1,1);}}
@@ -1272,10 +1306,12 @@ function setMute(m){MUTED=m;$('mute').textContent=m?'音 OFF':'音 ON';$('mute')
 $('mute').addEventListener('click',()=>{setMute(!MUTED);if(!MUTED)sfx.pick();});setMute(MUTED);
 
 /* ---------- the editor: steps, options, fine tuning ---------- */
-const SL={crw:'二重のはば',vol:'ボリューム',wave:'うねり',hden:'毛の量',grey:'白髪',shine:'ツヤ',blen:'前髪の長さ',bw:'前髪のはば',bsw:'流れ',y:'上下',gap:'はなれ具合',size:'大きさ',rot:'かたむき',w:'顔のはば',h:'あごの長さ',cheek:'ほおのはば',jaw:'あごのはば',fore:'おでこのはば',gapw:'横はば',x:'左右',thick:'太さ',len:'長さ',arch:'アーチ',den:'濃さ',dy:'左右の高さ',ds:'左右の大きさ',open:'開き',wide:'横はば',iris:'黒目の大きさ',lash:'まつ毛',tip:'鼻先の丸み',br:'鼻すじ',upper:'上くちびる',lower:'下くちびる',lift:'口角'};
+const SL={crw:'二重のはば',vol:'ボリューム',wave:'うねり',hden:'毛の量',grey:'白髪',shine:'ツヤ',blen:'前髪の長さ',bw:'前髪のはば',bsw:'流れ',y:'上下',gap:'はなれ具合',size:'大きさ',rot:'かたむき',w:'顔のはば',h:'顔の長さ',cheek:'ほおのはば',jaw:'えらのはば',cw:'あご先のはば',cpt:'あご先のとがり',cl:'あご先の長さ',ey:'えらの高さ',cx:'あごの左右',cleft:'割れあご',fore:'おでこのはば',gapw:'横はば',x:'左右',thick:'太さ',len:'長さ',arch:'アーチ',den:'濃さ',dy:'左右の高さ',ds:'左右の大きさ',open:'開き',wide:'横はば',iris:'黒目の大きさ',lash:'まつ毛',tip:'鼻先の丸み',nos:'鼻の穴の見え方',br:'鼻すじ',upper:'上くちびる',lower:'下くちびる',lift:'口角'};
 const sl=(k,list)=>list.map(f=>Array.isArray(f)?[k,f[0],f[1],f[2]]:[k,f,f]);
 const STEPS=[
- {id:'face',n:'りんかく',opt:{k:'face',f:'shape',list:SHAPES,crop:[CX,440,330]},sw:{k:'face',f:'skin',cf:'sc',list:SKINS,lab:'肌の色'},sl:sl('face',['w','h','cheek','jaw','fore'])},
+ {id:'face',n:'りんかく',subs:[
+   {n:'顔の形',opt:{k:'face',f:'shape',list:SHAPES,crop:[CX,440,330]},sw:{k:'face',f:'skin',cf:'sc',list:SKINS,lab:'肌の色'},sl:sl('face',['w','h','cheek','jaw','fore'])},
+   {n:'あご',opt:{k:'face',f:'chin',list:CHINS,crop:[CX,700,150]},sl:sl('face',['cw','cpt','cl','ey','cx','cleft'])}]},
  {id:'hair',n:'髪',subs:[
    {n:'髪型',opt:{k:'hair',f:'style',list:HAIRS,crop:[CX,400,350],q:.3},sw:{k:'hair',f:'color',cf:'cc',list:HAIRCOLS,lab:'髪の色'},sl:sl('hair',['len','vol','wave',['den','hden'],['grey','grey',0],'shine'])},
    {n:'前髪',opt:{k:'hair',f:'bang',list:BANGS,crop:[CX,330,230],q:.3},sl:sl('hair',['blen','bw','bsw'])},
@@ -1285,7 +1321,7 @@ const STEPS=[
  {id:'eye',n:'目',subs:[
    {n:'目の形',opt:{k:'eye',f:'type',list:EYES,crop:[CX,440,70],one:1},sw:{k:'eye',f:'col',cf:'ec',list:EYECOLS,lab:'目の色'},sl:sl('eye',['y','gap','size','rot','open','wide','iris','lash','dy','ds'])},
    {n:'まぶた（一重・二重）',opt:{k:'eye',f:'lid',list:LIDS,crop:[CX,440,70],one:1},sl:sl('eye',['crw'])}]},
- {id:'nose',n:'鼻',opt:{k:'nose',f:'type',list:NOSES,crop:[CX,520,110]},sl:sl('nose',['y','x','size',['gap','gapw'],'len','tip','br','rot'])},
+ {id:'nose',n:'鼻',opt:{k:'nose',f:'type',list:NOSES,crop:[CX,520,110]},sl:sl('nose',['y','x','size',['gap','gapw'],'len','tip','br','nos','rot'])},
  {id:'mouth',n:'口',opt:{k:'mouth',f:'type',list:MOUTHS,crop:[CX,630,112]},sw:{k:'mouth',f:'lip',cf:'lc',list:LIPCOLS,lab:'唇の色'},sl:sl('mouth',['y','x','size',['gap','gapw'],'upper','lower','lift','open','rot'])},
  {id:'ex',n:'仕上げ',subs:[
    {n:'メガネ',opt:{k:'ex',f:'glasses',list:GLASSES,crop:[CX,446,170]},sl:[['ex','gy','y'],['ex','gs','size']]},
@@ -1421,7 +1457,7 @@ function spin(){const o=curOpt();if(busy||!o)return;pushHist();const k=o.k,n=o.l
   const tick=()=>{set(other(j===D.length-1));changed();markSel(true);sfx.tick(j);if(++j<D.length)setTimeout(tick,D[j]);else setTimeout(done,120);};tick();}
 /* the whole face at once: the parts land one after another */
 function randomState(){const r=Math.random,rs=a=>Math.round((r()+r()-1)*(a||.5)*50)/50,T=fullState();
-  T.face.shape=ri(SHAPES.length);T.face.skin=ST.face.skin;T.face.sc=ST.face.sc;if(r()<.4){T.face.skin=ri(4);T.face.sc=-1;}for(const f of['w','h','cheek','jaw'])T.face[f]=rs(.6);
+  T.face.shape=ri(SHAPES.length);T.face.skin=ST.face.skin;T.face.sc=ST.face.sc;if(r()<.4){T.face.skin=ri(4);T.face.sc=-1;}for(const f of['w','h','cheek','jaw'])T.face[f]=rs(.6);if(r()<.3)T.face.chin=1+ri(CHINS.length-1);
   T.hair.style=ri(HAIRS.length);T.hair.color=r()<.6?0:r()<.7?1+ri(3):ri(HAIRCOLS.length);T.hair.bang=r()<.75?0:ri(BANGS.length);T.hair.vol=rs(.5);T.hair.wave=r()<.7?0:rs(.8);T.hair.len=rs(.4);if(r()<.15)T.hair.grey=Math.round(r()*40)/50;
   for(const k of['brow','eye','nose','mouth']){T[k].type=ri(LIMITS[k].type);T[k].y=rs(.3);T[k].size=rs(.4);T[k].gap=rs(.3);}
   T.brow.rot=rs(.25);T.eye.rot=rs(.25);T.brow.thick=rs(.4);T.eye.open=rs(.3);T.eye.dy=rs(.15);T.brow.dy=rs(.2);T.nose.len=rs(.4);T.mouth.lift=rs(.4);T.eye.col=r()<.75?0:ri(EYECOLS.length);
@@ -1576,11 +1612,11 @@ const TRAIT={brow:[null,'太眉','細眉','平行眉','アーチ眉','りりし�
   nose:[null,'小さい鼻','だんご鼻','高い鼻','低い鼻','上向きの鼻','長い鼻','大きい鼻','わし鼻','にんにく鼻'],
   mouth:[null,'うすい唇','厚い唇','大きい口','おちょぼ口','にっこり口','への字口','歯を見せる口','半開きの口','アヒル口','一文字口','たらこ唇'],
   face:[null,'丸顔','面長','ベース顔','逆三角顔','四角顔','しもぶくれ','ほっそり顔'],
-  hair:{2:'坊主',11:'おだんご',12:'パーマ',13:'アフロ',14:'バーコード',15:'スキンヘッド'},glasses:[null,'メガネ','丸メガネ','メガネ','メガネ','サングラス'],beard:[null,'青ひげ','無精ひげ','口ひげ','あごひげ','ひげ','もじゃひげ']};
+  hair:{2:'坊主',11:'おだんご',12:'パーマ',13:'アフロ',14:'バーコード',15:'スキンヘッド',16:'ウルフ'},glasses:[null,'メガネ','丸メガネ','メガネ','メガネ','サングラス'],beard:[null,'青ひげ','無精ひげ','口ひげ','あごひげ','ひげ','もじゃひげ']};
 function traits(st){const a=[],add=v=>{if(v&&a.length<5)a.push(v);},on=k=>st[k].on;
   if(!on('eye')&&!on('nose')&&!on('mouth')&&!on('brow'))a.push('のっぺらぼう');
   else{ {const e=st.eye;if(!on('eye'))add('目なし');else if(e.lid&&e.type<=2)add(LIDS[e.lid].n);else{add(EYES[e.type].n);if(e.lid)add(LIDS[e.lid].n);}}add(on('brow')?TRAIT.brow[st.brow.type]:'まゆなし');add(on('nose')?TRAIT.nose[st.nose.type]:'鼻なし');add(on('mouth')?TRAIT.mouth[st.mouth.type]:'口なし');}
-  add(TRAIT.glasses[st.ex.glasses]);add(TRAIT.beard[st.ex.beard]);add(on('hair')?TRAIT.hair[st.hair.style]:'スキンヘッド');if(on('hair')&&st.hair.grey>.45)add('白髪');add(TRAIT.face[st.face.shape]);
+  add(TRAIT.glasses[st.ex.glasses]);add(TRAIT.beard[st.ex.beard]);add(on('hair')?TRAIT.hair[st.hair.style]:'スキンヘッド');if(on('hair')&&st.hair.grey>.45)add('白髪');if(st.face.chin)add(CHINS[st.face.chin].n);else if((st.face.cleft||-1)>0)add('割れあご');add(TRAIT.face[st.face.shape]);
   if(st.marks.some(m=>m.t<2))add('ほくろ');if(st.marks.some(m=>m.t===5))add('ばんそうこう');return a.slice(0,5);}
 const traitStr=st=>traits(st).join('・');
 /* the name of the person made: kept apart from the face, cleared by "start over" */
