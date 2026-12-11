@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>満点は「慣れた人で200回に1回」。難しさの決め方｜tapitta</title>
+<meta name="description" content="tapitta のゲームは、満点が慣れた人で200回に1回くらいになるように作っている。その基準にした理由と、湯切り・ストローの袋・ラベル・ピザで、簡単すぎた所をどう直したかを数字つきでまとめる。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="満点は「慣れた人で200回に1回」。難しさの決め方｜tapitta">
+<meta property="og:description" content="tapitta のゲームは、満点が慣れた人で200回に1回くらいになるように作っている。その基準にした理由と、湯切り・ストローの袋・ラベル・ピザで、簡単すぎた所をどう直したかを数字つきでまとめる。">
+<meta property="og:url" content="https://tapitta.com/yomimono/manten-200/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://tapitta.com/yomimono/manten-200/">
+<style>
+:root{--display:"Dela Gothic One","Hiragino Sans",sans-serif;--body:"Zen Maru Gothic","Hiragino Sans",sans-serif}
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tp-bg);color:var(--tp-ink);font-family:var(--body);font-weight:500;line-height:1.7}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 12px}}
+/* Small touches: the logo letters hop, and game cards lift and press like buttons. */
+.tpLogo span{display:inline-block}
+.tpLogo:hover span,.tpLogo:active span{animation:tpHop .45s ease calc(var(--i)*45ms) both}
+@keyframes tpHop{35%{transform:translateY(-6px) rotate(-8deg)}70%{transform:translateY(1px)}}
+ul.games>li>a,.tpCards a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+@media (hover:hover){ul.games>li>a:hover,.tpCards a:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--tp-line)}}
+ul.games>li>a:active,.tpCards a:active{transform:translateY(1px) scale(.98);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.tpLogo span{animation:none!important}ul.games>li>a,.tpCards a{transition:none;transform:none!important}}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpCrumb{margin:0 0 6px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.lead a{color:var(--tp-accent);font-weight:700}
+.count{margin:14px 0 0;font-size:13px;color:var(--tp-muted);font-weight:700}
+.tpCards h2{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.cat{padding:22px 0;border-top:1px solid var(--tp-line)}
+.cat:first-of-type{margin-top:22px}
+.cat h2{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.4;margin:0 0 6px}
+.cat h2 a{color:var(--tp-ink);text-decoration:none}
+.cat h2 a:hover{color:var(--tp-accent)}
+.cat h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--tp-muted);margin-left:10px}
+.cat p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.cat .ex{margin-top:8px;font-size:13.5px;color:var(--tp-muted)}
+.cat .ex a,.others a{color:var(--tp-accent);font-weight:700}
+.others{margin:28px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.art{max-width:720px}
+.art .meta{margin:0 0 14px;font-size:12.5px;color:var(--tp-muted)}
+.art h2{font-size:19px;font-weight:900;line-height:1.5;margin:34px 0 8px;padding-top:18px;border-top:1px solid var(--tp-line)}
+.art p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+.art figure{margin:14px 0 16px}
+.art figure img{display:block;width:100%;height:auto;border:1px solid var(--tp-line);border-radius:10px;background:#fff}
+.art figcaption{margin-top:6px;font-size:12.5px;color:var(--tp-muted)}
+.art .ex{margin-top:26px;padding:14px 16px;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.art .ex a,.yl a.more{color:var(--tp-accent);font-weight:700}
+.yl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.yl a.card{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.yl a.card:hover{border-color:var(--tp-accent)}
+.yl img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff}
+.yl h2{font-size:16px;font-weight:900;line-height:1.5;margin:10px 14px 4px}
+.yl .meta{margin:0 14px 4px;font-size:12px;color:var(--tp-muted)}
+.yl p{margin:0 14px 14px;font-size:13.5px;line-height:1.7;color:var(--tp-muted)}
+.nt{padding:22px 0;border-top:1px solid var(--tp-line)}
+.nt:first-of-type{margin-top:22px}
+.nt h2{font-size:18px;font-weight:900;line-height:1.45;margin:0 0 2px}
+.nt h2 a{color:var(--tp-ink);text-decoration:none}
+.nt h2 a:hover{color:var(--tp-accent)}
+.nt .meta{margin:0 0 8px;font-size:12.5px;color:var(--tp-muted)}
+.nt p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.nt ul{margin:8px 0 0;padding-left:1.2em;max-width:680px;font-size:14px;color:var(--tp-muted)}
+.nt .ex{margin-top:8px;font-size:13.5px}
+.nt .ex a{color:var(--tp-accent);font-weight:700}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted)}
+footer a{color:var(--tp-muted);margin-right:16px}
+a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ"><span style="--i:0">t</span><span style="--i:1">a</span><span style="--i:2">p</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">t</span><span style="--i:6">a</span></a><nav aria-label="サイトメニュー"><a href="/">ゲーム</a><a href="/category/">カテゴリ</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">運営者情報</a></nav></div></header>
+<div class="wrap">
+<main>
+<article class="art"><p class="tpCrumb"><a href="/yomimono/">読みもの</a></p>
+<h1>満点は「慣れた人で200回に1回」。難しさの決め方</h1>
+<p class="meta">2026年12月11日 · kzaaa00</p>
+<p>tapitta のゲームは、どれも満点（100%やズレ0）が「慣れた人で200回に1回」くらいになるように作っている。最初からそうだったわけではない。作ってみると簡単すぎた、ゆっくりやれば誰でも満点が取れた、ということが何度もあった。この基準にした理由と、簡単すぎた所をどう直したかを、4つのゲームで並べてみる。</p>
+<h2>なぜ「200回に1回」か</h2>
+<p>数秒で終わるゲームは、何度もくり返して遊ばれる。満点がすぐ出てしまうと、2回目からやる理由がなくなる。逆に、いつまでも出ないと、あきらめてしまう。</p>
+<p>最初に作ったゲームは、もっと簡単だった。もっともっと難しくしていいと思って、目安を決めた。慣れた人がねらって、200回に1回くらい満点が出る。はじめての人には、ほとんど出ない。そのかわり、99%台のような「あと少し」はよく出るようにしている。%を小数1桁まで出しているのは、そのためだ。</p>
+<p>公開する前には、人の手のぶれを入れた計算で、満点が何回に1回出るかを確かめている。慣れた人のぶれは、タップのタイミングなら0.025秒くらい、速さや強さなら1割くらいと置いている。</p>
+<h2>湯切り：傾け続けられるなら、簡単すぎる</h2>
+<figure><img src="/yugiri/play.png" alt="カップ焼きそばの容器を傾けて、シンクにお湯を捨てているゲーム画面" width="1200" height="630" loading="lazy" decoding="async"><figcaption>「カップ焼きそばの湯切り」の画面。</figcaption></figure>
+<p>このサイトの最初の本命として作ったのが、カップ焼きそばの湯切りだ。最初の版は、容器を傾けている間お湯が出ていく作りだった。</p>
+<p>遊んでみると、少しずつ傾けて、様子を見ながら止めれば、誰でもうまくいく。それでは腕の差が出ない。そこで、容器を1回シュッとはじくだけで湯切りが終わる形に変えた。弱いとお湯が残り、強いと麺がシンクへ逃げる。1回で決めるしかないので、加減が腕になる。</p>
+<p>同じころ、1回ごとに隠れた設定が変わる仕組みもやめた。毎回同じ条件で、上達が結果に出るようにするためだ。</p>
+<h2>ストローの袋：2回に1回だった満点を、230回に1回へ</h2>
+<figure><img src="/strawbukuro/play.png" alt="テーブルの上で、ストローの袋を指で縮めているゲーム画面" width="1200" height="630" loading="lazy" decoding="async"><figcaption>「ストローの袋」のゲームの画面。</figcaption></figure>
+<p>ストローの袋を指でなぞって縮め、限界の2cmでぴたっと止めるゲームだ。最初の案は、持ち時間が2.4秒で、99%以上なら満点にしていた。</p>
+<p>計算で確かめると、慣れた人なら2回に1回は満点になった。持ち時間に余裕がありすぎて、ゆっくり押せば破れないからだ。</p>
+<p>そこで、持ち時間を1.8秒に縮め、満点は100.0%だけにし、限界の線を0.8mmこえても破れるようにした。全力ぎりぎりで押すと1.5秒ほどかかるので、ほとんど余裕がない。直したあとの計算では、慣れた人で満点はおよそ230回に1回、破るのは8回に1回くらいになった。</p>
+<h2>ラベル：ゆっくりやれば誰でもできるなら、次はタイム</h2>
+<figure><img src="/label/play.png" alt="ペットボトルのラベルを、ミシン目にそって指で引きはがしているゲーム画面" width="1200" height="630" loading="lazy" decoding="async"><figcaption>「ペットボトルのラベル」のゲームの画面。</figcaption></figure>
+<p>ペットボトルのラベルを、ミシン目にそって一回で全部はがすゲームだ。最初の版は、引く速さが結果に関係なかった。</p>
+<p>遊んでみると、ゆっくり引けば、裂け目を見ながら向きを直せる。誰でも100%になってしまい、つまらなかった。</p>
+<p>そこで、引く速さが速いほど、同じずれでもちぎれやすくした。0.5秒で引ききるペースだと、ゆっくりのときの2倍ちぎれやすい。全部はがせたら、次はかかった時間で勝負になる。それでも、ゆっくり引くときの難しさは最初の版と変えていない。</p>
+<h2>ピザ：見た目を見ながら近づけば満点、を防ぐ</h2>
+<figure><img src="/pizza/play.png" alt="ピザを1切れ持ち上げて、チーズが長くのびているゲーム画面" width="1200" height="630" loading="lazy" decoding="async"><figcaption>「ピザのチーズ」のゲームの画面。</figcaption></figure>
+<p>ピザのチーズを、ちぎれる直前までのばすゲームだ。ちぎれる長さは毎回変わるので、チーズが細くなる様子と、まわりの糸が切れていく様子を見て判断する。</p>
+<p>ただ、それだと、見た目を見ながら1ミリずつ近づければ必ず満点になってしまう。そこで、最後のほんの少しは、チーズの太さが変わらないようにした。最後は見た目ではなく、度胸で決める。</p>
+<p>「ある太さになったら必ずはなす」という安全な作戦では、95%以上は出ない。慣れた人で満点はおよそ210回に1回、9回に1回くらいはちぎる。</p>
+<h2>まとめ：安全な作戦では勝てないように</h2>
+<p>4つに共通しているのは、「安全な作戦で勝てるなら、簡単すぎる」ということだ。傾け続ける、ゆっくり押す、ゆっくり引く、少しずつ近づける。どれも、やればできてしまう作戦だった。</p>
+<p>今は新しいゲームを出す前に、ずっと弱め、ずっと遅めといった安全な作戦で95%以上が出ないことを、必ず確かめている。出るなら公開しない。難しくしたぶん、外れたときに「運のせい」に見えないようにすることも大事で、その話は前の記事に書いた。</p>
+<p class="ex"><a href="/yugiri/">湯切りのゲームを遊ぶ</a><a href="/strawbukuro/">ストローの袋のゲームを遊ぶ</a><a href="/label/">ラベルのゲームを遊ぶ</a><a href="/pizza/">ピザのゲームを遊ぶ</a><a href="/yomimono/onaji-tsumori/">「同じつもりなのに、結果が違う」を直していった記録</a><a href="/yomimono/">読みものの一覧</a></p>
+</article>
+</main>
+<footer><a href="/">ゲーム一覧</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" lang="en">English</a><br>© 2026 kzaaa00</footer>
+</div>
+<script src="/ads/ads.js" defer></script>
+</body>
+</html>
