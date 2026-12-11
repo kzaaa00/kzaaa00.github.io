@@ -2154,5 +2154,450 @@
     ]
    ]
   ]
+ },
+ "bucketswing": {
+  "facts": [
+   [
+    "Controls",
+    "Draw circles"
+   ],
+   [
+    "Score",
+    "Slowness (%)"
+   ]
+  ],
+  "shot": "A person in a garden swinging a blue bucket of water up over their head with one hand",
+  "shot_cap": "The game screen. The yellow section around the top is where the water either stays in or comes down.",
+  "notes": [
+   [
+    "Why a bucket",
+    [
+     "Swing a full bucket of water in a big circle and the water stays in. Most people have tried it as a kid, or watched someone do it. The title alone tells you what happens if it goes wrong.",
+     "The slower you go over the top, the higher your score, so the greedier you get, the more likely you are to get soaked."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Put a finger on the screen and draw circles. The bucket turns around the shoulder by the same angle as your finger. Either direction is fine.",
+     "If the bucket gets through the top 60 degrees (the yellow section) within 0.267 seconds, the water stays in. That is about one loop every 1.6 seconds. Any slower and the water lands on your head. Holding the bucket above shoulder height for 0.45 seconds also drops the water.",
+     "You take it over your head three times. Each time, the game measures how much faster than the limit you went over the top, and calls that your margin. If the three margins add up to 5.0% or less, it is a perfect score. Each extra 1% costs 0.3 points."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was checked with calculations that include realistic hand wobble. A practiced player aiming just above the limit gets a perfect score about once in 210 tries, but more than half the time they push it too far and get soaked.",
+     "The safe plan, swinging 30% faster than the limit, keeps you dry but stops at about 74%."
+    ]
+   ],
+   [
+    "Why 3D",
+    [
+     "The bucket passes beside the body and goes up over the head, so depth helps. The falling water and the soaked, shivering person also read better in 3D. The person is drawn with a free (CC0) 3D human model.",
+     "Once in a while you get a different look, like a Santa outfit, a snowy day or a robot. Only the look changes. The scoring stays the same."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Friends with physics",
+     "Perfect"
+    ],
+    [
+     "Living on the edge",
+     "95% or more"
+    ],
+    [
+     "Nerves of steel",
+     "85% or more"
+    ],
+    [
+     "Playing it safe",
+     "70% or more"
+    ],
+    [
+     "Too much spin",
+     "45% or more"
+    ],
+    [
+     "Basically a fan",
+     "Under 45%"
+    ],
+    [
+     "Soaked on loop one",
+     "Water came down on loop 1"
+    ],
+    [
+     "Got greedy",
+     "Water came down on loop 2"
+    ],
+    [
+     "Relaxed too soon",
+     "Water came down on loop 3"
+    ],
+    [
+     "Basically a shower",
+     "30% or more too slow"
+    ],
+    [
+     "Paused at the top",
+     "Stopped near the top"
+    ]
+   ]
+  ]
+ },
+ "pedalshin": {
+  "facts": [
+   [
+    "Controls",
+    "Three timed taps"
+   ],
+   [
+    "Score",
+    "Push-off score (%)"
+   ]
+  ],
+  "shot": "A person on a bike on a quiet morning street, about to put a foot on the pedal",
+  "shot_cap": "The game screen. The yellow triangle by the chainring marks where to stomp.",
+  "notes": [
+   [
+    "Why a shin",
+    [
+     "You go to push off, your foot slips, and the pedal swings round into your shin. If you have ridden a bike, you have probably done it at least once.",
+     "Miss, and the shin turns red and tears fly. A body reacting is funnier than an object breaking, so that is the kind of topic these games use."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The right pedal is spinning backward, one turn every 0.95 seconds. Tap the moment it comes straight ahead, to the yellow triangle, and the right foot stomps down. For the first stomp you can wait as many turns as you like.",
+     "Once the bike moves, the crank speeds up. Tap again when the left pedal comes straight ahead, then once more for the right pedal. Each stomp is measured by the crank angle at the moment you tap.",
+     "If any stomp is more than 36 degrees off, your foot slips, the pedal hits your shin, and you get 0%. If the three misses add up to 3.5 degrees or less, it is a perfect score. Each extra degree costs 1 point."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was checked with calculations that include realistic timing errors. A practiced player gets a perfect score about once in 160 tries. A first-time player, about once in several thousand.",
+     "There is no safe plan here. Early and late cost the same, so the only thing to do is aim for straight ahead."
+    ]
+   ],
+   [
+    "The miss",
+    [
+     "Whichever stomp you miss, the pedal hits the near (right) leg. On the far leg, the bike would hide the hit.",
+     "Once in a while you get a different look, like a bike with a flower basket, a snowy morning or a neon night. Only the look changes."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Pedal whisperer",
+     "Perfect"
+    ],
+    [
+     "Green light rocket",
+     "95% or more"
+    ],
+    [
+     "Smooth starter",
+     "85% or more"
+    ],
+    [
+     "Gets going fine",
+     "70% or more"
+    ],
+    [
+     "A bit wobbly",
+     "45% or more"
+    ],
+    [
+     "Wobbly start",
+     "Under 45%"
+    ],
+    [
+     "Shin on step one",
+     "Missed stomp 1"
+    ],
+    [
+     "Lost it on the left",
+     "Missed stomp 2"
+    ],
+    [
+     "One stomp short",
+     "Missed stomp 3"
+    ],
+    [
+     "Not even looking",
+     "90 degrees or more off"
+    ]
+   ]
+  ]
+ },
+ "bunkbed": {
+  "facts": [
+   [
+    "Controls",
+    "Flick up (three times)"
+   ],
+   [
+    "Score",
+    "Closeness (%)"
+   ]
+  ],
+  "shot": "A person sitting up in the bottom bunk, their head just under the bunk above",
+  "shot_cap": "The game screen. Each time you sit up, a red tag shows the gap between your head and the bunk above.",
+  "notes": [
+   [
+    "Why a bunk bed",
+    [
+     "You sit up too fast in the bottom bunk and bonk your head. Anyone who has slept in a bunk bed has probably done it.",
+     "Hit it and stars fly, and you fall back holding your head."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "Flick up quickly anywhere on the screen to sit up. Only the speed in the last 0.1 seconds before your finger leaves the screen counts. How far your finger moved does not matter.",
+     "How high your head goes grows with the square of the flick speed. At one speed your head just touches the bunk above. Any faster and you hit it, for 0%.",
+     "The alarm rings three times. If the three gaps add up to 3.0 cm or less, it is a perfect score. Each extra cm costs 0.7 points."
+    ]
+   ],
+   [
+    "It started with one flick",
+    [
+     "At first there was only one flick. When we ran the numbers, a practiced player got a perfect score once in 104 tries and a first-time player once in 542. That was not much of a gap.",
+     "So it became three flicks added together: wake up, snooze, wake up again. Now a practiced player gets a perfect score about once in 150 tries, and a first-time player less than once in 20,000.",
+     "Flicking at about 85% of the bonk speed to stay safe stops at around 80%."
+    ]
+   ],
+   [
+    "Small fixes",
+    [
+     "The camera sits level with the underside of the top bunk, so the bottom edge of the board is the line you must not cross.",
+     "Before release, the start screen did not say where to flick. A small moving picture of a finger flicking up was added, and three circles now show which wake-up you are on."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Master of the near miss",
+     "Perfect"
+    ],
+    [
+     "By a hair",
+     "95% or more"
+    ],
+    [
+     "Morning person",
+     "85% or more"
+    ],
+    [
+     "Playing it safe",
+     "70% or more"
+    ],
+    [
+     "Still sleepy",
+     "45% or more"
+    ],
+    [
+     "Basically still asleep",
+     "Under 45%"
+    ],
+    [
+     "Bonk on the first ring",
+     "Hit your head on ring 1"
+    ],
+    [
+     "Bonk after the snooze",
+     "Hit your head on ring 2"
+    ],
+    [
+     "Got cocky on the last one",
+     "Hit your head on ring 3"
+    ],
+    [
+     "Full-speed headbutt",
+     "25% or more over the bonk speed"
+    ]
+   ]
+  ]
+ },
+ "juicebox": {
+  "facts": [
+   [
+    "Controls",
+    "Hold, then let go"
+   ],
+   [
+    "Score",
+    "Box emptied (%)"
+   ]
+  ],
+  "shot": "A person on a sofa at night drinking a juice box through a straw, a baby asleep next to them",
+  "shot_cap": "The game screen. The box caves in more as you drink.",
+  "notes": [
+   [
+    "Why a juice box",
+    [
+     "A juice box always makes that slurp on the last sip. And somehow, the quieter you need to be, the more you want to finish it.",
+     "The one you might wake is a baby who has finally fallen asleep. A meeting or a library was another option, but a baby waking up and crying is clear in a single picture."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "You sip only while you hold the screen. Let go and you are done, with no second sip. The 200 ml box empties exactly 1.6 seconds after you start.",
+     "Juice still in the straw keeps coming for 0.12 seconds after you let go. So to finish without a slurp, you have to let go by 1.48 seconds.",
+     "Your score is based on what is left. Each ml left costs 2 points, and under 0.1 ml is a perfect score. Keep sucking on an empty box and it slurps, for 0%. There are no numbers or gauges, so you have to let go by watching how the box caves in."
+    ]
+   ],
+   [
+    "How often a perfect score happens",
+    [
+     "Before release, the game was checked with calculations that include realistic timing errors. A practiced player gets a perfect score about once in 200 tries. But the closer you aim, the easier it is to slurp, and about 1 in 6 tries ends with a slurp.",
+     "Letting go 0.12 seconds early to stay quiet stops at about 70%."
+    ]
+   ],
+   [
+    "Why it got shorter",
+    [
+     "The first version was 250 ml over 2.0 seconds. The trouble was that a miss did not happen within the first 2 seconds, so a short video could not show it. It was cut to 200 ml over 1.6 seconds.",
+     "The box has a fruit picture instead of words, so the same art works in every language."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Not a drop left",
+     "Perfect"
+    ],
+    [
+     "Last-sip master",
+     "95% or more"
+    ],
+    [
+     "Almost bone dry",
+     "85% or more"
+    ],
+    [
+     "Left a sip behind",
+     "70% or more"
+    ],
+    [
+     "Some left at the bottom",
+     "45% or more"
+    ],
+    [
+     "Plenty left over",
+     "Under 45%"
+    ],
+    [
+     "Quit halfway",
+     "0%, drank at least half"
+    ],
+    [
+     "Just a taste",
+     "0%, drank less than half"
+    ],
+    [
+     "A tiny slurp",
+     "Slurped under 0.12 s"
+    ],
+    [
+     "Slurped it",
+     "Slurped under 0.35 s"
+    ],
+    [
+     "Full-power slurp",
+     "Slurped 0.35 s or more"
+    ]
+   ]
+  ]
+ },
+ "toybricks": {
+  "facts": [
+   [
+    "Controls",
+    "Remember, then tap one step at a time"
+   ],
+   [
+    "Score",
+    "Rooms cleared (0 to 10)"
+   ]
+  ],
+  "shot": "A child's room at night seen from above, with toy bricks scattered on the floor",
+  "shot_cap": "The game screen. Remember where the bricks are while the light is on.",
+  "notes": [
+   [
+    "Why toy bricks",
+    [
+     "Stepping on a toy brick in the dark, barefoot, in the middle of the night. If there are kids in the house, it has probably happened.",
+     "Most games on this site are one move and a percentage. This one is different: you remember first, then walk several steps where you cannot see."
+    ]
+   ],
+   [
+    "How the score works",
+    [
+     "The light is on for just 1.35 seconds, and you cannot move while it is on. When it goes dark, tap where you want to put your foot, one step at a time. A step reaches up to 100 (the room is 300 wide).",
+     "If your foot touches a brick at all, that is it. Stepping over one is fine. Reach the hallway at the top and you move on to the next room.",
+     "Room 1 has 10 bricks. Each room adds 2 bricks and 0.04 seconds less light, so room 10 has 28 bricks and 0.99 seconds. The layout changes every time, but the number of bricks and the light time stay the same, so the difficulty is the same."
+    ]
+   ],
+   [
+    "Too few bricks at first",
+    [
+     "At first, room 1 had only 6 bricks. When we ran the numbers, walking straight ahead without looking got through 2.2 rooms on average, and got through all 10 once in 375 tries. So the feet and bricks were made bigger, and room 1 got 10 bricks.",
+     "Now, walking without looking ends in room 1 half the time. A practiced player clears all 10 rooms about once in 375 to 750 tries.",
+     "There is no time limit in the dark. Thinking before each step is more fun than rushing."
+    ]
+   ]
+  ],
+  "ranks": [
+   "Result titles",
+   [
+    [
+     "Not a scratch",
+     "All 10 rooms"
+    ],
+    [
+     "Almost made it",
+     "9 rooms"
+    ],
+    [
+     "Night vision",
+     "7 rooms or more"
+    ],
+    [
+     "Used to the dark",
+     "5 rooms or more"
+    ],
+    [
+     "Midnight screamer",
+     "3 rooms or more"
+    ],
+    [
+     "Sore feet",
+     "1 room or more"
+    ],
+    [
+     "One step, one brick",
+     "Stepped on one on your first step"
+    ],
+    [
+     "Stuck in room one",
+     "Stepped on one in room 1"
+    ]
+   ]
+  ]
  }
 }
