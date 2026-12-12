@@ -466,12 +466,14 @@ const SH2=document.createElement('div');SH2.id='jkShare';SH2.hidden=true;
 SH2.innerHTML=`<div><button type="button" class="btn x" data-k="post">${escH(S2.sh2Post)}</button><button type="button" class="btn x" data-k="quote">${escH(S2.sh2Quote)}</button></div><p>${escH(S2.sh2Note)}</p>`;
 $('shareX').after(SH2);
 function xPostUrl(){return 'https://x.com/'+XUSER+'/status/'+XPOST;}
-function quoteText(){return shareText()+'\n'+xPostUrl();}
+/* quoting: the quoted post links to the game, so the game's own URL is left out */
+function quoteBody(){return shareText().split(SHARE_URL).join('').replace(/\s+$/,'');}
+function quoteText(){return quoteBody()+'\n'+xPostUrl();}
 function xOpen(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
 async function shareQuote(){const text=quoteText();
   if(canShareFile()){try{await navigator.share({files:[G.cardFile],text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
   if(canShareText()){try{await navigator.share({text});return;}catch(e){if(e&&e.name==='AbortError')return;}}
-  xOpen('https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(xPostUrl()));}
+  xOpen('https://x.com/intent/post?text='+encodeURIComponent(quoteBody())+'&url='+encodeURIComponent(xPostUrl()));}
 SH2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G.res)return;if(b.dataset.k==='post')$('shareX').click();else shareQuote();});
 function setXpost(v){v=String(v||'');if(!/^\d{5,25}$/.test(v))return false;XPOST=v;SH2.hidden=false;$('result').classList.add('sh2');return true;}
 try{if(!setXpost(window.__XPOST||new URLSearchParams(location.search).get('xpost')))
