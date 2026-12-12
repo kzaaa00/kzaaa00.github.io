@@ -75,6 +75,7 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [hanme](https://tapitta.com/hanme/)
 - [ojigi](https://tapitta.com/ojigi/)
 - [poribukuro](https://tapitta.com/poribukuro/)
+- [kamihikouki](https://tapitta.com/kamihikouki/)
 
 ## 英語版（/en/）
 
