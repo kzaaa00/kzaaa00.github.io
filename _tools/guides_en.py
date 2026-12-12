@@ -490,4 +490,22 @@ G = {
         'In every group photo, somehow you are the one caught mid-blink. Finish a blink just before the shutter and your eyes stay open for the shot. This game is about hitting that moment.',
         'Even a practiced player gets a perfect score only about once in 200 tries.',
     ]),
+'producebag': dict(
+    play=[
+        'You are at the bagging counter, trying to open a thin plastic produce bag. Move your finger left and right in small strokes anywhere on the screen. The shopper\'s right thumb moves by the same amount and rubs the mouth of the bag.',
+        'One rub is the motion until your finger turns around. If the speed of a rub (its length divided by its time) is between 3 and 9 cm per second, the front film slides by that length and the mouth parts a little. A single rub slides the film 1.5 cm at most. Once it has slid 20 cm in total, the bag pops open.',
+        'A rub faster than 9 cm per second just skids over the film and nothing moves. A skid squeaks and adds a drop of sweat. On the third skid the shopper gives up and licks a finger, and the score is 0. A rub slower than 3 cm per second does not move the film either.',
+        'Your result is the bag score. It depends on the time from your first touch until the bag opens. 2.5 seconds or less is a perfect score, and every 0.01 seconds over that costs 0.5 points. If the bag is still shut after 4.5 seconds, the finger gets licked and the score is 0.',
+    ],
+    tips=[
+        'Big fast strokes skid. Small, busy rubs about the width of your finger are the quickest way in.',
+        'Slow, wide strokes never skid, but one rub only slides the film 1.5 cm, so they take too long.',
+        'Up to two skids cost you no points, only the time of the wasted rubs.',
+        'The result shows the average speed of your rubs. See how close you were to the 9 cm per second limit and adjust the size of your rubs.',
+        'You can lift your finger and carry on rubbing. The clock keeps running.',
+    ],
+    about=[
+        'Those thin bags for produce: you can barely tell which end opens, and dry fingers get nowhere. With a line forming behind you, licking a finger starts to look tempting. This game is that moment.',
+        'Even a practiced player gets a perfect score only about once in 130 tries.',
+    ]),
 }

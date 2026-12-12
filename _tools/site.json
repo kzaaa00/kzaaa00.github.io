@@ -321,6 +321,16 @@
    "date": "2026-12-12",
    "en": "yearbook",
    "en_date": "2026-12-12"
+  },
+  "ojigi": {
+   "cat": "control",
+   "date": "2026-12-12"
+  },
+  "poribukuro": {
+   "cat": "control",
+   "date": "2026-12-12",
+   "en": "producebag",
+   "en_date": "2026-12-12"
   }
  },
  "en_only": {

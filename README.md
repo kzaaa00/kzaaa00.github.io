@@ -73,6 +73,8 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [tobioki](https://tapitta.com/tobioki/)
 - [kao](https://tapitta.com/kao/)
 - [hanme](https://tapitta.com/hanme/)
+- [ojigi](https://tapitta.com/ojigi/)
+- [poribukuro](https://tapitta.com/poribukuro/)
 
 ## 英語版（/en/）
 
@@ -103,3 +105,4 @@ AdSense のタグ（head の adsbygoogle.js）は、文章のあるページだ�
 - [juicebox](https://tapitta.com/en/juicebox/)（日本語版 zuzu）
 - [bunkbed](https://tapitta.com/en/bunkbed/)（日本語版 tobioki）
 - [yearbook](https://tapitta.com/en/yearbook/)（日本語版 hanme）
+- [producebag](https://tapitta.com/en/producebag/)（日本語版 poribukuro）
