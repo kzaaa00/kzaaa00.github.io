@@ -245,6 +245,11 @@ html.inx #nameBox{padding-top:calc(9vh + env(safe-area-inset-top,0px))}
 #jkShare>div{display:flex;gap:8px}
 #jkShare .btn{flex:1 1 0;width:auto;min-width:0;padding:15px 0;font-size:16px;white-space:nowrap}
 
+/* zoom button: in the top row, left of the sound button */
+#zoom{position:absolute;right:76px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;background:rgba(255,255,255,.88);border:1px solid rgba(0,0,0,.18);color:var(--ink);border-radius:999px;font:700 11px var(--body);padding:4px 10px 4px 24px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f2a4d' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l5.5 5.5M7 10h6M10 7v6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:7px 50%;background-size:13px}
+#zoom.on{background-color:#1f2a4d;color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l5.5 5.5M7 10h6'/%3E%3C/svg%3E")}
+#zoom[hidden]{display:none}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2540616238933875" crossorigin="anonymous"></script>
 <!--tpDocCss:v2--><link rel="canonical" href="https://tapitta.com/kao/">
@@ -350,6 +355,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
   </div>
   <button id="dice" type="button" hidden>おまかせで作る</button>
   <button id="undo" type="button" hidden disabled>1つ戻す</button>
+  <button id="zoom" type="button" hidden aria-pressed="false">拡大</button>
 
   <div id="title" class="panel"><div class="tcard">
     <h1>自分の顔を<br>作って晒せ</h1>
@@ -1415,7 +1421,7 @@ function hintText(){const u=curSub(),o=u.opt;
   if(dragHint&&isMov())return ['指でつかんで動かす。2本指で大きさ・かたむき','up'];return null;}
 function showHint(){const h=$('hint');if(MODE!=='edit'){h.hidden=true;return;}const t=hintText();if(!t){h.hidden=true;return;}h.textContent=t[0];h.className=t[1];h.hidden=false;}
 function changed(){syncLayers(ST);dirty=true;}
-function goStep(i,snd){STEP=i;SUB=0;PM=0;SELM=-1;if(snd)sfx.tab();renderStep();}
+function goStep(i,snd){STEP=i;SUB=0;PM=0;SELM=-1;if(snd)sfx.tab();renderStep();if(ZOOM){const t=zoomTarget();ZOOM.x=t[0];ZOOM.y=t[1];dirty=true;}}
 function renderStep(){const s=STEPS[STEP],u=curSub(),o=u.opt,fine=(u.sl||[]).length>0;if(!fine)PM=0;
   [...$('edTabs').children].forEach((b,i)=>{b.classList.toggle('on',i===STEP);b.classList.toggle('done',i!==STEP&&stepDone(i));});
   $('edSub').hidden=!s.subs;if(s.subs)$('edSub').innerHTML=s.subs.map((v,i)=>`<button type="button" data-i="${i}" class="${i===SUB?'on':''}">${escH(v.n)}</button>`).join('');
@@ -1502,14 +1508,34 @@ function photoRect(){const cb=cv.getBoundingClientRect();let top,bot,want;
   else if(SHOOT){/* the shot: the panel is gone, the photo comes to the middle */const e=window.__noAnim?1:Math.min(1,(performance.now()-SHOOT.t)/420),k=1-Math.pow(1-e,3),F=SHOOT.from,cr=CROPS.full,aw=VW-36,ah=VH-150;let w=aw,h=w*cr.h/cr.w;if(h>ah){h=ah;w=h*cr.w/cr.h;}
     const T={x:(VW-w)/2,y:56+(ah-h)/2,w,h},c={};for(const a of['x','y','w','h'])c[a]=lerp(F.crop[a],cr[a],k);CROP=c;PR={x:lerp(F.x,T.x,k),y:lerp(F.y,T.y,k),w:lerp(F.w,T.w,k),h:lerp(F.h,T.h,k),crop:c};return PR;}
   else{const tc=document.querySelector('#title .tcard').getBoundingClientRect();bot=tc.top-cb.top-12;top=48;want=CROPS.title;}
-  if(!CROP||MODE!=='edit'||window.__noAnim)CROP=Object.assign({},want);
+  if(MODE==='edit'&&ZOOM)want=zoomCrop(want);
+  if(!CROP||MODE!=='edit'||window.__noAnim||(GEST&&GEST.kind==='view'))CROP=Object.assign({},want);
   else if(!GEST){let far=0;for(const k of['x','y','w','h']){const d=want[k]-CROP[k];far=Math.max(far,Math.abs(d));CROP[k]+=d*.24;}if(far>.5)dirty=true;else CROP=Object.assign({},want);}
   const crop=CROP,availH=Math.max(100,bot-top),availW=VW-(top<40?250:28);
   let h=availH,w=h*crop.w/crop.h;if(w>availW){w=availW;h=w*crop.h/crop.w;}
   PR={x:(VW-w)/2,y:top+(availH-h)/2,w,h,crop};return PR;}
+/* zoom: a closer look for fine work (make-up, moles, the eyes). The button zooms on the part of the open step;
+   two fingers on the photo (not on a part) pinch the zoom and move around */
+var ZOOM=null;const ZMAX=3.2;
+function zoomCrop(b){const z=ZOOM,w=Math.max(140,b.w/z.s),h=w*b.h/b.w,x=clamp(z.x-w/2,0,PW-w),y=clamp(z.y-h/2,0,PH-h);z.x=x+w/2;z.y=y+h/2;return {x,y,w,h};}
+function zoomTarget(){const g=headGeo(ST),id=STEPS[STEP].id;
+  if(curSub().tool==='mark'&&SELM>=0&&ST.marks[SELM])return [ST.marks[SELM].x,ST.marks[SELM].y];
+  if(id==='brow')return [CX,browY(ST,g)+12];if(id==='eye')return [CX,eyeY(ST,g)];if(id==='nose')return [CX+noseX(ST),noseY(ST,g)-20];if(id==='mouth')return [CX+mouthX(ST),mouthY(ST,g)];
+  if(id==='hair')return [CX,300];if(id==='face')return [CX,600];return [CX,500];}
+function setZoom(on){if(on){const t=zoomTarget();ZOOM={s:2.2,x:t[0],y:t[1]};}else ZOOM=null;sfx.tab();dirty=true;zoomBtn();}
+function zoomBtn(){const b=$('zoom');if(!b)return;const show=MODE==='edit'&&!SHOOT;b.hidden=!show;b.textContent=ZOOM?'全体':'拡大';b.classList.toggle('on',!!ZOOM);b.setAttribute('aria-pressed',ZOOM?'true':'false');}
+function placeZoomBtn(r){/* the button sits in the top row (it covered parts when it was on the photo) */}
+$('zoom').addEventListener('click',()=>{if(MODE!=='edit'||busy)return;setZoom(!ZOOM);});
+function startView(){const a=[...PT.values()],m=[(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2],d=Math.hypot(a[1].x-a[0].x,a[1].y-a[0].y)||1,b=cv.getBoundingClientRect();
+  if(!ZOOM){const base=PR.crop;ZOOM={s:1,x:base.x+base.w/2,y:base.y+base.h/2};}
+  const k=PR.crop.w/PR.w,cx=PR.x+PR.w/2+b.left,cy=PR.y+PR.h/2+b.top;
+  GEST={kind:'view',s0:ZOOM.s,d0:d,ax:PR.crop.x+PR.crop.w/2+(m[0]-cx)*k,ay:PR.crop.y+PR.crop.h/2+(m[1]-cy)*k,w0:PR.crop.w*ZOOM.s,moved:true};dirty=true;}
+function moveView(){const G=GEST,a=[...PT.values()],m=[(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2],d=Math.hypot(a[1].x-a[0].x,a[1].y-a[0].y)||1,b=cv.getBoundingClientRect();
+  ZOOM.s=clamp(G.s0*d/G.d0,1,ZMAX);const k=Math.max(140,G.w0/ZOOM.s)/PR.w,cx=PR.x+PR.w/2+b.left,cy=PR.y+PR.h/2+b.top;
+  ZOOM.x=G.ax-(m[0]-cx)*k;ZOOM.y=G.ay-(m[1]-cy)*k;dirty=true;}
 function draw(now){const x=cx2;x.setTransform(DPR,0,0,DPR,0,0);
   const bg=x.createLinearGradient(0,0,0,VH);bg.addColorStop(0,'#d9d2c7');bg.addColorStop(1,'#c9c0b3');x.fillStyle=bg;x.fillRect(0,0,VW,VH);
-  const r=photoRect(),b=Math.max(4,r.w*.028),k=r.w/r.crop.w;
+  const r=photoRect(),b=Math.max(4,r.w*.028),k=r.w/r.crop.w;placeZoomBtn(r);
   let sB=1,ang=0;if(BUMP){const u=(now-BUMP)/210;if(u<1){sB=1+.02*Math.sin(u*Math.PI);dirty=true;}else BUMP=0;}
   const sdt=SHOOT?now-SHOOT.t:-1;if(sdt>SHOT_AT){const u=Math.min(1,(sdt-SHOT_AT)/360),e=1-Math.pow(1-u,3);ang=-.035*e;sB*=1-.035*e+.05*Math.sin(Math.min(1,u*2.2)*Math.PI)*(1-u);}
   x.save();x.translate(r.x+r.w/2,r.y+r.h/2);x.rotate(ang);x.scale(sB,sB);x.translate(-(r.x+r.w/2),-(r.y+r.h/2));
@@ -1570,14 +1596,14 @@ function partAt(fx,fy){const g=headGeo(ST),c=[];
   if(cur==='face')return {id:'face',m:fx<CX?-1:1};
   if(cur==='hair'&&ST.hair.on&&SUB<2)return {id:SUB===1&&ST.hair.bang?'bang':'hair',m:1};return null;}
 const ROTK={brow:.6,eye:.5,nose:.3,mouth:.3};
-function startGest(e){const f=toPhoto(e);if(!f.inside)return;const u=curSub();
+function startGest(e){const f=toPhoto(e);if(!f.inside)return;const u=curSub(),SUB0=SUB;
   if(u.tool==='pen'){if(ST.ink.length>=MAXI){sfx.off();return;}GEST={kind:'pen',ink:{t:u.off+TOOL[u.tk],p:[Math.round(f.x),Math.round(f.y)]}};dirty=true;return;}
   if(u.tool==='mark'){let hit=-1,bd=u.tk==='hp'?46:34;ST.marks.forEach((m,i)=>{if(!inTool(u,m.t))return;const d=Math.hypot(f.x-m.x,f.y-m.y);if(d<bd*Math.max(1,sizeK(m.s))){bd=d;hit=i;}});
-    if(hit<0){if(ST.marks.length>=MAXM){sfx.off();return;}pushHist();{const tt=TOOL[u.tk];ST.marks.push({t:u.off+tt,x:Math.round(f.x),y:Math.round(f.y),s:0,r:0,z:u.tk==='hp'&&(tt===3||tt===4)?1:0});}hit=ST.marks.length-1;sfx.stamp();STATS.picks++;hintOn=false;changed();RING={t:performance.now(),cx:f.x,cy:f.y};}
-    SELM=hit;const m=ST.marks[hit];GEST={kind:'mark',i:hit,sx:e.clientX,sy:e.clientY,k:f.k,mx:m.x,my:m.y,moved:false};renderAct();dirty=true;return;}
+    let fresh=false;if(hit<0){if(ST.marks.length>=MAXM){sfx.off();return;}fresh=true;pushHist();{const tt=TOOL[u.tk];ST.marks.push({t:u.off+tt,x:Math.round(f.x),y:Math.round(f.y),s:0,r:0,z:u.tk==='hp'&&(tt===3||tt===4)?1:0});}hit=ST.marks.length-1;sfx.stamp();STATS.picks++;hintOn=false;changed();RING={t:performance.now(),cx:f.x,cy:f.y};}
+    SELM=hit;const m=ST.marks[hit];GEST={kind:'mark',i:hit,sx:e.clientX,sy:e.clientY,k:f.k,mx:m.x,my:m.y,moved:false,fresh:fresh,t0:performance.now()};renderAct();dirty=true;return;}
   const p=partAt(f.x,f.y);if(!p)return;
-  if(STEPOF[p.id]!==undefined&&STEPOF[p.id]!==STEP){goStep(STEPOF[p.id],true);}
-  GEST={kind:'part',id:p.id,m:p.m,sx:e.clientX,sy:e.clientY,k:f.k,P0:clone(gobj(p.id)),moved:false};}
+  const from=STEP,jumped=STEPOF[p.id]!==undefined&&STEPOF[p.id]!==STEP;if(jumped){goStep(STEPOF[p.id],true);}
+  GEST={kind:'part',id:p.id,m:p.m,sx:e.clientX,sy:e.clientY,k:f.k,P0:clone(gobj(p.id)),moved:false,jumped,from,sub:SUB0};}
 const gobj=id=>id==='glasses'?ST.ex:id==='bang'?ST.hair:ST[id];
 function gestObj(){return GEST.kind==='mark'?ST.marks[GEST.i]:gobj(GEST.id);}
 function moveGest(e){const G=GEST;
@@ -1605,12 +1631,17 @@ function movePinch(){const G=GEST,v=pinchVals(),q=G.pinch,P=gestObj();if(!P)retu
   else{P.size=c(q.P0.size+ds);const k=ROTK[G.id];if(Math.abs(da)>.06)P.rot=c(q.P0.rot+(G.id==='nose'||G.id==='mouth'?da/k:-G.m*da/k));}
   dragHint=false;showHint();needSync=true;syncSliders();}
 function endGest(){const G=GEST;GEST=null;if(!G)return;
+  if(G.kind==='view'){if(ZOOM&&ZOOM.s<1.15)ZOOM=null;zoomBtn();dirty=true;return;}
   if(G.kind==='pen'){pushHist();ST.ink.push(G.ink);STATS.picks++;hintOn=false;changed();save();renderAct();showHint();return;}
   if(G.moved){QLOW=false;changed();save();queueThumbs();}else if(G.kind==='mark'){save();}
   dirty=true;}
 cv.addEventListener('pointerdown',e=>{if(MODE!=='edit'||busy)return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId);}catch(_){}
-  if(PT.size===1)startGest(e);else if(PT.size===2&&GEST)startPinch();});
+  if(PT.size===1)startGest(e);else if(PT.size===2){const G=GEST;
+    if(G&&G.kind==='mark'&&G.fresh&&performance.now()-G.t0<400&&!G.moved){ST.marks.splice(G.i,1);SELM=-1;changed();renderAct();GEST=null;}
+    if(G&&G.kind==='part'&&G.jumped&&!G.moved){/* the first finger only touched a part of another step: two fingers here mean a zoom, so stay */GEST=null;STEP=G.from;SUB=G.sub;renderStep();}
+    if(!GEST||GEST.kind==='pen'||GEST.kind==='view')startView();else startPinch();}});
 cv.addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!GEST)return;
+  if(GEST.kind==='view'){if(PT.size>=2)moveView();return;}
   if(PT.size>=2&&GEST.pinch)movePinch();else if(PT.size===1&&!GEST.pinch)moveGest(e);});
 const upGest=e=>{if(!PT.has(e.pointerId))return;PT.delete(e.pointerId);if(PT.size===0)endGest();};
 cv.addEventListener('pointerup',upGest);cv.addEventListener('pointercancel',upGest);
@@ -1654,7 +1685,7 @@ function fmtTime(ms){const s=Math.max(1,Math.round(ms/1000));return s<60?s+'秒'
 function finish(){if(MODE!=='edit'||busy)return;G.res={name:NAME,traits:traitStr(ST),time:performance.now()-STATS.t0,picks:STATS.picks};
   for(const k in POP)delete POP[k];RING=null;SPK=[];GEST=null;PT.clear();
   SHOOT={t:performance.now(),from:{x:PR.x,y:PR.y,w:PR.w,h:PR.h,crop:Object.assign({},PR.crop)},beep:false,shot:false};
-  $('dice').hidden=true;$('undo').hidden=true;$('mute').hidden=true;$('hint').hidden=true;
+  ZOOM=null;$('zoom').hidden=true;  $('dice').hidden=true;$('undo').hidden=true;$('mute').hidden=true;$('hint').hidden=true;
   if(window.__noAnim){sfx.shutter();flashT=performance.now();FLASH=1;dirty=true;MODE='done';setTimeout(showResult,260);return;}
   MODE='shoot';ed.classList.add('away');sfx.whoosh();dirty=true;}
 function fitFont(x,txt,max,size,min,mk){let s=size;x.font=mk(s);while(x.measureText(txt).width>max&&s>min){s-=.5;x.font=mk(s);}return s;}
@@ -1725,7 +1756,7 @@ try{if(!setXpost(window.__XPOST||new URLSearchParams(location.search).get('xpost
   fetch('/xposts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{setXpost((j||{})[CFG.slug]);}).catch(()=>{});}catch(e){}
 
 /* ---------- start ---------- */
-function begin(keep){MODE='edit';if(!keep){STATS={t0:performance.now(),picks:0};}
+function begin(keep){MODE='edit';ZOOM=null;setTimeout(zoomBtn,0);if(!keep){STATS={t0:performance.now(),picks:0};}
   SHOOT=null;ed.classList.remove('away');$('title').hidden=true;$('result').hidden=true;$('mute').hidden=false;ed.hidden=false;$('dice').hidden=false;$('undo').hidden=false;$('undo').disabled=!HIST.length;
   for(const k in POP)delete POP[k];RING=null;for(const k in LC)LC[k].key=null;syncLayers(ST);if(!keep){STEP=0;SUB=0;PM=0;}renderStep();dirty=true;}
 $('startBtn').addEventListener('click',()=>{audio();sfx.next();begin(false);});
@@ -1733,7 +1764,7 @@ $('retry').addEventListener('click',()=>{audio();sfx.tab();hintOn=false;begin(tr
 $('fresh').addEventListener('click',()=>{audio();sfx.tab();pushHist();ST=defState();save();setName('');STATS={t0:performance.now(),picks:0};STEP=0;SUB=0;PM=0;hintOn=true;dragHint=true;begin(true);});
 buildEditor();load();resize();requestAnimationFrame(loop);
 try{document.fonts.ready.then(()=>{dirty=true;});}catch(e){}
-window[CFG.hook]={get ST(){return ST;},set ST(v){ST=sane(v);changed();},G,begin,finish,askName,setName,get NAME(){return NAME;},goStep,randomize,spin,undo,pickOpt,shareText,traits,renderPhoto,fullState,defState,LC,get PR(){return PR;},get MODE(){return MODE;},get STEP(){return STEP;},get busy(){return busy;}};
+window[CFG.hook]={get ST(){return ST;},set ST(v){ST=sane(v);changed();},G,begin,finish,askName,setName,get NAME(){return NAME;},goStep,randomize,spin,undo,pickOpt,shareText,traits,renderPhoto,fullState,defState,LC,get PR(){return PR;},get MODE(){return MODE;},get STEP(){return STEP;},get busy(){return busy;},get GEST(){return GEST;},get ZOOM(){return ZOOM;}};
 window.__ready=true;
 
 </script>
