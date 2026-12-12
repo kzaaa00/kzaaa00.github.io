@@ -656,6 +656,13 @@ function drawEyes(ctx,st,g){const sk=skinOf(st),E=eyeDef(st),P=st.eye,rr=rng(31+
     ctx.beginPath();for(let i=14;i<=24;i++){const p=C.lo(i/24);if(i>14)ctx.lineTo(p[0],p[1]+.2);else ctx.moveTo(p[0],p[1]+.2);}ctx.lineWidth=1.5;ctx.strokeStyle='rgba(40,20,16,.5)';ctx.stroke();
     /* tear bag */
     glow(ctx,2,E.loH+4.5+(E.inY+E.outY)*.3,w*.64,3.4,sk.hi,.3);
+    /* a fuller tear bag (namidabukuro): a soft roll under the lower lid with a crease below it */
+    {const bagA=clamp(((P.bag==null?-1:P.bag)+1)/2,0,1);if(bagA>.02){const h=2.6+bagA*5.4,band=(d,t0,t1)=>c=>{for(let i=0;i<=20;i++){const t=lerp(t0,t1,i/20),q=C.lo(t),env=Math.pow(Math.sin(Math.PI*(t-t0)/(t1-t0)),.7);if(i)c.lineTo(q[0],q[1]+1.4+d*env);else c.moveTo(q[0],q[1]+1.4+d*env);}};
+      soft(ctx,rgba(mix(sk.b,[236,170,160],.25),.28*bagA),2.4,band(h*.5,.1,.92),h*1.05);
+      soft(ctx,rgba(sk.hi,.62*bagA),2.2,band(h*.42,.18,.86),h*.6);
+      glow(ctx,w*.08,(C.lo(.5)[1])+1.4+h*.35,w*.34,h*.3,[255,248,240],.32*bagA);
+      soft(ctx,rgba(mix(sk.sh,sk.dp,.3),.4*bagA),1.6,band(h+1.2,.2,.86),1.2);
+      soft(ctx,rgba(sk.sh,.22*bagA),3.5,band(h+3.2,.2,.86),3);}}
     /* upper lash line: thicker toward the outside */
     const N=28,U=[],O=[];for(let i=0;i<=N;i++){const t=i/N,p=C.up(t),q=C.up(Math.min(1,t+.01)),q0=C.up(Math.max(0,t-.01));let nx=-(q[1]-q0[1]),ny=q[0]-q0[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;if(ny>0){nx=-nx;ny=-ny;}
       const th=(1.3+2.6*sstep(0,.72,t)-1.1*sstep(.82,1,t))*(.8+E.lash*.5);U.push(p);O.push([p[0]+nx*th,p[1]+ny*th,nx,ny]);}
@@ -1236,7 +1243,7 @@ function defState(){return {
   face:{shape:0,w:0,h:0,cheek:0,jaw:0,fore:0,chin:0,cw:0,cpt:0,cl:0,ey:0,cx:0,cleft:-1,skin:2,sc:-1},
   hair:{on:0,style:0,color:0,cc:-1,bang:0,len:0,vol:0,wave:0,den:0,grey:0,shine:0,blen:0,bw:0,bsw:0},
   brow:{on:0,type:0,y:0,gap:0,size:0,rot:0,thick:0,len:0,arch:0,den:0,dy:0},
-  eye:{on:0,type:0,lid:0,crw:0,y:0,gap:0,size:0,rot:0,open:0,wide:0,iris:0,lash:0,dy:0,ds:0,col:0,ec:-1},
+  eye:{on:0,type:0,lid:0,crw:0,bag:-1,y:0,gap:0,size:0,rot:0,open:0,wide:0,iris:0,lash:0,dy:0,ds:0,col:0,ec:-1},
   nose:{on:0,type:0,x:0,y:0,gap:0,size:0,rot:0,len:0,tip:0,br:0,nos:0},
   mouth:{on:0,type:0,x:0,y:0,gap:0,size:0,rot:0,upper:0,lower:0,lift:0,open:0,lip:0,lc:-1},
   ex:{glasses:0,gy:0,gs:0,beard:0,mole:0,age:0,cheek:0},marks:[],ink:[]};}
@@ -1318,7 +1325,7 @@ function setMute(m){MUTED=m;$('mute').textContent=m?'音 OFF':'音 ON';$('mute')
 $('mute').addEventListener('click',()=>{setMute(!MUTED);if(!MUTED)sfx.pick();});setMute(MUTED);
 
 /* ---------- the editor: steps, options, fine tuning ---------- */
-const SL={crw:'二重のはば',vol:'ボリューム',wave:'うねり',hden:'毛の量',grey:'白髪',shine:'ツヤ',blen:'前髪の長さ',bw:'前髪のはば',bsw:'流れ',y:'上下',gap:'はなれ具合',size:'大きさ',rot:'かたむき',w:'顔のはば',h:'顔の長さ',cheek:'ほおのはば',jaw:'えらのはば',cw:'あご先のはば',cpt:'あご先のとがり',cl:'あご先の長さ',ey:'えらの高さ',cx:'あごの左右',cleft:'割れあご',fore:'おでこのはば',gapw:'横はば',x:'左右',thick:'太さ',len:'長さ',arch:'アーチ',den:'濃さ',dy:'左右の高さ',ds:'左右の大きさ',open:'開き',wide:'横はば',iris:'黒目の大きさ',lash:'まつ毛',tip:'鼻先の丸み',nos:'鼻の穴の見え方',br:'鼻すじ',upper:'上くちびる',lower:'下くちびる',lift:'口角'};
+const SL={crw:'二重のはば',bag:'涙袋',vol:'ボリューム',wave:'うねり',hden:'毛の量',grey:'白髪',shine:'ツヤ',blen:'前髪の長さ',bw:'前髪のはば',bsw:'流れ',y:'上下',gap:'はなれ具合',size:'大きさ',rot:'かたむき',w:'顔のはば',h:'顔の長さ',cheek:'ほおのはば',jaw:'えらのはば',cw:'あご先のはば',cpt:'あご先のとがり',cl:'あご先の長さ',ey:'えらの高さ',cx:'あごの左右',cleft:'割れあご',fore:'おでこのはば',gapw:'横はば',x:'左右',thick:'太さ',len:'長さ',arch:'アーチ',den:'濃さ',dy:'左右の高さ',ds:'左右の大きさ',open:'開き',wide:'横はば',iris:'黒目の大きさ',lash:'まつ毛',tip:'鼻先の丸み',nos:'鼻の穴の見え方',br:'鼻すじ',upper:'上くちびる',lower:'下くちびる',lift:'口角'};
 const sl=(k,list)=>list.map(f=>Array.isArray(f)?[k,f[0],f[1],f[2]]:[k,f,f]);
 const STEPS=[
  {id:'face',n:'りんかく',subs:[
@@ -1332,7 +1339,7 @@ const STEPS=[
  {id:'brow',n:'まゆ',opt:{k:'brow',f:'type',list:BROWS,crop:[CX,404,150]},sl:sl('brow',['y','gap','size','rot','thick','len','arch','den','dy'])},
  {id:'eye',n:'目',subs:[
    {n:'目の形',opt:{k:'eye',f:'type',list:EYES,crop:[CX,440,70],one:1},sw:{k:'eye',f:'col',cf:'ec',list:EYECOLS,lab:'目の色'},sl:sl('eye',['y','gap','size','rot','open','wide','iris','lash','dy','ds'])},
-   {n:'まぶた（一重・二重）',opt:{k:'eye',f:'lid',list:LIDS,crop:[CX,440,70],one:1},sl:sl('eye',['crw'])}]},
+   {n:'まぶた・涙袋',opt:{k:'eye',f:'lid',list:LIDS,crop:[CX,440,70],one:1},sl:sl('eye',['crw','bag'])}]},
  {id:'nose',n:'鼻',opt:{k:'nose',f:'type',list:NOSES,crop:[CX,520,110]},sl:sl('nose',['y','x','size',['gap','gapw'],'len','tip','br','nos','rot'])},
  {id:'mouth',n:'口',opt:{k:'mouth',f:'type',list:MOUTHS,crop:[CX,630,112]},sw:{k:'mouth',f:'lip',cf:'lc',list:LIPCOLS,lab:'唇の色'},sl:sl('mouth',['y','x','size',['gap','gapw'],'upper','lower','lift','open','rot'])},
  {id:'ex',n:'仕上げ',subs:[
@@ -1629,7 +1636,7 @@ function traits(st){const a=[],add=v=>{if(v&&a.length<5)a.push(v);},on=k=>st[k].
   if(!on('eye')&&!on('nose')&&!on('mouth')&&!on('brow'))a.push('のっぺらぼう');
   else{ {const e=st.eye;if(!on('eye'))add('目なし');else if(e.lid&&e.type<=2)add(LIDS[e.lid].n);else{add(EYES[e.type].n);if(e.lid)add(LIDS[e.lid].n);}}add(on('brow')?TRAIT.brow[st.brow.type]:'まゆなし');add(on('nose')?TRAIT.nose[st.nose.type]:'鼻なし');add(on('mouth')?TRAIT.mouth[st.mouth.type]:'口なし');}
   add(TRAIT.glasses[st.ex.glasses]);add(TRAIT.beard[st.ex.beard]);add(on('hair')?TRAIT.hair[st.hair.style]:'スキンヘッド');if(on('hair')&&st.hair.grey>.45)add('白髪');if(st.face.chin)add(CHINS[st.face.chin].n);else if((st.face.cleft||-1)>0)add('割れあご');add(TRAIT.face[st.face.shape]);
-  if(st.marks.some(m=>m.t<2))add('ほくろ');if(st.marks.some(m=>m.t===5))add('ばんそうこう');if(st.marks.some(m=>m.t===8))add('イボ');return a.slice(0,5);}
+  if(st.marks.some(m=>m.t<2))add('ほくろ');if(st.marks.some(m=>m.t===5))add('ばんそうこう');if(st.marks.some(m=>m.t===8))add('イボ');if(st.eye.on&&st.eye.bag>.2)add('涙袋');return a.slice(0,5);}
 const traitStr=st=>traits(st).join('・');
 /* the name of the person made: kept apart from the face, cleared by "start over" */
 let NAME='';try{NAME=cleanName(localStorage.getItem('kao.name')||'');}catch(e){}
