@@ -22,10 +22,10 @@ var EC=m.EffectComposer;if(EC&&!EC.__inx){EC.__inx=1;var cs=EC.prototype.setSize
   EC.prototype.setPixelRatio=function(p){this.__inPR=1;try{return cp.call(this,p);}finally{this.__inPR=0;}};}
 return T;}catch(e){return m;}}</script>
 <title>おじぎをぴったりの角度で止めろ</title>
-<meta name="description" content="会釈は15度、敬礼は30度、最敬礼は45度。画面を長押しすると、スーツの人のおじぎが深くなり、指を離すと止まる。頭の矢印を黄色い線にぴったり合わせて止めるほど高得点。下げすぎると、そのまま前に倒れる。">
+<meta name="description" content="最敬礼は45度。画面を長押しすると、スーツの人のおじぎが深くなり、指を離すと止まる。頭の矢印を黄色い線にぴったり合わせて止めるほど高得点。下げすぎると、そのまま前に倒れる。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="おじぎをぴったりの角度で止めろ">
-<meta property="og:description" content="長押しでおじぎが深くなり、離すと止まる。15度・30度・45度を、ぴったりで止める。下げすぎると、前に倒れる。">
+<meta property="og:description" content="長押しでおじぎが深くなり、離すと止まる。最敬礼の45度を、ぴったりで止める。下げすぎると、前に倒れる。">
 <meta property="og:url" content="https://tapitta.com/ojigi/">
 <meta property="og:image" content="https://tapitta.com/ojigi/play.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -244,7 +244,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
 
   <div id="title" class="panel"><div class="tcard">
     <h1>おじぎを<br>ぴったりの角度で<br>止めろ</h1>
-    <p class="lead"><span class="hw"><svg class="demo" viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" fill="#efe6d8"/><rect y="75" width="84" height="9" fill="#6f86a3"/><path d="M58.9 14.1L64.2 5.7" stroke="#7a5200" stroke-width="6.4" stroke-linecap="round"/><path d="M58.9 14.1L64.2 5.7" stroke="#ffd23a" stroke-width="4" stroke-linecap="round"/><rect x="30.5" y="52" width="7" height="22" rx="3" fill="#27344f"/><rect x="29.5" y="72" width="12" height="4" rx="2" fill="#17181c"/><g><animateTransform attributeName="transform" type="rotate" values="0 34 54;0 34 54;32 34 54;32 34 54;0 34 54;0 34 54" keyTimes="0;.15;.45;.8;.92;1" dur="2.6s" repeatCount="indefinite"/><rect x="29.5" y="29" width="9" height="27" rx="4" fill="#27344f"/><circle cx="34" cy="22" r="7" fill="#eab890"/><path d="M27.2 23.5A7 7 0 0 1 39.5 17.5Q33 17 31.5 23.5Z" fill="#2b2320"/><path d="M34 8.6L38 14.6H30Z" fill="#e0262f" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></g><circle cx="67" cy="62" r="9" fill="#c22b38" opacity="0"><animate attributeName="opacity" values="0;0;.95;.95;0;0" keyTimes="0;.14;.15;.45;.46;1" dur="2.6s" repeatCount="indefinite"/></circle></svg><span class="ht"><b>長押し</b>で、おじぎが深くなる。<br><b>離すと止まる</b>。全部で<b>3回</b>。<br>頭の<b>矢印</b>を<b>黄色い線</b>で止める。<br>線に近いほど高得点。<br>下げすぎると、<b>倒れて</b>0点。</span></span></p>
+    <p class="lead"><span class="hw"><svg class="demo" viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" fill="#efe6d8"/><rect y="75" width="84" height="9" fill="#6f86a3"/><path d="M58.9 14.1L64.2 5.7" stroke="#7a5200" stroke-width="6.4" stroke-linecap="round"/><path d="M58.9 14.1L64.2 5.7" stroke="#ffd23a" stroke-width="4" stroke-linecap="round"/><rect x="30.5" y="52" width="7" height="22" rx="3" fill="#27344f"/><rect x="29.5" y="72" width="12" height="4" rx="2" fill="#17181c"/><g><animateTransform attributeName="transform" type="rotate" values="0 34 54;0 34 54;32 34 54;32 34 54;0 34 54;0 34 54" keyTimes="0;.15;.45;.8;.92;1" dur="2.6s" repeatCount="indefinite"/><rect x="29.5" y="29" width="9" height="27" rx="4" fill="#27344f"/><circle cx="34" cy="22" r="7" fill="#eab890"/><path d="M27.2 23.5A7 7 0 0 1 39.5 17.5Q33 17 31.5 23.5Z" fill="#2b2320"/><path d="M34 8.6L38 14.6H30Z" fill="#e0262f" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></g><circle cx="67" cy="62" r="9" fill="#c22b38" opacity="0"><animate attributeName="opacity" values="0;0;.95;.95;0;0" keyTimes="0;.14;.15;.45;.46;1" dur="2.6s" repeatCount="indefinite"/></circle></svg><span class="ht"><b>長押し</b>で、おじぎが深くなる。<br><b>離すと止まる</b>。<br>頭の<b>矢印</b>を<b>黄色い線</b>で止める。<br>線に近いほど高得点。<br>下げすぎると、<b>倒れて</b>0点。</span></span></p>
     <button class="btn" id="startBtn" type="button">はじめる</button>
     <p class="fine">登場するものはすべて架空です。音が出ます。<br><a class="me" href="https://x.com/ordwxjhj" target="_blank" rel="noopener">作った人 @ordwxjhj</a></p>
   </div>
@@ -277,7 +277,7 @@ html.inx .tpFoot .tpIn{padding-bottom:104px}
   <button id="mute" type="button" aria-pressed="false">音 ON</button>
 </div>
 <!--tpDocBody--></div>
-<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/control/">力加減のゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月12日</dd></div></dl><h2>遊び方</h2><ol><li>玄関ホールで、スーツの人が右を向いて立っています。「はじめる」のあと、画面のどこでもいいので指を押したままにすると、おじぎが深くなっていきます。指を離すと、その角度で止まります。</li><li>おじぎは3回です。1回目は15度（会釈）、2回目は30度（敬礼）、3回目は45度（最敬礼）。頭の上に赤い矢印が付いていて、その先に黄色い線が出ます。矢印が黄色い線をぴったり指した所で、指を離します。</li><li>おじぎが深くなる速さは、1回目は1秒に50度、2回目は60度、3回目は70度です。毎回同じで、運は入っていません。</li><li>結果は「おじぎ度」。3回それぞれの、ねらいの角度からのずれ（0.1度きざみ）を足して決まります。合計が0.6度以下なら満点。そこから1度ずれるごとに4.5点の減点です。</li><li>押したまま70度まで下げると、前に倒れます。倒れたら、その場で終わりで0点です。3度より浅い所で離したときは、おじぎに数えず、同じ回をやり直します。</li></ol><h2>うまくいくコツ</h2><ul><li>見られているのは、指を押していた時間だけです。押す場所や強さは関係ありません。</li><li>1回目は0.3秒、2回目は0.5秒、3回目は0.64秒ほど押すと、ちょうどの角度です。回が進むほど、おじぎは速くなります。</li><li>矢印が線に重なるのを見てから離すと、指がおくれて深くなります。線に届く少し手前で離すつもりが、ちょうどです。</li><li>止めた角度は、顔の前に数字で出ます。緑ならほぼぴったり、赤なら3度より大きくずれています。</li><li>体が起き上がる間に指を押しておくと、起き上がった所からすぐ次のおじぎが始まります。あわてず、起き上がるのを待ってから押すほうが安定します。</li></ul><h2>このゲームについて</h2><p>会釈は15度、敬礼は30度、最敬礼は45度。新人研修で教わる、あのおじぎの角度を、定規なしでどこまで正確に出せるかをためすゲームです。</p><p>慣れた人でも、満点は250回に1回ほどです。</p></div></div>
+<div class="tpIntro"><p class="tpCrumb"><a href="/">ゲーム一覧</a> › <a href="/category/control/">力加減のゲーム</a></p><dl class="tpFacts"><div><dt>公開</dt><dd>2026年12月12日</dd></div></dl><h2>遊び方</h2><ol><li>玄関ホールで、スーツの人が右を向いて立っています。「はじめる」のあと、画面のどこでもいいので指を押したままにすると、おじぎが深くなっていきます。指を離すと、その角度で止まります。</li><li>おじぎは1回、最敬礼の45度です。頭の上に赤い矢印が付いていて、その先に黄色い線が出ます。矢印が黄色い線をぴったり指した所で、指を離します。</li><li>おじぎが深くなる速さは、1秒に70度です。毎回同じで、運は入っていません。</li><li>結果は「おじぎ度」。45度からのずれ（0.1度きざみ）で決まります。45.0度ぴったりなら満点。1度ずれるごとに7点の減点です。</li><li>押したまま50度まで下げると、前に倒れます。倒れたら0点です。3度より浅い所で離したときは、おじぎに数えず、やり直します。</li></ol><h2>うまくいくコツ</h2><ul><li>見られているのは、指を押していた時間だけです。押す場所や強さは関係ありません。</li><li>0.64秒ほど押すと、ちょうど45度です。倒れる50度までは、あと0.07秒しかありません。</li><li>矢印が線に重なるのを見てから離すと、指がおくれて深くなります。線に届く少し手前で離すつもりが、ちょうどです。</li><li>止めた角度は、顔の前に数字で出ます。緑ならほぼぴったり、赤なら3度より大きくずれています。</li></ul><h2>このゲームについて</h2><p>最敬礼は45度。新人研修で教わる、あのおじぎの角度を、定規なしでどこまで正確に出せるかをためすゲームです。</p><p>満点は45.0度ぴったりのときだけです。</p></div></div>
 <div class="tpBody"><section class="tpRel"><h2>力加減のゲーム</h2><ul class="tpCards"><li><a href="/tobioki/"><img src="/tobioki/play.png" alt="" width="1200" height="630" loading="lazy"><h3>二段ベッドで頭をぶつけずに飛び起きろ</h3><p>目覚ましが鳴ったら、画面を上へはじいて飛び起きる。はじく速さで頭の高さが決まる。上の段ギリギリほど高得点。速すぎると、ゴンッ。</p></a></li><li><a href="/gikkuri/"><img src="/gikkuri/play.png" alt="" width="1200" height="630" loading="lazy"><h3>重い段ボールを、腰をやらずに持ち上げろ。</h3><p>箱をつかんで、指をゆっくり上へ。急に引くと腰がグキッといく。ゆっくりすぎると腕が限界になって、箱が足に落ちる。</p></a></li><li><a href="/isu/"><img src="/isu/play.png" alt="" width="1200" height="630" loading="lazy"><h3>椅子を、ひっくり返らずに限界まで傾けろ。</h3><p>長押しで椅子を後ろへ傾け、限界の手前で指をはなす。はなしたあとも少し傾く。赤い線をこえたら、ひっくり返って0点。</p></a></li></ul><p class="tpMore"><a href="/category/control/">力加減のゲームをすべて見る</a></p></section></div></main>
 <footer class="tpFoot"><div class="tpIn"><nav aria-label="フッター"><a href="/">ゲーム一覧</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" lang="en">English</a></nav>© 2026 kzaaa00</div></footer>
 <script>(function(){
@@ -587,7 +587,7 @@ function makeHand(THREE,b64,mat){return makeHuman(THREE,b64,{skin:mat});}
 /* tapitta kit core: sound, clock, rounds, rare looks (looks only), HUD, result screen, result image, sharing.
    The game file defines GM (see README). Strings come from S (one language per page). */
 const $=id=>document.getElementById(id);
-const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "おじぎ度", "hudN": "{0}回目。長押しでおじぎ、{1}度で離す", "hudWeak": "浅すぎ。もっと長く押す", "deg": "{0}度", "tagDeg": "{0}度", "lblFall": "ここまで行くと倒れる", "hintRing": "矢印が来たら離す", "hintHold": "どこでも長押し", "word": "ベタッ", "stSum": "ずれの合計 {0}度", "stPerfect": "ずれの合計 {0}度。完ぺき", "stFall": "{0}回目で前に倒れた", "tPerfect": "おじぎの達人", "t95": "マナー講師", "t85": "できる新人", "t70": "ふつうの社会人", "t45": "ぎこちない人", "tLowS": "会釈ですませる人", "tLowD": "腰が低すぎる人", "tLow": "おじぎが苦手な人", "tFall0": "一礼目で倒れた人", "tFall1": "頭から行った人", "tFall2": "最後に深すぎた人", "lAngs": "止めた角度 {0}度・{1}度・{2}度", "lRule": "合計 {0}度まで満点。1度ごとに {1}点の減点", "lFall": "{0}回目を {1}度まで下げた", "lFall2": "70度まで下げると、前に倒れる", "fbDeep": "いちばんずれたのは {0}回目。{1}度 深かった", "fbShallow": "いちばんずれたのは {0}回目。{1}度 浅かった", "fbZero": "3回とも、ほぼぴったり", "fbFall": "{0}回目は {1}度の線で離すはずが、押しつづけた", "rk_pink": "ピンクのスーツ", "rk_green": "緑のスーツ", "rk_night": "夜の玄関", "rk_snow": "雪の日", "rk_space": "宇宙服", "rk_gold": "金の玄関", "rk_rainbow": "虹色のじゅうたん"},CFG={"slug": "ojigi", "url": "https://tapitta.com/ojigi/", "game": "おじぎをぴったりの角度で止めろ", "share": "おじぎをぴったりの角度で止めろ", "creator": "@ordwxjhj", "hook": "__ojigi", "three": true, "theme": {"paper": "#f7f3ea", "accent": "#e0262f", "ink": "#24262b", "title": "#27344f", "rule": "#1f2a4d", "sub": "#6f7480"}};
+const LANG="ja",S={"soundOn": "音 ON", "soundOff": "音 OFF", "share": "Xで共有", "shareImg": "結果画像つきでXに共有", "capFile": "共有メニューでXを選ぶと、画像つきで投稿できます。", "capText": "共有メニューでXを選んでください。結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "capSave": "結果画像は「画像を保存」か、下の画像の長押しで保存できます。", "prev": "前の回：{0}（{1}）", "lotto": "2,000万分の1。宝くじの1等に当たるのと同じくらいの確率です", "r1": "レア", "r2": "大レア", "r3": "激レア", "r4": "超激レア", "r5": "伝説", "r6": "宝くじ1等", "odds": "{0}の確率 {1}", "o1": "10分の1", "o2": "50分の1", "o3": "300分の1", "o4": "1万分の1", "o5": "100万分の1", "testTag": "確認用", "cardBy": "作った人 {0}", "rsep": "　", "q0": "【", "q1": "】", "join": "・", "shareFmt": "{0}　{1}{2}{3}（{4}）【{5}】\n{6}", "label": "おじぎ度", "hudN": "長押しでおじぎ、{1}度で離す", "hudWeak": "浅すぎ。もっと長く押す", "deg": "{0}度", "tagDeg": "{0}度", "lblFall": "ここで倒れる", "hintRing": "矢印が来たら離す", "hintHold": "どこでも長押し", "word": "ベタッ", "stSum": "ずれ {0}度", "stPerfect": "ずれ {0}度。完ぺき", "stFall": "下げすぎて、前に倒れた", "tPerfect": "おじぎの達人", "t95": "マナー講師", "t85": "できる新人", "t70": "ふつうの社会人", "t45": "ぎこちない人", "tLowS": "会釈ですませる人", "tLowD": "腰が低すぎる人", "tLow": "おじぎが苦手な人", "tFall0": "最敬礼で倒れた人", "tFall1": "頭から行った人", "tFall2": "最後に深すぎた人", "lAngs": "止めた角度 {0}度", "lRule": "{0}度ぴったりで満点。1度ずれるごとに {1}点の減点", "lFall": "{1}度まで下げた", "lFall2": "50度まで下げると、前に倒れる", "fbDeep": "{1}度 深かった", "fbShallow": "{1}度 浅かった", "fbZero": "ぴったり45度", "fbFall": "{1}度の線で離すはずが、押しつづけた", "rk_pink": "ピンクのスーツ", "rk_green": "緑のスーツ", "rk_night": "夜の玄関", "rk_snow": "雪の日", "rk_space": "宇宙服", "rk_gold": "金の玄関", "rk_rainbow": "虹色のじゅうたん"},CFG={"slug": "ojigi", "url": "https://tapitta.com/ojigi/", "game": "おじぎをぴったりの角度で止めろ", "share": "おじぎをぴったりの角度で止めろ", "creator": "@ordwxjhj", "hook": "__ojigi", "three": true, "theme": {"paper": "#f7f3ea", "accent": "#e0262f", "ink": "#24262b", "title": "#27344f", "rule": "#1f2a4d", "sub": "#6f7480"}};
 const fmt=(s,...a)=>String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const SHARE_URL=(()=>{const h=location.href;if(/^https?:\/\/tapitta\.com\//.test(h))return h.split('#')[0].split('?')[0];return CFG.url;})();
 const BODYF='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif',DISPF='"Dela Gothic One","Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
@@ -854,16 +854,16 @@ function boot(){
 }
 
 /* ---------- the rules (sim.js uses this same file) ----------
-   Three bows, one after another: 15, 30 and 45 degrees. While the screen is held the upper body goes down at a steady speed; on release it stops there.
+   One bow: 45 degrees (12/12: three bows 15/30/45 became one, and the fall came in from 70 to 50 degrees). While the screen is held the upper body goes down at a steady speed; on release it stops there.
    What counts is how far each bow ends from its angle (in tenths of a degree), added up over the three: the smaller the better.
    Held past 70 degrees: the bow tips over forward, and the round ends there. A release before 3 degrees is not a bow yet: the body comes back up and the same bow starts again.
    The speed is 50 degrees a second for the first bow, 60 for the second, 70 for the third: the same every round. Nothing is random. */
-const NBOW=3;
-const TGT=[15,30,45];              /* degrees */
-const SPD=[50,60,70];              /* degrees a second while held */
-const AMIN=3,AMAX=70;              /* under AMIN on release: not a bow, try again. AMAX while held: over you go */
+const NBOW=1;
+const TGT=[45];                    /* degrees */
+const SPD=[70];                    /* degrees a second while held */
+const AMIN=3,AMAX=50;              /* under AMIN on release: not a bow, try again. AMAX while held: over you go */
 const T_HOLD=.42,T_UP=.30;          /* how long a finished bow is held; how long it takes to straighten up */
-const PERF=.6,PT=4.5;             /* the three errors add up to 0.6 degrees or less: perfect. 4.5 points off per degree over that */
+const PERF=0,PT=7;                /* exactly 45.0 degrees: perfect. 7 points off per degree */
 const r1=v=>Math.round(v*10)/10;
 /* angs: the angles (degrees) of the bows made so far. fall: index of the bow that went over, or -1 */
 function judge(angs,fall){
@@ -1041,9 +1041,9 @@ const PTR=new THREE.Mesh(new THREE.PlaneGeometry(10.5,10.5),new THREE.MeshBasicM
 let INK='36,38,43',proKey='';
 function proDraw(now,nd,showX){const x=proC.getContext('2d'),k=PN/PW,C=p=>[(p[0]-(PCX-PW/2))*k,(PCY+PW/2-p[1])*k];x.clearRect(0,0,PN,PN);x.lineCap='round';x.lineJoin='round';x.textAlign='center';x.textBaseline='middle';
   const seg=(d,r0,r1)=>{const a=C(tipAt(d,r0)),b=C(tipAt(d,r1));x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();};
-  if(showX){const q=C(tipAt(AMAX,27)),r=5.5*k;const xx=()=>{x.beginPath();x.moveTo(q[0]-r,q[1]-r);x.lineTo(q[0]+r,q[1]+r);x.moveTo(q[0]+r,q[1]-r);x.lineTo(q[0]-r,q[1]+r);x.stroke();};
-    x.strokeStyle='#ffffff';x.lineWidth=17;xx();x.strokeStyle='#e0262f';x.lineWidth=10;xx();
-    x.font='900 38px '+FONT;x.lineWidth=8;x.strokeStyle='#ffffff';x.strokeText(S.lblFall,q[0]-32,q[1]+r+34);x.fillStyle='#e0262f';x.fillText(S.lblFall,q[0]-32,q[1]+r+34);}
+  /* where the body goes over: a red line just past the yellow one, and its words under it (12/12: 50 degrees is close to 45, so no cross on top of the yellow line) */
+  if(showX){x.lineWidth=15;x.strokeStyle='#ffffff';seg(AMAX,R0,R1);x.lineWidth=9;x.strokeStyle='#e0262f';seg(AMAX,R0,R1);
+    const q=C(tipAt(AMAX,R1+2));x.font='900 34px '+FONT;x.textAlign='left';x.textBaseline='top';x.lineWidth=8;x.strokeStyle='#ffffff';x.strokeText(S.lblFall,q[0]+12,q[1]+4);x.fillStyle='#e0262f';x.fillText(S.lblFall,q[0]+12,q[1]+4);x.textAlign='center';x.textBaseline='middle';}
   for(let i=0;i<NBOW;i++){const lab=fmt(S.deg,TGT[i]);
     if(i===now){x.lineWidth=21;x.strokeStyle='#7a5200';seg(TGT[i],R0,R1);x.lineWidth=13;x.strokeStyle='#ffd23a';seg(TGT[i],R0,R1);
       const c=C(tipAt(TGT[i],RL+i*3.5));x.font='900 52px '+FONT;const w=x.measureText(lab).width+40;x.fillStyle='#7a5200';rr(x,c[0]-w/2-5,c[1]-37,w+10,74,28);x.fill();x.fillStyle='#ffd23a';rr(x,c[0]-w/2,c[1]-32,w,64,24);x.fill();x.fillStyle='#3a2a00';x.fillText(lab,c[0],c[1]+3);}
@@ -1128,7 +1128,7 @@ function ptUp(e){if(PT1===null||e.pointerId!==PT1)return;PT1=null;if(G&&G.plan==
 cv.addEventListener('pointerup',ptUp);cv.addEventListener('pointercancel',ptUp);
 
 /* plan (checks, pictures): {a: the angle at which each bow is released (70 or more: never released), wait: seconds before each bow starts} */
-function mkPlan(o){o=o||{};return {wait:o.wait===undefined?.35:o.wait,a:o.a||[15,30,45]};}
+function mkPlan(o){o=o||{};return {wait:o.wait===undefined?.35:o.wait,a:o.a||[45]};}
 
 const d1=v=>v.toFixed(1);
 const GM={
@@ -1154,7 +1154,7 @@ const GM={
   hud(t){
     if(G.phase==='done')return {};
     const k=G.angs.length,dots=[];for(let i=0;i<NBOW;i++)dots.push(i<k?'y':i===G.i?'n':'o');
-    return {top:fmt(S.hudN,G.i+1,TGT[G.i]),dots,bot:G.weak&&t-G.weak<1700?S.hudWeak:''};
+    return {top:fmt(S.hudN,G.i+1,TGT[G.i]),dots:NBOW>1?dots:undefined,bot:G.weak&&t-G.weak<1700?S.hudWeak:''};
   },
   render(t){draw(t);},
   crop(){const {s,GY}=Lay();return {y0:Math.max(0,GY-214*s),y1:Math.min(H,GY+34*s)};},
@@ -1167,7 +1167,7 @@ const GM={
     if(r.fail>=0)return r.fail===0?S.tFall0:r.fail===NBOW-1?S.tFall2:S.tFall1;
     if(r.perfect)return S.tPerfect;
     return r.pc>=95?S.t95:r.pc>=85?S.t85:r.pc>=70?S.t70:r.pc>=45?S.t45:r.deep===0?S.tLowS:r.deep===NBOW?S.tLowD:S.tLow;},
-  lines(r){return r.fail>=0?[fmt(S.lFall,r.fail+1,AMAX),S.lFall2]:[fmt(S.lAngs,d1(r.angs[0]),d1(r.angs[1]),d1(r.angs[2])),fmt(S.lRule,d1(PERF),d1(PT))];},
+  lines(r){return r.fail>=0?[fmt(S.lFall,r.fail+1,AMAX),S.lFall2]:[fmt(S.lAngs,d1(r.angs[0])),fmt(S.lRule,d1(TGT[0]),PT)];},
   feedback(r){if(r.fail>=0)return fmt(S.fbFall,r.fail+1,TGT[r.fail]);const w=r.worst,dv=r.angs[w]-TGT[w];return r.errs[w]<.05?S.fbZero:fmt(dv>0?S.fbDeep:S.fbShallow,w+1,d1(r.errs[w]));},
   resultSfx(r){if(r.perfect)SFX.happy();else if(r.pc>=85)SFX.good();else if(r.pc>=50)SFX.hmm();else SFX.sad();},
   get showAt(){return G&&G.res&&G.res.fail>=0?1.4:1.3;},snapAt:.5,sfxAt:.85,
@@ -1197,7 +1197,7 @@ function draw(t){
   const hint=G.round===1&&G.plan===undefined&&ph==='ready'&&!onTitle&&G.i===0&&!G.touched;
   hintTag.visible=holdTag.visible=holdMark.visible=hint;
   if(hint){const p=tipAt(TGT[0],RL),pu=SNAP?1:1+.08*Math.sin(t/190);
-    tagSet(hintTag,S.hintRing,'#24262b','#ffffff',9.6);hintTag.position.set(p[0]+54.5,p[1],30);
+    tagSet(hintTag,S.hintRing,'#24262b','#ffffff',9.6);hintTag.position.set(p[0]-4,p[1]+17,30);
     holdMark.position.set(96,58,30);holdMark.scale.set(22*pu,22*pu,1);tagSet(holdTag,S.hintHold,'#24262b','#ffffff',10.5);holdTag.position.set(96,36,30);}
   /* flat on the floor */
   wordTag.visible=!!(f>=FALLT||(f>=0&&SNAP));
