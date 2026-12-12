@@ -1719,8 +1719,9 @@ async function shareQuote(){const text=quoteText();
   xOpen('https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(xPostUrl()));}
 SH2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G.res)return;if(b.dataset.k==='post')$('shareX').click();else shareQuote();});
 function setXpost(v){v=String(v||'');if(!/^\d{5,25}$/.test(v))return false;XPOST=v;SH2.hidden=false;$('result').classList.add('sh2');return true;}
-try{if(!setXpost(window.__XPOST||new URLSearchParams(location.search).get('xpost')))
-  fetch('/xposts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{setXpost((j||{})[CFG.slug]);}).catch(()=>{});}catch(e){}
+/* off for this game: X drops the result picture when the post link is in the text (it becomes a quote), and the picture is the point here.
+   Only ?xpost=... in the address turns it back on, to try it. */
+try{setXpost(new URLSearchParams(location.search).get('xpost'));}catch(e){}
 
 /* ---------- start ---------- */
 function begin(keep){MODE='edit';if(!keep){STATS={t0:performance.now(),picks:0};}
