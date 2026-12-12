@@ -1691,7 +1691,8 @@ function finish(){if(MODE!=='edit'||busy)return;G.res={name:NAME,traits:traitStr
 function fitFont(x,txt,max,size,min,mk){let s=size;x.font=mk(s);while(x.measureText(txt).width>max&&s>min){s-=.5;x.font=mk(s);}return s;}
 async function showResult(){const r=G.res;
   {const nm=r.name,b=nm?nm:CFG.big,fs=nm?Math.max(nm.length>24?14:18,Math.min(40,Math.floor(($('rMain').clientWidth||140)/Math.max(1,nm.length)))):0;
-   $('rScore').innerHTML=escH(nm?'氏名':CFG.label)+'<b class="fail'+(nm?' nm':'')+'"'+(nm?' style="font-size:'+fs+'px"':'')+'><span>'+escH(b)+'</span></b>';}
+   $('rScore').innerHTML=escH(nm?'氏名':CFG.label)+'<b class="fail'+(nm?' nm':'')+'"'+(nm?' style="font-size:'+fs+'px"':'')+'><span>'+escH(b)+'</span></b>';
+   if(nm)nameFontFor(nm).then(f=>{const el=$('rScore').querySelector('b.nm');if(el&&!f.dela){el.style.fontFamily=f.fam;el.style.fontWeight='900';}});}
   $('rTitle').textContent='【'+r.traits+'】';$('rCount').textContent='';$('rCount').hidden=true;$('rSub').textContent='';$('rSub').hidden=true;
   G.photo=renderPhoto(ST,1.5);
   /* the small square beside the result: the face */
@@ -1705,17 +1706,28 @@ async function showResult(){const r=G.res;
   try{const bl=await new Promise(res=>G.cardCanvas.toBlob(res,'image/png'));if(bl)G.cardFile=new File([bl],CFG.slug+'-result.png',{type:'image/png'});}catch(e){}
   setShareUI();}
 $('rThumb').addEventListener('click',()=>{const r=$('result'),top=Math.max(0,$('card').offsetTop-12);try{r.scrollTo({top,behavior:'smooth'});}catch(e){r.scrollTop=top;}});
-async function drawCard(){try{await document.fonts.ready;}catch(e){}
+/* the name is set in the display face, but Google Fonts sends its kanji in pieces, only when asked: load the pieces this name needs first.
+   If the face still lacks a character (it would fall back to a thin system font in the middle of the name), set the whole name in the
+   bold round face instead, so every character has the same weight */
+const NAMEFC={};
+async function nameFontFor(t){t=String(t||'');if(NAMEFC[t])return NAMEFC[t];
+  const wait=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
+  try{await wait(Promise.all([document.fonts.load('400 40px "Dela Gothic One"',t),document.fonts.load('900 40px "Zen Maru Gothic"',t)]),2500);}catch(e){}
+  let ok=true;try{const cv0=document.createElement('canvas');cv0.width=cv0.height=48;const m=cv0.getContext('2d',{willReadFrequently:true});
+    const px=(f,ch)=>{m.clearRect(0,0,48,48);m.font=f;m.textBaseline='middle';m.textAlign='center';m.fillStyle='#000';m.fillText(ch,24,24);const d=m.getImageData(0,0,48,48).data;let h=0;for(let i=3;i<d.length;i+=4)h=(h*31+d[i])|0;return h;};
+    for(const ch of new Set([...t])){if(/\s/.test(ch))continue;if(px('400 40px "Dela Gothic One",sans-serif',ch)===px('400 40px sans-serif',ch)){ok=false;break;}}}catch(e){}
+  return NAMEFC[t]=ok?{css:'400 ',fam:DISPF,dela:true}:{css:'900 ',fam:'"Zen Maru Gothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif',dela:false};}
+async function drawCard(){try{await document.fonts.ready;}catch(e){}const NF=await nameFontFor(G.res.name?G.res.name:CFG.cardHead);
   const TH=CFG.theme,k=3,w=360,ph=414,band=46,c=document.createElement('canvas'),hd2=G.res.name?G.res.name:CFG.cardHead;
   /* the heading: one line if it fits at 22px or more, else two lines split where both halves are about the same width */
-  let lines=[hd2],fs;{const m=c.getContext('2d');fs=fitFont(m,hd2,w-28,38,22,s=>`400 ${s}px ${DISPF}`);
-    if(m.measureText(hd2).width>w-28){const ch=[...hd2],split=n=>{m.font=`400 22px ${DISPF}`;const tot=m.measureText(hd2).width,out=[];let st=0;
+  let lines=[hd2],fs;{const m=c.getContext('2d');fs=fitFont(m,hd2,w-28,38,22,s=>`${NF.css}${s}px ${NF.fam}`);
+    if(m.measureText(hd2).width>w-28){const ch=[...hd2],split=n=>{m.font=`${NF.css}22px ${NF.fam}`;const tot=m.measureText(hd2).width,out=[];let st=0;
         for(let j=1;j<n;j++){let i=st+1;while(i<ch.length-(n-j)&&m.measureText(ch.slice(0,i).join('')).width<tot*j/n)i++;out.push(ch.slice(st,i).join(''));st=i;}out.push(ch.slice(st).join(''));return out;};
-      const fit=ls=>Math.min(...ls.map(t=>fitFont(m,t,w-28,30,11,s=>`400 ${s}px ${DISPF}`)));
+      const fit=ls=>Math.min(...ls.map(t=>fitFont(m,t,w-28,30,11,s=>`${NF.css}${s}px ${NF.fam}`)));
       lines=split(2);fs=fit(lines);if(fs<18){const l3=split(3),f3=fit(l3);if(f3>fs){lines=l3;fs=f3;}}}}
   const lh=Math.round(fs*1.18),hd=104+(lines.length-1)*lh;c.width=w*k;c.height=(hd+ph+band)*k;const x=c.getContext('2d');x.scale(k,k);
   x.fillStyle=TH.paper;x.fillRect(0,0,w,hd);x.textBaseline='alphabetic';x.textAlign='center';
-  x.fillStyle=TH.accent;x.font=`400 ${fs}px ${DISPF}`;lines.forEach((t,i)=>x.fillText(t,w/2,52+i*lh));
+  x.fillStyle=TH.accent;x.font=`${NF.css}${fs}px ${NF.fam}`;lines.forEach((t,i)=>x.fillText(t,w/2,52+i*lh));
   const ti='【'+G.res.traits+'】';x.fillStyle=TH.title;fitFont(x,ti,w-16,17,10,s=>`900 ${s}px ${BODYF}`);x.fillText(ti,w/2,hd-20);
   x.fillStyle=TH.rule;x.fillRect(0,hd-3,w,3);
   /* the photo: full width, cut top and bottom a little */
