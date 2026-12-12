@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<title>たまに見た目が変わる回は、宝くじの1等と同じ確率まで作ってある｜tapitta</title>
+<meta name="description" content="tapitta のゲームには、ときどき見た目だけが変わる回がある。10分の1から2,000万分の1まで6段階にした理由と、点数を1点も変えないために決めたこと、結果画像に映らなくて作り直した失敗。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="たまに見た目が変わる回は、宝くじの1等と同じ確率まで作ってある｜tapitta">
+<meta property="og:description" content="tapitta のゲームには、ときどき見た目だけが変わる回がある。10分の1から2,000万分の1まで6段階にした理由と、点数を1点も変えないために決めたこと、結果画像に映らなくて作り直した失敗。">
+<meta property="og:url" content="https://tapitta.com/yomimono/rare/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://tapitta.com/yomimono/rare/">
+<style>
+:root{--display:"Dela Gothic One","Hiragino Sans",sans-serif;--body:"Zen Maru Gothic","Hiragino Sans",sans-serif}
+:root{--tp-bg:#f7f6f2;--tp-ink:#24262b;--tp-muted:#6f7480;--tp-card:#fff;--tp-line:#e3e1da;--tp-accent:#c8402c;--tp-stage:#1f2228}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}}
+:root[data-theme="dark"]{--tp-bg:#1b1c1f;--tp-ink:#ecebe6;--tp-muted:#a3a7b0;--tp-card:#26282c;--tp-line:#3a3c41;--tp-accent:#ef6a52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tp-bg);color:var(--tp-ink);font-family:var(--body);font-weight:500;line-height:1.7}
+.tpTop{background:var(--tp-card);border-bottom:1px solid var(--tp-line);color:var(--tp-ink);font-weight:500;line-height:1.7}
+.tpTop .tpIn{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpLogo{font-family:var(--display,inherit);font-weight:400;font-size:19px;line-height:1;color:var(--tp-ink);text-decoration:none}
+.tpTop nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:13px;font-weight:700}
+.tpTop nav a{color:var(--tp-ink);text-decoration:none;padding:6px 0}
+.tpTop nav a:hover,.tpLogo:hover{color:var(--tp-accent)}
+.tpTop a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+@media (max-width:460px){.tpTop .tpIn{flex-wrap:wrap;gap:0 12px;padding-block:8px 2px}.tpTop nav{width:100%;justify-content:flex-start;gap:0 12px}}
+/* Small touches: the logo letters hop, and game cards lift and press like buttons. */
+.tpLogo span{display:inline-block}
+.tpLogo:hover span,.tpLogo:active span{animation:tpHop .45s ease calc(var(--i)*45ms) both}
+@keyframes tpHop{35%{transform:translateY(-6px) rotate(-8deg)}70%{transform:translateY(1px)}}
+ul.games>li>a,.tpCards a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+@media (hover:hover){ul.games>li>a:hover,.tpCards a:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--tp-line)}}
+ul.games>li>a:active,.tpCards a:active{transform:translateY(1px) scale(.98);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.tpLogo span{animation:none!important}ul.games>li>a,.tpCards a{transition:none;transform:none!important}}
+.tpCards{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tpCards a{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.tpCards a:hover{border-color:var(--tp-accent)}
+.tpCards img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--tp-line)}
+.tpCards h3{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.tpCards p{font-size:13px;line-height:1.6;color:var(--tp-muted);margin:0 12px 12px}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tpCrumb{margin:0 0 6px;font-size:12.5px;color:var(--tp-muted)}
+.tpCrumb a{color:var(--tp-muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1.3;margin:0 0 8px;text-wrap:balance}
+.lead{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.lead a{color:var(--tp-accent);font-weight:700}
+.count{margin:14px 0 0;font-size:13px;color:var(--tp-muted);font-weight:700}
+.tpCards h2{font-size:15px;font-weight:900;line-height:1.45;margin:10px 12px 4px}
+.cat{padding:22px 0;border-top:1px solid var(--tp-line)}
+.cat:first-of-type{margin-top:22px}
+.cat h2{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.4;margin:0 0 6px}
+.cat h2 a{color:var(--tp-ink);text-decoration:none}
+.cat h2 a:hover{color:var(--tp-accent)}
+.cat h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--tp-muted);margin-left:10px}
+.cat p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.cat .ex{margin-top:8px;font-size:13.5px;color:var(--tp-muted)}
+.cat .ex a,.others a{color:var(--tp-accent);font-weight:700}
+.others{margin:28px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.art{max-width:720px}
+.art .meta{margin:0 0 14px;font-size:12.5px;color:var(--tp-muted)}
+.art h2{font-size:19px;font-weight:900;line-height:1.5;margin:34px 0 8px;padding-top:18px;border-top:1px solid var(--tp-line)}
+.art p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+.art figure{margin:14px 0 16px}
+.art figure img{display:block;width:100%;height:auto;border:1px solid var(--tp-line);border-radius:10px;background:#fff}
+.art figcaption{margin-top:6px;font-size:12.5px;color:var(--tp-muted)}
+.art .ex{margin-top:26px;padding:14px 16px;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.art .ex a,.yl a.more{color:var(--tp-accent);font-weight:700}
+.yl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.yl a.card{display:block;height:100%;background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.yl a.card:hover{border-color:var(--tp-accent)}
+.yl img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff}
+.yl h2{font-size:16px;font-weight:900;line-height:1.5;margin:10px 14px 4px}
+.yl .meta{margin:0 14px 4px;font-size:12px;color:var(--tp-muted)}
+.yl p{margin:0 14px 14px;font-size:13.5px;line-height:1.7;color:var(--tp-muted)}
+.nt{padding:22px 0;border-top:1px solid var(--tp-line)}
+.nt:first-of-type{margin-top:22px}
+.nt h2{font-size:18px;font-weight:900;line-height:1.45;margin:0 0 2px}
+.nt h2 a{color:var(--tp-ink);text-decoration:none}
+.nt h2 a:hover{color:var(--tp-accent)}
+.nt .meta{margin:0 0 8px;font-size:12.5px;color:var(--tp-muted)}
+.nt p{margin:0;max-width:680px;font-size:15px;line-height:1.85}
+.nt ul{margin:8px 0 0;padding-left:1.2em;max-width:680px;font-size:14px;color:var(--tp-muted)}
+.nt .ex{margin-top:8px;font-size:13.5px}
+.nt .ex a{color:var(--tp-accent);font-weight:700}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--tp-line);font-size:13px;color:var(--tp-muted)}
+footer a{color:var(--tp-muted);margin-right:16px}
+a:focus-visible{outline:3px solid var(--tp-accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="tpTop"><div class="tpIn"><a class="tpLogo" href="/" aria-label="tapitta トップ"><span style="--i:0">t</span><span style="--i:1">a</span><span style="--i:2">p</span><span style="--i:3">i</span><span style="--i:4">t</span><span style="--i:5">t</span><span style="--i:6">a</span></a><nav aria-label="サイトメニュー"><a href="/">ゲーム</a><a href="/category/">カテゴリ</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">運営者情報</a></nav></div></header>
+<div class="wrap">
+<main>
+<article class="art"><p class="tpCrumb"><a href="/yomimono/">読みもの</a></p>
+<h1>たまに見た目が変わる回は、宝くじの1等と同じ確率まで作ってある</h1>
+<p class="meta">2026年12月13日 · kzaaa00</p>
+<p>tapitta のゲームを何回か遊ぶと、たまに人がおじいちゃんになったり、場面ごと雪の日になったりする回がある。点数には関係ない、見た目だけの「当たり」だ。11月の終わりに入れてから、新しいゲームには全部入れている。いちばん出にくいものは2,000万回に1回で、たぶん誰も見ていない。なんでそんなものを作ったのかを書いておく。</p>
+<h2>中くらいの点数は、誰も貼らない</h2>
+<p>きっかけは、遊んだ人がXに貼ってくれた結果を読んでいたときだった。貼られているのは、満点、99%台、0%みたいな極端な結果、あとは絵へのツッコミがほとんどで、60〜90%の結果はほとんど見かけなかった。</p>
+<p>考えてみれば当たり前で、72%を人に見せたい人はいない。でも、遊んだ人の大半はその辺の点数になる。だったら、点数とは別に「これ出た」と見せたくなるものを作ればいい。中くらいの点でも、珍しい見た目が出ていれば貼る理由になるし、もう一回遊ぶ理由にもなる。</p>
+<h2>6段階で、いちばん上は宝くじの1等と同じ</h2>
+<figure><img src="/necktie/play.png" alt="鏡の前でネクタイを締めている人のゲーム画面" width="1200" height="630" loading="lazy" decoding="async"><figcaption>「ネクタイを、まっすぐ締めろ。」の画面。たまに、鏡の中の人が女の子やおじいちゃんになる。</figcaption></figure>
+<p>段階は、レア（10分の1）、大レア（50分の1）、激レア（300分の1）、超激レア（1万分の1）、伝説（100万分の1）、宝くじ1等（2,000万分の1）の6つにした。いちばん上の2,000万分の1は、年末ジャンボ宝くじの1等が2,000万枚に1本なのに合わせている。出たときは、画面にもそう書いてある。</p>
+<p>何かしら出るのは、1回あたり約12%。4回遊べば、だいたい4割の人が1度は何かを見る計算になる。上の3段階は、まず出ない。出たらスクショされるためだけにある。</p>
+<p>ネクタイのゲームだと、レアは鏡の中の人が女の子やおじいちゃんになる。大レアは結婚式の朝になって、激レアは柴犬になる。バケツのゲームなら、サンタの服、雪の日、ロボット、宇宙人と上がっていって、いちばん上は虹色の水だ。上の段階ほど、ひと目で笑えるように変化を大きくしている。</p>
+<h2>点数は1点も変えない</h2>
+<p>いちばん気をつけたのはここだ。このサイトのゲームは「運ではなく腕」で決まるように作っているので、見た目が変わった回に有利・不利があったら全部台無しになる。</p>
+<p>変えていいのは、人の見た目、主役でない物の色や柄、背景や天気、効果音の音色まで。操作、判定に使う物の大きさや位置や速さ、狙う線や的の見え方、点数の式は変えない。同じ操作をすれば、ふつうの回とレアの回で点数はまったく同じになる。公開する前に、同じ操作をふつうの回と全部のレアの回に流して、点数・称号・ずれの数字が一致するかを確かめている。</p>
+<p>抽選も、遊び始めに1回だけ、判定とは別の乱数で引いている。ピザのゲームの「ちぎれる長さ」みたいに難しさに関わる抽選とは混ぜない。</p>
+<h2>失敗したときの顔は、レアでもそのまま出す</h2>
+<p>レアの回でも、失敗したときの反応はふつうの回と同じに出す。ネクタイなら、柴犬が出た回でも締めすぎれば柴犬の首がしまる。</p>
+<p>これは狙って決めたわけではなくて、あとから分かったことだ。ネクタイのゲームに付いた反応を読んでいたら、「柴犬出てきたけど流れで首絞めて即終わった」というものがあった。レアと失敗が重なると、それだけで別のネタになる。それ以来、レアの回だけ失敗の絵をやわらかくする、みたいなことはしないと決めた。</p>
+<h2>結果画像に映らないと、出ていないのと同じ</h2>
+<figure><img src="/mikan/play.png" alt="こたつの上のかごに入ったみかんのゲーム画面" width="1200" height="630" loading="lazy" decoding="async"><figcaption>みかんのゲームの画面。大レアの「お正月のこたつ」は一度作り直した。</figcaption></figure>
+<p>最初にやった失敗は、みかんのゲームの大レア「お正月のこたつ」だった。かごが鏡餅に変わる作りにしたのだが、結果画像として切り出す範囲の外に鏡餅があった。結果画像では、布団の帯が赤くなっただけに見えて、札を読まないとお正月だと分からない。</p>
+<p>その日の夜に、みかんを葉つきにして、布団の柄を富士山・だるま・梅にした。どちらも結果画像の中に入る物だ。それからは、レアの中身を考える前に、結果画像のどこに何が映るかを先に決めている。貼られるのは結果画像なので、そこに映らない変化は、遊んだ本人以外には無いのと同じだからだ。</p>
+<h2>確率も小さく書くことにした</h2>
+<p>最初は、宝くじ1等のときだけ確率を書いていた。12月の頭からは、新しく作るゲームでは、ほかの段階でも札のそばに「激レアの確率 300分の1」のように小さく書いている。どれくらい珍しいのかが分からないと、見せられた人には「へえ」で終わってしまう。</p>
+<p>書いた確率と、実際に出る確率は必ず同じにしている。「約」も付けていない。抽選は、ちょうど10分の1、50分の1、300分の1で引いているからだ。</p>
+<p class="ex"><a href="/necktie/">ネクタイのゲームを遊ぶ</a><a href="/mikan/">みかんのゲームを遊ぶ</a><a href="/baketsu/">バケツのゲームを遊ぶ</a><a href="/yomimono/onaji-tsumori/">「同じようにやったのに、結果が違う」を直した話</a><a href="/yomimono/">読みものの一覧</a></p>
+</article>
+</main>
+<footer><a href="/">ゲーム一覧</a><a href="/yomimono/">読みもの</a><a href="/notes/">制作ノート</a><a href="/about/">このサイトについて・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/en/" lang="en">English</a><br>© 2026 kzaaa00</footer>
+</div>
+<script src="/ads/ads.js" defer></script>
+</body>
+</html>
